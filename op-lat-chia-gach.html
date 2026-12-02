@@ -326,6 +326,50 @@
       margin-top: 2px;
     }
 
+    .zone-group {
+      margin-bottom: 12px;
+    }
+
+    .zone-group-label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 8px 2px;
+    }
+
+    .zone-group-label .zg-pill {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .zone-group-label.zg-dry .zg-pill {
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+    }
+
+    .zone-group-label.zg-wc .zg-pill {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .zone-group-label.zg-out .zg-pill {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
     .studio-panel {
       background: var(--bg-panel);
       border: 1px solid var(--border);
@@ -935,6 +979,126 @@
       height: auto;
       display: inline-block;
     }
+
+    /* Structural Axis Span Strip & Offset Reference Card */
+    .axis-ref-box {
+      margin-top: 16px;
+      background: rgba(7, 11, 18, 0.72);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+
+    .axis-ref-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .axis-ref-head h4 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #5eead4;
+    }
+
+    .axis-ref-head span {
+      font-size: 0.77rem;
+      color: #94a3b8;
+    }
+
+    .axis-span-strips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .axis-strip-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .axis-strip-title {
+      font-size: 0.77rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+      margin-bottom: 7px;
+    }
+
+    .axis-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .axis-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .axis-chip strong {
+      color: #5eead4;
+    }
+
+    .axis-chip.amber {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.38);
+    }
+
+    .axis-chip.amber strong {
+      color: #fde68a;
+    }
+
+    .axis-offset-table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table.axis-offset-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.79rem;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    table.axis-offset-table th {
+      background: #1e293b;
+      color: #f8fafc;
+      font-weight: 800;
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1.5px solid rgba(20, 184, 166, 0.45);
+      white-space: nowrap;
+    }
+
+    table.axis-offset-table td {
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border);
+      color: #cbd5e1;
+      vertical-align: top;
+      line-height: 1.48;
+    }
+
+    table.axis-offset-table tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
   </style>
 </head>
 <body>
@@ -951,7 +1115,7 @@
       </a>
       <nav class="nav-links" aria-label="Điều hướng hồ sơ ốp lát">
         <a href="#sec-master-floors" class="active">🗺️ 1. Sơ Đồ Tổng Thể 4 Tầng</a>
-        <a href="#sec-studio">📐 2. Chia Gạch Chi Tiết (8 Khu)</a>
+        <a href="#sec-studio">📐 2. Chia Gạch Chi Tiết (11 Khu)</a>
         <a href="#sec-screed">🛠️ 3. Cốt Cán Nền &amp; Hãng Gạch</a>
         <a href="#sec-boq">📦 4. Bảng Khối Lượng &amp; Số Hộp</a>
         <a href="#sec-cad">📑 5. Bản Vẽ KT-4 &amp; KT-5</a>
@@ -1002,11 +1166,11 @@
           </div>
 
           <div class="kpi-box highlight-sky">
-            <div class="kpi-label">4. 04 Phòng WC (Tường 100m² • Sàn 24m²)</div>
-            <div class="kpi-val">Ốp Dọc 600×1200 + Sàn R10/R11</div>
+            <div class="kpi-label">4. 04 Phòng WC (Tường 100,8m² • Sàn 24,5m²)</div>
+            <div class="kpi-val">✅ CHỐT: Tường 60×120 + Sàn 60×60</div>
             <div class="kpi-sub">
-              • <strong>Tường trên (+2.40m):</strong> Ốp Dọc đúng <strong>2 viên kịch trần</strong> (chỉ 1 ron ngang <code>+1.20m</code>, xóa mẩu vụn <code>76mm</code>).<br>
-              • <strong>Sàn dưới:</strong> <code>600×600</code> trùng mạch 100% (nếu lát sàn <code>600×1200</code> bắt buộc dùng <strong>Ga dài 800–900mm</strong>).
+              • <strong>Tường trên (+2.40m):</strong> Ốp Dọc <code>600×1200</code> Matt R9 đúng <strong>2 viên kịch trần</strong> (chỉ 1 ron ngang <code>+1.20m</code>, keo <code>C2S1</code>, ốp cao quá trần <code>5–10 cm</code> — <strong>100,8 m² / 70 hộp</strong>).<br>
+              • <strong>Sàn dưới:</strong> <code>600×600</code> nhám <strong>R10/R11</strong> trùng mạch 100%, giữ nguyên phễu vuông <code>10×10 cm</code> (riêng WC T1 Ông Bà bắt buộc <strong>R11</strong> — <strong>24,48 m² / 17 hộp</strong>).
             </div>
           </div>
 
@@ -1052,7 +1216,7 @@
         <button type="button" class="zone-tab" id="tab-fl-tum" onclick="selectFloorMaster('tum')">
           <div class="zt-code">KT-4.09 • Tổng lát 70,0 m²</div>
           <div class="zt-name">🌿 4. Tổng Thể Tầng Tum</div>
-          <div class="zt-sub">Sảnh thang &amp; Kho 800×800 • Sân thượng Trước &amp; Sau R11</div>
+          <div class="zt-sub">Sảnh &amp; Kho 1m×1m (gộp T1) / 60×60 • Sân thượng R11</div>
         </button>
       </nav>
 
@@ -1072,11 +1236,15 @@
             </label>
             <label>
               <input type="checkbox" id="chk-fl-axes" checked onchange="drawFloorMaster()" />
-              🧭 Lưới trục (1–4 &amp; A–D)
+              🧭 Lưới trục &amp; Khoảng cách trục (1–4 &amp; A–D)
             </label>
             <label>
               <input type="checkbox" id="chk-fl-datum" checked onchange="drawFloorMaster()" />
               ⊕ Viên Định Vị &amp; Dây Mực
+            </label>
+            <label>
+              <input type="checkbox" id="chk-fl-axis-offset" checked onchange="drawFloorMaster()" />
+              📏 Cữ đo Trục &rarr; Tim Định Vị (mm)
             </label>
             <label>
               <input type="checkbox" id="chk-fl-robot" checked onchange="drawFloorMaster()" />
@@ -1116,6 +1284,119 @@
         </div>
 
         <div id="floor-metrics-grid" class="metrics-grid"></div>
+
+        <div class="axis-ref-box" aria-label="Bảng khoảng cách trục và cữ lấy tim định vị">
+          <div class="axis-ref-head">
+            <h4>🧭 Hệ Lưới Trục Chuẩn &amp; Cữ Kéo Thước Lấy Tim Định Vị (mm) — Giao Thợ Búng Mực</h4>
+            <span>Đối chiếu theo bản vẽ kết cấu &amp; kiến trúc XHOME <code>KT-4.06 .. KT-4.09</code></span>
+          </div>
+
+          <div class="axis-span-strips">
+            <div class="axis-strip-card">
+              <div class="axis-strip-title">↔️ Khoảng cách các Trục Ngang (Tây &rarr; Đông)</div>
+              <div class="axis-chip-row">
+                <span class="axis-chip">Trục 1–1': <strong>900 mm</strong></span>
+                <span class="axis-chip">Trục 1'–2: <strong>2.680 mm</strong> <em>(1–2 = 3.580)</em></span>
+                <span class="axis-chip">Trục 2–3: <strong>5.220 mm</strong></span>
+                <span class="axis-chip">Trục 3–4: <strong>3.210 mm</strong></span>
+                <span class="axis-chip">Tổng 1–4: <strong>12.010 mm</strong></span>
+                <span class="axis-chip">Sân Đông T1: <strong>2.000</strong> • BC T2–T3: <strong>1.200</strong></span>
+              </div>
+            </div>
+
+            <div class="axis-strip-card">
+              <div class="axis-strip-title">↕️ Khoảng cách các Trục Dọc (Nam &rarr; Bắc)</div>
+              <div class="axis-chip-row">
+                <span class="axis-chip amber">Trục A–B: <strong>4.490 mm</strong></span>
+                <span class="axis-chip amber">Trục B–C: <strong>3.010 mm</strong> <em>(A–C = 7.500)</em></span>
+                <span class="axis-chip amber">Trục C–D: <strong>350 mm</strong> <em>(B–D = 3.360)</em></span>
+                <span class="axis-chip amber">Tổng A–D: <strong>7.850 mm</strong></span>
+                <span class="axis-chip amber">Hành lang Bắc T1: <strong>900 mm</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="axis-offset-table-wrap">
+            <table class="axis-offset-table">
+              <thead>
+                <tr>
+                  <th>Khu vực / Phòng</th>
+                  <th>Cữ đo từ Trục Ngang (<code>1, 1', 2, 3, 4</code>) &rarr; Tim / Mép định vị</th>
+                  <th>Cữ đo từ Trục Dọc (<code>A, B, C, D</code>) &rarr; Tim / Mép định vị</th>
+                  <th>Kiểm chứng nhanh từ Mép tường trát hoàn thiện</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Khách – Ăn – Bếp T1</strong><br><small>(PA 1000×1000 / 1200×1200)</small></td>
+                  <td>• PA 1m×1m: Mép viên #1 cách tim <strong>Trục 1: +125 mm</strong><br>• PA 1m2 Chuẩn: Cách tim <strong>Trục 1: +1.275 mm</strong> (<em>Trục 1': +375 mm</em>)</td>
+                  <td>• Khe co giãn Tiền sảnh: Cách tim <strong>Trục A: +2.775 mm</strong> (<em>Trục B: −1.715 mm</em>)<br>• PA-1B góc Tây-Bắc: Cách tim <strong>Trục C: −125 mm</strong></td>
+                  <td>Áp sát kính mặt tiền <code>V1 (X=0)</code> hoặc mép đá cửa chính <code>D1 (X=1.150 mm)</code> &times; Khe co giãn <code>Y=0</code></td>
+                </tr>
+                <tr>
+                  <td><strong>P.Ông Bà T1 &amp; PN2 Nam T2–T3</strong><br><small>(Trục 3–4 &times; A–B)</small></td>
+                  <td>• <strong>Trục Tim Bắc–Nam:</strong> Từ tim <strong>Trục 3 đo sang Đông +1.585 mm</strong> (từ tim <strong>Trục 4 lùi Tây −1.625 mm</strong>)</td>
+                  <td>• <strong>Tâm Chữ V #1:</strong> Từ tim <strong>Trục A đo lên Bắc +2.270 mm</strong> (từ tim <strong>Trục B xuống −2.220 mm</strong>)</td>
+                  <td>Cách đều tường Tây/Đông đúng <strong>1.500 mm</strong> (nửa phòng <code>3.000 mm</code>), cách tường Nam đầu giường <strong>2.150 mm</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Master Open-Suite T2</strong><br><small>(Trục 1–2 &times; B–C)</small></td>
+                  <td>• <strong>Trục Tim Bắc–Nam:</strong> Từ tim <strong>Trục 1' đo sang Đông +945 mm</strong> (từ tim <strong>Trục 1 +1.845 mm</strong>)</td>
+                  <td>• <strong>Tâm Chữ V #1:</strong> Ngay tim <strong>Trục B +30 mm</strong> (hoặc đo từ tim <strong>Trục C xuống −2.980 mm</strong>)</td>
+                  <td>Cách tường Tây hoàn thiện <strong>1.720 mm</strong> (trùng tâm giường 2m &amp; đảo kính), cách cửa <code>O1</code> <strong>1.120 mm</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>P.Làm Việc &amp; P.Thờ T3</strong><br><small>(PA T3-A thông cửa lùa)</small></td>
+                  <td>• <strong>Trục Tim Bắc–Nam:</strong> Từ tim <strong>Trục 1' đo sang Đông +935 mm</strong> (từ tim <strong>Trục 1 +1.835 mm</strong>)</td>
+                  <td>• <strong>Tâm Chữ V #1:</strong> Từ tim <strong>Trục B đo lên Bắc +765 mm</strong> (từ tim <strong>Trục C xuống −2.245 mm</strong>)</td>
+                  <td>Cách tường Tây <strong>1.710 mm</strong> (chia đôi phòng <code>3.420 mm</code>), chạy xuyên thẳng <code>6,71 m</code> qua cửa lùa treo</td>
+                </tr>
+                <tr>
+                  <td><strong>PN1 Bắc T2 &amp; PN Bắc T3</strong><br><small>(Trục 3–4 &times; B–D)</small></td>
+                  <td>• <strong>Tâm Chữ V #1:</strong> Từ tim <strong>Trục 3 đo sang Đông +210 mm</strong> (từ tim <strong>Trục 4 lùi Tây −3.000 mm</strong>)</td>
+                  <td>• <strong>Trục Tim Đông–Tây:</strong> Từ tim <strong>Trục B đo lên Bắc +1.655 mm</strong> (từ tim <strong>Trục D xuống −1.705 mm</strong>)</td>
+                  <td>Cách tường Nam/Bắc đều <strong>1.580 mm</strong> (nửa phòng <code>3.165 mm</code>), cách tủ Tây <strong>2.200 mm</strong> đón nắng ban công Đông</td>
+                </tr>
+                <tr>
+                  <td><strong>Hành Lang T2 &amp; T3</strong><br><small>(Trục 2–3 &times; B, 7,1 m²)</small></td>
+                  <td>• Mép Tây sảnh thang: Từ tim <strong>Trục 2 đo sang Đông +130 mm</strong></td>
+                  <td>• Nếu lát gỗ thông mạch: <strong>Trục Tim cách Trục B −900 mm</strong><br>• Nếu lát gạch 80×80: Mép dưới cách tim <strong>Trục B −1.715 mm</strong></td>
+                  <td>Lát thông gỗ <code>150×900</code>: căn tim <code>640 mm</code> giữa lối đi <code>1.280 mm</code> để xuyên thẳng vào 3 cửa phòng ngủ</td>
+                </tr>
+                <tr>
+                  <td><strong>03 Phòng WC-01 (T1–T3)</strong><br><small>(Cạnh thang bộ, 2,48×2,54m)</small></td>
+                  <td>• Mép trái viên sàn #1: Từ tim <strong>Trục 3 lùi Tây −1.630 mm</strong> (từ tim <strong>Trục 2 sang +3.590 mm</strong>)</td>
+                  <td>• Mép trên viên sàn #1: Từ tim <strong>Trục B lùi Nam −1.825 mm</strong> (<em>Trục A lên +2.665 mm</em>)</td>
+                  <td>Áp mép vách kính tắm cách tường Tây <strong>890 mm</strong> — khớp mạch dọc 100% với ga thoát sàn &amp; tim bồn cầu</td>
+                </tr>
+                <tr>
+                  <td><strong>WC-02 Master T2</strong><br><small>(3 khoang 3,42 × 1,38m)</small></td>
+                  <td>• Mạch tim chia đôi Khoang Lavabo: Từ tim <strong>Trục 1' đo sang Đông +935 mm</strong></td>
+                  <td>• Hàng gạch đầu tường Bắc WC: Từ tim <strong>Trục A lên Bắc +1.505 mm</strong></td>
+                  <td>Tim Lavabo nằm đúng <code>1.710 mm</code> (320 + 600 + 320 mm), mép trái <code>490 + 490 mm</code> trùng tâm bồn cầu &amp; sen tắm</td>
+                </tr>
+                <tr>
+                  <td><strong>Ban Công &amp; Logia T2–T3</strong><br><small>(KT-4.07/08 • 600×600 R11)</small></td>
+                  <td>• <strong>Ban công Tây:</strong> Bám mép tường ngoài <strong>Trục 1 (−125 mm)</strong><br>• <strong>Logia Bắc:</strong> Bám tường trong <strong>Trục 2 (+1.150 mm)</strong> (rộng <code>1.800 = 3×600</code> chẵn)<br>• <strong>Ban công Đông:</strong> Bám mép tường <strong>Trục 4 (+125 mm)</strong></td>
+                  <td>• <strong>BC Đông Bắc:</strong> Chia đối xứng <code>405+600+600+405</code> trên đoạn <code>2.010 mm</code><br>• <strong>BC Đông Nam:</strong> Bám góc tường Bắc ra Nam (<code>600×4+525</code>)</td>
+                  <td>Viên nguyên <code>600 mm</code> luôn đặt sát cửa kính; dải cắt <code>350–400 mm</code> dồn ra lan can nơi đặt phễu thu nước mưa</td>
+                </tr>
+                <tr>
+                  <td><strong>Sân Bắc &amp; Sân Sau Bếp Ướt T1</strong><br><small>(KT-4.06 • 600×600 R11)</small></td>
+                  <td>• <strong>Viên #1 Sân Bắc:</strong> Tại giao <strong>Trục 1 (+125 mm)</strong><br>• <strong>Viên #2 &amp; #3 Sân Sau:</strong> Bám sát tường Đông <strong>Trục 4 (+125 mm)</strong></td>
+                  <td>• <strong>Sân Bắc:</strong> Bám tường ngoài <strong>Trục C (0 mm)</strong> (<code>2×600 + 50mm</code> rãnh thu)<br>• <strong>Sân Sau:</strong> Bám giao <strong>Trục D (0 mm)</strong> &amp; <strong>Trục B (0 mm)</strong></td>
+                  <td>Cả 3 khu ngoài trời (<code>Sân T1 + Ban công T2–T3 + Sân thượng Tum</code>) dùng chung <strong>01 mã 600×600 R11</strong> (<code>~117 m²</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Sân Thượng &amp; Sảnh Tum</strong><br><small>(KT-4.09 • 1m×1m &amp; 600×600)</small></td>
+                  <td>• <strong>Sân Trước:</strong> Mép viên #1 trùng tim <strong>Trục 2 (0 mm)</strong><br>• <strong>Sân Sau:</strong> Mép viên #1 trùng tim <strong>Trục 3 (0 mm)</strong><br>• <strong>Sảnh &amp; Kho Tum (1m×1m):</strong> 01 Viên #1 duy nhất sát tường Tây cách <strong>Trục 2 +130 mm</strong> (dọc 4×1.000 + 952mm)</td>
+                  <td>• <strong>Sân Thượng #1/#2:</strong> Đặt mép thẳng đúng tim <strong>Trục B (0 mm)</strong><br>• <strong>Sảnh Tum #1:</strong> Mép dưới áp sát <strong>0 mm cổ thang</strong> cách <strong>Trục B −1.825 mm</strong> (xóa khe 110mm &rarr; Sảnh <strong>1.000 + 753mm</strong> đẹp 100%, dồn cắt vào Kho kê pin NLMT)</td>
+                  <td>Ưu tiên đẹp ngoài Sảnh thang; phần cắt biên đẩy toàn bộ vào <strong>Phòng Kho (nơi kê tủ pin năng lượng mặt trời &amp; đồ đạc)</strong> — xóa hoàn toàn mã <code>800×800</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1123,61 +1404,103 @@
     <section id="sec-studio" class="section-block">
       <div class="section-header">
         <div>
-          <h2>📐 2. Bàn Chia Gạch &amp; Viên Lát Định Vị Chi Tiết Từng Phân Khu (8 Phân Khu — Có Cả Sàn &amp; Tường 4 Phòng WC)</h2>
-          <p>Chọn từng mặt bằng (hoặc cụm Mặt Bằng Sàn Dưới + Mặt Đứng Tường Trên của WC-01 &amp; WC-02 Master) và bấm đổi phương án để kiểm tra trực quan Viên Định Vị, độ trùng mạch trên – dưới và kích thước từng viên cắt biên (mm).</p>
+          <h2>📐 2. Bàn Chia Gạch &amp; Viên Lát Định Vị Chi Tiết Từng Phân Khu (11 Phân Khu — Tách Riêng Khu Khô, 4 Phòng WC &amp; 3 Khu Ngoài Trời 600×600 R11)</h2>
+          <p>Tách rõ ràng 3 nhóm (6 khu khô trong nhà, 2 cụm 4 phòng WC và 3 khu ngoài trời đồng bộ <code>600×600</code> R11). Chọn từng phân khu và bấm đổi phương án để kiểm tra Viên Định Vị, độ trùng mạch trên – dưới và kích thước từng viên cắt biên (mm).</p>
         </div>
       </div>
 
-      <!-- 8 Zone Selector Buttons -->
-      <nav class="zone-tabs" aria-label="Chọn mặt bằng chia gạch">
-        <button type="button" class="zone-tab active" id="tab-t1" onclick="selectZone('t1')">
-          <div class="zt-code">KT-4.06 • 55,1 m²</div>
-          <div class="zt-name">1. Khách – Ăn – Bếp T1</div>
-          <div class="zt-sub">So sánh 1m×1m, 1m2×1m2 &amp; 80×80</div>
-        </button>
+      <!-- Group 1: Dry Indoor Areas -->
+      <div class="zone-group">
+        <div class="zone-group-label zg-dry">
+          <span>🏠 Nhóm A — Khu Khô Trong Nhà</span>
+          <span class="zg-pill">6 Phân Khu • Baby Skin 1m/1m2 &amp; Gỗ 150×900</span>
+        </div>
+        <nav class="zone-tabs" aria-label="Chọn mặt bằng khu khô trong nhà">
+          <button type="button" class="zone-tab active" id="tab-t1" onclick="selectZone('t1')">
+            <div class="zt-code">KT-4.06 • 55,1 m²</div>
+            <div class="zt-name">1. Khách – Ăn – Bếp T1</div>
+            <div class="zt-sub">Baby Skin 1m×1m vs 1m2×1m2</div>
+          </button>
 
-        <button type="button" class="zone-tab" id="tab-master" onclick="selectZone('master')">
-          <div class="zt-code">KT-4.07 • 20,8 m²</div>
-          <div class="zt-name">2. Master Open-Suite T2</div>
-          <div class="zt-sub">Xương cá thông suốt 5,71m</div>
-        </button>
+          <button type="button" class="zone-tab" id="tab-master" onclick="selectZone('master')">
+            <div class="zt-code">KT-4.07 • 20,8 m²</div>
+            <div class="zt-name">2. Master Open-Suite T2</div>
+            <div class="zt-sub">Xương cá thông suốt 5,71m</div>
+          </button>
 
-        <button type="button" class="zone-tab" id="tab-bed_ab" onclick="selectZone('bed_ab')">
-          <div class="zt-code">T1, T2, T3 • 3 Phòng</div>
-          <div class="zt-name">3. P.Ngủ Trục A–B (3,0×4,3m)</div>
-          <div class="zt-sub">Ông Bà T1 • PN2 T2 • PN Con T3</div>
-        </button>
+          <button type="button" class="zone-tab" id="tab-bed_ab" onclick="selectZone('bed_ab')">
+            <div class="zt-code">T1, T2, T3 • 3 Phòng</div>
+            <div class="zt-name">3. P.Ngủ Trục A–B (3,0×4,3m)</div>
+            <div class="zt-sub">Ông Bà T1 • PN2 T2 • PN Con T3</div>
+          </button>
 
-        <button type="button" class="zone-tab" id="tab-bed_bd" onclick="selectZone('bed_bd')">
-          <div class="zt-code">T2, T3 • 2 Phòng</div>
-          <div class="zt-name">4. P.Ngủ Trục B–D (4,95×3,17m)</div>
-          <div class="zt-sub">Đón nắng Ban công Đông D8</div>
-        </button>
+          <button type="button" class="zone-tab" id="tab-bed_bd" onclick="selectZone('bed_bd')">
+            <div class="zt-code">T2, T3 • 2 Phòng</div>
+            <div class="zt-name">4. P.Ngủ Trục B–D (4,95×3,17m)</div>
+            <div class="zt-sub">Đón nắng Ban công Đông D8</div>
+          </button>
 
-        <button type="button" class="zone-tab" id="tab-study_t3" onclick="selectZone('study_t3')">
-          <div class="zt-code">PA T3-A • 21,2 m²</div>
-          <div class="zt-name">5. P.Làm Việc &amp; P.Thờ T3</div>
-          <div class="zt-sub">Lát xuyên cửa lùa không ray dưới</div>
-        </button>
+          <button type="button" class="zone-tab" id="tab-study_t3" onclick="selectZone('study_t3')">
+            <div class="zt-code">PA T3-A • 21,2 m²</div>
+            <div class="zt-name">5. P.Làm Việc &amp; P.Thờ T3</div>
+            <div class="zt-sub">Lát xuyên cửa lùa không ray dưới</div>
+          </button>
 
-        <button type="button" class="zone-tab" id="tab-hall" onclick="selectZone('hall')">
-          <div class="zt-code">KT-4.07/08 • 7,1 m²/tầng</div>
-          <div class="zt-name">6. Hành Lang T2 &amp; T3</div>
-          <div class="zt-sub">Rộng 1,28m (Lưu ý tránh 1m2)</div>
-        </button>
+          <button type="button" class="zone-tab" id="tab-hall" onclick="selectZone('hall')">
+            <div class="zt-code">KT-4.07/08 • 7,1 m²/tầng</div>
+            <div class="zt-name">6. Hành Lang T2 &amp; T3</div>
+            <div class="zt-sub">Rộng 1,28m (Lưu ý tránh 1m2)</div>
+          </button>
+        </nav>
+      </div>
 
-        <button type="button" class="zone-tab" id="tab-wc01" onclick="selectZone('wc01')">
-          <div class="zt-code">KT-5.01/02 • 3 Phòng (T1–T3)</div>
-          <div class="zt-name">7. WC-01: Sàn &amp; Tường 60×120</div>
-          <div class="zt-sub">So sánh Ốp Dọc vs Ngang &amp; Thoát sàn</div>
-        </button>
+      <!-- Group 2: Wet Indoor Areas (4 WCs) -->
+      <div class="zone-group">
+        <div class="zone-group-label zg-wc">
+          <span>🚿 Nhóm B — Khu Ướt Trong Nhà (4 Phòng WC)</span>
+          <span class="zg-pill">2 Cụm • ✅ CHỐT: Tường Dọc 60×120 + Sàn 60×60 R10/R11</span>
+        </div>
+        <nav class="zone-tabs" aria-label="Chọn mặt bằng 4 phòng WC">
+          <button type="button" class="zone-tab" id="tab-wc01" onclick="selectZone('wc01')">
+            <div class="zt-code">KT-5.01/02 • 3 Phòng (T1–T3)</div>
+            <div class="zt-name">7. WC-01: Tường 60×120 + Sàn 60×60</div>
+            <div class="zt-sub">✅ CHỐT Ốp Dọc + Sàn 60×60 R10/R11</div>
+          </button>
 
-        <button type="button" class="zone-tab" id="tab-wc02" onclick="selectZone('wc02')">
-          <div class="zt-code">KT-5.03/04 • WC Master T2</div>
-          <div class="zt-name">8. WC-02 Master (3 Khoang)</div>
-          <div class="zt-sub">Dài 3,42m • Cao 2,40m kịch trần</div>
-        </button>
-      </nav>
+          <button type="button" class="zone-tab" id="tab-wc02" onclick="selectZone('wc02')">
+            <div class="zt-code">KT-5.03/04 • WC Master T2</div>
+            <div class="zt-name">8. WC-02 Master (Tường 60×120 + Sàn 60×60)</div>
+            <div class="zt-sub">✅ CHỐT 3 Khoang • 320+600+320</div>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Group 3: Outdoor 600x600 R11 Areas -->
+      <div class="zone-group">
+        <div class="zone-group-label zg-out">
+          <span>🌤️ Nhóm C — Khu Ngoài Trời Đồng Bộ 600×600 R11 (Tách Riêng)</span>
+          <span class="zg-pill">3 Phân Khu • Gộp 1 Mã ~117 m²</span>
+        </div>
+        <nav class="zone-tabs" aria-label="Chọn mặt bằng khu ngoài trời 600x600 R11">
+          <button type="button" class="zone-tab" id="tab-balcony" onclick="selectZone('balcony')">
+            <div class="zt-code">KT-4.07/08 • 22,4 m² (Đặt ~25 m²)</div>
+            <div class="zt-name">9. Ban Công &amp; Logia T2–T3</div>
+            <div class="zt-sub">Đồng bộ 600×600 R11 (So sánh 30×60 CAD)</div>
+          </button>
+
+          <button type="button" class="zone-tab" id="tab-yard_t1" onclick="selectZone('yard_t1')">
+            <div class="zt-code">KT-4.06 • 27,3 m² (Đặt ~30 m²)</div>
+            <div class="zt-name">10. Sân Bắc &amp; Sân Sau Bếp Ướt T1</div>
+            <div class="zt-sub">600×600 R11 • 3 Viên định vị &amp; dốc 1,5%</div>
+          </button>
+
+          <button type="button" class="zone-tab" id="tab-terrace_tum" onclick="selectZone('terrace_tum')">
+            <div class="zt-code">KT-4.09 • 56,5 m² Sân + 13,5 m² Sảnh</div>
+            <div class="zt-name">11. Sân Thượng &amp; Sảnh Kho Tum</div>
+            <div class="zt-sub">Sảnh &amp; Kho 1m×1m vs 60×60 vs 80×80 • Sân R11</div>
+          </button>
+        </nav>
+      </div>
 
       <!-- Main Studio Panel -->
       <div class="studio-panel">
@@ -1205,6 +1528,10 @@
             <label>
               <input type="checkbox" id="chk-datum" checked onchange="drawBlueprint()" />
               ⊕ Hiện tâm &amp; hướng Viên Định Vị
+            </label>
+            <label>
+              <input type="checkbox" id="chk-axes" checked onchange="drawBlueprint()" />
+              🧭 Hiện lưới trục (1–4, A–D) &amp; cữ lấy tim (mm)
             </label>
           </div>
           <button type="button" class="btn-export-png" onclick="downloadCurrentBlueprint()">
@@ -1414,17 +1741,17 @@
               <td><strong>30,24 m²</strong> (<strong>28 hộp</strong>)<br>&rarr; <em>Tổng Full Khu Gỗ T1–T3 (120,6 m²):</em> <strong>137,16 m² (127 hộp)</strong></td>
             </tr>
             <tr>
-              <th>Hành Lang T2, T3 &amp; Sảnh Tum<br>(KT-4.07 .. KT-4.09)</th>
+              <th>Hành Lang T2, T3 &amp; Sảnh Kho Tum<br>(KT-4.07 .. KT-4.09)</th>
               <td>Hành lang T2 (<code>7,1 m²</code>) + T3 (<code>7,1 m²</code>) + Sảnh/Kho Tum (<code>13,5 m²</code>) = <strong>27,7 m²</strong> (Rộng <code>1.280 mm</code>)</td>
-              <td><strong>PA-A: 800 × 800 mm</strong> đồng màu T1<br><em>(PA-B: Lát tràn gạch gỗ 150×900 cho HL T2–T3)</em></td>
+              <td>• <strong>✅ PA Gọn 4 Mã (Khuyên dùng):</strong> Hành lang T2–T3 lát tràn <strong>gạch gỗ 150×900</strong>; <strong>Sảnh &amp; Kho Tum dùng 1000×1000</strong> chung T1 <em>(hoặc 600×600 R11 chung Sân Tum &rarr; <strong>xóa sạch mã 800×800</strong>)</em><br>• <em>PA gốc CAD:</em> Lát <code>800×800 mm</code></td>
               <td><strong>Đầu bậc thang bước lên sảnh tầng:</strong> Cạnh trái sát tường Trục 2 cạnh cửa Master / P.Làm Việc, cạnh dưới thẳng cổ bậc thang cuối</td>
-              <td>Với <code>800×800</code>: 1 viên nguyên <code>800 mm</code> + 1 viên <code>478 mm</code> (tránh lỗi mẩu vụn <code>78 mm</code> nếu lát 1200×1200)</td>
-              <td><strong>30,72 m²</strong> gạch 800×800<br>(48 viên = <strong>16 hộp</strong> loại 3 viên/hộp)</td>
+              <td>• Với <strong>Sảnh &amp; Kho Tum 1000×1000:</strong> Áp sát 0mm cổ thang cho Sảnh đẹp <strong>1.000 + 753 mm</strong> (<code>0%</code> mẩu vụn); dài <strong>4×1.000 + 952 mm</strong>, dồn phần cắt vào <strong>Kho kê pin NLMT</strong><br>• Với <code>800×800</code> CAD: <code>800 + 478 mm</code></td>
+              <td>• <strong>PA Gọn 4 Mã:</strong> Cộng thêm <strong>8 hộp (16 m²)</strong> vào đơn <code>1000×1000</code> T1 (tổng T1+Tum = <strong>78 m² / 39 hộp</strong>)<br>• <em>Nếu giữ 800×800 CAD:</em> <strong>30,72 m² (16 hộp)</strong></td>
             </tr>
             <tr>
               <th>🚿 03 Phòng WC-01 Điển Hình<br>(Tầng 1, Tầng 2, Tầng 3 • KT-5.01/02)</th>
               <td>Mỗi phòng chữ L: Khoang chính <code>2.480 × 1.400 mm</code> + Khoang Cầu <code>1.105 × 980 mm</code> • Trần <code>+2.400 mm</code><br>(3 phòng ≈ <strong>16,5 m² sàn</strong> + <strong>72,0 m² tường</strong>)</td>
-              <td>• <strong>Tường trên: 600 × 1200 mm Ốp Dọc</strong> (Porcelain Matt mịn R9, 2 viên kịch trần)<br>• <strong>Sàn dưới: 600 × 600 mm</strong> R10/R11 <em>(hoặc 600×1200 R11 + Ga dài 900mm)</em></td>
+              <td>• <strong>✅ CHỐT Tường trên: 600 × 1200 mm Ốp Dọc</strong> (Matt mịn R9, keo <code>C2S1</code>, ốp cao quá trần <code>5–10 cm</code>)<br>• <strong>✅ CHỐT Sàn dưới: 600 × 600 mm</strong> nhám R10/R11 (giữ phễu vuông <code>10×10 cm</code>; riêng WC T1 Ông Bà bắt buộc <strong>R11</strong>)</td>
               <td>• <strong>Viên sàn #1:</strong> Sát tường Bắc ngay cửa <code>DW1 (X=890..1490, Y=0..600)</code> — mép phải trùng khít gờ kính tắm <code>-20mm</code>!<br>• <strong>Viên sàn #2 (Khu Cầu):</strong> Chia đôi trục bồn cầu <code>490 + 490 mm</code></td>
               <td>• Tường &amp; Sàn <code>2.480mm</code>: <code>290 + 600×3 + 390 mm</code> (<strong>Trùng mạch 100%</strong>, tránh mẩu <code>76mm</code> nếu ốp ngang)<br>• Vách sen &amp; Lavabo <code>1.400mm</code>: <code>600 + 600 + 200 mm</code></td>
               <td>• Tường 60×120: <strong>73,44 m² (51 hộp × 2 viên)</strong><br>• Sàn 60×60 R10/11: <strong>17,28 m² (12 hộp × 4 viên)</strong></td>
@@ -1432,18 +1759,42 @@
             <tr>
               <th>👑 01 Phòng WC-02 Master<br>(Tầng 2 • 3 Khoang • KT-5.03/04)</th>
               <td>Dài <code>3.420 mm</code> (Cầu <code>980</code> + Vách <code>110</code> + Lavabo <code>1.240</code> + Vách <code>110</code> + Tắm <code>980 mm</code>) × Sâu <code>1.160/1.380 mm</code> • Trần <code>+2.400 mm</code><br>(<strong>~6,0 m² sàn</strong> + <strong>28,0 m² tường</strong>)</td>
-              <td>• <strong>Tường trên: 600 × 1200 mm Ốp Dọc</strong> (Matt R9, chỉ 1 ron ngang <code>+1.20m</code>)<br>• <strong>Sàn dưới: 600 × 600 mm</strong> R10/R11 <em>(hoặc 600×1200 R11 + Ga dài 800mm)</em></td>
+              <td>• <strong>✅ CHỐT Tường trên: 600 × 1200 mm Ốp Dọc</strong> (Matt mịn R9, keo <code>C2S1</code>, ốp cao quá trần <code>5–10 cm</code>)<br>• <strong>✅ CHỐT Sàn dưới: 600 × 600 mm</strong> nhám R10/R11 (giữ phễu vuông <code>10×10 cm</code>; có thể phối sàn xám đậm hơn 1–2 tông)</td>
               <td>• <strong>Khoang Cầu &amp; Tắm (980mm):</strong> Mạch đứng chia tâm <code>490 + 490 mm</code> đi thẳng tim bồn cầu &amp; cây sen<br>• <strong>Khoang Lavabo (1.240mm):</strong> Đặt <strong>1 viên 600 nguyên chính tâm</strong> (<code>320 + 600 + 320 mm</code>) để <strong>xóa mẩu vụn 40mm</strong> của bản <code>KT-5.04</code>!</td>
               <td>• Vách bên <code>1.380mm</code>: <code>600 + 600 + 180 mm</code> (trùng mạch sàn 100%)<br>• Vách bên Cầu <code>1.160mm</code>: <code>600 + 560 mm</code><br>✅ <strong>Tổng cả 4 WC: 100,8 m² tường (70 hộp) + 24,48 m² sàn (17 hộp)</strong></td>
               <td>• Tường 60×120: <strong>27,36 m² (19 hộp × 2 viên)</strong><br>• Sàn 60×60 R10/11: <strong>7,20 m² (5 hộp × 4 viên)</strong></td>
             </tr>
             <tr>
-              <th>Sân T1, Sân Thượng Tum, 5 Ban Công &amp; Vật Tư Phụ Keo C2</th>
-              <td>• Sân trước/sau T1 &amp; Sân thượng Tum: <code>88,0 m²</code><br>• 05 Ban công T2 &amp; T3: <code>24,5 m²</code></td>
-              <td>• Sân/Tum: <code>600 × 600 mm</code> nhám R11<br>• Ban công: <code>300 × 600 mm</code> chống trơn</td>
-              <td>Theo bản vẽ <code>KT-4.06..4.09</code> (cán đánh dốc 1,5% hướng thẳng về phễu thu nước mưa góc sân &amp; ban công)</td>
-              <td>• Keo dán gạch C2/C2S1: ~<strong>54 bao (25kg)</strong><br>• Ke vít cân bằng 2mm: <strong>500 bộ</strong> + Keo ron Epoxy WC<br>• Nẹp âm chân tường <code>DF-1212</code>: <strong>~165 md</strong></td>
-              <td>• Sân/Tum 600×600: <strong>88,0 m²</strong><br>• Ban công 300×600: <strong>24,5 m²</strong></td>
+              <th>🌤️ Ban Công &amp; Logia Tầng 2 – Tầng 3 (Tây, Logia Bắc, Đông)</th>
+              <td>• Tầng 2: <code>13,4 m²</code> (Tây + Logia Bắc + 2 Đông)<br>• Tầng 3: <code>9,0 m²</code> (Tây + 2 Đông)<br><strong>Tổng thực tế: <code>22,4 m²</code></strong></td>
+              <td><strong><code>600 × 600 mm</code> Granite nhám R11</strong> (gộp đồng bộ 1 mã ngoài trời, thay <code>300×600</code> bản gốc)</td>
+              <td>• Logia Bắc rộng <code>1.800 mm = 3×600</code> tròn<br>• Ban công Tây/Đông: viên <code>600</code> sát cửa kính + dải cắt <code>350–400 mm</code> sát lan can/phễu thu</td>
+              <td>Đánh dốc <code>1,5%</code>, chừa ron <code>2–3 mm</code> keo chống thấm ngoài trời + khe giãn nở biên; bỏ 1 mã lẻ <code>30×60</code></td>
+              <td>• Ban công 600×600 R11: <strong>~25,0 m²</strong> <em>(Nằm trong gói gộp 1 mã ngoài trời ~117 m²)</em></td>
+            </tr>
+            <tr>
+              <th>🌿 Sân Bắc &amp; Sân Sau Bếp Ướt Tầng 1 (KT-4.06)</th>
+              <td>• Hành lang Sân Bắc + Sân Sau Bếp ướt: <code>27,3 m²</code> (Cốt <code>+0.020</code>)</td>
+              <td><strong><code>600 × 600 mm</code> Granite nhám R11</strong> (cùng mã với Ban công &amp; Tum)</td>
+              <td>03 Viên định vị chuẩn CAD tại góc <code>Trục 1×C</code>, <code>Trục 4×D</code> &amp; <code>Trục 4×B</code></td>
+              <td>Cán dốc <code>1,5%</code> về phễu thu; hạ cốt âm <code>-30 mm</code> so với nền bếp chống tràn mưa qua cửa <code>D2</code></td>
+              <td>• Sân Tầng 1 600×600 R11: <strong>~30,0 m²</strong> <em>(Nằm trong gói gộp ~117 m²)</em></td>
+            </tr>
+            <tr>
+              <th>☀️ Sân Thượng Trước &amp; Sau Tầng Tum (KT-4.09)</th>
+              <td>• Sân Trước Tây: <code>20,5 m²</code><br>• Sân Sau Đông: <code>36,0 m²</code><br><strong>Tổng sân Tum: <code>56,5 m²</code></strong></td>
+              <td><strong><code>600 × 600 mm</code> Granite nhám R11</strong> (cùng mã với Sân T1 &amp; Ban công)</td>
+              <td>02 Viên định vị trùng đúng giao <strong>Trục 2×B</strong> và <strong>Trục 3×B (0 mm)</strong></td>
+              <td>Chống thấm 3 lớp <code>Sikatop 107</code> ngâm nước 7 ngày + chừa khe co giãn nhiệt biên <code>5–8 mm</code> bơm Silicone ngoài trời</td>
+              <td>• Sân Tum 600×600 R11: <strong>~62,0 m²</strong><br>✅ <strong>Tổng gộp cả 3 khu ngoài trời: ~117 m² (81 hộp × 4 viên = 116,64 m²)</strong></td>
+            </tr>
+            <tr>
+              <th>🧰 Vật Tư Phụ Thi Công (Keo C2/C2S1, Keo Ron &amp; Nẹp Âm)</th>
+              <td>Phục vụ toàn nhà ~<code>335 m²</code> sàn + tường WC + ngoài trời</td>
+              <td>• Keo dán gạch <code>C2 / C2S1</code><br>• Keo chà ron Epoxy WC &amp; ngoài trời<br>• Nẹp âm chân tường <code>DF-1212</code></td>
+              <td>Keo <code>C2S1</code> bắt buộc cho T1 khổ <code>1m/1m2</code> &amp; tường WC <code>60×120</code>; keo C2 cho ngoài trời</td>
+              <td>• Ke vít cân bằng <code>2mm</code><br>• Mạch ngoài trời <code>2–3mm</code>, trong nhà &amp; WC <code>1,5–2mm</code></td>
+              <td>• Keo C2/C2S1: <strong>~54 bao (25kg)</strong><br>• Ke vít 2mm: <strong>500 bộ</strong><br>• Nẹp âm DF-1212: <strong>~165 md</strong></td>
             </tr>
             <tr>
               <th>🪜 Cầu Thang 67 Bậc &amp; Quy Chuẩn Ngạch Cửa Toàn Nhà</th>
@@ -1530,7 +1881,7 @@
           </button>
           <div class="cad-meta">
             <h3>KT-4.06 — Bản Full Khung Tên &amp; Bảng Ký Hiệu Gốc</h3>
-            <p>Bảng thống kê ký hiệu gốc của XHOME: Gạch 800×800, 600×600 chống trơn, 300×600 ban công và ghi chú mạch gạch tiêu chuẩn 2mm.</p>
+            <p>Bảng thống kê ký hiệu gốc của XHOME (bản gốc ghi 300×600 ban công — Q Villa đã tối ưu gộp sang <strong>600×600 R11</strong> đồng bộ với Sân T1 &amp; Sân thượng Tum).</p>
           </div>
         </article>
 
@@ -1699,6 +2050,21 @@
               { title: "📏 Nhược Điểm Khi Nhìn Thực Tế", body: "• Đường ron dọc giữa Tiền sảnh và Phòng Khách <strong>bị lệch so le nhau 350 mm</strong> ngay tại khe co giãn.<br>• Không gian dài <code>11,76 m</code> bị chia vụn thành 15 cột gạch (nhiều đường mạch hơn 44% so với <code>1000×1000</code> và gấp đôi số ô so với <code>1200×1200</code>)." },
               { title: "📦 Số Lượng Bản Gốc", body: "55,1 m² &rarr; <strong>59,52 m² (93 viên = 31 hộp × 3 viên)</strong>." }
             ]
+          },
+          {
+            id: "1000_ratio_1_3",
+            label: "📐 Đối chiếu: 1000×1000 Lát Chia Tỉ Lệ So Le 1/3 (333 mm)",
+            badge: "📐 Đối chiếu chia tỉ lệ 1/3 trên gạch 1m×1m (Xem thực tế để cân nhắc)",
+            size: 1000,
+            ax: 0,
+            ay: 0,
+            splitFoyer: false,
+            staggerRatio: 1 / 3,
+            metrics: [
+              { title: "📍 Cách Chia Tỉ Lệ So Le 1/3 (333 mm)", body: "Giữ Viên Định Vị #1 tại <strong>Góc Tây-Nam (X=0, Y=0)</strong>; mỗi hàng gạch lên/xuống dịch ngang đúng <strong>1/3 viên (333 mm)</strong> theo chu kỳ <code>0 → 333 → 667 mm</code> (không lát so le 1/2 để giảm cộm bụng gạch 1m)." },
+              { title: "⚖️ So Sánh Với Lát Thẳng Mạch PA-1A", body: "• <strong>Ưu:</strong> Giấu bớt cảm giác mạch thẳng kéo dài <code>11,76 m</code> và giảm lỗi lệch nhẹ ở khe co giãn Tiền sảnh.<br>• <strong>Nhược:</strong> Tạo hàng cắt răng cưa dọc kính <code>V1</code> &amp; tường Đông Bếp (viên cắt <code>333/667/738 mm</code>), hơi tăng rủi ro gờ mép (lippage) trên khổ lớn <code>1m×1m</code>. Với gạch vuông Tầng 1, <strong>Lát thẳng mạch PA-1A vẫn gọn và sang hơn</strong>." },
+              { title: "📦 Số Lượng & Ke Cân Bằng", body: "Đặt <strong>63,0 m² (32 hộp)</strong> (+1 hộp hao hụt cắt so le dọc kính V1). Bắt buộc dùng ke cân bằng phẳng `1,5 mm` + con đội hít gạch." }
+            ]
           }
         ]
       },
@@ -1741,6 +2107,20 @@
               { title: "📐 Tỷ Lệ Không Đủ Chỗ Thở Quanh Giường", body: "Sau khi đặt Đảo kính, Vách Tủ Đảo và Giường <code>2,0×2,2 m</code>, hành lang đi lại hai bên chỉ còn <code>700–850 mm</code> — không hiện trọn nổi 1 thanh <code>1.200 mm</code>!" },
               { title: "✅ Khuyến Nghị", body: "Khổ <code>200×1200</code> chỉ hợp lát thẳng so le 1/4 – 1/5. Đã lát <strong>Xương Cá</strong> cho phòng ngủ thì <strong><code>150×900 mm</code></strong> đẹp và phẳng hơn vượt trội." }
             ]
+          },
+          {
+            id: "master_stagger_1_4",
+            label: "📐 Gạch Giả Gỗ 150×900 mm — Lát Chia Tỉ Lệ 1/4 (So le 225 mm)",
+            badge: "📐 Tiết kiệm ~2 hộp gạch & ~1,2tr công thợ • Phẳng tuyệt đối 5,71m",
+            plankW: 150,
+            plankL: 900,
+            mode: "straight",
+            staggerRatio: 0.25,
+            metrics: [
+              { title: "📍 Cách Lát Chia Tỉ Lệ 1/4 Chuẩn Kỹ Thuật", body: "Đặt <strong>Thanh Định Vị #1</strong> dọc theo chiều dài <code>5,71 m</code> (hướng Bắc–Nam song song tường Tây tại <code>X=0</code>). Mỗi hàng tiếp theo dịch giật cấp <strong>1/4 thanh = 225 mm</strong> theo chu kỳ <code>0 → 225 → 450 → 675 mm</code> (cấm chia 1/2 = 450mm để tránh vồng giữa bụng)." },
+              { title: "⚖️ Ưu Thế So Với Xương Cá 45°", body: "• <strong>Phẳng tuyệt đối &amp; dễ thi công:</strong> Mạch nối không bao giờ đâm vuông góc vào giữa bụng thanh khác.<br>• Chiều ngang <code>3,44 m</code> chia đều ~23 dải vân gỗ liên hoàn, dẫn mắt từ cửa <code>WC-02</code> qua 2 lối đi mở lên giường Master." },
+              { title: "📦 Tiết Kiệm Vật Tư & Nhân Công", body: "<code>20,8 m²</code> + 6% hao hụt = <strong>22,05 m² (~21 hộp)</strong> &rarr; Giảm <strong>1–2 hộp gạch</strong> + tiết kiệm <strong>~1,2 triệu công thợ</strong> so với lát xương cá." }
+            ]
           }
         ]
       },
@@ -1770,6 +2150,20 @@
               { title: "📏 Tỷ Lệ Trên Bề Ngang 3.000 mm", body: "Thanh <code>150×800</code> hiện khoảng 4,5 nhịp sóng chữ V ngang phòng <code>3,00 m</code>, hai mép cắt 45° sát tường Tây &amp; tường Đông đối xứng bằng nhau từng milimet." },
               { title: "🛠️ Giao Tiếp Cửa Ban Công Đông D4", body: "Tại ngưỡng cửa nhôm lùa <code>D4</code> ra ban công (T2 &amp; T3), gạch giả gỗ lát kịch sát khuôn nhôm Hệ 100; gờ hạ cốt ngoài ban công dùng đá nung kết đồng màu cầu thang (<code>Taj Mahal</code> / <code>Armani Grey</code>) hoặc gạch ban công líp mòi 45°." }
             ]
+          },
+          {
+            id: "ab_stagger_1_4",
+            label: "📐 Gạch Giả Gỗ 150×900 mm — Lát Chia Tỉ Lệ 1/4 (So le 225 mm)",
+            badge: "📐 Hao hụt chỉ ~6% (~14 hộp/phòng) • Nhàn thợ & phẳng tuyệt đối",
+            plankW: 150,
+            plankL: 900,
+            mode: "straight",
+            staggerRatio: 0.25,
+            metrics: [
+              { title: "📍 Định Vị Lát Thẳng Chia Tỉ Lệ 1/4", body: "Đặt <strong>Thanh Định Vị #1</strong> dọc theo chiều sâu <code>4.295 mm</code> (từ cửa <code>D3</code> hướng về đầu giường), dãy đầu áp sát tường Tây (cạnh tủ áo <code>600 mm</code>). Các hàng tiếp theo giật bước <strong>1/4 = 225 mm</strong> theo chu kỳ 4 bậc." },
+              { title: "📏 Mép Biên & Tính Thẩm Mỹ", body: "Chiều ngang <code>3.000 mm</code> = đúng <strong>20 hàng gạch 150mm</strong> (không dính mẩu vụn dọc tường Đông nếu tính cả ron <code>~20×150 = 3.000</code>!). Chiều sâu kéo thẳng giống hệt sàn gỗ tự nhiên truyền thống." },
+              { title: "📦 Khối Lượng Đặt Mua 3 Phòng A–B", body: "~14,4 m²/phòng &rarr; Tổng 3 phòng đặt <strong>43,2 m² (40 hộp)</strong>, giảm <strong>3 hộp gạch</strong> và tiết kiệm <strong>~2 – 2,5 triệu công thợ</strong> so với cắt 45° xương cá." }
+            ]
           }
         ]
       },
@@ -1791,15 +2185,16 @@
           },
           {
             id: "bd_straight",
-            label: "📐 Đối chiếu: Lát Thẳng So Le 1/4 (150×900 mm)",
-            badge: "📐 Hao hụt thấp (~5%) nhưng kém điểm nhấn biệt thự",
+            label: "📐 Gạch Giả Gỗ 150×900 mm — Lát Chia Tỉ Lệ 1/4 (So le 225 mm)",
+            badge: "📐 Hao hụt chỉ ~6% (16 hộp/phòng) • Tiết kiệm công & dễ lát phẳng",
             plankW: 150,
             plankL: 900,
             mode: "straight",
+            staggerRatio: 0.25,
             metrics: [
-              { title: "📍 Khi Nào Dùng Lát Thẳng So Le 1/4?", body: "Lát thẳng song song chiều dài <code>4.950 mm</code> từ tường Bắc xuống tường Nam, các hàng lệch mạch nhau <code>1/4</code> chiều dài thanh (<code>225 mm</code> — tuyệt đối không lát so le 1/2 giữa bụng để tránh vồng)." },
-              { title: "⚖️ So Sánh Với Lát Xương Cá 45°", body: "Lát thẳng tiết kiệm khoảng ~7% gạch hao hụt cắt biên (~1,2 hộp/phòng ≈ 600k/phòng), nhưng hiệu ứng thị giác đơn điệu hơn nhiều so với lát <strong>Xương Cá 45°</strong>." },
-              { title: "✅ Lời Khuyên", body: "Chênh lệch hao hụt toàn nhà chỉ ~4–5 triệu ₫, nên đồng bộ <strong>100% kiểu lát Xương Cá 45°</strong> cho tất cả các phòng ngủ để nâng tầm không gian biệt thự." }
+              { title: "📍 Cách Lát Chia Tỉ Lệ 1/4 Cho Phòng 4,95 × 3,17 m", body: "Lát thẳng song song chiều dài <code>4.950 mm</code> từ tường Bắc xuống tường Nam (dãy #1 áp tường Bắc sau đầu giường), các hàng dịch mạch đúng <strong>1/4 chiều dài thanh (225 mm)</strong> theo chu kỳ 4 bước (tránh so le 1/2)." },
+              { title: "💰 Tổng Tiết Kiệm Nếu Áp Dụng Chia Tỉ Lệ Cả Nhà", body: "Hao hụt cắt gạch giảm từ 13% xuống <strong>~6%</strong> (chỉ còn <strong>16 hộp/phòng</strong>) + đơn giá nhân công lát thẳng rẻ hơn xương cá <code>60k–80k/m²</code> &rarr; <strong>Cả nhà T1–T3 tiết kiệm được ~9 – 12 triệu ₫</strong>!" },
+              { title: "⚖️ Cân Nhắc Giữa Chia Tỉ Lệ 1/4 vs Xương Cá", body: "• Chọn <strong>Chia tỉ lệ 1/4</strong> nếu ưu tiên phẳng sàn tuyệt đối, tiến độ nhanh, tiết kiệm ~10tr và giống sàn gỗ thẳng.<br>• Chọn <strong>Xương Cá 45°</strong> nếu ưu tiên độ sang biệt thự theo đúng 3D thiết kế." }
             ]
           }
         ]
@@ -1817,6 +2212,20 @@
               { title: "📍 Dây Mực Trục Tim Xuyên 2 Phòng", body: "Búng <strong>01 Dây mực Trục Tim Bắc–Nam duy nhất</strong> cách tường Tây đúng <strong>X = 1.710 mm</strong> (chia đôi chính xác chiều ngang Phòng Làm Việc <code>3.420 mm</code> và đi thẳng qua chính tâm hệ cửa lùa 4 cánh rộng <code>2.400 mm</code> sang Phòng Ngủ Thờ!). Đặt <strong>Cặp Viên Chữ V #1</strong> tại tâm Phòng Làm Việc (cách tường Bắc <code>2.120 mm</code>)." },
               { title: "🚪 Lợi Thế Cửa Lùa Ray Treo Không Ray Âm Sàn", body: "Vì hệ vách ngăn kính mờ sóng dùng <strong>ray treo giảm chấn trên trần (không có ray nhôm dưới sàn)</strong>, thợ ốp lát chạy sóng xương cá <strong>xuyên thẳng qua ô cửa 2.400 mm</strong> mà không đặt đá ngạch cửa! Khi mở dồn 4 cánh kính, cả hai phòng hợp thành không gian <code>6,71 m</code> liền mạch." },
               { title: "📦 Khối Lượng Cụm Trục 1–2 Tầng 3", body: "Diện tích thông thủy 2 phòng <code>21,2 m²</code> (+ khu phụ 5,6 m²) &rarr; Nằm trọn trong gói <strong>Full Khu Gỗ T1–T3: 137,16 m² (127 hộp)</strong>." }
+            ]
+          },
+          {
+            id: "t3_seamless_stagger",
+            label: "📐 Gạch Gỗ 150×900 — Lát Chia Tỉ Lệ 1/4 (225 mm) Xuyên Cửa Lùa Kính",
+            badge: "📐 Chạy thẳng 6,71m xuyên cửa lùa không ray dưới • Dễ lấy mạch hơn xương cá",
+            plankW: 150,
+            plankL: 900,
+            mode: "straight",
+            staggerRatio: 0.25,
+            metrics: [
+              { title: "📍 Dây Mực Chia Tỉ Lệ 1/4 Xuyên 6,71m", body: "Đặt <strong>Thanh Định Vị #1</strong> dọc theo tường Tây (dưới gầm bàn làm việc đôi), chạy thẳng chiều Bắc–Nam dài <code>6,71 m</code> <strong>xuyên qua khe cửa lùa kính 4 cánh</strong> sang Phòng Thờ với bước nhảy <code>1/4 = 225 mm</code>." },
+              { title: "✨ Khi Kéo Dài Theo Chiều Dọc 6,71m", body: "Cụm P.Làm Việc + P.Thờ rất dài theo phương Bắc–Nam; lát thẳng chia tỉ lệ 1/4 theo hướng Bắc–Nam tạo cảm giác phòng sâu và ngăn nắp, mạch thẳng tắp song song với bàn làm việc `3,5m` và án gian Gỗ Gụ Lào." },
+              { title: "📦 Tiết Kiệm Hao Hụt", body: "Chỉ cần ~<strong>21 hộp</strong> (so với ~23 hộp khi cắt 45° xương cá cho cụm này), thi công nhanh gấp đôi và không lo lệch mũi khi đi qua hành lang/vách kính." }
             ]
           }
         ]
@@ -1847,6 +2256,17 @@
             ]
           },
           {
+            id: "hall_stagger_1_4",
+            label: "📐 Lát Tràn Gạch Gỗ Chia Tỉ Lệ 1/4 (225 mm) Thông Cả 3 Phòng Ngủ",
+            badge: "📐 Bỏ toàn bộ nẹp/đá cửa phòng ngủ • Dễ lát thông phòng nhất cho thợ",
+            mode: "straight",
+            metrics: [
+              { title: "🏆 Lợi Thế Tuyệt Đối Khi Lát Thông Phòng Cho Thợ", body: "Nếu lát thông mạch <strong>Xương Cá 45°</strong>, thợ phải căng trục thật chuẩn kẻo qua cửa bị lệch mũi; còn nếu lát <strong>Chia Tỉ Lệ 1/4 (225 mm)</strong> chạy dọc theo hành lang <code>5,04 m</code>, thợ cứ kéo thẳng hàng song song tường xuyên qua các cửa vào thẳng 3 phòng ngủ — <strong>cực nhanh, không bao giờ lệch góc</strong>!" },
+              { title: "✨ Sạch Gọn & Không Ngưỡng Cửa", body: "Bỏ toàn bộ bậu đá đen &amp; nẹp T8 tại cửa các phòng ngủ T2–T3; bề rộng <code>1.280 mm</code> chia đúng <strong>8 dải thanh 150mm + dải biên 70mm</strong> sát kính lan can thang." },
+              { title: "💰 Tiết Kiệm Tối Đa", body: "Hao hụt cắt biên hành lang chưa tới <code>5%</code>, gộp chung 1 mã gạch <code>150×900</code> cho toàn bộ T2 &amp; T3." }
+            ]
+          },
+          {
             id: "hall_1200_warn",
             label: "⚠️ Nếu Đưa Gạch 1200×1200 Lên Hành Lang 1,28m (Tránh!)",
             badge: "⚠️ Lỗi dải gạch cắt vụn 78 mm (7,8 cm) chạy dài suốt 5,04 m!",
@@ -1865,14 +2285,14 @@
         options: [
           {
             id: "wc01_vert_600",
-            label: "⭐ Ốp Tường Dọc 600×1200 + Sàn Dưới 600×600 R10/R11 (Chuẩn KT-5.01/02)",
-            badge: "⭐ Khuyên dùng tối ưu #1: 2 viên kịch trần 2.40m • Chỉ 1 ron ngang • Trùng mạch sàn 100%",
+            label: "✅ CHỐT THI CÔNG: Tường Ốp Dọc 600×1200 + Sàn 600×600 R10/R11 (Chuẩn KT-5.01/02)",
+            badge: "✅ ĐÃ CHỐT CẢ 4 WC: Tường 60×120 (70 hộp) + Sàn 60×60 R10/R11 (17 hộp) • Trùng mạch 100% • Keo C2S1",
             wallOrient: "vertical",
             floorMode: "600_sq",
             metrics: [
               { title: "📍 Tọa Độ Viên Định Vị Sàn Dưới & Tường Trên", body: "• <strong>Sàn dưới (600×600 R10/R11):</strong> Viên Định Vị #1 đặt sát tường Bắc ngay trước cửa <code>DW1 (X = 890..1.490, Y = 0..600 mm)</code> — cạnh phải <code>X = 1.490</code> trùng khít vách kính tắm âm <code>-20 mm</code>! Viên #2 ở khoang Cầu chia tâm <code>490 + 490 = 980 mm</code>.<br>• <strong>Tường trên (600×1200 R9 Ốp Dọc):</strong> Gióng thẳng mạch từ sàn chạy dọc lên trần <code>+2.400 mm</code>." },
               { title: "📏 Trùng Mạch Tuyệt Đối 100% & 0% Mẩu Vụn", body: "• Vách chính dài <code>2.480 mm</code>: Cả tường trên và sàn dưới đều chia <strong>290 + 600 + 600 + 600 + 390 mm</strong>.<br>• Vách đầu sen &amp; Lavabo rộng <code>1.400 mm</code>: Cả tường và sàn đều chia <strong>600 + 600 + 200 mm</strong>.<br>• Chiều cao trần <code>2.400 mm</code> = đúng <strong>2 viên 1.200 mm nguyên</strong> (chỉ có <strong>1 đường ron ngang ở +1.200 mm</strong>, trần cao và thoáng mắt)." },
-              { title: "📦 Khối Lượng Đặt Mua (Tổng 03 Phòng WC-01)", body: "• Gạch tường <code>600×1200</code> Matt mịn R9: <strong>73,44 m² (51 hộp × 2 viên)</strong>.<br>• Gạch sàn <code>600×600</code> Matt nhám R10/R11 (cùng bộ màu tường): <strong>17,28 m² (12 hộp × 4 viên)</strong> • Giữ nguyên 3 phễu thu vuông góc <code>10×10 cm</code>." }
+              { title: "📦 Khối Lượng & Quy Chuẩn Thi Công 03 Phòng WC-01", body: "• Gạch tường <code>600×1200</code> Matt mịn R9: <strong>73,44 m² (51 hộp × 2 viên)</strong> — bắt buộc dán <strong>keo C2S1</strong> và <strong>ốp cao quá cốt trần 5–10 cm</strong> trước khi đóng thạch cao.<br>• Gạch sàn <code>600×600</code> Matt nhám R10/R11: <strong>17,28 m² (12 hộp × 4 viên)</strong> • Giữ nguyên 3 phễu thu vuông góc <code>10×10 cm</code>; riêng <strong>WC T1 Ông Bà bắt buộc R11</strong> (có thể chọn sàn xám đậm hơn 1–2 tông nếu mã tường không có bản <code>60×60</code>)." }
             ]
           },
           {
@@ -1890,7 +2310,7 @@
           },
           {
             id: "wc01_full_linear",
-            label: "✨ Full 600×1200 Cả Tường Dọc & Sàn Dưới (Bắt buộc Ga Thoát Sàn Dài 900mm)",
+            label: "📑 Tham khảo khác: Full 600×1200 Cả Tường & Sàn (Chỉ dùng nếu đổi Ga Dài 900mm)",
             badge: "✨ Đồng bộ tấm lớn 600×1200 cả Trên & Dưới • Cán dốc 1 chiều về Ga dài Inox 900mm",
             wallOrient: "vertical",
             floorMode: "600x1200_linear",
@@ -1920,14 +2340,14 @@
         options: [
           {
             id: "wc02_vert_opt",
-            label: "⭐ Ốp Tường Dọc 600×1200 + Sàn 600×600 (Tối ưu xóa mẩu 40mm bản gốc KT-5.04)",
-            badge: "⭐ Khuyên dùng #1: Trùng mạch 3 khoang 100% • Đã nâng cấp 320+600+320 xóa mẩu vụn 40mm!",
+            label: "✅ CHỐT THI CÔNG: Tường Ốp Dọc 600×1200 + Sàn 600×600 R10/R11 (Xóa mẩu 40mm KT-5.04)",
+            badge: "✅ ĐÃ CHỐT WC-02 MASTER: Tường 60×120 (19 hộp) + Sàn 60×60 R10/R11 (5 hộp) • Trùng mạch 3 khoang 100%",
             wallOrient: "vertical",
             floorMode: "600_sq",
             metrics: [
               { title: "📍 Chia Mạch Đối Xứng Tâm Cho Cả 3 Khoang", body: "• <strong>Khoang Cầu trái (980 mm) &amp; Khoang Tắm phải (980 mm):</strong> Đặt đường mạch đứng chính tâm <strong>490 + 490 mm</strong> chạy thẳng từ tim bồn cầu TOTO &amp; tim cây sen đứng xuống thẳng mạch sàn <code>600×600</code>!<br>• <strong>Khoang Lavabo giữa (1.240 mm):</strong> Thay vì chia <code>40 + 600 + 600 mm</code> bị dính <strong>mẩu vụn 40 mm</strong> như bản vẽ <code>KT-5.04</code>, đặt <strong>01 viên 600 nguyên chính tâm</strong> &rarr; hai bên còn <strong>320 + 600 + 320 mm</strong> cân đối tuyệt hảo mà không tốn thêm 1 viên gạch nào!" },
               { title: "📏 Chiều Cao +2.400 mm & Vách Bên 1.380 mm", body: "• Trần thạch cao <code>+2.400 mm</code> = đúng <strong>2 viên 1.200 mm ốp dọc</strong> (chỉ 1 đường ron ngang duy nhất ở <code>+1.200 mm</code>), giúp các khoang rộng <code>980 mm</code> vươn cao thanh thoát.<br>• Vách bên <code>1.380 mm</code> chia <strong>600 + 600 + 180 mm</strong> trùng khít 100% từ tường xuống sàn." },
-              { title: "📦 Khối Lượng Đặt Mua Riêng WC-02 Master", body: "• Gạch tường <code>600×1200</code> Matt R9: <strong>27,36 m² (19 hộp × 2 viên)</strong>.<br>• Gạch sàn <code>600×600</code> Matt nhám R10/R11: <strong>7,20 m² (5 hộp × 4 viên)</strong>." }
+              { title: "📦 Khối Lượng & Quy Chuẩn Thi Công WC-02 Master", body: "• Gạch tường <code>600×1200</code> Matt R9: <strong>27,36 m² (19 hộp × 2 viên)</strong> — dán <strong>keo C2S1</strong> và <strong>ốp cao quá cốt trần 5–10 cm</strong>.<br>• Gạch sàn <code>600×600</code> Matt nhám R10/R11: <strong>7,20 m² (5 hộp × 4 viên)</strong> (có thể phối sàn xám đậm hơn 1–2 tông nếu mẫu tường không có bản <code>60×60</code>)." }
             ]
           },
           {
@@ -1945,7 +2365,7 @@
           },
           {
             id: "wc02_full_linear",
-            label: "👑 Full 600×1200 Cả Tường Dọc & Sàn Dưới + Ga Thoát Sàn Dài 800mm Sát Vách Sen",
+            label: "📑 Tham khảo khác: Full 600×1200 Cả Tường & Sàn (Chỉ dùng nếu đổi Ga Dài 800mm)",
             badge: "👑 Chuẩn Suite 5 Sao: Full 600×1200 Trên & Dưới • Ga thoát sàn dài 800mm âm gạch",
             wallOrient: "vertical",
             floorMode: "600x1200_linear",
@@ -1953,6 +2373,136 @@
               { title: "👑 Phương Án Cao Cấp Nhất Cho Phòng Tắm Master", body: "Dùng đồng bộ <strong>600×1200</strong> cho cả tường (Matt mịn R9 ốp dọc) và sàn dưới (Matt nhám R10/R11 đặt dọc chiều sâu <code>1.380 mm = 1.200 + 180 mm</code>), kết hợp <strong>Ga thoát sàn dài âm gạch 800 × 70 mm</strong> đặt sát chân vách sen Khoang Tắm." },
               { title: "📏 Thông Mạch Từ Sàn Lên Trần Không Đường Cắt Chéo", body: "• Mỗi khoang gần như chỉ còn <strong>1 đường mạch dọc chính tâm</strong> chạy từ cửa kính Slimdoor suốt dưới sàn rồi leo thẳng lên trần <code>+2.400 mm</code>!<br>• Sàn khoang tắm <code>980 × 1.380 mm</code> cán dốc phẳng 1 chiều (<code>1,5–2%</code>) về ga dài <code>800 mm</code> sát tường, cực êm chân trần." },
               { title: "📦 Khối Lượng Khi Chọn Full 600×1200 Cho WC-02", body: "• Tường <code>600×1200</code> R9: <strong>27,36 m² (19 hộp)</strong> • Sàn <code>600×1200</code> R10/R11: <strong>8,64 m² (6 hộp × 2 viên)</strong> + 01 Ga thoát sàn dài Inox 304 <code>800 mm</code>." }
+            ]
+          }
+        ]
+      },
+      balcony: {
+        heading: "Ban Công & Logia Tầng 2 – Tầng 3 (KT-4.07 & KT-4.08 • 22,4 m² Thực Tế • Đồng Bộ 600×600 R11)",
+        options: [
+          {
+            id: "bal_600_sync",
+            label: "⭐ Khuyên dùng #1: Đồng Bộ 600×600 mm Nhám R11 Thẳng Mạch — Gộp Chung Mã Sân T1 & Tum",
+            badge: "⭐ Gộp chung 1 mã ngoài trời duy nhất (~117 m²) • Giảm 50% đường ron chống rêu & khớp tròn 1,80m Logia Bắc",
+            mode: "600",
+            tileW: 600,
+            tileH: 600,
+            stagger: 0,
+            metrics: [
+              { title: "📐 1. Chia Gạch Thực Tế Từng Ban Công (600×600)", body: "• <strong>Logia Bắc T2 (1.800×2.350 mm):</strong> Rộng đúng <strong>3 viên × 600 = 1.800 mm</strong> tròn 100%, không cắt chiều ngang một ly nào!<br>• <strong>Ban công Tây (5.175×980 mm) &amp; 2 BC Đông (980 mm):</strong> Đặt <strong>1 hàng viên nguyên 600 mm sát cửa kính</strong> + dải cắt <strong>380 mm</strong> ra mép lan can.<br>• <strong>BC Đông Bắc (2.010 mm):</strong> Chia cân đối xứng <code>405 + 600 + 600 + 405 mm</code>; <strong>BC Đông Nam (2.925 mm):</strong> <code>600×4 + 525 mm</code>." },
+              { title: "🌧️ 2. Kỹ Thuật Thoát Nước, Chống Rộp & Dán Keo C2", body: "• Giữ hàng viên nguyên <code>600 mm</code> phẳng đẹp sát ray cửa lùa; đặt toàn bộ <strong>phễu thu nước mưa</strong> trên dải cắt <code>380 mm</code> sát lan can để thợ cắt phong bì gọn cục bộ.<br>• Hạ cốt âm <code>-30..-50 mm</code>, dùng <strong>keo dán gạch ngoài trời C2</strong>, chừa ron <strong>2–3 mm</strong> chít keo ron chống thấm &amp; khe giãn nở biên." },
+              { title: "📦 3. Khối Lượng Gộp 1 Mã Ngoài Trời Duy Nhất", body: "• <strong>Ban công T2 (13,4 m²) + T3 (9,0 m²) = 22,4 m²</strong> (tính cả hao hụt <strong>~25 m²</strong>).<br>• Gộp chung cùng 1 mã <code>600×600 R11</code> với <strong>Sân T1 (30 m²) + Sân Tum (62 m²)</strong> thành tổng <strong>~117 m² (81 hộp)</strong> — dư thiếu giữa các tầng bù nhau thoải mái, không đọng hàng lẻ!" }
+            ]
+          },
+          {
+            id: "bal_600_stagger",
+            label: "📐 Đối chiếu: 600×600 mm R11 Lát So Le 1/3 (200 mm)",
+            badge: "📐 Khóa mạch so le 1/3 (200mm) ngoài trời • Dải cắt sát lan can vẫn giữ 380 mm",
+            mode: "600_stagger",
+            tileW: 600,
+            tileH: 600,
+            stagger: 1 / 3,
+            metrics: [
+              { title: "📐 1. Cách Chia Bước So Le 1/3 Trên Ban Công Hẹp", body: "• Hàng sát cửa kính giữ nguyên viên <code>600 mm</code> chạy dọc; hàng ngoài sát lan can (<code>380 mm</code>) dịch ngang <code>200 mm</code> (<code>1/3 viên</code>) trên Ban công Tây &amp; Đông.<br>• Riêng <strong>Logia Bắc (3×600 = 1.800 mm)</strong> dịch <code>200 mm</code> qua mỗi hàng sâu <code>2.350 mm</code>." },
+              { title: "⚖️ 2. So Sánh Với Lát Thẳng Mạch 600×600", body: "• Vì ban công Tây &amp; Đông chỉ sâu <code>~980 mm</code> (gồm đúng 2 hàng gạch <code>600 + 380</code>), hiệu ứng so le 1/3 chỉ rõ ở Logia Bắc; ngược lại lát thẳng mạch giữ trục mạch đâm thẳng từ cửa kính ra lan can gọn mắt và dễ cắt phong bì quanh phễu thu hơn." },
+              { title: "🛡️ 3. Bắt Buộc Mặt Nhám R11 (Cấm Baby Skin)", body: "• Ban công chịu mưa tạt trực tiếp nên 100% chọn xương Granite/Porcelain <strong>bề mặt nhám R11</strong> đồng bộ Sân T1 &amp; Tum." }
+            ]
+          },
+          {
+            id: "bal_300x600_cad",
+            label: "📑 Đối chiếu Bản Vẽ Gốc XHOME: 300×600 mm R11 So Le 1/2 (KT-4.07/08)",
+            badge: "📑 Bản vẽ gốc XHOME ghi 300×600 • Nếu nâng lên 600×600 R11 sẽ ít ron gấp đôi & bỏ được 1 mã lẻ 25 m²",
+            mode: "300x600",
+            tileW: 300,
+            tileH: 600,
+            stagger: 0.5,
+            isWarn: true,
+            metrics: [
+              { title: "📑 1. Vì Sao Bản Vẽ Gốc KT-4.07/08 Ghi 300×600?", body: "• KTS chọn <code>300×600</code> vì dễ uốn dốc về phễu thu trên dải ban công hẹp <code>980 mm</code> và chia <code>3×300</code> hoặc <code>6×300</code> tròn chẵn." },
+              { title: "⚠️ 2. Lý Do Nên Chuyển Sang Đồng Bộ 600×600 R11", body: "1. <strong>Gấp đôi số đường ron:</strong> Ron <code>5 mm</code> như ghi chú CAD rất dễ bám rêu đen và bụi mịn sau 1–2 mùa nồm.<br>2. <strong>Lắt nhắt mã gạch:</strong> Phải đi chọn và vận chuyển riêng <code>~25 m² (~18 hộp)</code> gạch <code>30×60</code> lệch hẳn với Sân T1 &amp; Tum (<code>60×60</code>), thừa thiếu rất khó bù." },
+              { title: "✅ 3. Kết Luận Tối Ưu Cho Q Villa", body: "Nâng toàn bộ Ban công &amp; Logia T2–T3 sang <strong>cùng 1 mã Granite 600×600 nhám R11</strong> với Sân T1 &amp; Tum — vừa thoáng hiện đại khi nhìn từ phòng ngủ gỗ xương cá ra, vừa gọn khâu mua hàng." }
+            ]
+          }
+        ]
+      },
+      yard_t1: {
+        heading: "Sân Bắc & Sân Sau Bếp Ướt Tầng 1 (KT-4.06 • 27,3 m² • Gạch 600×600 R11 Chống Trơn)",
+        options: [
+          {
+            id: "yard_t1_600_std",
+            label: "⭐ Chuẩn KT-4.06: 600×600 mm R11 Thẳng Mạch (3 Viên Định Vị Góc Tường)",
+            badge: "⭐ 3 Viên định vị chuẩn Trục 1×C, 4×D, 4×B • Cán dốc 1,5% & âm -30mm chống tràn qua cửa Bếp D2",
+            mode: "600_straight",
+            metrics: [
+              { title: "📍 1. Tọa Độ 03 Viên Định Vị Chuẩn CAD KT-4.06", body: "• <strong>Viên Định Vị #1 ⊕ (Sân Bắc):</strong> Đặt tại góc Tây-Nam Sân Bắc (<strong>Trục 1 +125 mm × mép tường Trục C 0 mm</strong>). Chiều rộng hành lang <code>1.250 mm</code> = <strong>2 viên 600 + 50 mm rãnh thoát dọc tường rào</strong>!<br>• <strong>Viên Định Vị #2 ⊕ &amp; #3 ⊕ (Sân Sau Đông):</strong> Đặt bám sát mặt ngoài tường Đông <strong>Trục 4 (+125 mm)</strong> tại giao <strong>Trục D (0 mm)</strong> và giao <strong>Trục B (0 mm)</strong>." },
+              { title: "🌧️ 2. Sân Bếp Ướt & Cửa Hậu Bếp D2 (Cốt +0.020)", body: "• Toàn bộ sân ngoài trời T1 hạ cốt <strong>+0.020 (thấp hơn nền Bếp +0.050 đúng 30 mm)</strong>, chặn bằng ngạch đá Granite <strong>Olivia Green</strong> tại cửa hậu <code>D2</code>.<br>• Cán nền dốc <code>1,5%</code> về các phễu thu góc ranh giới đất." },
+              { title: "📦 3. Khối Lượng Đặt Mua (Chung Mã Ngoài Trời)", body: "• Diện tích thực tế: <strong>27,3 m²</strong> → Đặt <strong>~30,0 m²</strong> <em>(gộp chung vào gói 81 hộp = 116,64 m² gạch Granite 600×600 nhám R11 toàn nhà)</em>." }
+            ]
+          },
+          {
+            id: "yard_t1_600_stagger",
+            label: "📐 Đối chiếu Sân T1: 600×600 mm R11 So Le 1/3 (200 mm)",
+            badge: "📐 So le 1/3 (200mm) chạy dọc hành lang Bắc & Sân sau • Chống trùng mạch dài 14m",
+            mode: "600_stagger",
+            metrics: [
+              { title: "📐 1. Chia Nhịp So Le 1/3 Cho Hành Lang Dài 14 m", body: "• Trên dải Sân Bắc dài tới <code>14,01 m</code> và Sân Sau dài <code>7,85 m</code>, lát so le bước <code>1/3 (200 mm)</code> giúp ngắt mạch ngang và tăng độ khóa liên kết gạch ngoài trời." },
+              { title: "⚖️ 2. Lưu Ý Tại Vị Trí Phễu Thu Góc Sân", body: "• Khu vực Sân Sau có bồn rửa / bếp ướt ngoài trời và 2–3 phễu thu nước mưa góc tường rào; nếu lát thẳng mạch thì đường cắt chéo phong bì thoát nước ăn khớp cạnh gạch gọn hơn." },
+              { title: "🛡️ 3. Bắt Buộc Keo C2 & Khe Co Giãn Sân Ngoài Trời", body: "• Sân Đông &amp; Bắc tiếp xúc nắng mưa trực tiếp, bắt buộc trộn phụ gia chống thấm / keo <code>C2</code> và chừa ron <code>2,5–3 mm</code>." }
+            ]
+          }
+        ]
+      },
+      terrace_tum: {
+        heading: "Tầng Tum: Định Vị Sảnh Thang & Phòng Kho (13,5 m² • 1m×1m vs 60×60 vs 80×80) + Sân Thượng (56,5 m² • 600×600 R11)",
+        options: [
+          {
+            id: "tum_hall_1000",
+            label: "⭐ Khuyên dùng Gọn 4 Mã: Sảnh & Kho Tum 1000×1000 (Chung T1) + Sân Thượng 600×600 R11",
+            badge: "⭐ Ưu tiên đẹp 100% ngoài Sảnh (1.000 sát cổ thang + 753mm tường Bắc) • Dồn cắt vào Kho kê pin NLMT!",
+            mode: "600_straight",
+            hallTileSize: 1000,
+            metrics: [
+              { title: "📍 1. Định Vị 01 Viên 1000×1000 Duy Nhất (Ưu Tiên Ngoài Sảnh)", body: "• <strong>Viên #1 (Góc Tây-Nam Sảnh thang):</strong> Đặt áp sát <strong>0 mm mép tường Tây (Trục 2 +130 mm)</strong> và <strong>áp sát 0 mm cổ bậc thang (Trục B −1.825 mm)</strong> — xóa hoàn toàn khe vụn <code>110 mm</code>!<br>• <strong>Chiều ngang Sảnh:</strong> Đúng <strong>1 viên nguyên 1.000 mm sát cổ thang + 753 mm (~75 cm) sát tường Bắc</strong> — đi từ cầu thang lên nhìn nguyên tấm cực sang.<br>• <strong>Chiều dài &amp; Kho Pin NLMT:</strong> Chạy dọc <code>4.960 mm</code> được <strong>4×1.000 + 952 mm</strong> (gần 5 viên nguyên!), toàn bộ phần cắt biên phía Nam/Đông đẩy hết vào <strong>Phòng Kho (nơi kê tủ pin NLMT &amp; đồ đạc)</strong>." },
+              { title: "✨ 2. Xóa Sạch Mã 800×800 — Cả Nhà Chỉ Còn 4 Dòng Gạch", body: "• Cộng thêm <strong>8 hộp (16 m²)</strong> vào đơn <code>1000×1000</code> Baby Skin Tầng 1 (tổng T1 + Tum = <strong>78 m² / 39 hộp</strong>), không cần mua lẻ riêng mã <code>800×800</code>.<br>• Nhớ giữ bậc đá hạ cốt <strong>-50 mm</strong> ở 2 cửa sân thượng và đặt thảm thấm nước ngay sau cửa (vì Baby Skin gặp nước mưa dễ trơn)." },
+              { title: "☀️ 3. Sân Thượng Trước & Sau (56,5 m² • 600×600 R11)", body: "• Giữ 2 viên định vị trùng đúng giao <strong>Trục 2 × B</strong> &amp; <strong>Trục 3 × B (0 mm)</strong>; chống thấm <strong>Sikatop Seal 107</strong> 3 lớp + ngâm nước 7 ngày + khe co giãn biên <code>5–8 mm</code> &amp; dốc <code>1,5%</code>." }
+            ]
+          },
+          {
+            id: "tum_hall_600",
+            label: "🛡️ Thực Dụng Chống Trơn Tối Đa: Sảnh & Kho Tum Dùng Luôn 600×600 R11 Sân Thượng",
+            badge: "🛡️ Sảnh đẹp 600+600+551mm không mẩu vụn • Chống trượt tuyệt đối khi đi chân ướt từ sân phơi vào",
+            mode: "600_straight",
+            hallTileSize: 600,
+            hallSameOutdoor: true,
+            metrics: [
+              { title: "🛡️ 1. Lát Tràn 600×600 R11 Từ Sân Thượng Vào Sảnh & Kho", body: "• Đặt Viên #1 áp sát 0mm tường Tây &amp; cổ thang (<code>Trục 2 +130</code>, <code>Trục B −1.825</code>) &rarr; Chiều ngang Sảnh chia cực đều <strong>600 + 600 + 551 mm</strong>, chiều dài <code>8×600 + 144 mm</code> dồn về góc kho kê tủ pin NLMT.<br>• Giữ nguyên bậc đá hạ cốt <code>-50 mm</code> ở 2 cửa sân thượng." },
+              { title: "💰 2. Gọn Mã & Tiết Kiệm ~2 Triệu So Với 1m×1m", body: "• Chỉ cần đặt thêm <strong>+15 m² (~10 hộp)</strong> vào gói gộp ngoài trời (tổng <code>600×600 R11</code> cả nhà ≈ <code>132 m² / 92 hộp</code>), vẫn giữ đúng <strong>4 dòng gạch</strong> toàn biệt thự.<br>• Đảm bảo <strong>chống trơn 100%</strong> ngay cả khi đi mưa từ sân thượng bước vào kho/cầu thang." },
+              { title: "⚖️ 3. Đánh Đổi Thẩm Mỹ", body: "• Sảnh và kho dùng gạch nhám R11 cảm giác hơi thô hơn Baby Skin <code>1m×1m</code>, nhưng cực kỳ thực dụng với công năng khu phơi phóng &amp; kho đồ." }
+            ]
+          },
+          {
+            id: "tum_600_stagger",
+            label: "📐 Đối Chiếu: Sảnh Tum 1000×1000 + Sân Thượng 600×600 So Le 1/3 (200 mm)",
+            badge: "📐 Sảnh & Kho Tum 1000×1000 chung T1 • Sân thượng so le 1/3 (200mm)",
+            mode: "600_stagger",
+            hallTileSize: 1000,
+            metrics: [
+              { title: "📐 1. Chia Bước So Le 1/3 (200 mm) Trên Mặt Sân Lớn", body: "• Vẫn neo gốc tại giao <strong>Trục 2 × B</strong> &amp; <strong>Trục 3 × B</strong>, nhưng mỗi hàng dịch ngang <code>200 mm</code> (<code>0 → 200 → 400 mm</code>) giúp mảng sân rộng <code>36 m²</code> không bị lộ đường mạch dài." },
+              { title: "⚖️ 2. Lưu Ý Cắt Phong Bì & Giãn Nở Nhiệt", body: "• Quanh 4 góc phễu thu nước mưa, gạch thẳng mạch <code>0 mm</code> dễ cắt chéo thoát nước êm hơn; bù lại vì sân Tum có Mái tôn che bớt nắng trực diện nên cả 2 kiểu lát đều rất bền khi giữ khe co giãn biên <code>5–8 mm</code>." },
+              { title: "🏠 3. Sảnh Thang & Kho Trong Nhà (1000×1000)", body: "• Giữ nguyên gạch <code>1000×1000</code> định vị tại cổ thang (<code>Trục 2 +130 mm</code>), chặn bậc đá hạ âm <code>-50 mm</code> ở 2 cửa ra sân trước/sau." }
+            ]
+          },
+          {
+            id: "tum_hall_800_cad",
+            label: "📑 Đối Chiếu CAD Gốc KT-4.09: Sảnh & Kho Tum 800×800 (Phải mua lẻ thêm 1 mã)",
+            badge: "📑 Bản vẽ gốc KT-4.09 ghi 800×800 • Nếu T2–T3 lát gỗ xương cá thì giữ 800×800 chỉ để lát 13,5m² Tum sẽ bị lẻ mã",
+            mode: "600_straight",
+            hallTileSize: 800,
+            isWarn: true,
+            metrics: [
+              { title: "📑 1. Vì Sao Bản Vẽ Gốc KT-4.09 Dùng 800×800?", body: "• Thiết kế gốc dùng <code>800×800</code> đồng bộ cho cả Tầng 1 + Hành lang T2–T3 + Sảnh Tum (tổng ~<code>86 m²</code>). Nhưng khi Tầng 1 nâng lên <code>1m×1m</code> và Hành lang T2–T3 lát tràn gạch gỗ <code>150×900</code> thì chỉ còn trơ lại <code>13,5 m²</code> trên Tum." },
+              { title: "⚠️ 2. Bất Tiện Khi Mua Lẻ 1 Mã 800×800 Cho Riêng Tum", body: "• Phải chọn màu, đặt hàng và chở riêng chỉ ~<strong>8 hộp (15,36 m²)</strong> <code>800×800</code> — khó ghép lô nếu thiếu 1–2 viên, lại tăng thêm chủng loại gạch quản lý." },
+              { title: "✅ 3. Kết Luận Gọn 4 Mã Cho Q Villa", body: "Chuyển Sảnh &amp; Kho Tum sang <strong>1000×1000 (chung T1)</strong> hoặc <strong>600×600 R11 (chung Sân Tum)</strong> để xóa sạch mã <code>800×800</code>!" }
             ]
           }
         ]
@@ -1965,7 +2515,7 @@
     function selectZone(zoneKey) {
       activeZoneKey = zoneKey;
       activeOptIndex = 0;
-      document.querySelectorAll(".zone-tab").forEach(btn => {
+      document.querySelectorAll("#sec-studio .zone-tab").forEach(btn => {
         btn.classList.toggle("active", btn.id === "tab-" + zoneKey);
       });
       renderControlsAndCanvas();
@@ -2096,7 +2646,7 @@
         }
       });
 
-      // 4. Balcony Riven Slate R11 (300x600 Ban công)
+      // 4. Balcony Riven Slate R11 (600x600 Ban công đồng bộ ngoài trời)
       const balconySlate = makeTileCanvas(96, (g, s) => {
         g.fillStyle = "#22344e";
         g.fillRect(0, 0, s, s);
@@ -2379,6 +2929,68 @@
       ctx.restore();
     }
 
+    function drawStaggeredWoodClip(ctx, clipFn, originX, originY, plankW_px, plankL_px, angleRad, staggerRatio, pal, drawDatumPair) {
+      const ratio = staggerRatio || 0.25;
+      ctx.save();
+      clipFn();
+      ctx.fillStyle = pal.woodFloor;
+      ctx.fill();
+      ctx.clip();
+
+      ctx.translate(originX, originY);
+      ctx.rotate(angleRad);
+
+      ctx.strokeStyle = pal.woodStroke;
+      ctx.lineWidth = 1.1;
+
+      const W = plankW_px;
+      const L = plankL_px;
+      const maxC = Math.ceil(1600 / L) + 4;
+      const maxR = Math.ceil(1400 / W) + 4;
+
+      for (let r = -maxR; r <= maxR; r++) {
+        const y0 = r * W;
+        const stepIdx = ((r % 4) + 4) % 4;
+        const stag = stepIdx * (L * ratio);
+        for (let c = -maxC; c <= maxC; c++) {
+          const x0 = c * L + stag;
+          if (pal.useTex && pal.woodTones) {
+            ctx.fillStyle = pal.woodTones[Math.abs(r * 3 + c * 5) % 4];
+            ctx.fillRect(x0, y0, L, W);
+          }
+          ctx.strokeRect(x0, y0, L, W);
+        }
+      }
+
+      if (drawDatumPair && isLayerOn("chk-datum")) {
+        // Viên Định Vị #1 at (0, 0) + staggered neighbor on row r=1
+        ctx.fillStyle = pal.datumFill;
+        ctx.strokeStyle = pal.datumStroke;
+        ctx.lineWidth = 2.4;
+        ctx.fillRect(0, 0, L, W);
+        ctx.strokeRect(0, 0, L, W);
+
+        ctx.save();
+        ctx.fillStyle = "rgba(16, 185, 129, 0.26)";
+        ctx.strokeStyle = pal.axisLine;
+        ctx.lineWidth = 1.6;
+        ctx.fillRect(L * ratio, W, L, W);
+        ctx.strokeRect(L * ratio, W, L, W);
+        // Stagger step arrow from x=0 to x=L*ratio
+        ctx.beginPath();
+        ctx.moveTo(0, W + W * 0.5);
+        ctx.lineTo(L * ratio, W + W * 0.5);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = pal.datumStroke;
+        ctx.beginPath();
+        ctx.arc(L * 0.5, W * 0.5, 4.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
     function drawBlueprint() {
       const canvas = document.getElementById("cad-canvas");
       if (!canvas) return;
@@ -2430,11 +3042,17 @@
         drawWC01Plan(ctx, W, H, opt, pal);
       } else if (activeZoneKey === "wc02") {
         drawWC02Plan(ctx, W, H, opt, pal);
+      } else if (activeZoneKey === "balcony") {
+        drawBalconyPlan(ctx, W, H, opt, pal);
+      } else if (activeZoneKey === "yard_t1") {
+        drawYardT1Plan(ctx, W, H, opt, pal);
+      } else if (activeZoneKey === "terrace_tum") {
+        drawTerraceTumPlan(ctx, W, H, opt, pal);
       }
     }
 
     function drawT1Plan(ctx, W, H, opt, pal) {
-      const padL = 74, padR = 74, padT = 56, padB = 52;
+      const padL = 88, padR = 86, padT = 78, padB = 64;
       const sc = Math.min((W - padL - padR) / 11760, (H - padT - padB) / 7600);
       const ox = padL + ((W - padL - padR) - 11760 * sc) / 2;
       const oy = padT + 4950 * sc;
@@ -2480,18 +3098,40 @@
 
       ctx.strokeStyle = pal.grout;
       ctx.lineWidth = 1.15;
-      for (let k = -15; k <= 20; k++) {
-        const gx = opt.ax + k * pitch;
-        ctx.beginPath();
-        ctx.moveTo(X(gx), Y(-3000));
-        ctx.lineTo(X(gx), Y(5500));
-        ctx.stroke();
+      if (opt.staggerRatio) {
+        // Running-bond 1/3 staggered square slabs (1000x1000)
+        for (let r = -6; r <= 8; r++) {
+          const yBot = opt.ay + r * pitch;
+          const yTop = yBot + pitch;
+          ctx.beginPath();
+          ctx.moveTo(X(-500), Y(yBot));
+          ctx.lineTo(X(12500), Y(yBot));
+          ctx.stroke();
 
-        const gy = opt.ay + k * pitch;
-        ctx.beginPath();
-        ctx.moveTo(X(-500), Y(gy));
-        ctx.lineTo(X(12500), Y(gy));
-        ctx.stroke();
+          const rowMod = ((r % 3) + 3) % 3;
+          const shift = rowMod * (pitch * opt.staggerRatio);
+          for (let k = -4; k <= 16; k++) {
+            const gx = opt.ax + shift + k * pitch;
+            ctx.beginPath();
+            ctx.moveTo(X(gx), Y(yBot));
+            ctx.lineTo(X(gx), Y(yTop));
+            ctx.stroke();
+          }
+        }
+      } else {
+        for (let k = -15; k <= 20; k++) {
+          const gx = opt.ax + k * pitch;
+          ctx.beginPath();
+          ctx.moveTo(X(gx), Y(-3000));
+          ctx.lineTo(X(gx), Y(5500));
+          ctx.stroke();
+
+          const gy = opt.ay + k * pitch;
+          ctx.beginPath();
+          ctx.moveTo(X(-500), Y(gy));
+          ctx.lineTo(X(12500), Y(gy));
+          ctx.stroke();
+        }
       }
 
       if (opt.id === "1200_bad") {
@@ -2631,11 +3271,73 @@
         drawTag(ctx, X(2200), Y(-400), "Định vị #2 (Lệch mạch 350mm)", pal, pal.datumStroke);
         drawTag(ctx, X(2250), Y(4350), "Biên Bắc: 590 mm", pal);
         drawTag(ctx, X(11000), Y(2750), "Biên Đông: 532 mm", pal);
+      } else if (opt.id === "1000_ratio_1_3") {
+        drawTag(ctx, X(500), Y(500), "Định vị #1 (1000×1000)", pal, pal.datumStroke);
+        drawTag(ctx, X(5200), Y(2950), "Lát chia tỉ lệ 1/3 (333 mm/hàng) — So sánh với lát thẳng mạch", pal, pal.axisLine);
+        drawTag(ctx, X(2250), Y(4350), "Biên Bắc PK: 592 mm", pal);
+        drawTag(ctx, X(10800), Y(2750), "Biên Đông cắt so le 333 / 667 / 738 mm", pal);
+      }
+
+      if (isLayerOn("chk-axes")) {
+        const xGrid = [
+          { mm: -125, lbl: "1" },
+          { mm: 775, lbl: "1'" },
+          { mm: 3455, lbl: "2" },
+          { mm: 8675, lbl: "3" },
+          { mm: 11885, lbl: "4" }
+        ];
+        const yGrid = [
+          { mm: -2775, lbl: "A" },
+          { mm: 1715, lbl: "B" },
+          { mm: 4725, lbl: "C" },
+          { mm: 5075, lbl: "D" }
+        ];
+        ctx.save();
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.30)";
+        ctx.lineWidth = 1.05;
+        ctx.setLineDash([6, 5]);
+        xGrid.forEach(a => {
+          ctx.beginPath();
+          ctx.moveTo(X(a.mm), padT - 28);
+          ctx.lineTo(X(a.mm), H - padB + 26);
+          ctx.stroke();
+        });
+        yGrid.forEach(a => {
+          ctx.beginPath();
+          ctx.moveTo(padL - 30, Y(a.mm));
+          ctx.lineTo(W - padR + 28, Y(a.mm));
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        xGrid.forEach(a => {
+          drawAxisBubble(ctx, X(a.mm), 15, a.lbl, "#5eead4", "#5eead4", 10);
+          drawAxisBubble(ctx, X(a.mm), H - 17, a.lbl, "#5eead4", "#5eead4", 10);
+        });
+        yGrid.forEach(a => {
+          let py = Y(a.mm);
+          if (a.lbl === "C") py += 8;
+          if (a.lbl === "D") py -= 8;
+          drawAxisBubble(ctx, 17, py, a.lbl, "#fbbf24", "#fde68a", 10);
+          drawAxisBubble(ctx, W - 17, py, a.lbl, "#fbbf24", "#fde68a", 10);
+        });
+        drawDimChainH(ctx, xGrid.map(a => X(a.mm)), ["900", "2.680", "5.220", "3.210"], 38, "#5eead4", 1);
+        drawDimChainH(ctx, [X(-125), X(3455), X(8675), X(11885)], ["3.580 (1–2)", "5.220 (2–3)", "3.210 (3–4)"], H - 38, "#94a3b8", -1);
+        drawDimChainV(ctx, yGrid.map(a => Y(a.mm)), ["4.490", "3.010", "350"], 46, "#fbbf24", -1);
+        drawDimChainV(ctx, [Y(-2775), Y(1715), Y(5075)], ["4.490", "3.360"], W - 46, "#fbbf24", 1);
+
+        // Axis offsets to active datum (opt.ax, opt.ay)
+        if (opt.ax === 1150) {
+          drawAxisOffsetCallout(ctx, X(775), Y(-520), X(1150), Y(-520), "1' → +375", "#f472b6");
+        } else {
+          drawAxisOffsetCallout(ctx, X(-125), Y(opt.ay === 4600 ? 4150 : 450), X(0), Y(opt.ay === 4600 ? 4150 : 450), "1 → +125", "#f472b6");
+        }
+        drawAxisOffsetCallout(ctx, X(opt.ax + 450), Y(-2775), X(opt.ax + 450), Y(0), "Trục A → Khe Y=0: +2.775", "#f472b6");
+        ctx.restore();
       }
 
       ctx.fillStyle = pal.text;
       ctx.font = "600 12px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("← Tổng chiều dài thông thủy suốt Trục 1 → Trục 4: 11.760 mm (11,76 m) →", X(5880), padT - 22);
+      ctx.fillText("← Tổng chiều dài thông thủy suốt Trục 1 → Trục 4: 11.760 mm (11,76 m) • Tổng tim Trục 1–4: 12.010 mm →", X(5880), padT - 12);
       ctx.save();
       ctx.translate(ox - 24, Y(2300));
       ctx.rotate(-Math.PI / 2);
@@ -2644,8 +3346,8 @@
     }
 
     function drawMasterPlan(ctx, W, H, opt, pal) {
-      const pad = 54;
-      const sc = Math.min((W - pad * 2) / 5710, (H - pad * 2) / 3910);
+      const padX = 94, padY = 74;
+      const sc = Math.min((W - padX * 2) / 5710, (H - padY * 2) / 3910);
       const ox = (W - 5710 * sc) / 2;
       const oy = (H - 3910 * sc) / 2;
       const U = u => ox + u * sc;
@@ -2662,7 +3364,11 @@
         ctx.closePath();
       }
 
-      drawHerringboneClip(ctx, clipRoom, U(2250), V(1720), opt.plankW * sc, opt.plankL * sc, 0, pal, true);
+      if (opt.mode === "straight") {
+        drawStaggeredWoodClip(ctx, clipRoom, U(0), V(0), opt.plankW * sc, opt.plankL * sc, 0, opt.staggerRatio || 0.25, pal, true);
+      } else {
+        drawHerringboneClip(ctx, clipRoom, U(2250), V(1720), opt.plankW * sc, opt.plankL * sc, 0, pal, true);
+      }
 
       if (isLayerOn("chk-furn")) {
         ctx.save();
@@ -2713,20 +3419,63 @@
       drawStoneThreshold(ctx, U(0 - 75), V(1180), 150 * sc, 1080 * sc, pal, false, "Đá ngạch phẳng 0mm vào Lavabo WC-02");
       drawStoneThreshold(ctx, U(3000), V(0 - 110), 2300 * sc, 200 * sc, pal, true, "Bậu đá chữ Z 270mm (Cửa Ban công D6)");
 
-      drawTag(ctx, U(2250), V(2320), "Cặp Viên Định Vị Chữ V #1 (Chính diện cửa O1)", pal, pal.datumStroke);
+      if (opt.mode === "straight") {
+        drawTag(ctx, U(1400), V(2320), "Viên Định Vị #1 (Lát chia tỉ lệ 1/4 = 225 mm dọc chiều 5,71m)", pal, pal.datumStroke);
+      } else {
+        drawTag(ctx, U(2250), V(2320), "Cặp Viên Định Vị Chữ V #1 (Chính diện cửa O1)", pal, pal.datumStroke);
+      }
       drawTag(ctx, U(4450), V(1720), "Giường Master 2,0×2,2m (Trùng khít Trục Tim X=1.720 mm)", pal, pal.axisLine);
       drawTag(ctx, U(1525), V(1060), "Đảo Kính Phụ Kiện", pal);
       drawTag(ctx, U(2250), V(3640), "🚪 Cửa O1 từ Hành lang T2", pal);
 
+      if (isLayerOn("chk-axes")) {
+        // Vertical axes (U): Axis B (2825), Axis C (5835) -> span 3.010 mm
+        // Horizontal axes (V): Axis 1 (-125), Axis 1' (775), Axis 2 (3455) -> spans 900, 2.680 mm
+        const uAxes = [{ mm: 2825, lbl: "B" }, { mm: 5835, lbl: "C" }];
+        const vAxes = [{ mm: -125, lbl: "1" }, { mm: 775, lbl: "1'" }, { mm: 3455, lbl: "2" }];
+        ctx.save();
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.32)";
+        ctx.lineWidth = 1.05;
+        ctx.setLineDash([6, 5]);
+        uAxes.forEach(a => {
+          ctx.beginPath();
+          ctx.moveTo(U(a.mm), oy - 28);
+          ctx.lineTo(U(a.mm), oy + 3910 * sc + 26);
+          ctx.stroke();
+        });
+        vAxes.forEach(a => {
+          ctx.beginPath();
+          ctx.moveTo(ox - 28, V(a.mm));
+          ctx.lineTo(ox + 5710 * sc + 28, V(a.mm));
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        uAxes.forEach(a => {
+          drawAxisBubble(ctx, U(a.mm), 16, a.lbl, "#fbbf24", "#fde68a", 10);
+          drawAxisBubble(ctx, U(a.mm), H - 17, a.lbl, "#fbbf24", "#fde68a", 10);
+        });
+        vAxes.forEach(a => {
+          drawAxisBubble(ctx, 18, V(a.mm), a.lbl, "#5eead4", "#5eead4", 10);
+          drawAxisBubble(ctx, W - 18, V(a.mm), a.lbl, "#5eead4", "#5eead4", 10);
+        });
+        drawDimChainH(ctx, [U(2825), U(5835)], ["Trục B–C = 3.010 mm"], 38, "#fbbf24", 1);
+        drawDimChainV(ctx, [V(-125), V(775), V(3455)], ["900", "2.680"], 46, "#5eead4", -1);
+        drawDimChainV(ctx, [V(-125), V(3455)], ["Trục 1–2 = 3.580"], W - 46, "#5eead4", 1);
+
+        drawAxisOffsetCallout(ctx, U(4200), V(775), U(4200), V(1720), "Trục 1' → Trục Tim: +945 mm (Trục 1 → +1.845)", "#f472b6");
+        drawAxisOffsetCallout(ctx, U(2825), V(1720), U(2250), V(1720), "B → V#1: -575", "#fbbf24");
+        ctx.restore();
+      }
+
       ctx.fillStyle = pal.text;
       ctx.font = "600 12px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("← KHU THAY ĐỒ (2.700 mm)  •  BỎ VÁCH TIVI THÔNG SUỐT 5.710 mm (5,71 m)  •  KHU NGỦ MASTER (3.010 mm) →", U(2855), oy - 18);
+      ctx.fillText("← KHU THAY ĐỒ (2.700 mm)  •  BỎ VÁCH TIVI THÔNG SUỐT 5.710 mm (5,71 m)  •  KHU NGỦ MASTER (3.010 mm) →", U(2855), oy + 3910 * sc + 26);
     }
 
     function drawBedABPlan(ctx, W, H, opt, pal) {
-      const pad = 58;
-      const sc = Math.min((W - pad * 2) / 4295, (H - pad * 2) / 3000);
+      const padX = 94, padY = 74;
+      const sc = Math.min((W - padX * 2) / 4295, (H - padY * 2) / 3000);
       const ox = (W - 4295 * sc) / 2;
       const oy = (H - 3000 * sc) / 2;
       const U = u => ox + u * sc;
@@ -2737,7 +3486,11 @@
         ctx.rect(U(0), V(0), 4295 * sc, 3000 * sc);
       }
 
-      drawHerringboneClip(ctx, clipRoom, U(2145), V(1500), opt.plankW * sc, opt.plankL * sc, 0, pal, true);
+      if (opt.mode === "straight") {
+        drawStaggeredWoodClip(ctx, clipRoom, U(0), V(0), opt.plankW * sc, opt.plankL * sc, 0, opt.staggerRatio || 0.25, pal, true);
+      } else {
+        drawHerringboneClip(ctx, clipRoom, U(2145), V(1500), opt.plankW * sc, opt.plankL * sc, 0, pal, true);
+      }
 
       if (isLayerOn("chk-furn")) {
         ctx.save();
@@ -2777,25 +3530,66 @@
       drawStoneThreshold(ctx, U(0 - 75), V(50), 150 * sc, 850 * sc, pal, false, null);
       drawStoneThreshold(ctx, U(900), V(3000 - 70), 2000 * sc, 200 * sc, pal, true, null);
 
-      drawTag(ctx, U(1600), V(1500), "Cặp Viên Chữ V #1 (Cách tường đầu giường 2.150 mm)", pal, pal.datumStroke);
+      if (opt.mode === "straight") {
+        drawTag(ctx, U(1600), V(1500), "Viên Định Vị #1 • So le 1/4 (225 mm) dọc chiều 4,30m", pal, pal.datumStroke);
+      } else {
+        drawTag(ctx, U(1600), V(1500), "Cặp Viên Chữ V #1 (Cách tường đầu giường 2.150 mm)", pal, pal.datumStroke);
+      }
       drawTag(ctx, U(3300), V(1500), "Giường 1,8×2,0m (Chính tâm Dây mực X = 1.500 mm)", pal, pal.axisLine);
       drawTag(ctx, U(460), V(450), "🚪 Cửa Lim D3", pal);
       drawTag(ctx, U(1900), V(2810), "🪟 Cửa Ban công Đông D4", pal);
 
+      if (isLayerOn("chk-axes")) {
+        // Horizontal room span (U): Axis B (-70) to Axis A (4420) => 4.490 mm
+        // Vertical room span (V): Axis 3 (-85) to Axis 4 (3125) => 3.210 mm
+        ctx.save();
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.32)";
+        ctx.lineWidth = 1.05;
+        ctx.setLineDash([6, 5]);
+        [-70, 4420].forEach(um => {
+          ctx.beginPath();
+          ctx.moveTo(U(um), oy - 28);
+          ctx.lineTo(U(um), oy + 3000 * sc + 28);
+          ctx.stroke();
+        });
+        [-85, 3125].forEach(vm => {
+          ctx.beginPath();
+          ctx.moveTo(ox - 30, V(vm));
+          ctx.lineTo(ox + 4295 * sc + 30, V(vm));
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        [{ mm: -70, lbl: "B" }, { mm: 4420, lbl: "A" }].forEach(a => {
+          drawAxisBubble(ctx, U(a.mm), 16, a.lbl, "#fbbf24", "#fde68a", 10);
+          drawAxisBubble(ctx, U(a.mm), H - 17, a.lbl, "#fbbf24", "#fde68a", 10);
+        });
+        [{ mm: -85, lbl: "3" }, { mm: 3125, lbl: "4" }].forEach(a => {
+          drawAxisBubble(ctx, 18, V(a.mm), a.lbl, "#5eead4", "#5eead4", 10);
+          drawAxisBubble(ctx, W - 18, V(a.mm), a.lbl, "#5eead4", "#5eead4", 10);
+        });
+        drawDimChainH(ctx, [U(-70), U(4420)], ["Trục B–A = 4.490 mm"], 38, "#fbbf24", 1);
+        drawDimChainV(ctx, [V(-85), V(3125)], ["Trục 3–4 = 3.210 mm"], 46, "#5eead4", -1);
+
+        drawAxisOffsetCallout(ctx, U(1100), V(-85), U(1100), V(1500), "Trục 3 → Tim: +1.585 mm", "#f472b6");
+        drawAxisOffsetCallout(ctx, U(1100), V(3125), U(1100), V(1500), "Trục 4 → 1.625", "#f472b6");
+        drawAxisOffsetCallout(ctx, U(4420), V(2320), U(2145), V(2320), "Trục A → V#1: +2.275 mm", "#fbbf24");
+        ctx.restore();
+      }
+
       ctx.fillStyle = pal.text;
       ctx.font = "600 12px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("← Chiều dài Bắc → Nam: 4.295 mm • Mũi xương cá dẫn hướng từ Cửa D3 về Đầu Giường →", U(2147), oy - 18);
+      ctx.fillText("← Chiều dài Bắc → Nam: 4.295 mm • Mũi xương cá dẫn hướng từ Cửa D3 về Đầu Giường →", U(2147), oy + 3000 * sc + 24);
       ctx.save();
-      ctx.translate(ox - 22, V(1500));
+      ctx.translate(W - 44, V(1500));
       ctx.rotate(-Math.PI / 2);
       ctx.fillText("Ngang 3.000 mm (Tim = 1.500)", 0, 0);
       ctx.restore();
     }
 
     function drawBedBDPlan(ctx, W, H, opt, pal) {
-      const pad = 58;
-      const sc = Math.min((W - pad * 2) / 4950, (H - pad * 2) / 3165);
+      const padX = 94, padY = 74;
+      const sc = Math.min((W - padX * 2) / 4950, (H - padY * 2) / 3165);
       const ox = (W - 4950 * sc) / 2;
       const oy = (H - 3165 * sc) / 2;
       const X = x => ox + x * sc;
@@ -2807,29 +3601,7 @@
       }
 
       if (opt.mode === "straight") {
-        ctx.save();
-        clipRoom();
-        ctx.fillStyle = pal.woodFloor;
-        ctx.fill();
-        ctx.clip();
-        ctx.strokeStyle = pal.woodStroke;
-        ctx.lineWidth = 1.15;
-        const pW = opt.plankW * sc;
-        const pL = opt.plankL * sc;
-        for (let r = 0; r <= 24; r++) {
-          const yy = oy + r * pW;
-          const stag = (r % 4) * (pL * 0.25);
-          for (let c = -2; c <= 8; c++) {
-            const px = ox + c * pL + stag;
-            if (pal.useTex && pal.woodTones) {
-              ctx.fillStyle = pal.woodTones[Math.abs(r * 3 + c) % 4];
-              ctx.fillRect(px, yy, pL, pW);
-            }
-            ctx.strokeRect(px, yy, pL, pW);
-          }
-        }
-        drawDatumSymbol(ctx, X(0), Y(0), pL, pW, pal, [[1, 0], [0, 1]]);
-        ctx.restore();
+        drawStaggeredWoodClip(ctx, clipRoom, X(0), Y(0), opt.plankW * sc, opt.plankL * sc, 0, opt.staggerRatio || 0.25, pal, true);
       } else {
         drawHerringboneClip(ctx, clipRoom, X(2200), Y(1580), opt.plankW * sc, opt.plankL * sc, 0, pal, true);
       }
@@ -2882,17 +3654,57 @@
       }
       drawTag(ctx, X(650), Y(2960), "🚪 Cửa Lim D3", pal);
 
+      if (isLayerOn("chk-axes")) {
+        // Horizontal axes (X): Axis 3 (1865), Axis 4 (5075) => span 3.210 mm
+        // Vertical axes (Y): Axis D (-125), Axis C (225), Axis B (3235) => spans 350, 3.010, total B-D 3.360 mm
+        ctx.save();
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.32)";
+        ctx.lineWidth = 1.05;
+        ctx.setLineDash([6, 5]);
+        [1865, 5075].forEach(xm => {
+          ctx.beginPath();
+          ctx.moveTo(X(xm), oy - 28);
+          ctx.lineTo(X(xm), oy + 3165 * sc + 28);
+          ctx.stroke();
+        });
+        [-125, 225, 3235].forEach(ym => {
+          ctx.beginPath();
+          ctx.moveTo(ox - 30, Y(ym));
+          ctx.lineTo(ox + 4950 * sc + 30, Y(ym));
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        [{ mm: 1865, lbl: "3" }, { mm: 5075, lbl: "4" }].forEach(a => {
+          drawAxisBubble(ctx, X(a.mm), 16, a.lbl, "#5eead4", "#5eead4", 10);
+          drawAxisBubble(ctx, X(a.mm), H - 17, a.lbl, "#5eead4", "#5eead4", 10);
+        });
+        [{ mm: -125, lbl: "D" }, { mm: 225, lbl: "C" }, { mm: 3235, lbl: "B" }].forEach(a => {
+          let py = Y(a.mm);
+          if (a.lbl === "D") py -= 6;
+          if (a.lbl === "C") py += 6;
+          drawAxisBubble(ctx, 18, py, a.lbl, "#fbbf24", "#fde68a", 10);
+          drawAxisBubble(ctx, W - 18, py, a.lbl, "#fbbf24", "#fde68a", 10);
+        });
+        drawDimChainH(ctx, [X(1865), X(5075)], ["Trục 3–4 = 3.210 mm"], 38, "#5eead4", 1);
+        drawDimChainV(ctx, [Y(-125), Y(225), Y(3235)], ["350", "3.010"], 48, "#fbbf24", -1);
+        drawDimChainV(ctx, [Y(-125), Y(3235)], ["Trục B–D = 3.360"], W - 48, "#fbbf24", 1);
+
+        drawAxisOffsetCallout(ctx, X(1200), Y(3235), X(1200), Y(1580), "Trục B → Tim: +1.655 mm", "#f472b6");
+        drawAxisOffsetCallout(ctx, X(1865), Y(2280), X(2200), Y(2280), "Trục 3 → +335", "#fbbf24");
+        ctx.restore();
+      }
+
       ctx.fillStyle = pal.text;
       ctx.font = "600 12px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("← Chiều dài Tây → Đông: 4.950 mm (4,95 m) • Rộng Nam–Bắc: 3.165 mm →", X(2475), oy - 18);
+      ctx.fillText("← Chiều dài Tây → Đông: 4.950 mm (4,95 m) • Rộng Nam–Bắc: 3.165 mm →", X(2475), oy + 3165 * sc + 24);
     }
 
     function drawStudyT3Plan(ctx, W, H, opt, pal) {
       // Drawn horizontally: North (Study 4.240m, left) -> 200mm partition with 2.400m trackless glass door -> South (Worship/Bedroom 2.270m, right)
       // Total length U = 4240 + 200 + 2270 = 6710 mm; Width V: Study = 3420 mm (v in [0..3420]), Worship = 2950 mm (v in [0..2950])
-      const pad = 56;
-      const sc = Math.min((W - pad * 2) / 6710, (H - pad * 2) / 3420);
+      const padX = 94, padY = 74;
+      const sc = Math.min((W - padX * 2) / 6710, (H - padY * 2) / 3420);
       const ox = (W - 6710 * sc) / 2;
       const oy = (H - 3420 * sc) / 2;
       const U = u => ox + u * sc;
@@ -2912,8 +3724,12 @@
         ctx.closePath();
       }
 
-      // Continuous centerline at v = 1710 mm from West wall, first V-pair at u = 2120 mm!
-      drawHerringboneClip(ctx, clipDoubleRoom, U(2120), V(1710), opt.plankW * sc, opt.plankL * sc, 0, pal, true);
+      if (opt.mode === "straight") {
+        drawStaggeredWoodClip(ctx, clipDoubleRoom, U(0), V(0), opt.plankW * sc, opt.plankL * sc, 0, opt.staggerRatio || 0.25, pal, true);
+      } else {
+        // Continuous centerline at v = 1710 mm from West wall, first V-pair at u = 2120 mm!
+        drawHerringboneClip(ctx, clipDoubleRoom, U(2120), V(1710), opt.plankW * sc, opt.plankL * sc, 0, pal, true);
+      }
 
       // Left stub wall at sliding partition [4240..4440] x [0..510]
       ctx.save();
@@ -2977,19 +3793,60 @@
       // Realistic Stone Threshold at Entry Door D3 (0mm Flush) while Sliding Glass Door has ZERO stone threshold!
       drawStoneThreshold(ctx, U(3250), V(3420 - 75), 900 * sc, 150 * sc, pal, false, null);
 
-      drawTag(ctx, U(2120), V(1710), "Cặp Chữ V #1 (Trục Tim X = 1.710 mm từ tường Tây)", pal, pal.datumStroke);
+      if (opt.mode === "straight") {
+        drawTag(ctx, U(1450), V(1710), "Viên Định Vị #1 • Lát thẳng chia tỉ lệ 1/4 (225 mm) xuyên 6,71m", pal, pal.datumStroke);
+      } else {
+        drawTag(ctx, U(2120), V(1710), "Cặp Chữ V #1 (Trục Tim X = 1.710 mm từ tường Tây)", pal, pal.datumStroke);
+      }
       drawTag(ctx, U(4340), V(1320), "Cửa lùa 4 cánh ray treo — Lát xuyên không bậu đá! ⭐", pal, pal.axisLine);
       drawTag(ctx, U(3700), V(3220), "🚪 Cửa D3 từ Hành lang T3", pal);
+
+      if (isLayerOn("chk-axes")) {
+        // Vertical axes (U): Axis C (-125), Axis B (2885) => span 3.010 mm
+        // Horizontal axes (V): Axis 1 (-125), Axis 1' (775), Axis 2 (3455) => spans 900, 2.680 mm
+        ctx.save();
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.32)";
+        ctx.lineWidth = 1.05;
+        ctx.setLineDash([6, 5]);
+        [-125, 2885].forEach(um => {
+          ctx.beginPath();
+          ctx.moveTo(U(um), oy - 28);
+          ctx.lineTo(U(um), oy + 3420 * sc + 28);
+          ctx.stroke();
+        });
+        [-125, 775, 3455].forEach(vm => {
+          ctx.beginPath();
+          ctx.moveTo(ox - 28, V(vm));
+          ctx.lineTo(ox + 6710 * sc + 28, V(vm));
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        [{ mm: -125, lbl: "C" }, { mm: 2885, lbl: "B" }].forEach(a => {
+          drawAxisBubble(ctx, U(a.mm), 16, a.lbl, "#fbbf24", "#fde68a", 10);
+          drawAxisBubble(ctx, U(a.mm), H - 17, a.lbl, "#fbbf24", "#fde68a", 10);
+        });
+        [{ mm: -125, lbl: "1" }, { mm: 775, lbl: "1'" }, { mm: 3455, lbl: "2" }].forEach(a => {
+          drawAxisBubble(ctx, 18, V(a.mm), a.lbl, "#5eead4", "#5eead4", 10);
+          drawAxisBubble(ctx, W - 18, V(a.mm), a.lbl, "#5eead4", "#5eead4", 10);
+        });
+        drawDimChainH(ctx, [U(-125), U(2885)], ["Trục C–B = 3.010 mm"], 38, "#fbbf24", 1);
+        drawDimChainV(ctx, [V(-125), V(775), V(3455)], ["900", "2.680"], 46, "#5eead4", -1);
+        drawDimChainV(ctx, [V(-125), V(3455)], ["Trục 1–2 = 3.580"], W - 46, "#5eead4", 1);
+
+        drawAxisOffsetCallout(ctx, U(5200), V(775), U(5200), V(1710), "Trục 1' → Trục Tim: +935 mm (Trục 1 → +1.835)", "#f472b6");
+        drawAxisOffsetCallout(ctx, U(2885), V(2400), U(2120), V(2400), "Trục B → V#1: +765", "#fbbf24");
+        ctx.restore();
+      }
 
       ctx.fillStyle = pal.text;
       ctx.font = "600 12px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("← PHÒNG LÀM VIỆC ĐÔI (4.240 × 3.420 mm)  •  LÁT LIỀN MẠCH 6,71m  •  P.NGỦ THỜ (2.270 × 2.950 mm) →", U(3355), oy - 18);
+      ctx.fillText("← PHÒNG LÀM VIỆC ĐÔI (4.240 × 3.420 mm)  •  LÁT LIỀN MẠCH 6,71m  •  P.NGỦ THỜ (2.270 × 2.950 mm) →", U(3355), oy + 3420 * sc + 26);
     }
 
     function drawHallPlan(ctx, W, H, opt, pal) {
-      const pad = 70;
-      const sc = Math.min((W - pad * 2) / 5040, (H - pad * 2) / 2200);
+      const padX = 96, padY = 78;
+      const sc = Math.min((W - padX * 2) / 5040, (H - padY * 2) / 2200);
       const ox = (W - 5040 * sc) / 2;
       const oy = (H - 1750 * sc) / 2 + 1280 * sc;
       const X = x => ox + x * sc;
@@ -3008,6 +3865,8 @@
 
       if (opt.mode === "hb") {
         drawHerringboneClip(ctx, clipHall, X(900), Y(640), 150 * sc, 900 * sc, 0, pal, true);
+      } else if (opt.mode === "straight") {
+        drawStaggeredWoodClip(ctx, clipHall, X(0), Y(1280), 150 * sc, 900 * sc, 0, 0.25, pal, true);
       } else {
         const size = opt.mode === "800" ? 800 : 1200;
         const pitch = size + 2;
@@ -3059,8 +3918,8 @@
       ctx.stroke();
       ctx.restore();
 
-      // Stone Thresholds around Corridor: 3 Bedroom Doors (0mm Flush when mode !== "hb") + WC-01 Door (-20mm Stepped) + North Logia Z-Stone
-      if (opt.mode !== "hb") {
+      // Stone Thresholds around Corridor: 3 Bedroom Doors (0mm Flush when mode is 800/1200_warn) + WC-01 Door (-20mm Stepped) + North Logia Z-Stone
+      if (opt.mode !== "hb" && opt.mode !== "straight") {
         drawStoneThreshold(ctx, X(-80), Y(880), 150 * sc, 800 * sc, pal, false, "Đá ngạch O1 phẳng 0mm");
         drawStoneThreshold(ctx, X(3500), Y(1280 + 75), 850 * sc, 150 * sc, pal, false, "Đá ngạch P.Ngủ 1 phẳng 0mm");
         drawStoneThreshold(ctx, X(5040 - 75), Y(400), 150 * sc, 810 * sc, pal, false, "Đá ngạch P.Ngủ 2 phẳng 0mm");
@@ -3073,14 +3932,52 @@
         drawTag(ctx, X(2600), Y(1040), "Hàng trên: 478 mm (60% viên — Cực kỳ cân đối!) ✅", pal, pal.axisLine);
       } else if (opt.mode === "hb") {
         drawTag(ctx, X(2520), Y(640), "Trục Tim Đông–Tây (Y = 640 mm) — Lát tràn thẳng vào 3 Phòng Ngủ!", pal, pal.axisLine);
+      } else if (opt.mode === "straight") {
+        drawTag(ctx, X(2520), Y(640), "Lát chia tỉ lệ 1/4 (225 mm) chạy dọc 5,04m thông thẳng vào 3 phòng ngủ ✅", pal, pal.axisLine);
       } else {
         drawTag(ctx, X(2650), Y(1235), "⚠️ LỖI: Dải gạch cắt vụn 78 mm (7,8 cm) chạy dọc suốt 5,04 m!", pal, pal.warnStroke);
+      }
+
+      if (isLayerOn("chk-axes")) {
+        // Horizontal axes (X): Axis 2 (-130), Axis 3 (5090) => span 5.220 mm
+        // Vertical axis (Y): Axis B (1350)
+        ctx.save();
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.34)";
+        ctx.lineWidth = 1.05;
+        ctx.setLineDash([6, 5]);
+        [-130, 5090].forEach(xm => {
+          ctx.beginPath();
+          ctx.moveTo(X(xm), Y(1350) - 36);
+          ctx.lineTo(X(xm), Y(-470) + 28);
+          ctx.stroke();
+        });
+        ctx.beginPath();
+        ctx.moveTo(ox - 28, Y(1350));
+        ctx.lineTo(ox + 5040 * sc + 28, Y(1350));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        [{ mm: -130, lbl: "2" }, { mm: 5090, lbl: "3" }].forEach(a => {
+          drawAxisBubble(ctx, X(a.mm), 16, a.lbl, "#5eead4", "#5eead4", 10);
+          drawAxisBubble(ctx, X(a.mm), H - 17, a.lbl, "#5eead4", "#5eead4", 10);
+        });
+        drawAxisBubble(ctx, 18, Y(1350), "B", "#fbbf24", "#fde68a", 10);
+        drawAxisBubble(ctx, W - 18, Y(1350), "B", "#fbbf24", "#fde68a", 10);
+
+        drawDimChainH(ctx, [X(-130), X(5090)], ["Trục 2–3 = 5.220 mm"], 40, "#5eead4", 1);
+        drawAxisOffsetCallout(ctx, X(-130), Y(980), X(0), Y(980), "2 → +130", "#f472b6");
+        if (opt.mode === "hb" || opt.mode === "straight") {
+          drawAxisOffsetCallout(ctx, X(1400), Y(1350), X(1400), Y(640), "Trục B → Tim: 710 mm", "#f472b6");
+        } else {
+          drawAxisOffsetCallout(ctx, X(1400), Y(1350), X(1400), Y(0), "Trục B → Lan can: 1.350 mm", "#f472b6");
+        }
+        ctx.restore();
       }
 
       ctx.fillStyle = pal.text;
       ctx.font = "600 12px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("← Hành lang Tầng 2 & Tầng 3 dài 5.040 mm • Đoạn dọc lan can kính cầu thang rộng 1.280 mm →", X(2520), Y(1280) - 22);
+      ctx.fillText("← Hành lang Tầng 2 & Tầng 3 dài 5.040 mm • Đoạn dọc lan can kính cầu thang rộng 1.280 mm →", X(2520), Y(-470) + 32);
     }
 
     // Shared CAD Helpers for WC Floor + Unfolded Wall Elevation Views
@@ -3993,6 +4890,509 @@
       }
     }
 
+    function drawBalconyPlan(ctx, W, H, opt, pal) {
+      const showTags = isLayerOn("chk-tags");
+      const showAxes = isLayerOn("chk-axes");
+      const showDatum = isLayerOn("chk-datum");
+      const showFurn = isLayerOn("chk-furn");
+      const is300 = opt.mode === "300x600";
+      const isStagger = opt.mode === "600_stagger";
+
+      const outerX = 24, outerY = 18, gapX = 18, gapY = 16;
+      const cardW = (W - outerX * 2 - gapX) / 2;
+      const cardH = (H - outerY * 2 - gapY) / 2;
+
+      function drawSubTileGrid(rx, ry, rw, rh, cellWpx, cellHpx, anchorX, anchorY, staggerFrac, modCount) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(rx, ry, rw, rh);
+        ctx.fillStyle = pal.balconyFloor;
+        ctx.fill();
+        ctx.clip();
+
+        ctx.strokeStyle = is300 ? "rgba(251, 113, 133, 0.55)" : "rgba(125, 211, 252, 0.52)";
+        ctx.lineWidth = 1.05;
+        const startM = Math.floor((ry - anchorY) / cellHpx) - 1;
+        const endM = Math.ceil((ry + rh - anchorY) / cellHpx) + 1;
+        for (let m = startM; m <= endM; m++) {
+          const yTop = anchorY + m * cellHpx;
+          const yBot = yTop + cellHpx;
+          ctx.beginPath();
+          ctx.moveTo(rx, yTop);
+          ctx.lineTo(rx + rw, yTop);
+          ctx.stroke();
+
+          const rowMod = modCount > 1 ? (((m % modCount) + modCount) % modCount) : 0;
+          const rowShift = rowMod * (cellWpx * (staggerFrac || 0));
+          const startK = Math.floor((rx - anchorX - rowShift) / cellWpx) - 1;
+          const endK = Math.ceil((rx + rw - anchorX - rowShift) / cellWpx) + 1;
+          for (let k = startK; k <= endK; k++) {
+            const gx = anchorX + rowShift + k * cellWpx;
+            ctx.beginPath();
+            ctx.moveTo(gx, yTop);
+            ctx.lineTo(gx, yBot);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      const panels = [
+        {
+          col: 0, row: 0,
+          title: "1. LOGIA BẮC (T2 & T3)",
+          axisTag: "Trục 2–3 × Cốt +4.200 / +7.800",
+          wMm: 1800, hMm: 2350,
+          doorSide: "bottom",
+          doorSpanMm: [0, 1800],
+          doorLabel: "CỬA LÙA KÍNH HÀNH LANG",
+          anchorFracX: 0,
+          drainCorners: ["tl", "tr"],
+          dimSegsH: is300 ? [600, 600, 600] : [600, 600, 600],
+          tagText: is300 ? "CAD 30×60: 24 đường mạch" : "3 × 600 = 1.800 mm tròn 100% ✅"
+        },
+        {
+          col: 1, row: 0,
+          title: "2. BAN CÔNG MẶT TIỀN TÂY (MASTER / P.THỜ)",
+          axisTag: "Bám Trục 1 (−125 mm) • Xoay ngang dễ soi",
+          wMm: 5175, hMm: 980,
+          doorSide: "bottom",
+          doorSpanMm: [1400, 3800],
+          doorLabel: "CỬA LÙA D4 PHÒNG NGỦ",
+          anchorFracX: 0,
+          drainCorners: ["tr"],
+          dimSegsH: is300 ? [600, 600, 600, 600, 600, 600, 600, 600, 375] : [600, 600, 600, 600, 600, 600, 600, 600, 375],
+          tagText: "Sâu 980 mm = Viên 600 sát cửa + dải 380 sát lan can"
+        },
+        {
+          col: 0, row: 1,
+          title: "3. BAN CÔNG ĐÔNG BẮC (P.NGỦ 1)",
+          axisTag: "Bám Trục 4 (+125 mm) × Trục B–D",
+          wMm: 2010, hMm: 980,
+          doorSide: "bottom",
+          doorSpanMm: [300, 1710],
+          doorLabel: "CỬA LÙA D8 ĐÓN NẮNG ĐÔNG",
+          anchorFracX: "center_2",
+          drainCorners: ["tr"],
+          dimSegsH: is300 ? [405, 600, 600, 405] : [405, 600, 600, 405],
+          tagText: "Chia đối xứng tâm: 405 + 600 + 600 + 405 mm ✅"
+        },
+        {
+          col: 1, row: 1,
+          title: "4. BAN CÔNG ĐÔNG NAM (P.NGỦ 2)",
+          axisTag: "Bám Trục 4 (+125 mm) × Trục A–B",
+          wMm: 2925, hMm: 980,
+          doorSide: "bottom",
+          doorSpanMm: [450, 2050],
+          doorLabel: "CỬA LÙA D8 P.NGỦ 2",
+          anchorFracX: 0,
+          drainCorners: ["tr"],
+          hasAC: true,
+          dimSegsH: [600, 600, 600, 600, 525],
+          tagText: "Dài 2.925 = 600×4 + 525 mm • Sâu 600 + 380 mm"
+        }
+      ];
+
+      panels.forEach(p => {
+        const px = outerX + p.col * (cardW + gapX);
+        const py = outerY + p.row * (cardH + gapY);
+
+        ctx.save();
+        ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+        ctx.strokeStyle = is300 ? "rgba(244, 63, 94, 0.42)" : "rgba(56, 189, 248, 0.32)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.roundRect(px, py, cardW, cardH, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        // Sub-panel Header
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "800 11px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(p.title, px + 12, py + 19);
+
+        if (showAxes) {
+          ctx.fillStyle = "#5eead4";
+          ctx.font = "700 9.5px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText(p.axisTag, px + cardW - 12, py + 19);
+        }
+        ctx.restore();
+
+        // Scale area inside sub-panel
+        const padLeft = 46, padRight = 22, padTop = 44, padBottom = 38;
+        const innerW = cardW - padLeft - padRight;
+        const innerH = cardH - padTop - padBottom;
+        const sc = Math.min(innerW / p.wMm, innerH / p.hMm);
+        const rw = p.wMm * sc;
+        const rh = p.hMm * sc;
+        const rx = px + padLeft + (innerW - rw) / 2;
+        const ry = py + padTop + (innerH - rh) / 2;
+
+        const cwMm = 600;
+        const chMm = is300 ? 300 : 600;
+        const cwPx = (cwMm + 2) * sc;
+        const chPx = (chMm + 2) * sc;
+
+        let anchorX = rx;
+        if (p.anchorFracX === "center_2") {
+          anchorX = rx + ((p.wMm - 1200) / 2) * sc;
+        }
+        const anchorY = ry + rh - chPx;
+
+        drawSubTileGrid(
+          rx, ry, rw, rh, cwPx, chPx, anchorX, anchorY,
+          is300 ? 0.5 : (isStagger ? 1 / 3 : 0),
+          is300 ? 2 : (isStagger ? 3 : 1)
+        );
+
+        // Datum Tile Symbol anchored along door edge
+        if (showDatum) {
+          const dW = cwMm * sc;
+          const dH = chMm * sc;
+          const dx = p.anchorFracX === "center_2" ? anchorX : rx;
+          const dy = ry + rh - dH;
+          drawDatumSymbol(ctx, dx, dy, dW, dH, pal, [[1, 0], [0, -1]]);
+        }
+
+        // Depth dimension ticks on left (380 + 600 or 2350)
+        if (showTags) {
+          ctx.save();
+          ctx.strokeStyle = "#fbbf24";
+          ctx.fillStyle = "#fde68a";
+          ctx.font = "700 9.5px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          const tx = rx - 8;
+          ctx.beginPath();
+          ctx.moveTo(tx, ry);
+          ctx.lineTo(tx, ry + rh);
+          ctx.stroke();
+          if (p.hMm === 980) {
+            const splitY = ry + (380 * sc);
+            ctx.beginPath();
+            ctx.moveTo(tx - 3, ry); ctx.lineTo(tx + 3, ry);
+            ctx.moveTo(tx - 3, splitY); ctx.lineTo(tx + 3, splitY);
+            ctx.moveTo(tx - 3, ry + rh); ctx.lineTo(tx + 3, ry + rh);
+            ctx.stroke();
+            ctx.fillText(is300 ? "80" : "380", tx - 5, (ry + splitY) / 2);
+            ctx.fillText(is300 ? "300×3" : "600", tx - 5, (splitY + ry + rh) / 2);
+          } else {
+            ctx.fillText(`${p.hMm}`, tx - 5, ry + rh / 2);
+          }
+          ctx.restore();
+
+          drawCadDimRow(ctx, rx, ry - 6, p.dimSegsH, sc, pal, -1);
+        }
+
+        // Drains + Slope Arrows
+        p.drainCorners.forEach(cKey => {
+          const dcx = cKey.includes("l") ? rx + Math.min(18, rw * 0.12) : rx + rw - Math.min(18, rw * 0.12);
+          const dcy = ry + Math.min(16, rh * 0.22);
+          drawSquareDrainIcon(ctx, dcx, dcy, 6, pal, false);
+          drawSlopeArrow(ctx, rx + rw * 0.45, ry + rh * 0.72, dcx, dcy + 6, "#4ade80");
+        });
+
+        // AC Outdoor Unit box if applicable & furniture toggle is on
+        if (p.hasAC && showFurn) {
+          ctx.save();
+          const acW = 460 * sc;
+          const acH = 340 * sc;
+          ctx.fillStyle = pal.furnFill;
+          ctx.strokeStyle = pal.furnStroke;
+          ctx.setLineDash([4, 3]);
+          ctx.fillRect(rx + rw - acW - 6, ry + rh - acH - 6, acW, acH);
+          ctx.strokeRect(rx + rw - acW - 6, ry + rh - acH - 6, acW, acH);
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "700 8px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("CỤC NÓNG", rx + rw - acW / 2 - 6, ry + rh - acH / 2 - 4);
+          ctx.restore();
+        }
+
+        // Balcony perimeter & Sliding Door line
+        ctx.save();
+        ctx.strokeStyle = "#86efac";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(rx, ry, rw, rh);
+        ctx.strokeStyle = pal.glass;
+        ctx.lineWidth = 3.8;
+        ctx.beginPath();
+        ctx.moveTo(rx + p.doorSpanMm[0] * sc, ry + rh);
+        ctx.lineTo(rx + p.doorSpanMm[1] * sc, ry + rh);
+        ctx.stroke();
+        ctx.restore();
+
+        drawTag(ctx, rx + rw / 2, py + cardH - 16, p.tagText, pal, is300 ? pal.warnStroke : pal.axisLine);
+      });
+    }
+
+    function drawYardT1Plan(ctx, W, H, opt, pal) {
+      const showTags = isLayerOn("chk-tags");
+      const showAxes = isLayerOn("chk-axes");
+      const showDatum = isLayerOn("chk-datum");
+      const showFurn = isLayerOn("chk-furn");
+      const isStagger = opt.mode === "600_stagger";
+
+      const padX = 82, padY = 66;
+      const spanW = 14010, spanH = 8750;
+      const sc = Math.min((W - padX * 2) / spanW, (H - padY * 2) / spanH);
+      const ox = (W - spanW * sc) / 2;
+      const oy = (H - spanH * sc) / 2 + 6;
+      const X = xmm => ox + xmm * sc;
+      const Y = ymm => oy + (spanH - ymm) * sc;
+
+      // 1. Draw full Outdoor Yards in 600x600 R11
+      const yardFill = pal.outdoorFloor;
+      const yardStroke = "rgba(134, 239, 172, 0.42)";
+      if (isStagger) {
+        drawStaggeredTileGridRect(ctx, X(0), Y(8750), 14010 * sc, 1250 * sc, 602 * sc, 1 / 3, X(125), Y(7500), yardFill, yardStroke);
+        drawStaggeredTileGridRect(ctx, X(12010), Y(7850), 2000 * sc, 7725 * sc, 602 * sc, 1 / 3, X(12010), Y(4490), yardFill, yardStroke);
+      } else {
+        drawMasterTileGridRect(ctx, X(0), Y(8750), 14010 * sc, 1250 * sc, 602 * sc, X(125), Y(7500), yardFill, yardStroke);
+        drawMasterTileGridRect(ctx, X(12010), Y(7850), 2000 * sc, 7725 * sc, 602 * sc, X(12010), Y(4490), yardFill, yardStroke);
+      }
+
+      // Tam cấp trước (0..1150 x 125..2775)
+      drawMasterTileGridRect(ctx, X(0), Y(2775), 1150 * sc, 2650 * sc, 602 * sc, X(0), Y(2775), pal.stoneFill, "rgba(251, 191, 36, 0.45)");
+
+      // 2. Muted House Interior Footprint overlay
+      ctx.save();
+      ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+      ctx.strokeStyle = pal.wallStroke;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(X(125), Y(125));
+      ctx.lineTo(X(125), Y(7500));
+      ctx.lineTo(X(6935), Y(7500));
+      ctx.lineTo(X(6935), Y(7850));
+      ctx.lineTo(X(12010), Y(7850));
+      ctx.lineTo(X(12010), Y(125));
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "800 13px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("KHỐI NHÀ TẦNG 1 (CỐT +0.050)", X(6100), Y(4050));
+      ctx.font = "600 11px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("Khách – Ăn – Bếp (Baby Skin 1m/1m2) & P.Ông Bà (Gỗ Xương Cá)", X(6100), Y(3550));
+      ctx.restore();
+
+      // 3. Three CAD Datum Symbols (#1 North Yard, #2 East North Corner, #3 East Mid)
+      if (showDatum) {
+        drawDatumSymbol(ctx, X(125), Y(8100), 600 * sc, 600 * sc, pal, [[1, 0], [0, 1]]);
+        drawDatumSymbol(ctx, X(12010), Y(7500), 600 * sc, 600 * sc, pal, [[1, 0], [0, 1]]);
+        drawDatumSymbol(ctx, X(12010), Y(4490), 600 * sc, 600 * sc, pal, [[1, 0], [0, 1], [0, -1]]);
+      }
+
+      // 4. Kitchen Back Door D2 Olivia Green Threshold (-30mm) & Drains/Slopes
+      drawStoneThreshold(ctx, X(11885), Y(6500), 220 * sc, 1000 * sc, pal, true, "Ngạch Olivia Green cửa Bếp D2 (-30mm)");
+      if (showFurn) {
+        ctx.save();
+        ctx.fillStyle = pal.furnFill;
+        ctx.strokeStyle = pal.furnStroke;
+        ctx.setLineDash([5, 4]);
+        ctx.fillRect(X(12010), Y(4200), 650 * sc, 2100 * sc);
+        ctx.strokeRect(X(12010), Y(4200), 650 * sc, 2100 * sc);
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "700 9px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("BẾP ƯỚT", X(12335), Y(3150));
+        ctx.restore();
+      }
+
+      [[400, 8450], [13650, 8450], [13650, 500]].forEach(([dx, dy]) => {
+        drawSquareDrainIcon(ctx, X(dx), Y(dy), 6, pal, false);
+      });
+      drawSlopeArrow(ctx, X(5200), Y(7800), X(800), Y(8450), "#4ade80");
+      drawSlopeArrow(ctx, X(9200), Y(8100), X(13500), Y(8450), "#4ade80");
+      drawSlopeArrow(ctx, X(12500), Y(4800), X(13550), Y(700), "#4ade80");
+
+      if (showTags) {
+        drawTag(ctx, X(5100), Y(8200), "Hành lang Bắc 1.250 mm = 2 × 600 + 50 mm rãnh thoát ✅", pal, "#4ade80");
+        drawTag(ctx, X(13010), Y(6200), "Sân Sau Bếp Ướt (600×600 R11)", pal, "#4ade80");
+        drawTag(ctx, X(13010), Y(2050), "2.000 = 3×600 + 180", pal, "#4ade80");
+      }
+
+      if (showAxes) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.34)";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([6, 5]);
+        [0, 900, 3580, 8800, 12010].forEach(xm => {
+          ctx.beginPath(); ctx.moveTo(X(xm), Y(8750) - 18); ctx.lineTo(X(xm), Y(0) + 18); ctx.stroke();
+        });
+        [0, 4490, 7500, 7850].forEach(ym => {
+          ctx.beginPath(); ctx.moveTo(X(0) - 18, Y(ym)); ctx.lineTo(X(14010) + 18, Y(ym)); ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        [{ mm: 0, l: "1" }, { mm: 900, l: "1'" }, { mm: 3580, l: "2" }, { mm: 8800, l: "3" }, { mm: 12010, l: "4" }].forEach(a => {
+          drawAxisBubble(ctx, X(a.mm), 16, a.l, "#5eead4", "#5eead4", 10);
+          drawAxisBubble(ctx, X(a.mm), H - 16, a.l, "#5eead4", "#5eead4", 10);
+        });
+        [{ mm: 0, l: "A" }, { mm: 4490, l: "B" }, { mm: 7500, l: "C" }, { mm: 7850, l: "D" }].forEach(a => {
+          drawAxisBubble(ctx, 18, Y(a.mm), a.l, "#fbbf24", "#fde68a", 10);
+          drawAxisBubble(ctx, W - 18, Y(a.mm), a.l, "#fbbf24", "#fde68a", 10);
+        });
+        drawDimChainH(ctx, [X(0), X(3580), X(8800), X(12010), X(14010)], ["3.580", "5.220", "3.210", "2.000"], 34, "#5eead4", 1);
+        drawAxisOffsetCallout(ctx, X(0), Y(7800), X(125), Y(7800), "Trục 1 → +125", "#f472b6");
+        drawAxisOffsetCallout(ctx, X(12010), Y(5000), X(12310), Y(5000), "Trục 4 sát tường", "#f472b6");
+        ctx.restore();
+      }
+    }
+
+    function drawTerraceTumPlan(ctx, W, H, opt, pal) {
+      const showTags = isLayerOn("chk-tags");
+      const showAxes = isLayerOn("chk-axes");
+      const showDatum = isLayerOn("chk-datum");
+      const isStagger = opt.mode === "600_stagger";
+
+      const padX = 86, padY = 68;
+      const spanW = 11110, spanH = 7850;
+      const sc = Math.min((W - padX * 2) / spanW, (H - padY * 2) / spanH);
+      const ox = (W - spanW * sc) / 2;
+      const oy = (H - spanH * sc) / 2 + 6;
+      const X = xmm => ox + (xmm - 900) * sc;
+      const Y = ymm => oy + (spanH - ymm) * sc;
+
+      // 1. Full Tum Roof Terrace 600x600 R11 (X=900..12010, Y=125..7850)
+      const outFill = pal.outdoorFloor;
+      const outStroke = "rgba(134, 239, 172, 0.42)";
+      if (isStagger) {
+        drawStaggeredTileGridRect(ctx, X(900), Y(7850), 11110 * sc, 7725 * sc, 602 * sc, 1 / 3, X(3580), Y(4490), outFill, outStroke);
+      } else {
+        drawMasterTileGridRect(ctx, X(900), Y(7850), 11110 * sc, 7725 * sc, 602 * sc, X(3580), Y(4490), outFill, outStroke);
+      }
+
+      // Perimeter expansion joint 5-8mm
+      ctx.save();
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.72)";
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([7, 4]);
+      ctx.strokeRect(X(900) + 6, Y(7850) + 6, 11110 * sc - 12, 7725 * sc - 12);
+      ctx.restore();
+
+      // 2. Datum Symbols at Exact Grid Intersections (Trục 2xB & Trục 3xB = 0mm!)
+      if (showDatum) {
+        drawDatumSymbol(ctx, X(3580), Y(5090), 600 * sc, 600 * sc, pal, [[-1, 0], [1, 0], [0, -1]]);
+        drawDatumSymbol(ctx, X(8800), Y(4490), 600 * sc, 600 * sc, pal, [[1, 0], [0, 1]]);
+      }
+
+      // 3. 4 Corner Drains & 1.5% Slope Arrows
+      [[1250, 7450], [8400, 7450], [11650, 7450], [11650, 550]].forEach(([dx, dy]) => {
+        drawSquareDrainIcon(ctx, X(dx), Y(dy), 6, pal, false);
+      });
+      drawSlopeArrow(ctx, X(2500), Y(4800), X(1350), Y(7350), "#4ade80");
+      drawSlopeArrow(ctx, X(5800), Y(6000), X(8300), Y(7350), "#4ade80");
+      drawSlopeArrow(ctx, X(10200), Y(5600), X(11550), Y(7350), "#4ade80");
+      drawSlopeArrow(ctx, X(10200), Y(3000), X(11550), Y(650), "#4ade80");
+
+      // 4. Indoor Tum Core: Clear walls X=3710..8670 (4.960mm), Y=125..4420, anchored flush at staircase Y=2665!
+      const hSize = opt.hallTileSize || 1000;
+      const hPitch = (hSize + 2) * sc;
+      const hFill = opt.hallSameOutdoor ? pal.outdoorFloor : pal.floor;
+      const hStroke = opt.hallSameOutdoor ? "rgba(134, 239, 172, 0.45)" : pal.grout;
+      drawMasterTileGridRect(ctx, X(3710), Y(4420), 4960 * sc, 4295 * sc, hPitch, X(3710), Y(2665), hFill, hStroke);
+      // 130mm West & East Masonry Wall Bands so no fake 130mm tile sliver appears
+      ctx.save();
+      ctx.fillStyle = "rgba(15, 23, 42, 0.95)";
+      ctx.fillRect(X(3580), Y(4420), 130 * sc, 4295 * sc);
+      ctx.fillRect(X(8670), Y(4420), 130 * sc, 4295 * sc);
+      ctx.restore();
+
+      if (showDatum) {
+        drawDatumSymbol(ctx, X(3710), Y(2665 + hSize), hSize * sc, hSize * sc, pal, [[1, 0], [0, -1], [0, 1]]);
+      }
+      if (isLayerOn("chk-furn")) {
+        ctx.save();
+        ctx.fillStyle = pal.furnFill;
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([5, 4]);
+        ctx.fillRect(X(6380), Y(1060), 1160 * sc, 880 * sc);
+        ctx.strokeRect(X(6380), Y(1060), 1160 * sc, 880 * sc);
+        ctx.fillRect(X(7720), Y(2480), 890 * sc, 1320 * sc);
+        ctx.strokeRect(X(7720), Y(2480), 890 * sc, 1320 * sc);
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "700 8.5px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("🔋 PIN NLMT", X(6960), Y(620));
+        ctx.fillText("📦 KỆ ĐỒ KHO", X(8165), Y(1820));
+        ctx.restore();
+      }
+      drawMasterStaircase(ctx, X(3710), Y(2665), 2570 * sc, 2540 * sc, pal, "THANG LÊN TUM");
+      ctx.save();
+      ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.5)";
+      ctx.fillRect(X(7645), Y(1105), 1025 * sc, 980 * sc);
+      ctx.strokeRect(X(7645), Y(1105), 1025 * sc, 980 * sc);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "700 9.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("GIẾNG TRỜI", X(8155), Y(615));
+      ctx.strokeStyle = pal.wallStroke;
+      ctx.lineWidth = 2.4;
+      ctx.strokeRect(X(3580), Y(4420), 5220 * sc, 4295 * sc);
+      ctx.strokeRect(X(3710), Y(4420), 4960 * sc, 4295 * sc);
+      ctx.restore();
+
+      drawStoneThreshold(ctx, X(3490), Y(3850), 200 * sc, 900 * sc, pal, true, null);
+      drawStoneThreshold(ctx, X(8670), Y(3850), 200 * sc, 900 * sc, pal, true, null);
+
+      drawRoomLabelBox(ctx, X(2240), Y(2800), "SÂN THƯỢNG TRƯỚC (20,5 m²)", "600×600 R11 (+11.400 • Âm -50mm)", null, "#86efac");
+      drawRoomLabelBox(ctx, X(10420), Y(4300), "SÂN THƯỢNG SAU (36,0 m²)", "600×600 R11 • Khe co giãn 5–8mm", "Viglacera / Á Mỹ đồng bộ", "#86efac");
+      const hallSubLine1 = hSize === 1000
+        ? "Gạch 1000×1000 chung T1 (+8 hộp) • Đẹp 100% ngoài Sảnh"
+        : (hSize === 600 ? "Gạch 600×600 R11 chung Sân Tum • Chống trơn 100%" : "Gạch 800×800 gốc CAD KT-4.09 (Phát sinh 1 mã lẻ)");
+      const hallSubLine2 = hSize === 1000
+        ? "Ngang 1.000+753mm • Dài 4×1.000+952mm • Cắt giấu trong Kho ✅"
+        : (hSize === 600 ? "Ngang 600+600+551mm (0% mẩu vụn) • Cắt giấu trong Kho" : "Nằm ngoài gói chính nếu T2–T3 lát gỗ");
+      drawRoomLabelBox(ctx, X(6250), Y(3600), "SẢNH THANG & KHO TUM (13,5 m²)", hallSubLine1, hallSubLine2, opt.hallSameOutdoor ? "#86efac" : "#5eead4");
+
+      if (showTags) {
+        drawTag(ctx, X(6180), Y(6400), isStagger ? "So le 1/3 (200 mm) • Dốc 1,5% về phễu thu góc ✅" : "Thẳng mạch 600×600 R11 • Dốc 1,5% & khe co giãn biên ✅", pal, "#4ade80");
+        const hallTag = hSize === 1000
+          ? "Ưu tiên đẹp ngoài Sảnh: 1.000 sát cổ thang + 753mm tường Bắc • Dồn cắt vào Kho Pin NLMT ✅"
+          : (hSize === 600 ? "Sảnh Tum 600×600 R11: 600+600+551mm cực đều • Không thêm mã gạch ✅" : "Sảnh & Kho Tum 800×800 CAD: Nẹp vụn 151mm & lẻ 1 mã");
+        drawTag(ctx, X(6250), Y(4630), hallTag, pal, hSize === 800 ? pal.warnStroke : "#5eead4");
+      }
+
+      if (showAxes) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.34)";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([6, 5]);
+        [900, 3580, 8800, 12010].forEach(xm => {
+          ctx.beginPath(); ctx.moveTo(X(xm), Y(7850) - 18); ctx.lineTo(X(xm), Y(0) + 18); ctx.stroke();
+        });
+        [0, 4490, 7500, 7850].forEach(ym => {
+          ctx.beginPath(); ctx.moveTo(X(900) - 18, Y(ym)); ctx.lineTo(X(12010) + 18, Y(ym)); ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        [{ mm: 900, l: "1'" }, { mm: 3580, l: "2" }, { mm: 8800, l: "3" }, { mm: 12010, l: "4" }].forEach(a => {
+          drawAxisBubble(ctx, X(a.mm), 16, a.l, "#5eead4", "#5eead4", 10);
+          drawAxisBubble(ctx, X(a.mm), H - 16, a.l, "#5eead4", "#5eead4", 10);
+        });
+        [{ mm: 0, l: "A" }, { mm: 4490, l: "B" }, { mm: 7500, l: "C" }, { mm: 7850, l: "D" }].forEach(a => {
+          drawAxisBubble(ctx, 18, Y(a.mm), a.l, "#fbbf24", "#fde68a", 10);
+          drawAxisBubble(ctx, W - 18, Y(a.mm), a.l, "#fbbf24", "#fde68a", 10);
+        });
+        drawDimChainH(ctx, [X(900), X(3580), X(8800), X(12010)], ["2.680 (1'–2)", "5.220 (2–3)", "3.210 (3–4)"], 35, "#5eead4", 1);
+        drawDimChainV(ctx, [Y(0), Y(4490), Y(7500), Y(7850)], ["4.490", "3.010", "350"], 48, "#fbbf24", -1);
+        drawAxisOffsetCallout(ctx, X(3580), Y(4490), X(3580), Y(4490), "Trùng 2 × B (0 mm)", "#f472b6");
+        drawAxisOffsetCallout(ctx, X(8800), Y(4490), X(8800), Y(4490), "Trùng 3 × B (0 mm)", "#f472b6");
+        drawAxisOffsetCallout(ctx, X(3580), Y(3200), X(3710), Y(3200), "2 → +130", "#5eead4");
+        drawAxisOffsetCallout(ctx, X(5200), Y(4490), X(5200), Y(2665), "B → −1.825 (Sát cổ thang)", "#5eead4");
+        ctx.restore();
+      }
+    }
+
     function downloadCurrentBlueprint() {
       const canvas = document.getElementById("cad-canvas");
       if (!canvas) return;
@@ -4044,18 +5444,20 @@
               },
               {
                 title: "🤖 4. Sân Bắc & Sân Sau Bếp Ướt (27,3 m²) + Trạm Robot T1",
-                body: "• <strong>Sân ngoài trời (Cốt +0.020):</strong> Gạch Granite <code>600×600</code> nhám R11 <strong>Viglacera</strong> (3 viên định vị góc sân, đánh dốc 1,5% về phễu thu).<br>• <strong>Trạm Robot T1 🤖:</strong> Đặt tại góc gầm cầu thang/tủ giày sát hộp kỹ thuật (chờ sẵn cấp nước <code>Φ21</code> + thoát <code>Φ34</code> + ổ điện)."
+                body: "• <strong>Sân ngoài trời (Cốt +0.020):</strong> Gạch Granite <code>600×600</code> nhám R11 <strong>Viglacera / Á Mỹ</strong> (3 viên định vị góc sân, đánh dốc 1,5% về phễu thu).<br>• <strong>Trạm Robot T1 🤖:</strong> Đặt tại góc gầm cầu thang/tủ giày sát hộp kỹ thuật (chờ sẵn cấp nước <code>Φ21</code> + thoát <code>Φ34</code> + ổ điện).",
+                zone: "yard_t1",
+                btnText: "🔍 Phóng to Chia Gạch Sân T1 (600×600 R11)"
               }
             ]
           },
           {
             id: "f1_1200",
-            label: "👑 PA Tầng 1 Đại Cảnh: Khách–Bếp 1200×1200 (Định vị Mép Cửa D1) + PN Ông Bà Gỗ Xương Cá + WC Full 60×120",
-            badge: "👑 Đại cảnh 1200×1200 xóa mẩu 52mm • WC-01 đồng bộ Full 600×1200 + Ga dài 900mm",
+            label: "👑 PA Tầng 1 Đại Cảnh: Khách–Bếp 1200×1200 (Định vị Mép Cửa D1) + PN Ông Bà Gỗ Xương Cá + WC Chốt 60×120 / 60×60",
+            badge: "👑 Đại cảnh 1200×1200 xóa mẩu 52mm • WC-01 chốt Tường 60×120 + Sàn 60×60 R11 chống trượt Ông Bà",
             mainTile: 1200,
             datumX: 1275,
             datumY: 2775,
-            wcFull1200: true,
+            wcFull1200: false,
             cards: [
               {
                 title: "👑 1. Khách – Ăn – Bếp – Tiền Sảnh (1200×1200 • 22 Hộp)",
@@ -4070,14 +5472,50 @@
                 btnText: "🔍 Phóng to P.Ngủ Ông Bà"
               },
               {
-                title: "🚿 3. WC-01 Tầng 1 (Full 600×1200 + Ga Dài 900mm)",
-                body: "• Đồng bộ khổ <code>600×1200</code> cho cả Tường (Matt R9 ốp dọc) và Sàn dưới (Matt nhám R11), kết hợp <strong>Ga thoát sàn thanh dài Inox 304 (900 mm)</strong> sát vách sen tắm để cán dốc 1 mặt phẳng.",
+                title: "🚿 3. WC-01 Tầng 1 (✅ CHỐT: Tường 60×120 + Sàn 60×60 R11)",
+                body: "• Đồng bộ phương án chốt cả 4 WC: <strong>Tường Ốp Dọc <code>600×1200</code> R9</strong> (keo <code>C2S1</code>, ốp cao quá trần <code>5–10 cm</code>) + <strong>Sàn <code>600×600</code> nhám sần R11</strong> chống trượt cho Ông Bà, giữ phễu thu vuông <code>10×10 cm</code>.",
                 zone: "wc01",
-                btnText: "🔍 Xem Phương Án WC-01 Ga Dài"
+                btnText: "🔍 Xem Bản Vẽ Chốt WC-01 (60×120 + 60×60)"
               },
               {
                 title: "🌿 4. Sân Ngoài Trời (27,3 m²) & Khe Co Giãn Nhiệt",
-                body: "• Giữ nguyên <strong>Khe co giãn rộng 10mm sâu 35mm bơm keo Silicone đồng màu</strong> tại ranh giới Tiền Sảnh – Phòng Khách.<br>• Sân trước/Bắc/Đông lát <code>600×600</code> R11 Viglacera cốt <code>+0.020</code> (thấp hơn sàn trong nhà 30mm chống tràn mưa)."
+                body: "• Giữ nguyên <strong>Khe co giãn rộng 10mm sâu 35mm bơm keo Silicone đồng màu</strong> tại ranh giới Tiền Sảnh – Phòng Khách.<br>• Sân trước/Bắc/Đông lát <code>600×600</code> R11 Viglacera / Á Mỹ cốt <code>+0.020</code> (thấp hơn sàn trong nhà 30mm chống tràn mưa).",
+                zone: "yard_t1",
+                btnText: "🔍 Phóng to Chia Gạch Sân T1 (600×600 R11)"
+              }
+            ]
+          },
+          {
+            id: "f1_1000_ratio",
+            label: "📐 PA 1C Chia Tỉ Lệ: Khách–Bếp 1000×1000 Thẳng Mạch + P.Ông Bà Gỗ Chia Tỉ Lệ 1/4 (225 mm)",
+            badge: "📐 Hao hụt chỉ ~6% • Dễ thi công, phẳng sàn tuyệt đối cho Ông Bà",
+            mainTile: 1000,
+            datumX: 125,
+            datumY: 2775,
+            wcFull1200: false,
+            woodMode: "straight",
+            cards: [
+              {
+                title: "🏛️ 1. Khách – Ăn – Bếp – Tiền Sảnh (1000×1000 Thẳng Mạch)",
+                body: "• Với gạch vuông khổ lớn <code>1000×1000 mm</code> Tầng 1, giữ nguyên phương án <strong>lát thẳng mạch thông Tiền sảnh (PA-1A)</strong> giúp mạch gạch thẳng tắp <code>11,76 m</code> và giảm rủi ro lippage ở góc.",
+                zone: "t1",
+                btnText: "🔍 Xem T1 Thẳng Mạch vs So Le 1/3"
+              },
+              {
+                title: "🪵 2. P.Ngủ Ông Bà 13,6 m² (150×900 Chia Tỉ Lệ 1/4 = 225 mm)",
+                body: "• Lát thẳng hướng Bắc–Nam từ cửa <code>D3</code> về đầu giường, giật bước <code>1/4 thanh (225 mm)</code> theo chu kỳ 4 hàng (tránh 1/2). Chiều ngang <code>3.000 mm</code> vừa tròn 20 hàng <code>150 mm</code> nên <strong>gần như 0% mẩu vụn dọc tường</strong>!",
+                zone: "bed_ab",
+                btnText: "🔍 Phóng to P.Ông Bà Chia Tỉ Lệ 1/4"
+              },
+              {
+                title: "🚿 3. WC-01 Tầng 1 & Sân Ngoài Trời (Giữ Chuẩn)",
+                body: "• WC-01 giữ <strong>Ốp Dọc <code>600×1200</code> + Sàn <code>600×600</code> R11</strong> chống trượt cho Ông Bà; Sân T1 giữ <code>600×600</code> R11 Viglacera.",
+                zone: "wc01",
+                btnText: "🔍 Xem Chi Tiết WC-01"
+              },
+              {
+                title: "💰 4. Hiệu Quả Kinh Tế Toàn Nhà Khi Chọn Chia Tỉ Lệ",
+                body: "• Riêng P.Ông Bà giảm ~1 hộp gạch + công thợ; nếu áp dụng đồng bộ <strong>Chia Tỉ Lệ 1/4 cho toàn bộ `~137 m²` khu gỗ T1–T3</strong> sẽ tiết kiệm tổng cộng <strong>~9 – 12 triệu ₫</strong> (gạch hao hụt + công lát) so với Xương Cá 45°."
               }
             ]
           }
@@ -4143,8 +5581,41 @@
                 btnText: "🔍 Xem Chi Tiết WC-02 Master"
               },
               {
-                title: "🌤️ 4. Ba Ban Công Tầng 2 (300×600 R11 • Cốt +3.855 / +3.870)",
-                body: "• Ban công Tây Master, Logia Bắc hành lang và 2 Ban công Đông lát gạch <code>300×600 mm</code> chống trơn R11 màu ghi xám (Viglacera), cốt hạ âm mạnh chống hắt mưa qua cửa nhôm lùa Hệ 100."
+                title: "🌤️ 4. Ban Công & Logia Tầng 2 (Đồng Bộ 600×600 R11)",
+                body: "• Ban công Tây Master, Logia Bắc hành lang và 2 Ban công Đông gộp dùng <strong>cùng 1 mã Granite <code>600×600 mm</code> nhám R11</strong> với Sân T1 &amp; Tum (giảm 50% đường ron, Logia Bắc vừa tròn <code>3×600 = 1.800 mm</code>).",
+                zone: "balcony",
+                btnText: "🔍 Phóng to Chia Gạch Ban Công & Logia (60×60)"
+              }
+            ]
+          },
+          {
+            id: "f2_full_ratio",
+            label: "📐 PA 2C Full Gỗ Chia Tỉ Lệ 1/4 (225 mm): Lát Thông Cả Hành Lang & 3 Phòng Ngủ (60,6 m² — Tiết kiệm nhất!)",
+            badge: "📐 Tiết kiệm ~4 hộp gạch & ~3–4tr công thợ riêng Tầng 2 • Bỏ toàn bộ đá cửa phòng ngủ • Phẳng tuyệt đối",
+            hallWood: true,
+            woodMode: "straight",
+            cards: [
+              {
+                title: "📐 1. Toàn Bộ 60,6 m² Tầng 2 Lát Chia Tỉ Lệ 1/4 (225 mm)",
+                body: "• Lát tràn 100% từ Hành lang vào 3 Phòng Ngủ theo kiểu <strong>Chia Tỉ Lệ 1/4 (so le 225 mm)</strong> — bỏ hoàn toàn đá đen ngạch cửa &amp; nẹp T8. Thợ cứ kéo thẳng hàng song song tường xuyên qua khuôn cửa nên <strong>không bao giờ lệch góc như Xương Cá</strong>!",
+                zone: "hall",
+                btnText: "🔍 Xem Hành Lang Chia Tỉ Lệ 1/4"
+              },
+              {
+                title: "👑 2. Master Open-Suite & 2 Phòng Ngủ Con Phẳng Tuyệt Đối",
+                body: "• <strong>Master (20,8 m²):</strong> Chạy dọc theo chiều sâu <code>5,71 m</code>.<br>• <strong>PN1 Bắc (16,2 m²):</strong> Chạy dọc Đông–Tây đón nắng <code>D8</code>.<br>• <strong>PN2 Nam (13,5 m²):</strong> Chạy dọc Bắc–Nam (ngang <code>3,0 m</code> = 20 dải gạch tròn trịa!).",
+                zone: "master",
+                btnText: "🔍 Phóng to Master Chia Tỉ Lệ 1/4"
+              },
+              {
+                title: "💰 3. So Sánh Tiết Kiệm Tầng 2 & Toàn Nhà (T1–T3)",
+                body: "• Riêng Tầng 2 giảm <strong>~4 hộp gạch</strong> (~1,2tr) + giảm <strong>~3–4tr tiền công lát</strong> so với Xương Cá 45°.<br>• Cộng cả nhà T1–T3 tiết kiệm trọn <strong>~9 – 12 triệu ₫</strong> mà mặt sàn phẳng chân tối đa."
+              },
+              {
+                title: "🚿 4. WC-02 Master, WC-01 T2 & Ban Công 600×600 R11",
+                body: "• Giữ nguyên ngưỡng đá đen hạ cốt <code>-20 mm</code> ở 2 cửa phòng vệ sinh và ban công lát đồng bộ <code>600×600 R11</code> để chặn nước triệt để.",
+                zone: "balcony",
+                btnText: "🔍 Phóng to Chia Gạch Ban Công & Logia (60×60)"
               }
             ]
           }
@@ -4210,38 +5681,136 @@
                 btnText: "🔍 Phóng to WC-01"
               },
               {
-                title: "🌤️ 4. Ba Ban Công Tầng 3 (300×600 Chống Trơn R11)",
-                body: "• Lát gạch <code>300×600 mm</code> so le 1/2 đánh dốc về phễu thu nước mưa góc ban công theo chuẩn <code>KT-4.08</code>."
+                title: "🌤️ 4. Ba Ban Công Tầng 3 (Đồng Bộ 600×600 Chống Trơn R11)",
+                body: "• Gộp dùng chung <strong>01 mã <code>600×600 mm</code> nhám R11</strong> với Sân T1 &amp; Sân thượng Tum, đánh dốc <code>1,5%</code> về phễu thu nước mưa góc ban công (viên nguyên 600 sát cửa, dải cắt ra lan can).",
+                zone: "balcony",
+                btnText: "🔍 Phóng to Chia Gạch Ban Công & Logia (60×60)"
+              }
+            ]
+          },
+          {
+            id: "f3_full_ratio",
+            label: "📐 PA 3C Full Gỗ Chia Tỉ Lệ 1/4 (225 mm): Lát Thông Cả Hành Lang, P.Làm Việc, P.Thờ & 2 Phòng Ngủ (60,6 m²)",
+            badge: "📐 Liền thảm 60,6 m² xuyên cửa lùa kính không ray dưới • Dễ lát thông phòng & tiết kiệm ~4tr riêng Tầng 3",
+            hallWood: true,
+            woodMode: "straight",
+            cards: [
+              {
+                title: "💻 1. Cụm P.Làm Việc + P.Thờ Chạy Thẳng 6,71 m Chia Tỉ Lệ 1/4",
+                body: "• Thanh gạch <code>150×900</code> chạy dọc theo chiều Bắc–Nam dài <code>6,71 m</code> <strong>xuyên thẳng qua cửa lùa 4 cánh ray treo</strong>, giật bước <code>1/4 = 225 mm</code>. Mạch gạch song song gọn gàng với bàn làm việc <code>3,5m</code> &amp; án gian Gỗ Gụ Lào.",
+                zone: "study_t3",
+                btnText: "🔍 Phóng to Cụm P.Làm Việc & P.Thờ"
+              },
+              {
+                title: "🚶 2. Hành Lang + 2 Phòng Ngủ Phía Đông Thông Mạch 100%",
+                body: "• Lát thông mạch không cắt đá/nẹp tại các cửa phòng ngủ; riêng Hành lang <code>7,1 m²</code> giảm được hao hụt cắt chéo và dễ nối thẳng vào 2 phòng ngủ.",
+                zone: "hall",
+                btnText: "🔍 Xem Hành Lang Chia Tỉ Lệ"
+              },
+              {
+                title: "💰 3. Hiệu Quả Chi Phí & Thi Công Tầng 3",
+                body: "• Giảm thêm <strong>~4 hộp gạch + ~3–4tr công thợ</strong> cho Tầng 3; thợ làm nhanh gấp rưỡi và rất dễ kiểm soát độ phẳng 0mm tại các khe cửa."
+              },
+              {
+                title: "🚿 4. WC-01 Tầng 3 & Ban Công 600×600 R11",
+                body: "• Giữ cốt âm <code>-20 mm</code> ở cửa <code>WC-01</code> và gạch <code>600×600</code> nhám R11 ngoài 3 ban công đồng bộ Sân T1 &amp; Tum.",
+                zone: "balcony",
+                btnText: "🔍 Phóng to Chia Gạch Ban Công & Logia (60×60)"
               }
             ]
           }
         ]
       },
       tum: {
-        heading: "Sơ Đồ Tổng Thể Tầng Tum (KT-4.09 • 70,0 m²): Sảnh Thang & Phòng Kho Trong Nhà (13,5 m²) + Sân Thượng Trước & Sau (56,5 m²)",
+        heading: "Sơ Đồ Tổng Thể Tầng Tum (KT-4.09 • 70,0 m²): Sảnh Thang & Kho (13,5 m² — Định vị 1m×1m gộp T1) + Sân Thượng (56,5 m² • 600×600 R11)",
         options: [
           {
-            id: "tum_std",
-            label: "⭐ Chuẩn Thiết Kế KT-4.09: Sảnh Thang & Kho Trong Nhà Gạch 800×800 (13,5 m²) + Sân Thượng Trước/Sau Gạch 600×600 R11 (56,5 m²)",
-            badge: "⭐ Chống thấm Sikatop 3 lớp + Cán dốc 1,5% về phễu thu • Chọn gạch Granite R11 nội địa Viglacera siêu bền",
+            id: "tum_std_1000",
+            label: "⭐ PA Gọn 4 Mã: Sảnh & Kho Tum 1000×1000 (Chung T1 • +8 hộp) + Sân Thượng 600×600 R11",
+            badge: "⭐ Ưu tiên đẹp 100% ngoài Sảnh: 1.000 sát cổ thang + 753mm tường Bắc • Dồn cắt vào Kho kê pin NLMT!",
+            hallTileSize: 1000,
+            terraceStagger: false,
             cards: [
               {
-                title: "🏠 1. Sảnh Thang & Phòng Kho Trong Nhà (13,5 m² • Cốt +11.450)",
-                body: "• <strong>Gạch &amp; Hãng:</strong> Lát gạch <code>800×800 mm</code> đồng màu với Hành lang Tầng 2 &amp; Tầng 3 (<strong>Viglacera / Á Mỹ</strong> — nằm chung trong gói <strong>16 hộp = 30,72 m²</strong> cho cả T2+T3+Tum).<br>• <strong>02 Viên Định Vị ⊕:</strong> Đặt tại đầu bậc thang lên Tum và góc cửa vào Phòng Kho.",
-                zone: "hall",
-                btnText: "🔍 Xem Bóc Tách Gói 800×800 Hành Lang & Tum"
+                title: "🏠 1. Sảnh Thang & Phòng Kho Tum 1000×1000 (13,5 m² • Cốt +11.450)",
+                body: "• <strong>Gộp chung Tầng 1 (+8 hộp = 16 m²):</strong> Không phải mua lẻ mã <code>800×800</code>! Đặt <strong>01 Viên #1 duy nhất</strong> áp sát 0mm tường Tây (<code>Trục 2 +130 mm</code>) &amp; cổ bậc thang (<code>Trục B −1.825 mm</code>) &rarr; Sảnh ngoài đẹp <strong>1.000 + 753mm</strong> (0% mẩu vụn), dài <code>4×1.000 + 952mm</code>, cắt biên dồn hết vào <strong>Kho kê pin NLMT</strong>.<br>• Đặt thảm thấm nước ngay sau bậc đá <code>-50mm</code> cửa sân thượng.",
+                zone: "terrace_tum",
+                btnText: "🔍 Phóng to Chia Gạch Sảnh 1m×1m & Sân Tum"
               },
               {
                 title: "☀️ 2. Sân Thượng Sau Phía Đông (36,0 m² • Cốt +11.400)",
-                body: "• <strong>Gạch &amp; Hãng:</strong> Gạch Granite chống trơn <code>600×600 mm</code> bề mặt nhám <strong>R11 / Sugar</strong> của <strong>Viglacera</strong> (chịu sốc nhiệt nắng mưa miền Bắc cực bền, không cần mua gạch ngoại).<br>• <strong>Đánh dốc &amp; Cốt sàn:</strong> Hạ âm <code>-50 mm</code> so với sảnh thang trong nhà, cán vữa tạo dốc <code>1,5%</code> đổ về các phễu thu góc sân."
+                body: "• <strong>Gạch &amp; Hãng:</strong> Gạch Granite chống trơn <code>600×600 mm</code> bề mặt nhám <strong>R11 / Sugar</strong> của <strong>Viglacera / Á Mỹ</strong>.<br>• <strong>Đánh dốc &amp; Cốt sàn:</strong> Hạ âm <code>-50 mm</code> so với sảnh thang trong nhà, cán vữa tạo dốc <code>1,5%</code> đổ về các phễu thu góc sân.",
+                zone: "terrace_tum",
+                btnText: "🔍 Phóng to Chia Gạch Sân Thượng Tum"
               },
               {
                 title: "🌿 3. Sân Thượng Trước Phía Tây (20,5 m² • Cốt +11.400)",
-                body: "• Lát đồng bộ gạch Granite <code>600×600 mm</code> nhám R11 Viglacera; đặt <strong>Viên Định Vị 600×600 ⊕</strong> tại góc giao tường sảnh thang Trục 2 &amp; Trục B để đường mạch chạy thẳng hàng ra lan can mặt tiền."
+                body: "• Lát đồng bộ gạch Granite <code>600×600 mm</code> nhám R11; đặt <strong>Viên Định Vị 600×600 ⊕</strong> tại góc giao tường sảnh thang Trục 2 &amp; Trục B (<code>0 mm</code>) để đường mạch chạy thẳng hàng ra lan can mặt tiền.",
+                zone: "terrace_tum",
+                btnText: "🔍 Phóng to Chia Gạch Sân Thượng Tum"
               },
               {
                 title: "🛡️ 4. Lưu Ý Chống Thấm & Khe Co Giãn Sân Thượng Tum",
-                body: "• Trước khi cán vữa lát `56,5 m²` sân thượng Tum, bắt buộc nghiệm thu <strong>3 lớp chống thấm Sikatop Seal 107 + lưới thủy tinh góc chân tường vén cao 20cm</strong> và ngâm thử nước 7 ngày.<br>• Chừa khe co giãn nhiệt <code>5–8 mm</code> sát chân tường bao sân thượng bơm keo PU/Silicone ngoài trời để gạch không bị phồng rộp mùa hè."
+                body: "• Trước khi cán vữa lát <code>56,5 m²</code> sân thượng Tum, bắt buộc nghiệm thu <strong>3 lớp chống thấm Sikatop Seal 107 + lưới thủy tinh góc chân tường vén cao 20cm</strong> và ngâm thử nước 7 ngày.<br>• Chừa khe co giãn nhiệt <code>5–8 mm</code> sát chân tường bao sân thượng bơm keo PU/Silicone ngoài trời."
+              }
+            ]
+          },
+          {
+            id: "tum_std_600",
+            label: "🛡️ PA Chống Trơn Tối Đa: Sảnh & Kho Tum Dùng Chung 600×600 R11 Sân Thượng",
+            badge: "🛡️ Sảnh ngoài chia cực đều 600+600+551mm • Chống trượt tuyệt đối khi đi chân ướt từ sân phơi vào kho",
+            hallTileSize: 600,
+            hallSameOutdoor: true,
+            terraceStagger: false,
+            cards: [
+              {
+                title: "🛡️ 1. Sảnh & Kho Tum Dùng Chung 600×600 R11 (+15 m² / 10 Hộp)",
+                body: "• Lấy luôn mã gạch nhám <strong>600×600 R11</strong> sân thượng lát tràn qua bậc đá <code>-50 mm</code> vào Sảnh thang (chia <strong>600 + 600 + 551 mm</strong>, dồn cắt vào Kho pin NLMT) — chống trơn tuyệt đối và tiết kiệm ~2 triệu.",
+                zone: "terrace_tum",
+                btnText: "🔍 Phóng to Phương Án Full 60×60 Tum"
+              },
+              {
+                title: "☀️ 2. Sân Thượng Trước & Sau (56,5 m²)",
+                body: "• Gộp tổng khối lượng <code>600×600 R11</code> cả nhà (Sân T1 + Ban công + Sân &amp; Sảnh Tum) = <strong>~132 m² (92 hộp)</strong>.",
+                zone: "terrace_tum",
+                btnText: "🔍 Xem Bản Vẽ Chi Tiết Tum"
+              },
+              {
+                title: "🪜 3. Ngưỡng Đá Bậc Thang & Cửa Sân Thượng",
+                body: "• Giữ nguyên 2 bậc đá hạ âm <code>-50 mm</code> ở cửa Đông &amp; cửa Tây để chặn nước mưa tràn ngược vào cầu thang."
+              },
+              {
+                title: "🧱 4. Chống Thấm & Dán Keo C2",
+                body: "• Dùng keo dán gạch ngoài trời <code>C2</code>, chừa ron <code>2,5–3 mm</code> và khe co giãn biên <code>5–8 mm</code>."
+              }
+            ]
+          },
+          {
+            id: "tum_ratio",
+            label: "📐 Đối chiếu Sân Thượng So Le 1/3 (200 mm) + Sảnh Tum 1000×1000",
+            badge: "📐 Đối chiếu chia tỉ lệ 1/3 (200mm) ngoài sân thượng • Sảnh Tum 1000×1000 chung T1",
+            hallTileSize: 1000,
+            terraceStagger: true,
+            cards: [
+              {
+                title: "📐 1. Cách Lát Sân Thượng So Le 1/3 (200 mm)",
+                body: "• Vẫn đặt 2 viên định vị <code>600×600</code> tại giao trục <strong>Trục 2 × B</strong> và <strong>Trục 3 × B</strong>, nhưng mỗi hàng ngoài sân dịch ngang <strong>1/3 viên = 200 mm</strong> (<code>0 → 200 → 400 mm</code>).",
+                zone: "terrace_tum",
+                btnText: "🔍 Phóng to Chia Gạch Sân Thượng Tum"
+              },
+              {
+                title: "⚖️ 2. So Sánh Với Lát Thẳng Mạch Sân Thượng",
+                body: "• <strong>Ưu:</strong> Giảm cảm giác nhìn lộ mạch dài theo chiều lan can, khóa mạch gạch ngoài trời chắc hơn một chút.<br>• <strong>Nhược:</strong> Tại khu vực <strong>đánh dốc hình phong bì về phễu thu sàn</strong>, mạch gạch thẳng dễ cắt chéo theo đường chia nước hơn so le; ngoài ra sân Tum nhà bạn đã có <strong>Mái Tôn che</strong> nên lát thẳng mạch thường gọn mắt hơn."
+              },
+              {
+                title: "🏠 3. Sảnh Thang & Phòng Kho Tum (13,5 m² • 1000×1000)",
+                body: "• Dùng gạch <code>1000×1000 mm</code> thẳng mạch đồng bộ Tầng 1 (<code>+8 hộp</code>), dài <code>5,04m</code> tròn 5 viên 1.000mm.",
+                zone: "terrace_tum",
+                btnText: "🔍 Xem Bản Vẽ Sảnh 1m×1m & Sân Tum"
+              },
+              {
+                title: "🛡️ 4. Yêu Cầu Kỹ Thuật Không Đổi",
+                body: "• Vẫn bắt buộc keo dán gạch ngoài trời <strong>C2</strong> (hoặc vữa trộn Sika Latex), chừa ron <strong>2,5–3 mm</strong> để giãn nở nhiệt và đánh dốc <code>1,5%</code>."
               }
             ]
           }
@@ -4348,6 +5917,42 @@
         ctx.moveTo(rx, gy);
         ctx.lineTo(rx + rw, gy);
         ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawStaggeredTileGridRect(ctx, rx, ry, rw, rh, pitchPx, staggerFrac, anchorX, anchorY, fillStyle, strokeStyle) {
+      const frac = staggerFrac || (1 / 3);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(rx, ry, rw, rh);
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+      ctx.clip();
+
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = 1.0;
+      const startM = Math.floor((ry - anchorY) / pitchPx) - 1;
+      const endM = Math.ceil((ry + rh - anchorY) / pitchPx) + 1;
+      for (let m = startM; m <= endM; m++) {
+        const yTop = anchorY + m * pitchPx;
+        const yBot = yTop + pitchPx;
+        ctx.beginPath();
+        ctx.moveTo(rx, yTop);
+        ctx.lineTo(rx + rw, yTop);
+        ctx.stroke();
+
+        const rowMod = ((m % 3) + 3) % 3;
+        const rowShift = rowMod * (pitchPx * frac);
+        const startK = Math.floor((rx - anchorX - rowShift) / pitchPx) - 1;
+        const endK = Math.ceil((rx + rw - anchorX - rowShift) / pitchPx) + 1;
+        for (let k = startK; k <= endK; k++) {
+          const gx = anchorX + rowShift + k * pitchPx;
+          ctx.beginPath();
+          ctx.moveTo(gx, yTop);
+          ctx.lineTo(gx, yBot);
+          ctx.stroke();
+        }
       }
       ctx.restore();
     }
@@ -4465,6 +6070,171 @@
       ctx.restore();
     }
 
+    function drawAxisBubble(ctx, x, y, label, strokeColor, textColor, radius = 11) {
+      ctx.save();
+      ctx.fillStyle = "#0f172a";
+      ctx.strokeStyle = strokeColor || "#5eead4";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = textColor || strokeColor || "#5eead4";
+      ctx.font = "800 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, x, y + 0.5);
+      ctx.restore();
+    }
+
+    function drawDimChainH(ctx, ptsPx, labels, yPx, color, tickDir = 1) {
+      if (!ptsPx || ptsPx.length < 2) return;
+      ctx.save();
+      const c = color || "#5eead4";
+      ctx.strokeStyle = c;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(ptsPx[0], yPx);
+      ctx.lineTo(ptsPx[ptsPx.length - 1], yPx);
+      ctx.stroke();
+
+      ptsPx.forEach(px => {
+        ctx.beginPath();
+        ctx.moveTo(px, yPx - 4 * tickDir);
+        ctx.lineTo(px, yPx + 6 * tickDir);
+        ctx.moveTo(px - 3.5, yPx + 3.5);
+        ctx.lineTo(px + 3.5, yPx - 3.5);
+        ctx.stroke();
+      });
+
+      ctx.font = "700 10px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (let i = 0; i < ptsPx.length - 1; i++) {
+        const lbl = labels[i];
+        if (!lbl) continue;
+        const mx = (ptsPx[i] + ptsPx[i + 1]) / 2;
+        const tw = ctx.measureText(lbl).width + 8;
+        ctx.fillStyle = "rgba(7, 11, 18, 0.92)";
+        ctx.fillRect(mx - tw / 2, yPx - 7, tw, 14);
+        ctx.fillStyle = c;
+        ctx.fillText(lbl, mx, yPx + 0.5);
+      }
+      ctx.restore();
+    }
+
+    function drawDimChainV(ctx, ptsPx, labels, xPx, color, side = -1) {
+      if (!ptsPx || ptsPx.length < 2) return;
+      ctx.save();
+      const c = color || "#fbbf24";
+      ctx.strokeStyle = c;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(xPx, ptsPx[0]);
+      ctx.lineTo(xPx, ptsPx[ptsPx.length - 1]);
+      ctx.stroke();
+
+      ptsPx.forEach(py => {
+        ctx.beginPath();
+        ctx.moveTo(xPx - 4 * side, py);
+        ctx.lineTo(xPx + 6 * side, py);
+        ctx.moveTo(xPx - 3.5, py + 3.5);
+        ctx.lineTo(xPx + 3.5, py - 3.5);
+        ctx.stroke();
+      });
+
+      ctx.font = "700 10px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (let i = 0; i < ptsPx.length - 1; i++) {
+        const lbl = labels[i];
+        if (!lbl) continue;
+        const segLen = Math.abs(ptsPx[i + 1] - ptsPx[i]);
+        const my = (ptsPx[i] + ptsPx[i + 1]) / 2;
+        if (segLen < 22) {
+          // Small span (e.g. 350 mm C-D): draw clean horizontal leader callout outside
+          const lx = xPx + side * 20;
+          ctx.beginPath();
+          ctx.moveTo(xPx, my);
+          ctx.lineTo(lx, my);
+          ctx.stroke();
+          const tw = ctx.measureText(lbl).width + 8;
+          ctx.fillStyle = "rgba(7, 11, 18, 0.94)";
+          ctx.fillRect(lx + (side < 0 ? -tw : 0), my - 7, tw, 14);
+          ctx.fillStyle = c;
+          ctx.fillText(lbl, lx + side * (tw / 2), my + 0.5);
+        } else {
+          ctx.save();
+          ctx.translate(xPx, my);
+          ctx.rotate(-Math.PI / 2);
+          const tw = ctx.measureText(lbl).width + 8;
+          ctx.fillStyle = "rgba(7, 11, 18, 0.92)";
+          ctx.fillRect(-tw / 2, -7, tw, 14);
+          ctx.fillStyle = c;
+          ctx.fillText(lbl, 0, 0.5);
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawAxisOffsetCallout(ctx, x1, y1, x2, y2, labelText, color) {
+      ctx.save();
+      const c = color || "#f472b6";
+      ctx.strokeStyle = c;
+      ctx.fillStyle = c;
+      ctx.lineWidth = 1.6;
+
+      // Dashed extension ticks at ends if span > 4px
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist > 4) {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        const ang = Math.atan2(dy, dx);
+        const drawArrow = (ax, ay, a) => {
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(ax - 7 * Math.cos(a - 0.42), ay - 7 * Math.sin(a - 0.42));
+          ctx.lineTo(ax - 7 * Math.cos(a + 0.42), ay - 7 * Math.sin(a + 0.42));
+          ctx.closePath();
+          ctx.fill();
+        };
+        if (dist > 18) {
+          drawArrow(x2, y2, ang);
+          drawArrow(x1, y1, ang + Math.PI);
+        }
+      } else {
+        ctx.beginPath();
+        ctx.arc(x1, y1, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (labelText) {
+        ctx.font = "800 9.5px -apple-system, BlinkMacSystemFont, sans-serif";
+        const tw = ctx.measureText(labelText).width + 10;
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2 + (dist <= 4 ? -14 : 0);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.94)";
+        ctx.strokeStyle = c;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.roundRect(mx - tw / 2, my - 8.5, tw, 17, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#fdf2f8";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(labelText, mx, my + 0.5);
+      }
+      ctx.restore();
+    }
+
     function drawFloorMaster() {
       const canvas = document.getElementById("floor-master-canvas");
       if (!canvas) return;
@@ -4505,7 +6275,7 @@
       const minY = 0, maxY = 8750;
       const worldW = maxX - minX; // 15210 mm
       const worldH = maxY - minY; // 8750 mm
-      const padL = 72, padR = 64, padT = 62, padB = 54;
+      const padL = 94, padR = 92, padT = 84, padB = 78;
       const sc = Math.min((W - padL - padR) / worldW, (H - padT - padB) / worldH);
       const ox = padL + ((W - padL - padR) - worldW * sc) / 2 - minX * sc;
       const oy = padT + ((H - padT - padB) - worldH * sc) / 2 + maxY * sc;
@@ -4543,72 +6313,67 @@
 
       if (isFlLayerOn("chk-fl-axes")) {
         ctx.save();
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.30)";
         ctx.lineWidth = 1.1;
         ctx.setLineDash([7, 5]);
         xAxes.forEach(ax => {
           const px = X(ax.mm);
           ctx.beginPath();
-          ctx.moveTo(px, padT - 20);
-          ctx.lineTo(px, H - padB + 18);
+          ctx.moveTo(px, padT - 26);
+          ctx.lineTo(px, H - padB + 26);
           ctx.stroke();
         });
         yAxes.forEach(ay => {
           const py = Y(ay.mm);
           ctx.beginPath();
-          ctx.moveTo(padL - 22, py);
-          ctx.lineTo(W - padR + 18, py);
+          ctx.moveTo(padL - 32, py);
+          ctx.lineTo(W - padR + 30, py);
           ctx.stroke();
         });
         ctx.setLineDash([]);
 
-        // Grid Bubble Circles
-        ctx.font = "800 11px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+        // Grid Bubble Circles along 4 edges
         xAxes.forEach(ax => {
           const px = X(ax.mm);
-          [padT - 32, H - padB + 30].forEach(by => {
-            ctx.fillStyle = "#0f172a";
-            ctx.strokeStyle = "#5eead4";
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.arc(px, by, 11, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = "#5eead4";
-            ctx.fillText(ax.label, px, by + 0.5);
-          });
+          drawAxisBubble(ctx, px, 16, ax.label, "#5eead4", "#5eead4", 10.5);
+          drawAxisBubble(ctx, px, H - 18, ax.label, "#5eead4", "#5eead4", 10.5);
         });
 
-        yAxes.forEach((ay, idx) => {
+        yAxes.forEach(ay => {
           let py = Y(ay.mm);
-          // Slightly offset C & D bubble Y so they never touch
           if (ay.label === "C") py += 8;
           if (ay.label === "D") py -= 8;
-          [padL - 34, W - padR + 30].forEach(bx => {
-            ctx.fillStyle = "#0f172a";
-            ctx.strokeStyle = "#fbbf24";
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.arc(bx, py, 11, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = "#fde68a";
-            ctx.fillText(ay.label, bx, py + 0.5);
-          });
+          drawAxisBubble(ctx, 18, py, ay.label, "#fbbf24", "#fde68a", 10.5);
+          drawAxisBubble(ctx, W - 18, py, ay.label, "#fbbf24", "#fde68a", 10.5);
         });
 
-        // Axis span dimension labels along bottom
-        ctx.fillStyle = "#94a3b8";
-        ctx.font = "600 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText("3.580 mm (Trục 1–2)", (X(0) + X(3580)) / 2, H - 10);
-        ctx.fillText("5.220 mm (Trục 2–3)", (X(3580) + X(8800)) / 2, H - 10);
-        ctx.fillText("3.210 mm (Trục 3–4)", (X(8800) + X(12010)) / 2, H - 10);
+        // 2-tier CAD Horizontal Dimension Chains (Top & Bottom)
+        const topPts = [X(0), X(900), X(3580), X(8800), X(12010)];
+        const topLbls = ["900", "2.680", "5.220", "3.210"];
+        if (activeFloorKey === "f1") {
+          topPts.push(X(14010));
+          topLbls.push("2.000");
+        } else if (activeFloorKey === "f2" || activeFloorKey === "f3") {
+          drawDimChainH(ctx, [X(-1200), X(0)], ["1.200"], 55, "rgba(125, 211, 252, 0.9)", 1);
+          topPts.push(X(13210));
+          topLbls.push("1.200");
+        }
+        drawDimChainH(ctx, topPts, topLbls, 55, "#5eead4", 1);
+        drawDimChainH(ctx, [X(0), X(12010)], ["Tổng Trục 1–4 = 12.010 mm"], 36, "#99f6e4", 1);
+
+        drawDimChainH(ctx, [X(0), X(3580), X(8800), X(12010)], ["3.580 (1–2)", "5.220 (2–3)", "3.210 (3–4)"], H - 44, "#94a3b8", -1);
+
+        // 2-tier CAD Vertical Dimension Chains (Left: A-B, B-C, C-D & A-C; Right: A-B, B-D & A-D)
+        drawDimChainV(ctx, [Y(0), Y(4490), Y(7500), Y(7850)], ["4.490", "3.010", "350"], 66, "#fbbf24", -1);
+        drawDimChainV(ctx, [Y(0), Y(7500)], ["A–C: 7.500"], 45, "#fde68a", -1);
+
+        drawDimChainV(ctx, [Y(0), Y(4490), Y(7850)], ["4.490", "3.360"], W - 66, "#fbbf24", 1);
+        drawDimChainV(ctx, [Y(0), Y(7850)], ["Tổng A–D = 7.850"], W - 45, "#fde68a", 1);
         ctx.restore();
       }
 
       const showDatum = isFlLayerOn("chk-fl-datum");
+      const showOffsets = isFlLayerOn("chk-fl-axis-offset") && showDatum;
 
       // =====================================================================
       // FLOOR 1 MASTER PLAN (KT-4.06)
@@ -4620,6 +6385,8 @@
         // 1. Outdoor North Side Yard (0..14010 x 7500..8750) & East Back Yard (12010..14010 x 125..7850) + Entry Steps (0..1150 x 125..2775)
         drawMasterTileGridRect(ctx, X(0), Y(8750), 14010 * sc, 1250 * sc, 602 * sc, X(125), Y(7500), pal.outdoorFloor, "rgba(134, 239, 172, 0.38)");
         drawMasterTileGridRect(ctx, X(12010), Y(7850), 2000 * sc, 7725 * sc, 602 * sc, X(12010), Y(4490), pal.outdoorFloor, "rgba(134, 239, 172, 0.38)");
+        registerHit(0, 7500, 14010, 1250, "yard_t1");
+        registerHit(12010, 125, 2000, 7725, "yard_t1");
         // Front Entry Steps (Tam cấp Đá Phú Yên / Granite tự nhiên 0..1150 x 125..2775)
         drawMasterTileGridRect(ctx, X(0), Y(2775), 1150 * sc, 2650 * sc, 602 * sc, X(0), Y(2775), pal.stoneFill, "rgba(251, 191, 36, 0.45)");
 
@@ -4696,7 +6463,11 @@
           ctx.beginPath();
           ctx.rect(X(8885), Y(4420), 3000 * sc, 4295 * sc);
         }
-        drawHerringboneClip(ctx, clipF1Bed, X(10385), Y(2270), 150 * sc, 900 * sc, -Math.PI / 2, pal, showDatum);
+        if (opt.woodMode === "straight") {
+          drawStaggeredWoodClip(ctx, clipF1Bed, X(8885), Y(125), 150 * sc, 900 * sc, -Math.PI / 2, 0.25, pal, showDatum);
+        } else {
+          drawHerringboneClip(ctx, clipF1Bed, X(10385), Y(2270), 150 * sc, 900 * sc, -Math.PI / 2, pal, showDatum);
+        }
         registerHit(8885, 125, 3000, 4295, "bed_ab");
 
         // 4. WC-01 T1 (X=6280..8760, Y=125..2665) + Skylight Giếng Trời (X=7650..8760, Y=125..1105)
@@ -4759,10 +6530,36 @@
         drawRoomLabelBox(ctx, X(2550), Y(5400), `PHÒNG KHÁCH (${tSize}×${tSize} mm)`, "Cốt +0.050 • Thông mạch Tiền sảnh 100%", mainBrand, "#5eead4");
         drawRoomLabelBox(ctx, X(9350), Y(6350), `PHÒNG ĂN & BẾP CHỮ I (55,1 m²)`, `Gạch ${tSize}×${tSize} mm • Cốt cán nền chuẩn`, "Len âm tường DF-1212 phẳng không bám bụi", "#5eead4");
         drawRoomLabelBox(ctx, X(2360), Y(1150), "TIỀN SẢNH (+0.050)", "Khe co giãn 10mm tại Y=2.775", null, "#fde68a");
-        drawRoomLabelBox(ctx, X(10385), Y(1950), "P.NGỦ ÔNG BÀ (13,6 m² • XƯƠNG CÁ 45°)", "Gạch gỗ 150×900 • Trục tim Bắc–Nam X=1.500", "Hãng: Á Mỹ AMYGRES / Eurotile (~15 hộp)", "#fbbf24");
+        drawRoomLabelBox(
+          ctx,
+          X(10385),
+          Y(1950),
+          opt.woodMode === "straight" ? "P.NGỦ ÔNG BÀ (13,6 m² • CHIA TỈ LỆ 1/4 = 225mm)" : "P.NGỦ ÔNG BÀ (13,6 m² • XƯƠNG CÁ 45°)",
+          opt.woodMode === "straight" ? "Gạch gỗ 150×900 • Ngang 3,0m = 20 hàng tròn" : "Gạch gỗ 150×900 • Trục tim Bắc–Nam X=1.500",
+          "Hãng: Á Mỹ AMYGRES / Prime (~14 hộp)",
+          "#fbbf24"
+        );
         drawRoomLabelBox(ctx, X(7480), Y(1950), "WC-01 T1 (ỐP DỌC 60×120)", opt.wcFull1200 ? "Sàn 60×120 R11 + Ga dài 900mm" : "Sàn 600×600 R11 chống trượt Ông Bà", "Hãng: Viglacera / Á Mỹ", "#7dd3fc");
         drawRoomLabelBox(ctx, X(13010), Y(5800), "SÂN SAU BẾP ƯỚT", "600×600 R11 (+0.020)", "Viglacera Granite", "#86efac");
         drawRoomLabelBox(ctx, X(7200), Y(8200), "HÀNH LANG SÂN BẮC (27,3 m² • 600×600 R11 VIGLACERA • ĐÁNH DỐC 1,5%)", null, null, "#86efac");
+
+        if (showOffsets) {
+          // T1 Main Datum Axis Offsets
+          if (opt.datumX === 1275) {
+            drawAxisOffsetCallout(ctx, X(0), Y(2960), X(1275), Y(2960), "Trục 1 → #1: +1.275", "#f472b6");
+          } else {
+            drawAxisOffsetCallout(ctx, X(0), Y(opt.datumY + tSize / 2), X(opt.datumX), Y(opt.datumY + tSize / 2), `Trục 1→+${opt.datumX}`, "#f472b6");
+          }
+          if (opt.datumY === 2775) {
+            drawAxisOffsetCallout(ctx, X(opt.datumX + tSize * 0.45), Y(0), X(opt.datumX + tSize * 0.45), Y(2775), "Trục A → #1: +2.775", "#f472b6");
+          } else {
+            drawAxisOffsetCallout(ctx, X(opt.datumX + tSize * 0.45), Y(7500), X(opt.datumX + tSize * 0.45), Y(opt.datumY), "Trục C → -125", "#f472b6");
+          }
+          // Grandparents Bedroom & WC-01 offsets from Axis 3 / A / B
+          drawAxisOffsetCallout(ctx, X(8800), Y(2850), X(10385), Y(2850), "Trục 3 → Tim: +1.585", "#fbbf24");
+          drawAxisOffsetCallout(ctx, X(11350), Y(0), X(11350), Y(2270), "Trục A → V#1: +2.270", "#fbbf24");
+          drawAxisOffsetCallout(ctx, X(8800), Y(2460), X(7170), Y(2460), "Trục 3 → -1.630", "#7dd3fc");
+        }
       }
 
       // =====================================================================
@@ -4774,20 +6571,28 @@
         const cotWC = isF2 ? "+4.200 (-20mm)" : "+7.800 (-20mm)";
         const cotBal = isF2 ? "+3.855" : "+7.485";
 
-        // 1. Balconies (300x600 R11 Viglacera): West (-1075..125 x 2200..7375), North Logia (3710..6680 x 4550..6900), East N (12010..13210 x 4700..7500), East S (12010..13210 x 800..4200)
+        // 1. Balconies (600x600 R11 đồng bộ ngoài trời): West (-1075..125 x 2200..7375), North Logia (3710..6680 x 4550..6900), East N (12010..13210 x 4700..7500), East S (12010..13210 x 800..4200)
         const balColor = pal.balconyFloor;
         const balStroke = "rgba(125, 211, 252, 0.36)";
-        drawMasterTileGridRect(ctx, X(-1075), Y(7375), 1200 * sc, 5175 * sc, 302 * sc, X(125), Y(7375), balColor, balStroke);
-        drawMasterTileGridRect(ctx, X(3710), Y(6900), 2970 * sc, 2350 * sc, 302 * sc, X(3710), Y(4550), balColor, balStroke);
-        drawMasterTileGridRect(ctx, X(12010), Y(7500), 1200 * sc, 2800 * sc, 302 * sc, X(12010), Y(7500), balColor, balStroke);
-        drawMasterTileGridRect(ctx, X(12010), Y(4200), 1200 * sc, 3400 * sc, 302 * sc, X(12010), Y(4200), balColor, balStroke);
+        drawMasterTileGridRect(ctx, X(-1075), Y(7375), 1200 * sc, 5175 * sc, 602 * sc, X(125), Y(7375), balColor, balStroke);
+        drawMasterTileGridRect(ctx, X(3710), Y(6900), 2970 * sc, 2350 * sc, 602 * sc, X(3710), Y(4550), balColor, balStroke);
+        drawMasterTileGridRect(ctx, X(12010), Y(7500), 1200 * sc, 2800 * sc, 602 * sc, X(12010), Y(7500), balColor, balStroke);
+        drawMasterTileGridRect(ctx, X(12010), Y(4200), 1200 * sc, 3400 * sc, 602 * sc, X(12010), Y(4200), balColor, balStroke);
+        registerHit(-1075, 2200, 1200, 5175, "balcony");
+        registerHit(3710, 4550, 2970, 2350, "balcony");
+        registerHit(12010, 4700, 1200, 2800, "balcony");
+        registerHit(12010, 800, 1200, 3400, "balcony");
 
         // 2. West Wing (Trục 1..2: X=125..3565, Y=1665..7375 => 3440 x 5710 mm)
         function clipWestWing() {
           ctx.beginPath();
           ctx.rect(X(125), Y(7375), 3440 * sc, 5710 * sc);
         }
-        drawHerringboneClip(ctx, clipWestWing, X(125 + 1720), Y(4520), 150 * sc, 900 * sc, -Math.PI / 2, pal, showDatum);
+        if (opt.woodMode === "straight") {
+          drawStaggeredWoodClip(ctx, clipWestWing, X(125), Y(1665), 150 * sc, 900 * sc, -Math.PI / 2, 0.25, pal, showDatum);
+        } else {
+          drawHerringboneClip(ctx, clipWestWing, X(125 + 1720), Y(4520), 150 * sc, 900 * sc, -Math.PI / 2, pal, showDatum);
+        }
         registerHit(125, 1665, 3440, 5710, isF2 ? "master" : "study_t3");
 
         // On F3, draw the 4-panel Ceiling-Hung Sliding Glass Partition line at Y = 3935 (no floor track!)
@@ -4835,7 +6640,11 @@
           ctx.closePath();
         }
         if (opt.hallWood) {
-          drawHerringboneClip(ctx, clipHallway, X(6230), Y(3590), 150 * sc, 900 * sc, 0, pal, showDatum);
+          if (opt.woodMode === "straight") {
+            drawStaggeredWoodClip(ctx, clipHallway, X(3710), Y(4420), 150 * sc, 900 * sc, 0, 0.25, pal, showDatum);
+          } else {
+            drawHerringboneClip(ctx, clipHallway, X(6230), Y(3590), 150 * sc, 900 * sc, 0, pal, showDatum);
+          }
         } else {
           ctx.save();
           clipHallway();
@@ -4869,7 +6678,11 @@
           ctx.beginPath();
           ctx.rect(X(6810), Y(7725), 4950 * sc, 3165 * sc);
         }
-        drawHerringboneClip(ctx, clipBedBD, X(6810 + 2200), Y(7725 - 1580), 150 * sc, 900 * sc, 0, pal, showDatum);
+        if (opt.woodMode === "straight") {
+          drawStaggeredWoodClip(ctx, clipBedBD, X(6810), Y(7725), 150 * sc, 900 * sc, 0, 0.25, pal, showDatum);
+        } else {
+          drawHerringboneClip(ctx, clipBedBD, X(6810 + 2200), Y(7725 - 1580), 150 * sc, 900 * sc, 0, pal, showDatum);
+        }
         registerHit(6810, 4560, 4950, 3165, "bed_bd");
 
         // 6. South-East Bedroom (Trục A..B: X=8885..11885, Y=125..4420 => 3000 x 4295 mm = 13.5 m2)
@@ -4877,7 +6690,11 @@
           ctx.beginPath();
           ctx.rect(X(8885), Y(4420), 3000 * sc, 4295 * sc);
         }
-        drawHerringboneClip(ctx, clipBedAB, X(10385), Y(2270), 150 * sc, 900 * sc, -Math.PI / 2, pal, showDatum);
+        if (opt.woodMode === "straight") {
+          drawStaggeredWoodClip(ctx, clipBedAB, X(8885), Y(125), 150 * sc, 900 * sc, -Math.PI / 2, 0.25, pal, showDatum);
+        } else {
+          drawHerringboneClip(ctx, clipBedAB, X(10385), Y(2270), 150 * sc, 900 * sc, -Math.PI / 2, pal, showDatum);
+        }
         registerHit(8885, 125, 3000, 4295, "bed_ab");
 
         // 7. WC-01 (X=6280..8760, Y=125..2665) + Skylight + Staircase
@@ -4948,27 +6765,83 @@
         );
 
         // Room Labels
+        const isRatioWood = opt.woodMode === "straight";
         if (isF2) {
-          drawRoomLabelBox(ctx, X(1845), Y(5450), "MASTER OPEN-SUITE T2 (20,8 m²)", `Xương cá 150×900 • Trục tim X=1.720 (${cotMain})`, "Hãng: Á Mỹ AMYGRES / Eurotile (22 hộp)", "#fbbf24");
+          drawRoomLabelBox(
+            ctx,
+            X(1845),
+            Y(5450),
+            "MASTER OPEN-SUITE T2 (20,8 m²)",
+            isRatioWood ? `Chia tỉ lệ 1/4 (225mm) dọc 5,71m (${cotMain})` : `Xương cá 150×900 • Trục tim X=1.720 (${cotMain})`,
+            isRatioWood ? "Hãng: Á Mỹ / Prime (~21 hộp • Phẳng tuyệt đối)" : "Hãng: Á Mỹ AMYGRES / Eurotile (22 hộp)",
+            "#fbbf24"
+          );
           drawRoomLabelBox(ctx, X(1835), Y(820), "WC-02 MASTER (3 KHOANG 3,42m)", "Ốp dọc 60×120 • Lavabo 320+600+320", "Viglacera / Eurotile (19 hộp tường + 5 sàn)", "#7dd3fc");
         } else {
-          drawRoomLabelBox(ctx, X(1845), Y(5800), "PHÒNG LÀM VIỆC T3 (14,5 m²)", `Xương cá 150×900 xuyên cửa lùa (${cotMain})`, "Trục tim Bắc–Nam X=1.710mm (28 hộp cụm)", "#fbbf24");
+          drawRoomLabelBox(
+            ctx,
+            X(1845),
+            Y(5800),
+            "PHÒNG LÀM VIỆC T3 (14,5 m²)",
+            isRatioWood ? `Chia tỉ lệ 1/4 (225mm) xuyên cửa lùa (${cotMain})` : `Xương cá 150×900 xuyên cửa lùa (${cotMain})`,
+            isRatioWood ? "Gạch 150×900 chạy dọc 6,71m (~25 hộp cụm)" : "Trục tim Bắc–Nam X=1.710mm (28 hộp cụm)",
+            "#fbbf24"
+          );
           drawRoomLabelBox(ctx, X(1845), Y(2800), "PHÒNG NGỦ THỜ (6,7 m² • CỬA LÙA TREO)", "Không ray âm sàn • Không bậu đá ngắt mạch", null, "#fde68a");
         }
 
-        drawRoomLabelBox(ctx, X(9350), Y(6200), isF2 ? "P.NGỦ 1 BẮC T2 (16,2 m²)" : "P.NGỦ BẮC T3 (16,2 m²)", "Xương cá 150×900 mũi Đông–Tây đón nắng D8", "Á Mỹ / Eurotile (17 hộp • Dây mực Y=1.580)", "#fbbf24");
-        drawRoomLabelBox(ctx, X(10385), Y(1950), isF2 ? "P.NGỦ 2 NAM T2 (13,5 m²)" : "P.NGỦ CON NAM T3 (13,5 m²)", "Xương cá 150×900 mũi Bắc–Nam (X=1.500)", "Á Mỹ / Eurotile (~14,5 hộp • Phẳng cốt 0mm)", "#fbbf24");
+        drawRoomLabelBox(
+          ctx,
+          X(9350),
+          Y(6200),
+          isF2 ? "P.NGỦ 1 BẮC T2 (16,2 m²)" : "P.NGỦ BẮC T3 (16,2 m²)",
+          isRatioWood ? "Chia tỉ lệ 1/4 (225mm) Đông–Tây đón nắng D8" : "Xương cá 150×900 mũi Đông–Tây đón nắng D8",
+          isRatioWood ? "Á Mỹ / Prime (16 hộp • Hao hụt 6%)" : "Á Mỹ / Eurotile (17 hộp • Dây mực Y=1.580)",
+          "#fbbf24"
+        );
+        drawRoomLabelBox(
+          ctx,
+          X(10385),
+          Y(1950),
+          isF2 ? "P.NGỦ 2 NAM T2 (13,5 m²)" : "P.NGỦ CON NAM T3 (13,5 m²)",
+          isRatioWood ? "Chia tỉ lệ 1/4 (225mm) Bắc–Nam • 20 hàng tròn" : "Xương cá 150×900 mũi Bắc–Nam (X=1.500)",
+          isRatioWood ? "Á Mỹ / Prime (~13,5 hộp • Phẳng cốt 0mm)" : "Á Mỹ / Eurotile (~14,5 hộp • Phẳng cốt 0mm)",
+          "#fbbf24"
+        );
         drawRoomLabelBox(
           ctx,
           X(6150),
           Y(3850),
-          opt.hallWood ? "HÀNH LANG (7,1 m² • LÁT TRÀN GỖ XƯƠNG CÁ)" : "HÀNH LANG (7,1 m² • GẠCH 800×800)",
+          opt.hallWood ? (isRatioWood ? "HÀNH LANG (7,1 m² • GỖ CHIA TỈ LỆ 1/4)" : "HÀNH LANG (7,1 m² • LÁT TRÀN GỖ XƯƠNG CÁ)") : "HÀNH LANG (7,1 m² • GẠCH 800×800)",
           opt.hallWood ? "Liền thảm 100% với 3 phòng • Không ngạch cửa" : "Nhịp 800 + 478mm • Giao phẳng cốt 0mm (Bỏ T8)",
           null,
           "#5eead4"
         );
         drawRoomLabelBox(ctx, X(7480), Y(1950), isF2 ? "WC-01 T2 (ỐP DỌC 60×120)" : "WC-01 T3 (ỐP DỌC 60×120)", `Cốt ${cotWC} • Sàn 60×60 R10`, null, "#7dd3fc");
-        drawRoomLabelBox(ctx, X(5180), Y(5800), `LOGIA BẮC (300×600 • ${cotBal})`, null, null, "#93c5fd");
+        const cotLogia = isF2 ? "+4.200" : "+7.800";
+        drawRoomLabelBox(ctx, X(5180), Y(5800), `LOGIA BẮC (600×600 R11 • ${cotLogia})`, "3 viên 600 tròn 1,80m • Đồng bộ ngoài trời", null, "#93c5fd");
+        drawRoomLabelBox(ctx, X(-475), Y(4800), "BC TÂY", "60×60 R11", null, "#93c5fd");
+        drawRoomLabelBox(ctx, X(12610), Y(6100), "BC ĐÔNG", "60×60 R11", null, "#93c5fd");
+
+        if (showOffsets) {
+          // West Wing (Master T2 / Study T3) offset from Axis 1' & Axis B
+          drawAxisOffsetCallout(ctx, X(900), Y(4520), X(isF2 ? 1845 : 1835), Y(4520), isF2 ? "Trục 1' → +945" : "Trục 1' → +935", "#f472b6");
+          drawAxisOffsetCallout(ctx, X(320), Y(4490), X(320), Y(isF2 ? 4520 : 5255), isF2 ? "Trục B +30" : "Trục B +765", "#f472b6");
+          // PN1 North (Axis B -> Tim, Axis 3 -> V#1)
+          drawAxisOffsetCallout(ctx, X(8150), Y(4490), X(8150), Y(6145), "Trục B → Tim: +1.655", "#fbbf24");
+          drawAxisOffsetCallout(ctx, X(8800), Y(5250), X(9010), Y(5250), "Trục 3 +210", "#fbbf24");
+          // PN2 South (Axis 3 -> Tim, Axis A -> V#1)
+          drawAxisOffsetCallout(ctx, X(8800), Y(2850), X(10385), Y(2850), "Trục 3 → Tim: +1.585", "#fbbf24");
+          drawAxisOffsetCallout(ctx, X(11350), Y(0), X(11350), Y(2270), "Trục A → +2.270", "#fbbf24");
+          // Hallway (only label Axis 2 -> Wall Edge +130 when hallway is tiled separately in 800x800)
+          if (!opt.hallWood) {
+            drawAxisOffsetCallout(ctx, X(3580), Y(3590), X(3710), Y(3590), "Mép tường (2:+130)", "#5eead4");
+          }
+          drawAxisOffsetCallout(ctx, X(5150), Y(4490), X(5150), Y(opt.hallWood ? 3590 : 2775), opt.hallWood ? "Trục B → Tim: -900" : "Trục B → -1.715", "#5eead4");
+          if (isF2) {
+            drawAxisOffsetCallout(ctx, X(900), Y(1350), X(1835), Y(1350), "1' → Tim: +935", "#7dd3fc");
+          }
+        }
       }
 
       // =====================================================================
@@ -4977,7 +6850,12 @@
       if (activeFloorKey === "tum") {
         // 1. Front West Roof Terrace (X=900..8800, Y=125..7850 minus Stair/Storage core) & Rear East Roof Terrace (X=8800..12010, Y=125..7850)
         // Full roof footprint X=900..12010, Y=125..7850 tiled with 600x600 R11 Viglacera (+11.400)
-        drawMasterTileGridRect(ctx, X(900), Y(7850), 11110 * sc, 7725 * sc, 602 * sc, X(3580), Y(4490), pal.outdoorFloor, "rgba(134, 239, 172, 0.38)");
+        if (opt.terraceStagger) {
+          drawStaggeredTileGridRect(ctx, X(900), Y(7850), 11110 * sc, 7725 * sc, 602 * sc, 1 / 3, X(3580), Y(4490), pal.outdoorFloor, "rgba(134, 239, 172, 0.38)");
+        } else {
+          drawMasterTileGridRect(ctx, X(900), Y(7850), 11110 * sc, 7725 * sc, 602 * sc, X(3580), Y(4490), pal.outdoorFloor, "rgba(134, 239, 172, 0.38)");
+        }
+        registerHit(900, 125, 11110, 7725, "terrace_tum");
 
         if (showDatum) {
           drawDatumSymbol(ctx, X(3580), Y(4490 + 600), 600 * sc, 600 * sc, pal, [[-1, 0], [1, 0], [0, -1]]);
@@ -4990,29 +6868,58 @@
         drawSlopeArrow(ctx, X(10200), Y(5500), X(11650), Y(7450), "#4ade80");
         drawSlopeArrow(ctx, X(10200), Y(3200), X(11650), Y(550), "#4ade80");
 
-        // 2. Indoor Stair Hall & Storage Room (Trục 2..3 x Trục A..B: X=3580..8760, Y=125..4420 => 13.5 m2 tiled area +11.450, 800x800)
-        drawMasterTileGridRect(ctx, X(3580), Y(4420), 5180 * sc, 4295 * sc, 802 * sc, X(3710), Y(2775), pal.floor, pal.grout);
+        // 2. Indoor Stair Hall & Storage Room (Clear walls X=3710..8670 = 4.960mm, Y=125..4420, anchored flush at staircase Y=2665!)
+        const hSize = opt.hallTileSize || 1000;
+        const hPitch = (hSize + 2) * sc;
+        const hFill = opt.hallSameOutdoor ? pal.outdoorFloor : pal.floor;
+        const hStroke = opt.hallSameOutdoor ? "rgba(134, 239, 172, 0.45)" : pal.grout;
+        drawMasterTileGridRect(ctx, X(3710), Y(4420), 4960 * sc, 4295 * sc, hPitch, X(3710), Y(2665), hFill, hStroke);
+        // 130mm West & East Masonry Wall Bands (eliminate fake 130mm tile sliver)
+        ctx.save();
+        ctx.fillStyle = "rgba(15, 23, 42, 0.95)";
+        ctx.fillRect(X(3580), Y(4420), 130 * sc, 4295 * sc);
+        ctx.fillRect(X(8670), Y(4420), 130 * sc, 4295 * sc);
+        ctx.restore();
+
         if (showDatum) {
-          drawDatumSymbol(ctx, X(3710), Y(2775 + 800), 800 * sc, 800 * sc, pal, [[1, 0], [0, -1]]);
-          drawDatumSymbol(ctx, X(6280), Y(2665), 800 * sc, 800 * sc, pal, [[1, 0], [0, 1]]);
+          drawDatumSymbol(ctx, X(3710), Y(2665 + hSize), hSize * sc, hSize * sc, pal, [[1, 0], [0, -1], [0, 1]]);
         }
-        registerHit(3580, 125, 5180, 4295, "hall");
+        registerHit(3580, 125, 5220, 4295, "terrace_tum");
+
+        // Solar battery & storage shelving zone inside Kho
+        ctx.save();
+        ctx.fillStyle = pal.furnFill;
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 3]);
+        ctx.fillRect(X(6380), Y(1060), 1160 * sc, 880 * sc);
+        ctx.strokeRect(X(6380), Y(1060), 1160 * sc, 880 * sc);
+        ctx.fillRect(X(7720), Y(2480), 890 * sc, 1320 * sc);
+        ctx.strokeRect(X(7720), Y(2480), 890 * sc, 1320 * sc);
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "700 8px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("🔋 PIN NLMT", X(6960), Y(620));
+        ctx.fillText("📦 KỆ ĐỒ", X(8165), Y(1820));
+        ctx.restore();
 
         // Staircase & Skylight inside Tum Core
-        drawMasterStaircase(ctx, X(3580), Y(2665), 2700 * sc, 2540 * sc, pal, "THANG LÊN TUM (ĐÁ KIM SA)");
+        drawMasterStaircase(ctx, X(3710), Y(2665), 2570 * sc, 2540 * sc, pal, "THANG LÊN TUM (ĐÁ KIM SA)");
         ctx.save();
         ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
         ctx.strokeStyle = "rgba(148, 163, 184, 0.5)";
-        ctx.fillRect(X(7645), Y(1105), 1115 * sc, 980 * sc);
-        ctx.strokeRect(X(7645), Y(1105), 1115 * sc, 980 * sc);
+        ctx.fillRect(X(7645), Y(1105), 1025 * sc, 980 * sc);
+        ctx.strokeRect(X(7645), Y(1105), 1025 * sc, 980 * sc);
         ctx.fillStyle = "#94a3b8";
         ctx.font = "700 9.5px -apple-system, BlinkMacSystemFont, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("GIẾNG TRỜI", X(8200), Y(615));
+        ctx.fillText("GIẾNG TRỜI", X(8155), Y(615));
 
         ctx.strokeStyle = pal.wallStroke;
         ctx.lineWidth = 2.5;
-        ctx.strokeRect(X(3580), Y(4420), 5180 * sc, 4295 * sc);
+        ctx.strokeRect(X(3580), Y(4420), 5220 * sc, 4295 * sc);
+        ctx.strokeRect(X(3710), Y(4420), 4960 * sc, 4295 * sc);
         ctx.strokeStyle = "rgba(74, 222, 128, 0.65)";
         ctx.lineWidth = 1.8;
         ctx.strokeRect(X(900), Y(7850), 11110 * sc, 7725 * sc);
@@ -5022,10 +6929,23 @@
         drawStoneThreshold(ctx, X(3490), Y(3850), 200 * sc, 900 * sc, pal, true, null);
         drawStoneThreshold(ctx, X(8670), Y(3850), 200 * sc, 900 * sc, pal, true, null);
 
-        drawRoomLabelBox(ctx, X(6250), Y(3650), "SẢNH THANG & PHÒNG KHO TUM (13,5 m²)", "Gạch 800×800 đồng màu Hành lang T2–T3 (Cốt +11.450)", "Hãng: Viglacera / Á Mỹ (Nằm trong gói 16 hộp)", "#5eead4");
-        drawRoomLabelBox(ctx, X(10400), Y(4400), "SÂN THƯỢNG SAU (36,0 m² • 600×600 R11)", "Cốt +11.400 (Hạ âm -50mm) • Đánh dốc 1,5% về phễu thu", "Hãng: Viglacera Granite Nhám R11 Nội Địa", "#86efac");
-        drawRoomLabelBox(ctx, X(2240), Y(3600), "SÂN THƯỢNG TRƯỚC (20,5 m²)", "Gạch 600×600 R11 (+11.400)", "Viglacera Granite", "#86efac");
+        const flHallDesc = hSize === 1000
+          ? "Gạch 1000×1000 chung Tầng 1 (+8 hộp) • Đẹp 100% ngoài Sảnh"
+          : (hSize === 600 ? "Gạch 600×600 R11 chung Sân Tum (Chống trơn 100%)" : "Gạch 800×800 gốc CAD (+11.450)");
+        const flHallSub = hSize === 1000
+          ? "Sảnh 1.000 + 753mm • Dài 4×1.000 + 952mm • Dồn cắt vào Kho"
+          : (hSize === 600 ? "Sảnh 600 + 600 + 551mm • Dồn cắt vào Kho" : "Nẹp vụn 151mm & lẻ mã");
+        drawRoomLabelBox(ctx, X(6250), Y(3650), "SẢNH THANG & PHÒNG KHO TUM (13,5 m²)", flHallDesc, flHallSub, opt.hallSameOutdoor ? "#86efac" : "#5eead4");
+        drawRoomLabelBox(ctx, X(10400), Y(4400), opt.terraceStagger ? "SÂN THƯỢNG SAU (36,0 m² • SO LE 1/3 = 200mm)" : "SÂN THƯỢNG SAU (36,0 m² • 600×600 R11)", "Cốt +11.400 (Hạ âm -50mm) • Đánh dốc 1,5% về phễu thu", "Hãng: Viglacera Granite Nhám R11 Nội Địa", "#86efac");
+        drawRoomLabelBox(ctx, X(2240), Y(3600), opt.terraceStagger ? "SÂN THƯỢNG TRƯỚC (SO LE 1/3)" : "SÂN THƯỢNG TRƯỚC (20,5 m²)", "Gạch 600×600 R11 (+11.400)", "Viglacera Granite", "#86efac");
         drawRoomLabelBox(ctx, X(6180), Y(6250), "SÂN THƯỢNG BẮC (CHỐNG THẤM 3 LỚP SIKATOP 107 + KHE CO GIÃN BIÊN)", null, null, "#86efac");
+
+        if (showOffsets) {
+          drawAxisOffsetCallout(ctx, X(3580), Y(4490), X(3580), Y(4490), "Trùng giao Trục 2 × B (0 mm)", "#f472b6");
+          drawAxisOffsetCallout(ctx, X(8800), Y(4490), X(8800), Y(4490), "Trùng giao Trục 3 × B (0 mm)", "#f472b6");
+          drawAxisOffsetCallout(ctx, X(3580), Y(3175), X(3710), Y(3175), "2 → +130", "#5eead4");
+          drawAxisOffsetCallout(ctx, X(5200), Y(4490), X(5200), Y(2665), "B → −1.825", "#5eead4");
+        }
       }
     }
 
