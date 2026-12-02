@@ -1,0 +1,394 @@
+<svg id="kt-phang-02" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 920" width="1680" height="920">
+  <defs>
+    <pattern id="hatch-conc-l" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="#cbd5e1"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#475569" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="hatch-wall-l" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="8" height="8" fill="#e2e8f0"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.0"/>
+    </pattern>
+    <pattern id="hatch-ply-l" width="10" height="6" patternUnits="userSpaceOnUse">
+      <rect width="10" height="6" fill="#fde68a"/>
+      <line x1="0" y1="3" x2="10" y2="3" stroke="#b45309" stroke-width="0.9"/>
+    </pattern>
+    <linearGradient id="glow-down" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#fbbf24" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="glow-side" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.68"/>
+      <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0.0"/>
+    </linearGradient>
+    <marker id="tick-r" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <line x1="2" y1="8" x2="8" y2="2" stroke="#dc2626" stroke-width="1.8"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+      .h1 { font-size: 18.2px; font-weight: 900; fill: #ffffff; }
+      .sub { font-size: 11.2px; font-weight: 600; fill: #cbd5e1; }
+      .card-bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .card-hdr { fill: #0f172a; }
+      .card-hdr-txt { font-size: 11.4px; font-weight: 800; fill: #ffffff; text-anchor: middle; }
+      .gypsum { fill: #ffffff; stroke: #0f172a; stroke-width: 2; }
+      .alu { fill: #334155; stroke: #0f172a; stroke-width: 1.3; }
+      .basi-gold { fill: #eab308; stroke: #854d0e; stroke-width: 1.3; }
+      .led-bar { fill: #f59e0b; stroke: #b45309; stroke-width: 1.1; }
+      .driver { fill: #0284c7; stroke: #0c4a6e; stroke-width: 1.4; rx: 3; }
+      .dim { stroke: #dc2626; stroke-width: 1.35; marker-start: url(#tick-r); marker-end: url(#tick-r); }
+      .dim-txt { font-size: 9.8px; font-weight: 900; fill: #dc2626; text-anchor: middle; }
+      #kt-phang-02 .lbl-b { font-size: 10.4px; font-weight: 800; fill: #0f172a; text-anchor: start; }
+      #kt-phang-02 .lbl-s { font-size: 9.4px; font-weight: 600; fill: #334155; text-anchor: start; }
+      .note-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 6; }
+      .tag-ok { fill: #ecfdf5; stroke: #059669; stroke-width: 1.3; rx: 5; }
+      .tag-ok-t { font-size: 9.4px; font-weight: 800; fill: #065f46; }
+      .tag-sky { fill: #e0f2fe; stroke: #0284c7; stroke-width: 1.3; rx: 5; }
+      .tag-sky-t { font-size: 9.4px; font-weight: 800; fill: #0369a1; }
+      .tag-amb { fill: #fffbeb; stroke: #d97706; stroke-width: 1.3; rx: 5; }
+      .tag-amb-t { font-size: 9.4px; font-weight: 800; fill: #92400e; }
+    </style>
+  </defs>
+
+  <rect width="1680" height="920" fill="#ffffff"/>
+
+  <!-- TOP TITLE BAR -->
+  <rect x="0" y="0" width="1680" height="72" fill="#0f172a"/>
+  <rect x="16" y="14" width="176" height="44" rx="8" fill="#f59e0b"/>
+  <text x="104" y="32" style="font-size:10px;font-weight:900;fill:#451a03;text-anchor:middle;">CHI TIẾT THI CÔNG LED</text>
+  <text x="104" y="48" style="font-size:12px;font-weight:900;fill:#451a03;text-anchor:middle;">KT-PHANG.02 • TRẦN BAY</text>
+  <text x="206" y="34" class="h1">MẶT CẮT KỸ THUẬT 04 KIỂU ĐI LED HẮT SÁNG TRÊN TRẦN PHẲNG 100% ("TRẦN BAY" / WALL-WASH) &amp; GIẤU NGUỒN 24V</text>
+  <text x="206" y="55" class="sub">Khung Vĩnh Tường BASI (0,72mm resin vàng) / ALPHA • Tấm Gyproc 9mm • LED COB 24V (≥480 chip/m, CRI≥90, 3000K) • Nguồn đũa MeanWell/Philips • 0% Bụi &amp; 0% Chói</text>
+  <rect x="1484" y="16" width="178" height="40" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="1573" y="41" style="font-size:11.6px;font-weight:800;fill:#fde68a;text-anchor:middle;">TỶ LỆ 1/5 – 1/10</text>
+
+  <!-- ======================================================================= -->
+  <!-- PANEL 01: MẶT CẮT A-A — KHE RỬA TƯỜNG CHU VI ("TRẦN BAY") + NGUỒN Ø75   -->
+  <!-- ======================================================================= -->
+  <g transform="translate(24, 88)">
+    <rect width="806" height="394" rx="10" class="card-bg"/>
+    <rect width="806" height="34" rx="10" class="card-hdr"/>
+    <text x="403" y="22" class="card-hdr-txt">01. MẶT CẮT A-A: KHE RỬA TƯỜNG CHU VI ("TRẦN BAY" WALL-WASH 35MM) &amp; CÁCH GIẤU NGUỒN ĐŨA 24V QUA LỖ Ø75</text>
+
+    <!-- Concrete ceiling slab -->
+    <rect x="24" y="48" width="758" height="24" fill="url(#hatch-conc-l)" stroke="#475569" stroke-width="1.4"/>
+    <text x="415" y="64" style="font-size:9.5px;font-weight:800;fill:#1e293b;text-anchor:middle;">SÀN BÊ TÔNG CỐT THÉP TẦNG TRÊN (CẤY TY TREO KHUNG XƯƠNG VĨNH TƯỜNG BASI)</text>
+
+    <!-- Left wall (masonry + Travertine/paint finish) -->
+    <rect x="24" y="72" width="46" height="244" fill="url(#hatch-wall-l)" stroke="#334155" stroke-width="1.8"/>
+    <rect x="70" y="72" width="8" height="244" fill="#d6d3d1" stroke="#78716c" stroke-width="1"/>
+    <text x="47" y="205" transform="rotate(-90 47 205)" style="font-size:9.3px;font-weight:800;fill:#334155;text-anchor:middle;">TƯỜNG XÂY / VÁCH ĐÁ TRAVERTINE</text>
+
+    <!-- Warm wall-wash light glow cone straight down the wall -->
+    <polygon points="78,162 122,175 188,314 78,314" fill="url(#glow-down)"/>
+
+    <!-- BASI steel hangers & main/furring channels -->
+    <line x1="210" y1="72" x2="210" y2="142" stroke="#475569" stroke-width="2.2"/>
+    <line x1="470" y1="72" x2="470" y2="142" stroke="#475569" stroke-width="2.2"/>
+    <line x1="690" y1="72" x2="690" y2="142" stroke="#475569" stroke-width="2.2"/>
+    <!-- BASI main channel (gold resin) -->
+    <rect x="130" y="136" width="630" height="10" class="basi-gold"/>
+    <!-- Furring channels -->
+    <rect x="138" y="146" width="28" height="16" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+    <rect x="330" y="146" width="28" height="16" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+    <rect x="570" y="146" width="28" height="16" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+
+    <!-- Wall-Wash Aluminum Shadowline Profile (35mm gap from wall!) -->
+    <!-- Vertical baffle blocking eye-line + upper recessed LED pocket + flat plastering wing -->
+    <path d="M 78,120 L 122,120 L 122,174 L 154,174 L 154,167 L 128,167 L 128,114 L 78,114 Z" class="alu"/>
+    <!-- LED COB 24V strip + frosted PC diffuser inside recessed pocket -->
+    <rect x="92" y="121" width="28" height="7" class="led-bar"/>
+    <rect x="92" y="128" width="28" height="4" fill="#fef08a" stroke="#ca8a04" stroke-width="0.9"/>
+
+    <!-- Flat Gypsum board 9mm (with Ø75 spotlight hole at x=435..495) -->
+    <rect x="128" y="162" width="302" height="14" class="gypsum"/>
+    <rect x="498" y="162" width="284" height="14" class="gypsum"/>
+
+    <!-- Ø75 Recessed Anti-glare Spotlight -->
+    <rect x="430" y="138" width="68" height="38" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="424" y="173" width="80" height="6" rx="2" fill="#0f172a"/>
+    <ellipse cx="464" cy="176" rx="24" ry="3" fill="#fef08a"/>
+    <text x="464" y="196" style="font-size:9px;font-weight:800;fill:#0f172a;text-anchor:middle;">Đèn Spotlight Ø75mm</text>
+
+    <!-- Slim 24V Stick Driver tucked right next to Ø75 hole! -->
+    <rect x="518" y="143" width="114" height="17" class="driver"/>
+    <text x="575" y="155" style="font-size:8.6px;font-weight:900;fill:#ffffff;text-anchor:middle;">NGUỒN ĐŨA 24V (20mm)</text>
+    <!-- Wire from driver to LED + slack loop at Ø75 -->
+    <path d="M 518,151 Q 492,128 464,126 L 106,126" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+    <path d="M 464,179 Q 505,212 560,164" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr-g)"/>
+
+    <!-- Dimension lines -->
+    <!-- 35mm gap -->
+    <line x1="78" y1="194" x2="122" y2="194" class="dim"/>
+    <text x="100" y="210" class="dim-txt">30–35mm</text>
+    <!-- 50mm depth -->
+    <line x1="142" y1="114" x2="142" y2="176" class="dim"/>
+    <rect x="148" y="140" width="52" height="14" rx="3" fill="#f8fafc" fill-opacity="0.92"/>
+    <text x="174" y="150" class="dim-txt" style="font-size:9px;">50–60mm</text>
+    <!-- 350-450mm spotlight distance -->
+    <line x1="122" y1="224" x2="464" y2="224" class="dim"/>
+    <text x="296" y="218" class="dim-txt" style="font-size:9.1px;">350 – 450mm (sát lỗ Ø75 để thay nguồn không đục trần)</text>
+
+    <!-- Sightline proof (zero glare) -->
+    <line x1="308" y1="292" x2="124" y2="176" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arr-b)"/>
+    <text x="296" y="305" style="font-size:8.7px;font-weight:800;fill:#0369a1;text-anchor:middle;">Tầm mắt người đứng bị gờ nhôm chắn</text>
+    <text x="296" y="317" style="font-size:8.5px;font-weight:700;fill:#0369a1;text-anchor:middle;">→ KHÔNG thấy dây LED, 0% chói mắt!</text>
+
+    <!-- Callouts -->
+    <rect x="218" y="84" width="232" height="40" class="tag-amb"/>
+    <text x="228" y="100" class="tag-amb-t">① Khung Vĩnh Tường BASI (0,72mm resin vàng)</text>
+    <text x="228" y="115" style="font-size:8.6px;font-weight:600;fill:#78350f;">Giữ trần phẳng tắp, không võng sóng khi bật LED</text>
+
+    <rect x="506" y="82" width="276" height="46" class="tag-sky"/>
+    <text x="516" y="98" class="tag-sky-t">② Mẹo bảo trì cho phòng KHÔNG có hộp rèm:</text>
+    <text x="516" y="112" style="font-size:8.5px;font-weight:600;fill:#0c4a6e;">Đặt nguồn đũa mỏng 24V (MeanWell/Philips) ngay cạnh</text>
+    <text x="516" y="123" style="font-size:8.5px;font-weight:600;fill:#0c4a6e;">lỗ Ø75 (dư 30cm dây) → tháo 1 bóng là thay được nguồn!</text>
+
+    <rect x="424" y="236" width="358" height="72" class="note-box"/>
+    <text x="436" y="254" class="lbl-b">✔ ĐÂY CHÍNH LÀ KIỂU "TRẦN BAY / TRẦN NỔI" TRÊN TIKTOK:</text>
+    <text x="436" y="270" class="lbl-s">• Bản chất vẫn là trần thạch cao CHÌM phẳng 100%, chỉ dừng tấm cách</text>
+    <text x="436" y="284" class="lbl-s">  tường 30–35mm gắn nẹp nhôm khe hắt + LED COB 24V quay thẳng xuống.</text>
+    <text x="436" y="298" class="lbl-s" style="fill:#065f46;font-weight:700;">• 0% lòng máng ngửa lên → 0% bám bụi • Làm được ở MỌI phòng Q-Villa!</text>
+
+    <!-- Bottom summary bar -->
+    <rect x="24" y="328" width="758" height="50" class="tag-ok"/>
+    <text x="38" y="348" class="tag-ok-t">📍 VỊ TRÍ ÁP DỤNG ĐẸP NHẤT TẠI Q-VILLA: Vách đá Travertine TV (Khách) • Vách cửa gỗ Lim (Tiền Sảnh) • Đầu giường (PN1–PN4)</text>
+    <text x="38" y="365" style="font-size:9px;font-weight:600;fill:#064e3b;">• Vách hậu Bàn Thờ (P.Thờ T3) • 01 vách tường dài Hành Lang T2–T3 (Chỉ cần chạy 1–2 vách chính/phòng để tạo tương phản sang nhất)</text>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- PANEL 02: MẶT CẮT B-B — KHE RỬA TƯỜNG ĐỈNH TỦ KỊCH TRẦN (MASTER/KHÁCH)  -->
+  <!-- ======================================================================= -->
+  <g transform="translate(850, 88)">
+    <rect width="806" height="394" rx="10" class="card-bg"/>
+    <rect width="806" height="34" rx="10" class="card-hdr"/>
+    <text x="403" y="22" class="card-hdr-txt">02. MẶT CẮT B-B: LED RỬA TƯỜNG VÁCH TỦ KỊCH TRẦN (TỦ ÁO BO CONG MASTER • TỦ KEM GREIGE KHÁCH • VÁCH TV)</text>
+
+    <!-- SUB-PANEL B1 (LEFT): Khe nhôm cách mặt cánh tủ 50-80mm -->
+    <rect x="18" y="46" width="380" height="270" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+    <rect x="18" y="46" width="380" height="26" rx="8" fill="#e0f2fe"/>
+    <text x="208" y="63" style="font-size:9.8px;font-weight:900;fill:#0369a1;text-anchor:middle;">KIỂU B1 (KHUYÊN DÙNG): KHE RỬA TRƯỚC MẶT CÁNH TỦ 50–80MM</text>
+
+    <!-- Concrete slab B1 -->
+    <rect x="30" y="80" width="356" height="18" fill="url(#hatch-conc-l)" stroke="#475569"/>
+    <!-- Wall B1 -->
+    <rect x="30" y="98" width="24" height="206" fill="url(#hatch-wall-l)" stroke="#334155" stroke-width="1.4"/>
+    <!-- Tall Kem Greige wardrobe up to flat ceiling -->
+    <rect x="54" y="160" width="96" height="144" fill="#f5f0e6" stroke="#78716c" stroke-width="1.8"/>
+    <rect x="150" y="164" width="10" height="140" fill="#e7dfd1" stroke="#57534e" stroke-width="1.4"/>
+    <text x="102" y="228" style="font-size:9px;font-weight:800;fill:#44403c;text-anchor:middle;">TỦ KỊCH TRẦN</text>
+    <text x="102" y="242" style="font-size:8.3px;font-weight:700;fill:#57534e;text-anchor:middle;">Kem Greige / Gỗ</text>
+    <!-- Driver inside top cabinet compartment -->
+    <rect x="62" y="170" width="80" height="18" class="driver"/>
+    <text x="102" y="182" style="font-size:7.8px;font-weight:800;fill:#fff;text-anchor:middle;">Nguồn 24V nóc tủ</text>
+
+    <!-- Gypsum ceiling flush above cabinet, then 30mm wall-wash slot 60mm in front of door -->
+    <rect x="54" y="148" width="156" height="12" class="gypsum"/>
+    <!-- Recessed wall-wash profile in front of cabinet door -->
+    <path d="M 210,122 L 242,122 L 242,160 L 256,160 L 256,154 L 248,154 L 248,116 L 204,116 L 204,160 L 210,160 Z" class="alu"/>
+    <rect x="214" y="123" width="24" height="6" class="led-bar"/>
+    <rect x="248" y="148" width="138" height="12" class="gypsum"/>
+    <!-- Glow washing down the cabinet door face! -->
+    <polygon points="210,160 242,160 256,304 160,304 160,164" fill="url(#glow-side)"/>
+
+    <!-- Dimensions B1 -->
+    <line x1="160" y1="186" x2="210" y2="186" class="dim"/>
+    <text x="185" y="201" class="dim-txt" style="font-size:9px;">50–80mm</text>
+    <line x1="210" y1="108" x2="242" y2="108" class="dim"/>
+    <text x="226" y="104" class="dim-txt" style="font-size:9px;">30mm</text>
+
+    <text x="258" y="218" class="lbl-b" style="font-size:9.6px;">✔ Ưu điểm vượt trội:</text>
+    <text x="258" y="234" class="lbl-s" style="font-size:8.9px;">• Mở cánh tủ không cạ LED.</text>
+    <text x="258" y="248" class="lbl-s" style="font-size:8.9px;">• Rọi mượt từ đỉnh xuống</text>
+    <text x="258" y="262" class="lbl-s" style="font-size:8.9px;">  hết mặt cánh Kem Greige.</text>
+    <text x="258" y="276" class="lbl-s" style="font-size:8.9px;fill:#0369a1;font-weight:700;">• Giấu nguồn ngay nóc tủ!</text>
+
+    <!-- SUB-PANEL B2 (RIGHT): Tủ thấp hơn trần 25-30mm -->
+    <rect x="410" y="46" width="378" height="270" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+    <rect x="410" y="46" width="378" height="26" rx="8" fill="#ecfdf5"/>
+    <text x="599" y="63" style="font-size:9.8px;font-weight:900;fill:#065f46;text-anchor:middle;">KIỂU B2 (KHỚP ẢNH MASTER): KHE ĐỈNH TỦ 25–30MM</text>
+
+    <!-- Concrete slab B2 -->
+    <rect x="422" y="80" width="354" height="18" fill="url(#hatch-conc-l)" stroke="#475569"/>
+    <!-- Wall B2 -->
+    <rect x="422" y="98" width="24" height="206" fill="url(#hatch-wall-l)" stroke="#334155" stroke-width="1.4"/>
+    <!-- Continuous 100% flat ceiling across whole room -->
+    <rect x="446" y="142" width="330" height="12" class="gypsum"/>
+    <text x="664" y="135" style="font-size:8.6px;font-weight:800;fill:#0f172a;text-anchor:middle;">Trần thạch cao phẳng chạy thẳng qua 100%</text>
+
+    <!-- Cabinet stops 28mm below ceiling with top recessed LED slot -->
+    <rect x="446" y="182" width="132" height="122" fill="#f5f0e6" stroke="#78716c" stroke-width="1.8"/>
+    <rect x="578" y="182" width="10" height="122" fill="#e7dfd1" stroke="#57534e" stroke-width="1.4"/>
+    <!-- Top recessed shadow plinth + LED strip -->
+    <rect x="446" y="154" width="96" height="28" fill="#d6d3d1" stroke="#78716c" stroke-width="1.3"/>
+    <rect x="542" y="168" width="14" height="14" class="alu"/>
+    <rect x="544" y="170" width="10" height="10" class="led-bar"/>
+    <!-- Soft golden glow coming out of top 28mm reveal -->
+    <polygon points="556,154 646,154 646,245 588,245 556,182" fill="url(#glow-side)"/>
+
+    <text x="512" y="246" style="font-size:9.3px;font-weight:800;fill:#44403c;text-anchor:middle;">TỦ BO CONG /</text>
+    <text x="512" y="260" style="font-size:9.3px;font-weight:800;fill:#44403c;text-anchor:middle;">VÁCH TV R100</text>
+    <!-- Driver inside cabinet -->
+    <rect x="458" y="194" width="84" height="18" class="driver"/>
+    <text x="500" y="206" style="font-size:8px;font-weight:800;fill:#fff;text-anchor:middle;">Nguồn 24V nóc tủ</text>
+
+    <!-- Dimension 25-30mm -->
+    <line x1="602" y1="154" x2="602" y2="182" class="dim"/>
+    <text x="646" y="172" class="dim-txt">25–30mm</text>
+
+    <text x="604" y="216" class="lbl-b">✔ Phối hợp thợ nội thất:</text>
+    <text x="604" y="232" class="lbl-s">• Thợ thạch cao cứ đóng phẳng</text>
+    <text x="604" y="246" class="lbl-s">  100% không cần uốn nẹp nhôm.</text>
+    <text x="604" y="260" class="lbl-s">• Tủ bo cong + Vách TV R100 tự</text>
+    <text x="604" y="274" class="lbl-s">  tạo khe sáng 25mm hắt trần!</text>
+    <text x="604" y="288" class="lbl-s" style="fill:#065f46;font-weight:700;">• Cực đẹp &amp; rẻ hơn nẹp uốn cong!</text>
+
+    <!-- Bottom summary bar -->
+    <rect x="18" y="328" width="770" height="50" class="tag-amb"/>
+    <text x="32" y="348" class="tag-amb-t">💡 LƯU Ý PHỐI HỢP MASTER TẦNG 2 (NHƯ ẢNH qvilla_led_cach2_wallwash_master.jpg):</text>
+    <text x="32" y="365" style="font-size:9px;font-weight:600;fill:#78350f;">Áp dụng Kiểu B2 (khe đỉnh tủ 25mm) cho hệ tủ áo bo cong bên trái &amp; vách TV bo tròn R100 → không cần uốn nẹp nhôm trần, ánh sáng vẫn chạy cong mượt 100%!</text>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- PANEL 03: MẶT CẮT C-C — LED HỐC RÈM ÂM TRẦN (VẢI 215-250MM & CUỐN 120) -->
+  <!-- ======================================================================= -->
+  <g transform="translate(24, 498)">
+    <rect width="806" height="398" rx="10" class="card-bg"/>
+    <rect width="806" height="34" rx="10" class="card-hdr"/>
+    <text x="403" y="22" class="card-hdr-txt">03. MẶT CẮT C-C: LED HỐC RÈM ÂM TRẦN (HỐC RÈM VẢI 200–250MM &amp; HỐC RÈM CUỐN MẢNH 110–120MM P.LÀM VIỆC)</text>
+
+    <!-- Concrete slab -->
+    <rect x="24" y="48" width="758" height="22" fill="url(#hatch-conc-l)" stroke="#475569"/>
+    <!-- Left window glass & aluminum frame -->
+    <rect x="24" y="70" width="24" height="252" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="36" y1="70" x2="36" y2="322" stroke="#0369a1" stroke-width="1.2"/>
+    <text x="36" y="208" transform="rotate(-90 36 208)" style="font-size:8.6px;font-weight:800;fill:#0c4a6e;text-anchor:middle;">CỬA NHÔM KÍNH</text>
+
+    <!-- Plywood 18mm backing at top of curtain pocket -->
+    <rect x="48" y="70" width="212" height="14" fill="url(#hatch-ply-l)" stroke="#b45309" stroke-width="1.3"/>
+    <text x="154" y="81" style="font-size:8.2px;font-weight:900;fill:#78350f;text-anchor:middle;">GỖ PLYWOOD CHỊU ẨM 18MM</text>
+
+    <!-- 2 curtain rails + fabric waves -->
+    <rect x="76" y="84" width="24" height="8" fill="#475569"/>
+    <rect x="134" y="84" width="24" height="8" fill="#475569"/>
+    <path d="M 88,92 C 82,140 94,185 88,235 C 82,275 94,300 88,322" fill="none" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M 146,92 C 138,140 154,185 146,235 C 138,275 154,300 146,322" fill="none" stroke="#a8a29e" stroke-width="5"/>
+    <text x="86" y="314" style="font-size:8.2px;font-weight:800;fill:#475569;text-anchor:middle;">Voan</text>
+    <text x="146" y="314" style="font-size:8.2px;font-weight:800;fill:#44403c;text-anchor:middle;">Rèm vải</text>
+
+    <!-- LED COB 24V mounted inside inner lip of pelmet shining down onto curtain -->
+    <polygon points="244,126 164,320 258,320" fill="url(#glow-down)"/>
+    <rect x="242" y="114" width="16" height="14" class="alu"/>
+    <rect x="244" y="124" width="12" height="5" class="led-bar"/>
+
+    <!-- Vertical gypsum fascia of curtain pocket + flat ceiling to the right -->
+    <rect x="260" y="70" width="14" height="114" class="gypsum"/>
+    <rect x="260" y="172" width="522" height="14" class="gypsum"/>
+    <!-- BASI channel supporting flat ceiling -->
+    <rect x="282" y="150" width="486" height="9" class="basi-gold"/>
+    <line x1="360" y1="70" x2="360" y2="150" stroke="#475569" stroke-width="2"/>
+    <line x1="640" y1="70" x2="640" y2="150" stroke="#475569" stroke-width="2"/>
+
+    <!-- 24V Driver + Aqara 220V curtain motor socket neatly tucked inside pocket top -->
+    <rect x="172" y="88" width="84" height="16" class="driver"/>
+    <text x="214" y="99" style="font-size:7.8px;font-weight:800;fill:#fff;text-anchor:middle;">Nguồn đũa 24V</text>
+
+    <!-- Dimensions -->
+    <line x1="48" y1="210" x2="260" y2="210" class="dim"/>
+    <text x="154" y="205" class="dim-txt">200 – 250mm (Rèm vải 2 lớp)</text>
+    <line x1="292" y1="70" x2="292" y2="186" class="dim"/>
+    <text x="328" y="132" class="dim-txt">150–180mm</text>
+
+    <!-- Callouts right side -->
+    <rect x="380" y="82" width="396" height="60" class="tag-sky"/>
+    <text x="392" y="99" class="tag-sky-t">⚡ QUY CHUẨN ĐIỆN HỐC RÈM (AQARA SMARTHOME):</text>
+    <text x="392" y="114" style="font-size:8.7px;font-weight:600;fill:#0c4a6e;">• Kéo sẵn 01 dây chờ 220V góc hốc cho Động cơ rèm tự động Aqara.</text>
+    <text x="392" y="128" style="font-size:8.7px;font-weight:600;fill:#0c4a6e;">• Đấu dây Lộ LED hắt gốc (Lộ 4 Khách, Lộ 15 Master, PN1–4) thẳng vào LED hốc rèm.</text>
+
+    <rect x="292" y="200" width="484" height="118" class="note-box"/>
+    <text x="304" y="220" class="lbl-b">🪟 PHÂN LOẠI 02 KÍCH THƯỚC HỐC RÈM TẠI NHÀ Q-VILLA:</text>
+    <text x="304" y="238" class="lbl-s">1. <tspan style="font-weight:800;fill:#0f172a;">Hốc rèm vải 2 lớp (200–250mm):</tspan> Khách T1 (215mm), P.Ông Bà T1 (200mm),</text>
+    <text x="304" y="253" class="lbl-s">   Master T2 (250mm), PN1–PN2–PN3–PN4 (200mm), P.Thờ Logia (200mm).</text>
+    <text x="304" y="271" class="lbl-s">2. <tspan style="font-weight:800;fill:#b45309;">Riêng Phòng Làm Việc T3 (02 cửa sổ Tây có bàn đôi sát tường):</tspan></text>
+    <text x="304" y="286" class="lbl-s">   • Nếu lòng tường 260mm còn ≥ 95mm: lắp rèm cuốn/cầu vồng LỌT LÒNG, <tspan style="font-weight:800;fill:#059669;">KHÔNG cần hộc!</tspan></text>
+    <text x="304" y="301" class="lbl-s">   • Nếu lòng tường còn &lt; 85mm: làm <tspan style="font-weight:800;fill:#dc2626;">hộc mảnh 110–120mm</tspan> (không vướng đèn Spotlight 450mm).</text>
+
+    <!-- Bottom bar -->
+    <rect x="24" y="334" width="758" height="48" class="tag-ok"/>
+    <text x="36" y="354" class="tag-ok-t" style="font-size:8.9px;">✔ ƯU ĐIỂM: 100% nguồn đũa 24V đặt ngay trong hốc rèm, thay trong 30 giây • LED COB 3000K quay xuống rèm → 0% bụi &amp; 0% chói!</text>
+    <text x="36" y="370" style="font-size:8.9px;font-weight:600;fill:#064e3b;">Bắt buộc lót gỗ Plywood chịu ẩm 18mm suốt chiều dài hốc rèm để chịu tải ray rèm 2 lớp + động cơ điện Aqara không bị xệ tấm.</text>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- PANEL 04: MẶT CẮT D-D — CHỈ ĐEN BO CONG 12×9MM & THANH LED ÂM PHẲNG 24V -->
+  <!-- ======================================================================= -->
+  <g transform="translate(850, 498)">
+    <rect width="806" height="398" rx="10" class="card-bg"/>
+    <rect width="806" height="34" rx="10" class="card-hdr"/>
+    <text x="403" y="22" class="card-hdr-txt">04. MẶT CẮT D-D: CHỈ ĐEN BO CONG 12×9MM (KHÔNG ĐÈN) ↔ THANH NHÔM LED ÂM PHẲNG 24V &amp; CHỐT VẬT TƯ CHUẨN</text>
+
+    <!-- Sub D1: 12x9mm Curved Black Reveal (No LED) -->
+    <rect x="18" y="46" width="380" height="202" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+    <rect x="18" y="46" width="380" height="26" rx="8" fill="#f1f5f9"/>
+    <text x="208" y="63" style="font-size:9.6px;font-weight:900;fill:#0f172a;text-anchor:middle;">CHI TIẾT D1: CHỈ NHỰA PVC ĐEN DẺO 12×9MM BO R300–R350</text>
+
+    <!-- Furring channel above gypsum -->
+    <rect x="52" y="96" width="312" height="16" class="basi-gold"/>
+    <text x="208" y="108" style="font-size:8.4px;font-weight:900;fill:#451a03;text-anchor:middle;">Khung xương phụ Vĩnh Tường (KHÔNG phải cắt khung!)</text>
+    <!-- Two gypsum boards meeting at 12mm reveal -->
+    <rect x="36" y="112" width="142" height="22" class="gypsum"/>
+    <rect x="238" y="112" width="142" height="22" class="gypsum"/>
+    <!-- Black U-channel PVC flexible trim with perforated wings (24mm) -->
+    <path d="M 140,134 L 178,134 L 178,113 L 238,113 L 238,134 L 276,134 L 276,138 L 232,138 L 232,119 L 184,119 L 184,138 L 140,138 Z" fill="#0f172a"/>
+    <text x="208" y="129" style="font-size:8.2px;font-weight:900;fill:#ffffff;text-anchor:middle;">12mm</text>
+
+    <!-- Dimension 9mm depth -->
+    <line x1="294" y1="112" x2="294" y2="134" class="dim"/>
+    <text x="328" y="127" class="dim-txt">Dày 9mm</text>
+
+    <text x="32" y="164" class="lbl-b">• Nẹp nhựa PVC đen dẻo nguyên sinh 12×9mm:</text>
+    <text x="32" y="180" class="lbl-s">  Cắt dưỡng gỗ chuẩn R300–R350mm rồi uốn cong mượt, bả phẳng</text>
+    <text x="32" y="195" class="lbl-s">  2 cánh đục lỗ bằng bột Gyp-Filler → sắc nét, <tspan style="font-weight:800;fill:#059669;">0% khe bám bụi</tspan>.</text>
+    <text x="32" y="211" class="lbl-s">• Đặt gọn BÊN TRONG miệng gió điều hòa ≥ 120mm (không cắt gió).</text>
+    <text x="32" y="227" class="lbl-s" style="font-size:8.8px;fill:#0369a1;font-weight:700;">• KHÔNG mất chiều cao (+3.40m T1 • +3.00m Master • +3.13m T3)!</text>
+
+    <!-- Sub D2: Flush Recessed Linear LED 24V (Hallways & Study) -->
+    <rect x="410" y="46" width="378" height="202" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+    <rect x="410" y="46" width="378" height="26" rx="8" fill="#fffbeb"/>
+    <text x="599" y="63" style="font-size:9.6px;font-weight:900;fill:#92400e;text-anchor:middle;">CHI TIẾT D2: THANH NHÔM LED ÂM PHẲNG 24V (HÀNH LANG / P.LV)</text>
+
+    <!-- Gypsum + recessed aluminum channel with PC frosted diffuser -->
+    <rect x="444" y="92" width="310" height="14" class="basi-gold"/>
+    <rect x="428" y="106" width="134" height="22" class="gypsum"/>
+    <rect x="636" y="106" width="134" height="22" class="gypsum"/>
+    <!-- Aluminum extrusion 20x12mm -->
+    <path d="M 534,128 L 562,128 L 562,104 L 636,104 L 636,128 L 664,128 L 664,132 L 630,132 L 630,110 L 568,110 L 568,132 L 534,132 Z" class="alu"/>
+    <!-- COB LED + Frosted PC diffuser flush with ceiling -->
+    <rect x="572" y="111" width="54" height="7" class="led-bar"/>
+    <rect x="568" y="123" width="62" height="7" fill="#fef08a" stroke="#ca8a04" stroke-width="1"/>
+    <!-- Soft downward glow -->
+    <polygon points="568,130 630,130 660,156 538,156" fill="url(#glow-down)"/>
+
+    <text x="424" y="164" class="lbl-b">• Dùng cho 03 Hành Lang (3500K) &amp; P.Làm Việc T3 (4000K):</text>
+    <text x="424" y="180" class="lbl-s">  Thanh nhôm định hình tản nhiệt + LED COB 24V + nắp nhựa PC mờ</text>
+    <text x="424" y="195" class="lbl-s">  (không ố vàng) lắp âm phẳng <tspan style="font-weight:800;fill:#059669;">kín bụi 100%</tspan>, ~200–250k/md.</text>
+    <text x="424" y="211" class="lbl-s">• Bắt cố định máng nhôm vào khung ngay lúc bắn tấm để bả liền mí.</text>
+    <text x="424" y="227" class="lbl-s" style="fill:#b45309;font-weight:700;">• Rẻ hơn 4–5 lần Ray nam châm 48V mà sáng đều, không chói màn hình!</text>
+
+    <!-- Bottom 4-Rule Master Material Spec Card -->
+    <rect x="18" y="260" width="770" height="122" rx="8" fill="#0f172a"/>
+    <text x="32" y="281" style="font-size:10.4px;font-weight:900;fill:#fde68a;">★ BẢNG QUY CÁCH VẬT TƯ BẮT BUỘC GHI HỢP ĐỒNG (TRẦN PHẲNG 100% + TRẦN BAY WALL-WASH — Q-VILLA)</text>
+    <text x="32" y="301" style="font-size:8.7px;font-weight:600;fill:#f1f5f9;">1. <tspan style="font-weight:800;fill:#38bdf8;">Khung &amp; Tấm:</tspan> Khung Vĩnh Tường <tspan style="font-weight:800;fill:#fde047;">BASI (thanh chính 0,72mm phủ resin vàng)</tspan> hoặc ALPHA • Tấm Gyproc 9mm (C1 khô / C2 xanh 4 WC, bếp, tum).</text>
+    <text x="32" y="319" style="font-size:8.7px;font-weight:600;fill:#f1f5f9;">2. <tspan style="font-weight:800;fill:#38bdf8;">Chống nứt &amp; Sơn:</tspan> Bột mối nối Gyp-Filler + băng giấy đục lỗ • Nẹp Shadowlight trắng (cạnh không LED) • Sơn phủ <tspan style="font-weight:800;fill:#6ee7b7;">Trắng Siêu Mờ (Super Matte)</tspan>.</text>
+    <text x="32" y="337" style="font-size:8.7px;font-weight:600;fill:#f1f5f9;">3. <tspan style="font-weight:800;fill:#38bdf8;">LED &amp; Nhôm:</tspan> Dây <tspan style="font-weight:800;fill:#fde047;">LED COB 24V (≥480 chip/m, 10–12W/m, CRI≥90, 3000K)</tspan> dán trong nhôm Anode tản nhiệt + nắp PC mờ (cấm dán trực tiếp lên gỗ/trần).</text>
+    <text x="32" y="355" style="font-size:8.7px;font-weight:600;fill:#f1f5f9;">4. <tspan style="font-weight:800;fill:#38bdf8;">Nguồn &amp; Nghiệm thu:</tspan> Nguồn đũa mỏng <tspan style="font-weight:800;fill:#6ee7b7;">MeanWell/Philips/Done 24V</tspan> (dư tải 25–30%, êm) đặt sát lỗ Ø75 / hốc rèm / nóc tủ • <tspan style="font-weight:800;fill:#fda4af;">Bắt buộc soi đèn pha xiên!</tspan></text>
+    <text x="32" y="372" style="font-size:8.5px;font-weight:700;fill:#94a3b8;">Hồ Sơ Kỹ Thuật Trần Thạch Cao Biệt Thự Q-Villa (Ông Phùng Văn Quân) • Mã Bản Vẽ: KT-PHANG.02 • Đồng bộ 100% với KT-PHANG.01 &amp; Aqara Smarthome</text>
+  </g>
+</svg>
