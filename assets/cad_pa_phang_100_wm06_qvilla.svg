@@ -127,8 +127,8 @@
     <!-- Master Walk-in Closet middle (+3.000 flat + Moon Ø1200) -->
     <rect x="200" y="54" width="144" height="248" class="wall"/>
     <circle cx="272" cy="176" r="40" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
-    <text x="272" y="172" style="font-size:9px;font-weight:800;fill:#854d0e;text-anchor:middle;">VÒM Ø1.200</text>
-    <text x="272" y="185" style="font-size:7.8px;font-weight:700;fill:#713f12;text-anchor:middle;">hoặc Chỉ Oval</text>
+    <text x="272" y="172" style="font-size:8.6px;font-weight:900;fill:#854d0e;text-anchor:middle;">BARRISOL Ø1.200</text>
+    <text x="272" y="185" style="font-size:7.6px;font-weight:700;fill:#713f12;text-anchor:middle;">Sâu 150 • Phẳng</text>
     <text x="272" y="82" class="pill-sky-t">THAY ĐỒ +3.000</text>
     <rect x="292" y="268" width="44" height="22" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
     <text x="314" y="282" style="font-size:7.6px;font-weight:800;fill:#b91c1c;text-anchor:middle;">THĂM ĐH</text>
