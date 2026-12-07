@@ -22,6 +22,7 @@
         {
           heading: "🌟 Tổng Thể Nội Thất & Dự Toán",
           items: [
+            { href: "phoi-canh-3d-wm08-plus.html", icon: "🏡", title: "Phối Cảnh Thực Tế 25 Góc Khóa 1:1 (WM-08 Plus • Bỏ TV PN Con)", badge: "25 góc MỚI" },
             { href: "noi-that-toan-nha.html", icon: "🪑", title: "Dự Toán & Mã Ván Nội Thất Toàn Nhà (Plywood + MDF)" },
             { href: "ho-so-xuong-noi-that.html", icon: "🔧", title: "Hồ Sơ Nội Thất Giao Xưởng (T1 → T3)", badge: "Đủ 3 tầng" },
             { href: "index.html#sec-cost-table", icon: "💰", title: "Bảng Dự Toán Chi Tiết 52 Hạng Mục Hoàn Thiện" }

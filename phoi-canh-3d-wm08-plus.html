@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phối Cảnh Thực Tế 25 Góc Khóa 1:1 — Q Villa (WM-08 Plus)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-base: #070b12;
+      --bg-surface: #0f172a;
+      --bg-elevated: #1e293b;
+      --bg-glass: rgba(15, 23, 42, 0.88);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(245, 158, 11, 0.45);
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-light: #fde68a;
+      --emerald: #10b981;
+      --emerald-light: #6ee7b7;
+      --sky: #38bdf8;
+      --sky-light: #bae6fd;
+      --rose: #fb7185;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-lg: 0 20px 45px -15px rgba(0, 0, 0, 0.72);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    img { display: block; max-width: 100%; height: auto; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.10), transparent 35%),
+        radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.08), transparent 35%),
+        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.07), transparent 40%),
+        var(--bg-base);
+      min-height: 100vh;
+      padding-bottom: 72px;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 18, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    a.brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    .brand-title h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .brand-title p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.55);
+      white-space: nowrap;
+    }
+
+    .hero { margin-top: 20px; }
+
+    .hero-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.84));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-light);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.32rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      max-width: 920px;
+    }
+
+    .rule-pill {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #ecfdf5;
+      font-size: 0.88rem;
+    }
+
+    .rule-pill strong { color: var(--emerald-light); }
+
+    details.mat-drawer {
+      margin-top: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 11, 18, 0.55);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    details.mat-drawer summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 11px 15px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    details.mat-drawer summary::-webkit-details-marker { display: none; }
+
+    .mat-table-wrap {
+      overflow-x: auto;
+      padding: 0 15px 14px;
+    }
+
+    table.mat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 640px;
+    }
+
+    table.mat-table th, table.mat-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.mat-table th {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    table.mat-table td:first-child {
+      color: #fff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Sticky Filter Bar */
+    .filter-shell {
+      position: sticky;
+      top: 62px;
+      z-index: 60;
+      margin-top: 18px;
+      padding: 10px 14px;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.90);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+      max-width: 100%;
+    }
+
+    .filter-pills::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(234, 88, 12, 0.24));
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.22);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(7, 11, 18, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn.active {
+      background: rgba(56, 189, 248, 0.20);
+      color: var(--sky-light);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+    }
+
+    .mode-btn.active.real {
+      background: rgba(245, 158, 11, 0.24);
+      color: var(--accent-light);
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.48);
+    }
+
+    /* Gallery Grid */
+    .gallery-meta {
+      margin: 16px 2px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: 1fr; gap: 14px; }
+      .hero-card { padding: 18px 16px; }
+      .filter-shell { top: 56px; padding: 9px 10px; }
+    }
+
+    .angle-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .angle-card:hover {
+      border-color: rgba(245, 158, 11, 0.42);
+      transform: translateY(-2px);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #030712;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.28s ease;
+    }
+
+    .card-media:hover img { transform: scale(1.015); }
+
+    .card-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      letter-spacing: 0.02em;
+    }
+
+    .badge-cam {
+      background: rgba(7, 11, 18, 0.78);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .badge-notv {
+      background: rgba(16, 185, 129, 0.88);
+      color: #022c22;
+      border: 1px solid rgba(110, 231, 183, 0.85);
+    }
+
+    .badge-wm08 {
+      background: rgba(245, 158, 11, 0.86);
+      color: #1c1917;
+      border: 1px solid rgba(253, 230, 138, 0.85);
+    }
+
+    .badge-flag {
+      background: rgba(56, 189, 248, 0.85);
+      color: #082f49;
+      border: 1px solid rgba(186, 230, 253, 0.85);
+    }
+
+    .view-state-chip {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(7, 11, 18, 0.80);
+      color: var(--accent-light);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      pointer-events: none;
+    }
+
+    .view-state-chip.is-blender {
+      color: var(--sky-light);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(7, 11, 18, 0.74);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    .card-body {
+      padding: 14px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1 1 auto;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.35;
+    }
+
+    .card-note {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+      margin-top: 4px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .floor-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .btn-toggle-card {
+      background: var(--bg-elevated);
+      color: var(--sky-light);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-toggle-card:hover {
+      background: rgba(56, 189, 248, 0.18);
+      color: #fff;
+    }
+
+    .btn-toggle-card.is-blender {
+      color: var(--accent-light);
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(3, 7, 18, 0.96);
+      backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 16px 18px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lb-counter {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--accent-light);
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .lb-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-btn {
+      background: var(--bg-elevated);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lb-btn:hover { border-color: var(--accent); }
+    .lb-btn.primary {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: var(--sky-light);
+    }
+    .lb-btn.primary.is-blender {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: var(--accent-light);
+    }
+
+    .lb-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0;
+      user-select: none;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .lb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .lb-arrow:hover { border-color: var(--accent); background: rgba(245, 158, 11, 0.28); }
+    .lb-arrow.prev { left: 8px; }
+    .lb-arrow.next { right: 8px; }
+
+    .lb-bottom {
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .lb-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .lb-note {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="brand" title="Quay về Trang Chủ Q Villa">
+        <span class="brand-badge">25 GÓC 1:1</span>
+        <div class="brand-title">
+          <h1>Phối Cảnh Thực Tế WM-08 Plus • Toàn Nhà</h1>
+          <p>Khóa 1:1 từ mô hình Blender 4.5 — Dùng chọn sơn, gạch, gỗ &amp; đồ rời</p>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng dự án">
+        <a href="index.html">💰 Trang Chủ &amp; Dự Toán</a>
+        <a href="phong-khach-bep-tang1.html">🛋️ Khách &amp; Bếp T1</a>
+        <a href="phong-master-tang2.html">👑 Master T2</a>
+        <a href="phong-ngu-con-gai-t2-t3.html">🎀 PN Con T2–T3</a>
+        <a href="phong-tho-tang3.html">🪷 Phòng Thờ T3</a>
+        <a href="mat-tien.html">🏛️ Mặt Tiền</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <span class="hero-kicker">✨ Bộ Trưng Bày Cho Chủ Nhà • Khóa Khung Blender 1:1</span>
+            <h2>Trọn Bộ 25/25 Góc Nhìn Thực Tế Q Villa — Chuẩn Gu WM-08 Plus</h2>
+            <p class="hero-desc">
+              Mỗi ảnh bên dưới đều giữ nguyên vị trí tường, cửa, trần và kích thước đồ <strong>tỷ lệ thật 1:1</strong> từ mô hình Blender 4.5, nâng cấp vật liệu – ánh sáng thật để hai vợ chồng dễ chọn <strong>màu sơn, gạch lát, vân gỗ, mặt đá và kiểu dáng đồ nội thất</strong>. Chạm vào bất kỳ ảnh nào để phóng to toàn màn hình hoặc bấm nút chuyển sang <strong>khung gốc Blender 1:1</strong> để kiểm chứng.
+            </p>
+          </div>
+        </div>
+
+        <div class="rule-pill">
+          <strong>📺 Quy ước TV toàn nhà đã chốt:</strong> Chỉ giữ TV tại <strong>Phòng Khách Tầng 1 (85")</strong> và <strong>Phòng Ngủ Ông Bà Tầng 1 (F14)</strong>; <strong>100% phòng ngủ còn lại bỏ TV</strong>. Hai phòng ngủ con ở Tầng 2 (<code>PN1</code> &amp; <code>PN2</code>) đã cập nhật mới hoàn toàn thành <strong>hệ Bàn Học mở rộng + Tủ Sách kịch trần</strong> ở góc <code>T2_C7</code> và <code>T2_C8</code>.
+        </div>
+
+        <details class="mat-drawer">
+          <summary>
+            <span>🎨 Bảng định hướng chọn Sơn – Gạch – Gỗ – Đá – Kim loại chuẩn WM-08 Plus (bấm để mở rộng)</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);">6 nhóm vật liệu</span>
+          </summary>
+          <div class="mat-table-wrap">
+            <table class="mat-table">
+              <thead>
+                <tr>
+                  <th>Hạng Mục</th>
+                  <th>Vật Liệu / Tông Màu Chủ Đạo</th>
+                  <th>Vị Trí Áp Dụng Chính</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sơn Tường &amp; Trần</td>
+                  <td>Sơn mịn <strong>Trắng Kem Ấm (Warm Ivory-Greige)</strong> đồng bộ tường–trần; tách nẹp/ron âm mảnh tại vách giường &amp; sảnh</td>
+                  <td>Toàn bộ không gian Tầng 1 → Tầng 3</td>
+                </tr>
+                <tr>
+                  <td>Gạch Sàn &amp; Cầu Thang</td>
+                  <td><strong>Limestone mờ 1.200×1.200</strong> kem ấm ít ron (T1, sảnh); <strong>Sand Limestone</strong> bậc thang LED 2700K; <strong>Porcelain R11 600×600</strong> xám ấm ngoài trời</td>
+                  <td>Tầng 1 (thông phẳng phòng Ông Bà), Sảnh T2–T3–Tum, Sân BBQ/Trà</td>
+                </tr>
+                <tr>
+                  <td>Sàn Gỗ Phòng Ngủ</td>
+                  <td><strong>Sàn gỗ Sồi khói mờ lát xương cá</strong> (Light Smoked Oak Herringbone)</td>
+                  <td>Master, PN1, PN2 (T2) &amp; PN3 (T3)</td>
+                </tr>
+                <tr>
+                  <td>Hệ Gỗ Hybrid 70/30</td>
+                  <td><strong>70% mảng lớn:</strong> Sồi khói vân thẳng (Giorgio/Santana Oak) &amp; cánh lì <strong>Karma Cashmere</strong>. <strong>30% điểm nhấn bo cong R60–R100:</strong> Veneer Du Nhật / Óc chó khói sơn Inchem mờ</td>
+                  <td>Bếp 4,95m, Tủ giày F12, Tủ áo, Cửa D3/O1, Đầu giường &amp; Hệ học/sách</td>
+                </tr>
+                <tr>
+                  <td>Đá Trang Trí &amp; Bàn</td>
+                  <td><strong>Sand Limestone mịn / Quartz kem sữa</strong> (thay đá vàng rỗ); <strong>Charcoal-Grey / Basalt đen mờ</strong> cho mặt bàn</td>
+                  <td>Vách TV, Đảo cong R400, Mặt bếp, Bàn ăn, Bàn trà &amp; Quầy BBQ</td>
+                </tr>
+                <tr>
+                  <td>Kim Loại Nhấn Plus</td>
+                  <td><strong>Inox 304 hairline Đồng Champagne</strong> (nẹp mảnh 3–8mm); <strong>Đồng hun xước mờ</strong> (Brushed Antique-Bronze)</td>
+                  <td>Khung TV vát cạnh, Chân bàn ăn trụ rãnh, Khung tủ rượu, Tay nắm &amp; Đèn học</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="filter-shell" aria-label="Bộ lọc theo tầng và chế độ xem">
+      <div class="filter-pills" id="floorFilters">
+        <button class="filter-btn active" data-floor="all">Tất cả (25)</button>
+        <button class="filter-btn" data-floor="ext">🏛️ Ngoại Thất (3)</button>
+        <button class="filter-btn" data-floor="t1">1️⃣ Tầng 1 (7)</button>
+        <button class="filter-btn" data-floor="t2">2️⃣ Tầng 2 • PN Con Bỏ TV (7)</button>
+        <button class="filter-btn" data-floor="t3">3️⃣ Tầng 3 (5)</button>
+        <button class="filter-btn" data-floor="tum">🌿 Tầng Tum (3)</button>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Chuyển chế độ toàn trang">
+        <button class="mode-btn real active" id="modeAllReal">✨ Ảnh Thực Tế</button>
+        <button class="mode-btn" id="modeAllBlender">📐 Gốc Blender 1:1</button>
+      </div>
+    </section>
+
+    <div class="gallery-meta">
+      <span id="visibleCountLabel">Đang hiển thị <strong>25 / 25</strong> góc nhìn khóa tỷ lệ 1:1</span>
+      <span>💡 Mẹo xem điện thoại: Chạm ảnh để phóng to, vuốt trái/phải đổi góc</span>
+    </div>
+
+    <section class="gallery-grid" id="galleryGrid"></section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Xem ảnh toàn màn hình">
+    <div class="lb-top">
+      <span class="lb-counter" id="lbCounter">1 / 25</span>
+      <div class="lb-controls">
+        <button class="lb-btn primary" id="lbToggleMode">🔄 Đang xem: Ảnh Thực Tế (Chạm đổi Blender 1:1)</button>
+        <button class="lb-btn" id="lbClose" aria-label="Đóng">✕ Đóng</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <button class="lb-arrow prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
+      <img id="lbImg" src="" alt="" />
+      <button class="lb-arrow next" id="lbNext" aria-label="Ảnh sau">›</button>
+    </div>
+    <div class="lb-bottom">
+      <div class="lb-title" id="lbTitle"></div>
+      <div class="lb-note" id="lbNote"></div>
+    </div>
+  </div>
+
+  <script src="assets/qvilla-nav.js" defer></script>
+  <script>
+    (function () {
+      const ANGLES = [
+        // Ngoại thất (3)
+        {
+          id: "ext_c1", code: "EXT_C1", floor: "ext", floorLabel: "Ngoại Thất 4 Tầng",
+          badge: "flag", badgeText: "Góc chủ lực 1:1",
+          title: "Mặt Tiền Chính Tây-Nam (4 Tầng & Sân 9m)",
+          note: "Cổng hàng rào, sân gạch 9m, 3 bậc Basalt LED, đá 90x180 & cửa Lim D1, C-Frame A1 tầng 2, lam WPC G1 tầng 3 & vườn olive Tum.",
+          photo: "assets/wm08_plus_1to1/ext_c1_photo.jpg",
+          blender: "assets/wm08_plus_1to1/ext_c1_blender.jpg"
+        },
+        {
+          id: "ext_c2", code: "EXT_C2", floor: "ext", floorLabel: "Ngoại Thất 4 Tầng",
+          badge: "wm08", badgeText: "WM-08 Plus",
+          title: "Phối Cảnh Góc Tây-Bắc (Khối Logia & Chỉ Âm Tường)",
+          note: "Khối Logia 01/02 giật cấp, rãnh chỉ âm 10x10mm, mảng đá 90x180 bọc hông T1, A1 đá 3D T2 & lam G1 T3 đồng bộ nắng hoàng hôn.",
+          photo: "assets/wm08_plus_1to1/ext_c2_photo.jpg",
+          blender: "assets/wm08_plus_1to1/ext_c2_blender.jpg"
+        },
+        {
+          id: "ext_c3", code: "EXT_C3", floor: "ext", floorLabel: "Ngoại Thất 4 Tầng",
+          badge: "wm08", badgeText: "WM-08 Plus",
+          title: "Phối Cảnh Đông-Nam / Mặt Sau 4 Tầng",
+          note: "Ban công kính đôi T2 & T3 hắt đèn ấm 2700K, mái che kính khung thép sân sau T1 gọn sạch, giàn BBQ Mái Sắt 03 & vườn Tum.",
+          photo: "assets/wm08_plus_1to1/ext_c3_photo.jpg",
+          blender: "assets/wm08_plus_1to1/ext_c3_blender.jpg"
+        },
+
+        // Tầng 1 (7)
+        {
+          id: "t1_c1", code: "C1", floor: "t1", floorLabel: "Tầng 1 • +0.000m",
+          badge: "wm08", badgeText: "WM-08 Plus",
+          title: "Phòng Khách Góc Chéo Từ Cửa D1 (Khung TV Đồng Champagne)",
+          note: "Vách TV Sand Limestone mịn + khung hốc vát Đồng Champagne LED 2700K, kệ Cashmere, bàn trà đen PA7, ghế bouclé xám ấm & vườn D2.",
+          photo: "assets/wm08_plus_1to1/t1_c1_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t1_c1_blender.jpg"
+        },
+        {
+          id: "t1_c2", code: "C2", floor: "t1", floorLabel: "Tầng 1 • +0.000m",
+          badge: "flag", badgeText: "Góc chủ lực 1:1",
+          title: "Chính Diện Vách TV 85\" & Sofa Gỗ 4 Mặt",
+          note: "Vách đá đối vân 3,36m, loa B&O Stage, sofa khung gỗ 4 mặt đệm da Nappa Kem Ngà, ghế Cognac & rèm voan nắng chiều V1.",
+          photo: "assets/wm08_plus_1to1/t1_c2_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t1_c2_blender.jpg"
+        },
+        {
+          id: "t1_c3", code: "C3", floor: "t1", floorLabel: "Tầng 1 • +0.000m",
+          badge: "wm08", badgeText: "WM-08 Plus",
+          title: "Nhìn Ngược 180° Về Tiền Sảnh D1, Tủ Giày F12 & Cầu Thang",
+          note: "Tủ giày Karma Cashmere hở đáy 180mm (robot hút bụi), hốc ghế da Cognac + gương tròn F12, cửa Lim D1 & cầu thang kính khói.",
+          photo: "assets/wm08_plus_1to1/t1_c3_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t1_c3_blender.jpg"
+        },
+        {
+          id: "t1_c4", code: "C4", floor: "t1", floorLabel: "Tầng 1 • +0.000m",
+          badge: "flag", badgeText: "Góc chủ lực 1:1",
+          title: "Phòng Ăn & Hệ Bếp Chữ I 4.950m",
+          note: "Bàn ăn đá Bazan + 8 ghế da Cognac, đảo cong R400 Vicostone, cửa gỗ Lim D3 phòng Ông Bà bên phải & sân sau D5.",
+          photo: "assets/wm08_plus_1to1/t1_c4_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t1_c4_blender.jpg"
+        },
+        {
+          id: "t1_c5", code: "C5", floor: "t1", floorLabel: "Tầng 1 • +0.000m",
+          badge: "wm08", badgeText: "WM-08 Plus",
+          title: "Tầm Nhìn Xuyên Suốt 12m Từ Bếp Ra Vườn Tây V1",
+          note: "Đảo R400 Sand Limestone viền chân âm Đồng Champagne, bàn ăn Charcoal chân trụ rãnh Đồng hun, tủ rượu kính trà & 2 quạt trần.",
+          photo: "assets/wm08_plus_1to1/t1_c5_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t1_c5_blender.jpg"
+        },
+        {
+          id: "t1_c8", code: "C8", floor: "t1", floorLabel: "Tầng 1 • +0.000m",
+          badge: "wm08", badgeText: "WM-08 Plus",
+          title: "Cận Cảnh Bếp 4.950m, Cửa S1A & Sân Sau D5",
+          note: "Tủ dưới Sồi khói thẳng vân + cánh trên Cashmere, tủ lạnh 6 cánh âm hốc, cửa S1A vườn xanh & cửa D5 rõ 2 cột lọc tổng inox.",
+          photo: "assets/wm08_plus_1to1/t1_c8_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t1_c8_blender.jpg"
+        },
+        {
+          id: "t1_c7", code: "C7", floor: "t1", floorLabel: "Tầng 1 • +0.000m",
+          badge: "wm08", badgeText: "WM-08 Plus",
+          title: "Phòng Ngủ Ông Bà Tầng 1 (Phòng Ngủ Duy Nhất Giữ TV)",
+          note: "Gạch Limestone 1.200x1.200 thông phẳng không gờ + thảm nỉ êm, giường gỗ bo tròn R60, vách Cashmere & rèm cửa S1B sáng dịu.",
+          photo: "assets/wm08_plus_1to1/t1_c7_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t1_c7_blender.jpg"
+        },
+
+        // Tầng 2 (7)
+        {
+          id: "t2_c1", code: "T2_C1", floor: "t2", floorLabel: "Tầng 2 • +4.200m",
+          badge: "flag", badgeText: "Góc chủ lực 1:1",
+          title: "Phòng Ngủ Master — Vách Đảo 2 Mặt & Giường King (Không TV)",
+          note: "Giường Sồi mật ga lanh kem, rèm D6, Vách Đảo 2 Mặt treo tranh mở thông 2 lối 820mm sang khu WIC & WC-02.",
+          photo: "assets/wm08_plus_1to1/t2_c1_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t2_c1_blender.jpg"
+        },
+        {
+          id: "t2_c2", code: "T2_C2", floor: "t2", floorLabel: "Tầng 2 • +4.200m",
+          badge: "flag", badgeText: "Góc chủ lực 1:1",
+          title: "Phòng Thay Đồ WIC & Vòm Barrisol Zegal Ø1.200m",
+          note: "Vòm trần thạch cao uốn cong R120, đảo kính Óc chó bo R80 trưng bày đồng hồ/kính, tủ Cashmere #1–#2 ôm cửa kính trà WC-02.",
+          photo: "assets/wm08_plus_1to1/t2_c2_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t2_c2_blender.jpg"
+        },
+        {
+          id: "t2_c3", code: "T2_C3", floor: "t2", floorLabel: "Tầng 2 • +4.200m",
+          badge: "wm08", badgeText: "WM-08 Plus",
+          title: "Phòng Ngủ Con Gái Lớn PN1 (16,2m² — Góc Đầu Giường)",
+          note: "Vách Sồi khói ghép dọc + 2 chỉ Đồng Champagne hắt LED 2700K, ga kem phối Dusty Blush, bàn học đôi bên phải & sàn gỗ xương cá.",
+          photo: "assets/wm08_plus_1to1/t2_c3_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t2_c3_blender.jpg"
+        },
+        {
+          id: "t2_c7", code: "T2_C7", floor: "t2", floorLabel: "Tầng 2 • +4.200m",
+          badge: "notv", badgeText: "MỚI • Bỏ TV",
+          title: "PN1 Tường Bàn Học Đôi 2,43m & Thư Viện Kịch Trần (3,73m)",
+          note: "Bỏ hoàn toàn TV: bàn đôi Sồi khói bo R60 cạnh ban công D8, 2 ghế bouclé, 2 đèn học đồng Champagne & tháp tủ sách 4 tầng LED 2700K.",
+          photo: "assets/wm08_plus_1to1/t2_c7_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t2_c7_blender.jpg"
+        },
+        {
+          id: "t2_c4", code: "T2_C4", floor: "t2", floorLabel: "Tầng 2 • +4.200m",
+          badge: "wm08", badgeText: "WM-08 Plus",
+          title: "Phòng Ngủ Con Gái Nhỏ PN2 (13,5m² — Góc Đầu Giường)",
+          note: "Đầu giường Sồi vân thẳng có chỉ Đồng mảnh & đệm tựa bouclé bo mềm, 2 tap tròn gỗ, rèm ban công D4 & sàn xương cá.",
+          photo: "assets/wm08_plus_1to1/t2_c4_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t2_c4_blender.jpg"
+        },
+        {
+          id: "t2_c8", code: "T2_C8", floor: "t2", floorLabel: "Tầng 2 • +4.200m",
+          badge: "notv", badgeText: "MỚI • Bỏ TV",
+          title: "PN2 Tủ Áo, Bàn Học Mở Rộng 1,86m & Kệ Sách 3×3 (Không TV)",
+          note: "Bỏ hoàn toàn TV cũ để mở rộng bàn học 2 chỗ (bố mẹ kèm bé học) + hộc Dusty Blush/Cashmere + hệ kệ sách 3×3 kịch trần sát ban công D4.",
+          photo: "assets/wm08_plus_1to1/t2_c8_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t2_c8_blender.jpg"
+        },
+        {
+          id: "t2_c5", code: "T2_C5", floor: "t2", floorLabel: "Tầng 2 • +4.200m",
+          badge: "wm08", badgeText: "WM-08 Plus",
+          title: "Sảnh Thang & Hành Lang Tầng 2",
+          note: "Cửa gỗ Sồi khói soi ron dọc + tay nắm Đồng hun, cầu thang Limestone hắt LED 2700K, lan can kính 12mm & sàn gạch 1m2 đồng bộ.",
+          photo: "assets/wm08_plus_1to1/t2_c5_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t2_c5_blender.jpg"
+        },
+
+        // Tầng 3 (5)
+        {
+          id: "t3_c1", code: "T3_C1", floor: "t3", floorLabel: "Tầng 3 • +7.800m",
+          badge: "flag", badgeText: "Góc chủ lực 1:1",
+          title: "Phòng Thờ Gia Tiên (Ban Tam Cấp Gụ Lào 1.970×1.270m)",
+          note: "Ban thờ chạm triện đồng, bộ đỉnh nến đồng hun, vách hậu tối giản hắt LED & đôi Lộc Bình men rạn cổ Bát Tràng 1,67m.",
+          photo: "assets/wm08_plus_1to1/t3_c1_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t3_c1_blender.jpg"
+        },
+        {
+          id: "t3_c2", code: "T3_C2", floor: "t3", floorLabel: "Tầng 3 • +7.800m",
+          badge: "flag", badgeText: "Góc chủ lực 1:1",
+          title: "Văn Phòng Đôi Vợ Chồng (PA T3-A — Bàn 2,90m)",
+          note: "Bàn làm việc Óc chó 4 màn hình, 2 ghế công thái học, hệ tủ sách kịch trần hắt LED 3000K, sofa Cognac & nắng xiên qua lam WPC G1.",
+          photo: "assets/wm08_plus_1to1/t3_c2_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t3_c2_blender.jpg"
+        },
+        {
+          id: "t3_c3", code: "T3_C3", floor: "t3", floorLabel: "Tầng 3 • +7.800m",
+          badge: "wm08", badgeText: "WM-08 Plus",
+          title: "Phòng Sinh Hoạt Chung Tây Bắc (Đã Cân Sáng Thực Tế)",
+          note: "Sofa bệ gỗ Sồi khói bọc bouclé kem, bàn trà đá Basalt, tường Cashmere treo tranh nổi viền Đồng Champagne & rèm Logia 02 D9.",
+          photo: "assets/wm08_plus_1to1/t3_c3_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t3_c3_blender.jpg"
+        },
+        {
+          id: "t3_c4", code: "T3_C4", floor: "t3", floorLabel: "Tầng 3 • +7.800m",
+          badge: "wm08", badgeText: "WM-08 Plus",
+          title: "Phòng Ngủ Khách PN3 (13,5m² — Không TV)",
+          note: "Đầu giường bo cong bọc nỉ Cashmere-Taupe viền Đồng Champagne & LED 2700K, giường/tap Óc chó khói Snug Walnut & sàn xương cá.",
+          photo: "assets/wm08_plus_1to1/t3_c4_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t3_c4_blender.jpg"
+        },
+        {
+          id: "t3_c5", code: "T3_C5", floor: "t3", floorLabel: "Tầng 3 • +7.800m",
+          badge: "wm08", badgeText: "WM-08 Plus",
+          title: "Sảnh Thang Tầng 3 & Khe Giếng Trời D7A",
+          note: "Cửa Sồi khói soi ron dọc, khe kính giếng trời D7A rọi nắng tự nhiên bên phải & cầu thang Limestone hắt LED lên Tầng Tum.",
+          photo: "assets/wm08_plus_1to1/t3_c5_photo.jpg",
+          blender: "assets/wm08_plus_1to1/t3_c5_blender.jpg"
+        },
+
+        // Tầng Tum (3)
+        {
+          id: "tm_c1", code: "TM_C1", floor: "tum", floorLabel: "Tầng Tum • +11.400m",
+          badge: "flag", badgeText: "Góc chủ lực 1:1",
+          title: "Sân Vườn Trà Tây & Bồn Hoa 02 Trồng Olive",
+          note: "Bồn hoa 02 cao 600mm gắn kính 500mm (=1,10m), hàng cây olive thật, bàn trà tròn gỗ Gụ Lào & 4 ghế trên nền gạch R11 600x600.",
+          photo: "assets/wm08_plus_1to1/tm_c1_photo.jpg",
+          blender: "assets/wm08_plus_1to1/tm_c1_blender.jpg"
+        },
+        {
+          id: "tm_c2", code: "TM_C2", floor: "tum", floorLabel: "Tầng Tum • +11.400m",
+          badge: "wm08", badgeText: "WM-08 Plus",
+          title: "Khu Tiệc BBQ Mái Sắt 03 & Cửa Kính Phòng Gym Đông",
+          note: "Giàn thép hắt LED 2700K, bàn ghế Teak tự nhiên, quầy nướng đá Limestone/Basalt + bếp nướng inox, gạch R11 & lan can kính hoàng hôn.",
+          photo: "assets/wm08_plus_1to1/tm_c2_photo.jpg",
+          blender: "assets/wm08_plus_1to1/tm_c2_blender.jpg"
+        },
+        {
+          id: "tm_c3", code: "TM_C3", floor: "tum", floorLabel: "Tầng Tum • +11.400m",
+          badge: "wm08", badgeText: "WM-08 Plus",
+          title: "Sảnh Thang Tầng Tum & Vách Kính 3 Khoang D11",
+          note: "Khung nhôm kính Đồng hun chia 3 khoang nhìn xuyên ra Bồn hoa 02 trồng cây olive trên nền gạch R11 và bầu trời hoàng hôn.",
+          photo: "assets/wm08_plus_1to1/tm_c3_photo.jpg",
+          blender: "assets/wm08_plus_1to1/tm_c3_blender.jpg"
+        }
+      ];
+
+      let activeFloor = "all";
+      let globalMode = "photo"; // 'photo' | 'blender'
+      const cardModes = {};
+      let lbIndex = -1;
+      let lbMode = "photo";
+
+      const gridEl = document.getElementById("galleryGrid");
+      const countEl = document.getElementById("visibleCountLabel");
+      const floorBtns = Array.from(document.querySelectorAll("#floorFilters .filter-btn"));
+      const modeAllReal = document.getElementById("modeAllReal");
+      const modeAllBlender = document.getElementById("modeAllBlender");
+
+      const lbEl = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCounter = document.getElementById("lbCounter");
+      const lbTitle = document.getElementById("lbTitle");
+      const lbNote = document.getElementById("lbNote");
+      const lbToggleBtn = document.getElementById("lbToggleMode");
+      const lbStage = document.getElementById("lbStage");
+
+      function getFiltered() {
+        return activeFloor === "all" ? ANGLES : ANGLES.filter((a) => a.floor === activeFloor);
+      }
+
+      function badgeClass(kind) {
+        if (kind === "notv") return "badge badge-notv";
+        if (kind === "wm08") return "badge badge-wm08";
+        return "badge badge-flag";
+      }
+
+      function renderGrid() {
+        const list = getFiltered();
+        countEl.innerHTML = "Đang hiển thị <strong>" + list.length + " / " + ANGLES.length + "</strong> góc nhìn khóa tỷ lệ 1:1";
+
+        gridEl.innerHTML = list.map((item, idx) => {
+          const mode = cardModes[item.id] || globalMode;
+          const isBl = mode === "blender";
+          const imgSrc = isBl ? item.blender : item.photo;
+          const loadAttr = idx < 2 ? "eager" : "lazy";
+          return (
+            '<article class="angle-card" data-id="' + item.id + '">' +
+              '<div class="card-media" data-action="zoom" data-idx="' + idx + '">' +
+                '<img src="' + imgSrc + '" alt="' + item.code + " — " + item.title.replace(/"/g, "&quot;") + '" loading="' + loadAttr + '" />' +
+                '<div class="card-badges">' +
+                  '<span class="badge badge-cam">' + item.code + '</span>' +
+                  '<span class="' + badgeClass(item.badge) + '">' + item.badgeText + '</span>' +
+                '</div>' +
+                '<span class="view-state-chip ' + (isBl ? 'is-blender' : '') + '">' + (isBl ? '📐 Khung Gốc Blender 1:1' : '✨ Ảnh Thực Tế') + '</span>' +
+                '<span class="zoom-hint">🔍 Phóng to</span>' +
+              '</div>' +
+              '<div class="card-body">' +
+                '<div>' +
+                  '<h3 class="card-title">' + item.title + '</h3>' +
+                  '<p class="card-note">' + item.note + '</p>' +
+                '</div>' +
+                '<div class="card-actions">' +
+                  '<span class="floor-tag">' + item.floorLabel + '</span>' +
+                  '<button type="button" class="btn-toggle-card ' + (isBl ? 'is-blender' : '') + '" data-action="toggle-card" data-id="' + item.id + '">' +
+                    (isBl ? '✨ Xem Ảnh Thực Tế' : '📐 So sánh Blender 1:1') +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function syncGlobalModeButtons() {
+        modeAllReal.classList.toggle("active", globalMode === "photo");
+        modeAllBlender.classList.toggle("active", globalMode === "blender");
+      }
+
+      floorBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFloor = btn.dataset.floor;
+          floorBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          renderGrid();
+        });
+      });
+
+      modeAllReal.addEventListener("click", () => {
+        globalMode = "photo";
+        Object.keys(cardModes).forEach((k) => delete cardModes[k]);
+        syncGlobalModeButtons();
+        renderGrid();
+      });
+
+      modeAllBlender.addEventListener("click", () => {
+        globalMode = "blender";
+        Object.keys(cardModes).forEach((k) => delete cardModes[k]);
+        syncGlobalModeButtons();
+        renderGrid();
+      });
+
+      gridEl.addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest("[data-action='toggle-card']");
+        if (toggleBtn) {
+          const id = toggleBtn.dataset.id;
+          const current = cardModes[id] || globalMode;
+          cardModes[id] = current === "photo" ? "blender" : "photo";
+          renderGrid();
+          return;
+        }
+        const zoomArea = e.target.closest("[data-action='zoom']");
+        if (zoomArea) {
+          const idx = Number(zoomArea.dataset.idx);
+          openLightbox(idx);
+        }
+      });
+
+      function updateLightbox() {
+        const list = getFiltered();
+        if (lbIndex < 0 || lbIndex >= list.length) return;
+        const item = list[lbIndex];
+        const isBl = lbMode === "blender";
+        lbImg.src = isBl ? item.blender : item.photo;
+        lbImg.alt = item.code + " — " + item.title;
+        lbCounter.textContent = item.code + " • " + (lbIndex + 1) + " / " + list.length;
+        lbTitle.textContent = item.title;
+        lbNote.textContent = item.note;
+        lbToggleBtn.classList.toggle("is-blender", isBl);
+        lbToggleBtn.textContent = isBl
+          ? "🔄 Đang xem: Gốc Blender 1:1 (Bấm đổi Ảnh Thực Tế)"
+          : "🔄 Đang xem: Ảnh Thực Tế (Bấm đổi Blender 1:1)";
+      }
+
+      function openLightbox(idx) {
+        const list = getFiltered();
+        if (!list[idx]) return;
+        lbIndex = idx;
+        lbMode = cardModes[list[idx].id] || globalMode;
+        updateLightbox();
+        lbEl.classList.add("open");
+        lbEl.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lbEl.classList.remove("open");
+        lbEl.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        lbIndex = -1;
+      }
+
+      function stepLightbox(delta) {
+        const list = getFiltered();
+        if (!list.length) return;
+        lbIndex = (lbIndex + delta + list.length) % list.length;
+        lbMode = cardModes[list[lbIndex].id] || globalMode;
+        updateLightbox();
+      }
+
+      document.getElementById("lbClose").addEventListener("click", closeLightbox);
+      document.getElementById("lbPrev").addEventListener("click", () => stepLightbox(-1));
+      document.getElementById("lbNext").addEventListener("click", () => stepLightbox(1));
+      lbToggleBtn.addEventListener("click", () => {
+        lbMode = lbMode === "photo" ? "blender" : "photo";
+        updateLightbox();
+      });
+
+      lbEl.addEventListener("click", (e) => {
+        if (e.target === lbEl || e.target === lbStage) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!lbEl.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") stepLightbox(-1);
+        else if (e.key === "ArrowRight") stepLightbox(1);
+        else if (e.key === " ") {
+          e.preventDefault();
+          lbMode = lbMode === "photo" ? "blender" : "photo";
+          updateLightbox();
+        }
+      });
+
+      // Mobile touch swipe inside lightbox
+      let touchStartX = 0;
+      lbStage.addEventListener("touchstart", (e) => {
+        if (e.changedTouches && e.changedTouches[0]) touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      lbStage.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 48) stepLightbox(dx > 0 ? -1 : 1);
+      }, { passive: true });
+
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>
