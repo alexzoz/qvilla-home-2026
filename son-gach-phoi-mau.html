@@ -273,21 +273,9 @@
     /* Room Tabs */
     .room-tabs {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
       margin-bottom: 20px;
-    }
-
-    @media (max-width: 1180px) {
-      .room-tabs {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media (max-width: 640px) {
-      .room-tabs {
-        grid-template-columns: repeat(2, 1fr);
-      }
     }
 
     .room-tab {
@@ -403,18 +391,119 @@
       font-weight: 800;
     }
 
-    .canvas-stage {
+    .real-photo-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9;
       background: #0b111e;
       overflow: hidden;
+      cursor: zoom-in;
     }
 
-    canvas#room-canvas {
+    .real-photo-stage img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
+      transition: filter 0.25s ease, transform 0.25s ease;
+    }
+
+    .real-photo-stage:hover img {
+      transform: scale(1.01);
+    }
+
+    .stage-overlay-bar {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(7, 11, 18, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .stage-pill .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      flex-shrink: 0;
+    }
+
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .gallery-thumb {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+      text-align: left;
+      padding: 0;
+      color: var(--text-main);
+    }
+
+    .gallery-thumb:hover,
+    .gallery-thumb.active {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-thumb-meta {
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      line-height: 1.35;
+    }
+
+    .gallery-thumb-meta strong {
+      display: block;
+      color: #fff;
+      font-size: 0.78rem;
+      margin-bottom: 2px;
+    }
+
+    .gallery-thumb-meta span {
+      color: var(--text-muted);
+    }
+
+    .paint-tips-card {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
     }
 
     /* Reference 3D Render Strip below Canvas */
@@ -948,16 +1037,16 @@
       <a href="index.html" class="brand" title="Về Trang Chủ — Tổng Hợp Hạng Mục &amp; Dự Toán Chi Phí Q Villa">
         <span class="brand-badge">🏠 Q VILLA • TRANG CHỦ</span>
         <div class="brand-title">
-          <h1>Phòng Phối Màu Sơn &amp; Chọn Gạch Ốp Lát Trực Quan — Q Villa (XHOME)</h1>
-          <p>Đồng bộ 100% với Cửa Gỗ Lim D3 • Sàn Gỗ Óc Chó • Đá Bếp Vicostone • Đèn OSRAM 3500K–4000K &amp; Mặt Tiền Thực Tế</p>
+          <h1>Ảnh Thực Tế Sơn Dulux Kem Be &amp; Gạch Thông Phòng — Q Villa (XHOME)</h1>
+          <p>Đồng bộ 100% Sơn Dulux Kem Be + Thông phòng 1m2 / 1m AMYGRES • Cửa Gỗ Lim D3 (0% đá ngạch) • WC 60×120 Cột 5 • Đèn OSRAM</p>
         </div>
       </a>
       <nav class="nav-links" aria-label="Điều hướng dự án">
         <a href="index.html">🏠 Trang Chủ &amp; Dự Toán</a>
-        <a href="#sec-studio" class="active">🎨 1. Phòng Phối Màu &amp; Gạch</a>
-        <a href="#sec-real-tiles" style="border-color:rgba(245,158,11,0.7);color:#fde68a;">📸 1B. Ảnh Thật Gạch TQ vs VN Theo Tầng</a>
+        <a href="#sec-studio" class="active">📸 1. Ảnh Thực Tế Sau Khi Làm</a>
+        <a href="#sec-real-tiles" style="border-color:rgba(245,158,11,0.7);color:#fde68a;">🧱 1B. Mẫu Thật Showroom (AMY • Vigla • Prime)</a>
         <a href="#sec-brands">🪣 2. Hãng Sơn &amp; Hãng Gạch</a>
-        <a href="#sec-takeoff">📋 3. Bảng Mã &amp; Số Thùng Đặt Mua</a>
+        <a href="#sec-takeoff">📋 3. Bảng Mã &amp; Dự Toán Thực Tế</a>
         <a href="op-lat-chia-gach.html" style="border-color:rgba(20,184,166,0.7);color:#5eead4;">📐 Chia Gạch 1m/1m2 &amp; Định Vị</a>
         <a href="noi-that-toan-nha.html">🪑 Nội Thất Toàn Nhà</a>
         <a href="mat-tien.html">🏛️ Mặt Tiền</a>
@@ -971,10 +1060,10 @@
       <div class="hero-card">
         <div class="hero-top">
           <div>
-            <span class="hero-eyebrow">🎨 ĐỒNG BỘ VẬT LIỆU HOÀN THIỆN TOÀN CÔNG TRÌNH Q VILLA</span>
-            <h2>5 "Mỏ Neo Vật Liệu Cố Định" Quyết Định Màu Sơn &amp; Màu Gạch Nhà Bạn</h2>
+            <span class="hero-eyebrow">📸 BỎ MÔ HÌNH 3D • ĐỐI CHIẾU ẢNH THỰC TẾ HOÀN THIỆN &amp; MẪU SHOWROOM AMYGRES</span>
+            <h2>5 "Mỏ Neo Thực Tế Đã Chốt" Quyết Định Phối Màu Sơn Dulux &amp; Gạch Q Villa</h2>
             <p>
-              Trước khi chọn mã sơn tường hay viên gạch lát nền, hệ thống lấy <strong>5 vật liệu cố định bạn đã chốt ở các conversation trước</strong> làm chuẩn quy chiếu để tính toán độ ăn khớp (Harmony Score) dưới từng nhiệt độ màu ánh sáng đèn OSRAM:
+              Toàn bộ trang này đã bỏ mô hình vẽ 3D, thay bằng <strong>ảnh chụp thực tế sau khi thi công</strong> kết hợp <strong>ảnh mẫu gạch thật chụp tại showroom</strong> theo đúng phương án đã chốt: <strong>Tường Dulux Kem Be nhẹ (hơn trắng sứ 1 chút)</strong> + <strong>Thông phòng 100% khổ lớn AMYGRES 1200×1200 (415k/m²) hoặc 1000×1000</strong> (bỏ gạch giả gỗ, giữ nguyên WC <code>60×120</code> + <code>60×60</code> &amp; Ngoài trời <code>600×600 R11</code>).
             </p>
           </div>
         </div>
@@ -984,94 +1073,99 @@
             <div class="anchor-swatch" style="background: linear-gradient(135deg, #6d371e, #4a2311);"></div>
             <div class="anchor-meta">
               <strong>1. Cửa Gỗ Lim Phẳng D3 &amp; D1</strong>
-              <span>7 bộ 900×2400 • Nâu đỏ trầm ấm</span>
+              <span>7 bộ 900×2400 • Bỏ 100% đá ngạch cửa phòng khô</span>
             </div>
           </div>
           <div class="anchor-chip">
-            <div class="anchor-swatch" style="background: repeating-linear-gradient(45deg, #5c4028 0px, #5c4028 8px, #47301d 8px, #47301d 16px);"></div>
+            <div class="anchor-swatch" style="background: linear-gradient(135deg, #e9e1d4 0%, #dcd2c2 55%, #ede6da 100%);"></div>
             <div class="anchor-meta">
-              <strong>2. Sàn Gỗ Xương Cá 12mm</strong>
-              <span>130 m² (T1, T2, T3) • Nâu Óc Chó</span>
+              <strong>2. Sàn Thông Phòng 100% AMYGRES</strong>
+              <span>1200×1200 Kem Be (392k/m² Tết • 78 hộp = 224,64 m² • đã gồm 2 ô BC03)</span>
             </div>
           </div>
           <div class="anchor-chip">
-            <div class="anchor-swatch" style="background: linear-gradient(135deg, #f3f1ed 0%, #dcd8d0 45%, #f7f5f0 100%);"></div>
+            <div class="anchor-swatch" style="background: linear-gradient(135deg, #f5f3ec 0%, #f0ebe0 100%);"></div>
             <div class="anchor-meta">
-              <strong>3. Đá Bếp &amp; 13 Kệ WC Vicostone</strong>
-              <span>Trắng vân mây Calacatta Nhóm A</span>
+              <strong>3. Tường Dulux Kem Be &amp; Trần Siêu Mờ</strong>
+              <span>40YY 83/043 hoặc 50YY 83/029 • Trần Ceiling White</span>
             </div>
           </div>
           <div class="anchor-chip">
-            <div class="anchor-swatch" style="background: linear-gradient(135deg, #2b3036, #181b1f);"></div>
+            <div class="anchor-swatch" style="background: linear-gradient(135deg, #d9cfbe, #bfb4a2);"></div>
             <div class="anchor-meta">
-              <strong>4. Nhôm Xingfa Hệ 100 &amp; Slimdoor</strong>
-              <span>Xám đá đậm &amp; Khung kính WC Đen mờ</span>
+              <strong>4. 04 WC Cột 5 (60×120) &amp; Đá Vicostone</strong>
+              <span>Ốp dọc 60×120 (385k) + Sàn 60×60 R10/11 + Kệ đá</span>
             </div>
           </div>
           <div class="anchor-chip">
             <div class="anchor-swatch" style="background: radial-gradient(circle, #fff3d1 15%, #f59e0b 100%);"></div>
             <div class="anchor-meta">
-              <strong>5. Đèn OSRAM CRI≥92 &amp; Aqara H1</strong>
-              <span>Ánh sáng 3500K–4000K + Mặt trắng mờ</span>
+              <strong>5. Đèn OSRAM CRI≥92 &amp; Ban Công–Tum R11</strong>
+              <span>3500K–4000K + 600×600 R11 (58h = 83,52 m² • đã trừ BC03 • Sân T1 tính sau)</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 1: INTERACTIVE PAINT & TILE STUDIO -->
+    <!-- SECTION 1: REAL POST-HANDOVER PHOTO STUDIO (NO 3D CANVAS) -->
     <section id="sec-studio">
       <div class="section-header">
-        <span class="section-tag">PHẦN 1 • BÀN PHỐI MÀU SƠN DULUX / KOVA &amp; GẠCH ỐP LÁT TƯƠNG TÁC THỜI GIAN THỰC</span>
-        <h2>Bấm Chọn Không Gian • Đổi Thử Mã Sơn Dulux/Kova, Mẫu Gạch &amp; Nhiệt Độ Đèn OSRAM</h2>
+        <span class="section-tag">PHẦN 1 • ẢNH THỰC TẾ HOÀN THIỆN SAU THI CÔNG (KHÔNG DÙNG MÔ HÌNH 3D)</span>
+        <h2>Xem Ảnh Thực Tế Từng Phòng — So Sánh Trực Tiếp Sơn Dulux Kem Be &amp; Gạch Thông Phòng AMYGRES 1m2</h2>
         <p>
-          Chọn 1 trong 6 phân khu thực tế của Q Villa bên dưới, sau đó bấm đổi <strong>Màu sơn tường (Dulux / Kova)</strong>, <strong>Màu vách nhấn</strong>, <strong>Mẫu gạch lát nền/ốp tường</strong> và <strong>Nhiệt độ đèn (3000K / 3500K / 4000K / Ban ngày)</strong> để kiểm tra trực quan:
+          Chọn từng phân khu hoàn thiện bên dưới để xem <strong>ảnh thực tế sau khi sơn Dulux &amp; lát gạch thông phòng <code>1200×1200</code> Kem Be (không đá ngạch cửa phòng ngủ)</strong>. Bấm đổi mã sơn <strong>Dulux <code>40YY 83/043</code> vs <code>50YY 83/029</code></strong> và thử nhiệt độ đèn OSRAM (<code>3000K / 3500K / 4000K / Ban ngày</code>) để chốt đúng tông tại công trình:
         </p>
       </div>
 
-      <!-- 6 Room Selector Tabs -->
-      <div class="room-tabs" role="tablist" aria-label="Chọn phân khu phối màu">
-        <button type="button" class="room-tab active" role="tab" aria-selected="true" data-room="living" onclick="selectRoom('living')">
-          <span class="room-tab-badge">Tầng 1 • 55,1 m²</span>
-          <h3>🛋️ 1. Phòng Khách &amp; Sảnh</h3>
-          <p>Gạch 800×800 + Tường chính + Trần chỉ đen + Quạt trần gỗ</p>
+      <!-- 7 Real Handover Photo Tabs -->
+      <div class="room-tabs" role="tablist" aria-label="Chọn ảnh thực tế sau thi công từng không gian">
+        <button type="button" class="room-tab active" role="tab" aria-selected="true" data-room="living_t1" onclick="selectRoom('living_t1')">
+          <span class="room-tab-badge">Tầng 1 • 68,7 m²</span>
+          <h3>🛋️ 1. Khách – Bếp T1</h3>
+          <p>Thông mạch 1m2 AMYGRES vào P.Ông Bà • So sánh 40YY vs 50YY</p>
         </button>
-        <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="kitchen" onclick="selectRoom('kitchen')">
-          <span class="room-tab-badge">Tầng 1 • Tủ KITPRO</span>
-          <h3>🍳 2. Bếp &amp; Bàn Ăn 8 Ghế</h3>
-          <p>Gạch 800×800 + Đá Vicostone Calacatta + Tủ cánh kính</p>
+        <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="hall_t2" onclick="selectRoom('hall_t2')">
+          <span class="room-tab-badge">Tầng 2–3 • 1,28m</span>
+          <h3>🚪 2. Hành Lang Thông Phòng</h3>
+          <p>Gạch 1m2 chia 1.062+218 xuyên đáy cửa Lim D3 (0% đá ngạch)</p>
         </button>
-        <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="bedroom" onclick="selectRoom('bedroom')">
-          <span class="room-tab-badge">T1, T2, T3 • 130 m²</span>
-          <h3>🛏️ 3. P.Ngủ &amp; Cửa Gỗ Lim D3</h3>
-          <p>Sàn gỗ xương cá Óc chó + Cửa Lim 2.4m + Vách đầu giường</p>
+        <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="master_t2" onclick="selectRoom('master_t2')">
+          <span class="room-tab-badge">Tầng 2 • 23,8 m²</span>
+          <h3>👑 3. P.Ngủ Master T2</h3>
+          <p>Gạch 1m2 Kem Be + thảm be chân giường + đèn ngủ 3500K</p>
         </button>
-        <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="wc" onclick="selectRoom('wc')">
-          <span class="room-tab-badge">04 Phòng WC • 124 m²</span>
-          <h3>🚿 4. Nhà Vệ Sinh &amp; Kệ Đá</h3>
-          <p>Tường 600×1200 kịch trần + Cabin Slimdoor + 13 kệ đá bếp</p>
+        <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="bed_t1_t2" onclick="selectRoom('bed_t1_t2')">
+          <span class="room-tab-badge">T1–T3 • 3,0×4,3 m</span>
+          <h3>🛏️ 4. PN Con &amp; Ông Bà</h3>
+          <p>Dulux 50YY 83/029 sát trắng sứ + cửa Lim phẳng 0 mm</p>
+        </button>
+        <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="study_t3" onclick="selectRoom('study_t3')">
+          <span class="room-tab-badge">Tầng 3 • 28,2 m²</span>
+          <h3>💻 5. Làm Việc &amp; P.Thờ</h3>
+          <p>Xuyên cửa lùa kính 4 cánh ray treo (0% ray sàn) vào án gian</p>
+        </button>
+        <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="wc_main" onclick="selectRoom('wc_main')">
+          <span class="room-tab-badge">04 WC • 125 m²</span>
+          <h3>🚿 6. WC 60×120 Cột 5</h3>
+          <p>Tường Kem Be ốp dọc kịch trần + Sàn 60×60 R10/R11 trùng mạch</p>
         </button>
         <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="facade" onclick="selectRoom('facade')">
-          <span class="room-tab-badge">Mặt Tiền &amp; Trục C</span>
-          <h3>🏛️ 5. Ngoại Thất Mặt Tiền</h3>
-          <p>Đá ong T1 + Khối T2 nhô 20cm + Hộp vát T3 Corten</p>
-        </button>
-        <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="outdoor" onclick="selectRoom('outdoor')">
-          <span class="room-tab-badge">Sân T1 &amp; Tum • 112 m²</span>
-          <h3>🌿 6. Sân Vườn &amp; Tầng Tum</h3>
-          <p>Gạch chống trơn R11 + Thảm đá Phú Yên dẫn vào Tiền sảnh</p>
+          <span class="room-tab-badge">Mặt Tiền &amp; Tum</span>
+          <h3>🏛️ 7. Mặt Tiền &amp; Sân</h3>
+          <p>Đá ong T1 + Khối T2 nhô 20cm + Sân thượng 600×600 R11</p>
         </button>
       </div>
 
       <!-- Studio Split View -->
       <div class="studio-grid">
-        <!-- Left: Live 2.5D Architectural Canvas + Real 3D Render Preview -->
+        <!-- Left: Real Completed Photo Viewer + Showroom Sample Strip -->
         <div class="visualizer-panel">
           <div class="visualizer-toolbar">
             <div style="font-size: 0.84rem; font-weight: 700; color: #fff;">
-              <span id="stage-room-title">🛋️ Mô Phỏng Phối Màu: Phòng Khách &amp; Tiền Sảnh Tầng 1</span>
+              <span id="stage-room-title">🛋️ Ảnh Thực Tế Tầng 1: Khách – Bếp (Sàn 1m2 AMYGRES + Tường Dulux 40YY 83/043)</span>
             </div>
-            <div class="kelvin-bar" role="group" aria-label="Chọn nhiệt độ màu ánh sáng">
+            <div class="kelvin-bar" role="group" aria-label="Mô phỏng ánh sáng đèn OSRAM lên ảnh thực tế">
               <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 700;">💡 Đèn OSRAM:</span>
               <button type="button" class="kelvin-btn" data-k="5500" onclick="setKelvin(5500)">☀️ Ban ngày (5500K)</button>
               <button type="button" class="kelvin-btn active" data-k="4000" onclick="setKelvin(4000)">⭐ Trung tính (4000K)</button>
@@ -1080,349 +1174,284 @@
             </div>
           </div>
 
-          <div class="canvas-stage">
-            <canvas id="room-canvas" width="960" height="600" aria-label="Mô phỏng phối màu sơn tường và gạch ốp lát trực quan"></canvas>
+          <div class="real-photo-stage" onclick="openCurrentRenderLightbox()" title="Bấm để phóng to ảnh thực tế hoàn thiện">
+            <img id="real-stage-img" src="assets/thucte_t1_khach_bep_dulux_40yy_amy1m2.jpg" alt="Ảnh thực tế sau thi công không gian Q Villa" />
+            <div class="stage-overlay-bar" id="stage-overlay-bar">
+              <span class="stage-pill"><span class="dot" id="pill-wall-dot" style="background:#f0ebe0;"></span><span id="pill-wall-txt">Tường: Dulux 40YY 83/043</span></span>
+              <span class="stage-pill"><span class="dot" style="background:#f9fafb;"></span><span id="pill-ceil-txt">Trần: Dulux Ceiling White</span></span>
+              <span class="stage-pill"><span class="dot" id="pill-tile-dot" style="background:#e7dfd2;"></span><span id="pill-tile-txt">Sàn: AMYGRES 1200×1200 Kem Be (415k/m²)</span></span>
+            </div>
           </div>
 
-          <!-- Reference 3D Render Strip -->
+          <!-- Comparison Bar: Showroom Tile Sample / Alternate View -->
           <div class="render-compare-bar">
-            <div class="render-thumb-wrap" onclick="openCurrentRenderLightbox()">
-              <img id="ref-render-img" src="assets/warm_minimalist_wm06_t1_v02.jpg" alt="Phối cảnh 3D thực tế của phân khu đang chọn" />
+            <div class="render-thumb-wrap" onclick="openCurrentSampleLightbox()">
+              <img id="ref-render-img" src="assets/tiles/amy_1200_kem_be_showroom.jpg" alt="Mẫu gạch chụp thực tế tại showroom AMYGRES" />
             </div>
             <div>
               <div style="font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: var(--accent-light);">
-                📸 Đối chiếu Phối cảnh 3D Thực tế của Q Villa (Bấm ảnh để phóng to)
+                🪨 Đối chiếu trực tiếp với Ảnh Mẫu Chụp Thật Tại Showroom (Bấm ảnh để phóng to)
               </div>
               <div id="ref-render-title" style="font-size: 0.92rem; font-weight: 800; color: #fff; margin: 2px 0;">
-                Phòng Khách &amp; Bàn Ăn Tầng 1 (bd406bf0 • WM-06) — Sàn 1000×1000 Xám Xi Măng Ấm + Vách Travertine
+                Mẫu AMYGRES 1200×1200 Kem Be Vân Đá Rải Hạt Mịn (Showroom 415k/m²)
               </div>
               <p id="ref-render-desc" style="font-size: 0.8rem; color: var(--text-secondary);">
-                Tường sơn Trắng kem ấm (Dulux 30GY 88/014 White Cotton / Kova AP12-1) kết hợp Sàn 1000×1000 Xám Xi Măng Ấm (TQ Luxcasa 100LUBL10030M hoặc VN Viglacera NY11-GM8803).
+                Tông Kem Be ấm dịu cực hợp Dulux 40YY 83/043 &amp; 50YY 83/029. Khi đi xem thực tế cần kiểm tra hàng A1 nguyên đai, ≥ 6 face và độ phẳng cạnh.
               </p>
             </div>
-            <button type="button" class="kelvin-btn" onclick="openCurrentRenderLightbox()" style="padding: 9px 14px;">
-              🔍 Phóng to 3D
-            </button>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button type="button" class="kelvin-btn active" onclick="openCurrentRenderLightbox()" style="padding: 8px 12px;">
+                🔍 Phóng to Ảnh Phòng
+              </button>
+              <button type="button" class="kelvin-btn" id="btn-toggle-t1-paint" onclick="toggleComparePhoto()" style="padding: 7px 12px;">
+                🔄 Xem Tường 50YY 83/029
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Right: Interactive Swatch Selector & Harmony Evaluator -->
+        <!-- Right: Dulux Kem Be Swatch Selector & Showroom Tile Match -->
         <div class="controls-panel">
-          <!-- Harmony Score Banner -->
           <div class="harmony-banner" id="harmony-banner">
             <div>
               <div style="font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;" id="harmony-status-label">
-                ✅ ĐỘ ĂN KHỚP VỚI CỬA GỖ LIM D3 &amp; ĐÁ BẾP VICOSTONE
+                ✅ ĐỘ ĂN KHỚP CỰC CAO VỚI GẠCH KEM BE AMYGRES &amp; CỬA GỖ LIM D3
               </div>
               <div style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 3px;" id="harmony-reason">
-                Tường Trắng kem ấm (Dulux White Cotton / Kova AP12-1) + Gạch Xám sáng ấm tôn vân gỗ Lim và không bị rối với đá bếp Calacatta.
+                Dulux 40YY 83/043 (Treasured Moment) ấm hơn trắng sứ ~1–1,5 nấc, tách nhẹ khỏi trần Dulux Ceiling White và hòa hợp 100% sàn 1m2 Kem Be.
               </div>
             </div>
-            <div class="harmony-score-pill" id="harmony-score">98% ★</div>
+            <div class="harmony-score-pill" id="harmony-score">99% ★</div>
           </div>
 
-          <!-- Group 1: Main Wall Paint -->
+          <!-- Group 1: Dulux Kem Be (hơn trắng sứ 1 chút) -->
           <div class="control-group" style="border-top: none; padding-top: 0;">
             <div class="control-group-header">
-              <span class="control-group-title">1. Màu Sơn Tường Chính (Nội Thất / Khối Trắng A2)</span>
+              <span class="control-group-title">1. Màu Sơn Tường Dulux Kem Be (Hơn Trắng Sứ 1 Chút)</span>
               <div class="brand-toggle" role="group" aria-label="Chọn hãng sơn hiển thị mã">
                 <button type="button" class="active" id="btn-brand-dulux" onclick="setPaintBrand('dulux')">DULUX</button>
                 <button type="button" id="btn-brand-kova" onclick="setPaintBrand('kova')">KOVA</button>
               </div>
             </div>
             <div class="swatch-grid" id="wall-swatch-grid"></div>
+            <div class="paint-tips-card">
+              💡 <strong>Mẹo đọc quạt màu Dulux không bị quá vàng:</strong> Chỉ chọn độ sáng <strong><code>83</code></strong> và 3 số cuối từ <strong><code>/025 – /045</code></strong> (tránh <code>/070–/100</code>). Trần luôn tách riêng bằng <strong>Dulux Ceiling White (<code>99GY 90/000</code> siêu mờ)</strong>. Nên mua 2 lon pha mẫu 1 lít (<code>40YY 83/043</code> &amp; <code>50YY 83/029</code>) quét 2 ô 1m² sát chân tường để kê gạch AMYGRES test cả ngày lẫn tối.
+            </div>
           </div>
 
-          <!-- Group 2: Accent Wall / Facade D1 Paint -->
+          <!-- Group 2: Accent Wall / Ceiling / Facade -->
           <div class="control-group">
             <div class="control-group-header">
-              <span class="control-group-title" id="accent-group-title">2. Vách Điểm Nhấn (Đầu Giường / P.Thờ / Khối T2 Mặt Tiền)</span>
+              <span class="control-group-title" id="accent-group-title">2. Vách Nhấn Đầu Giường / P.Thờ / Trần &amp; Mặt Tiền</span>
             </div>
             <div class="swatch-grid" id="accent-swatch-grid"></div>
           </div>
 
-          <!-- Group 3: Floor / Wall Tile Selection -->
+          <!-- Group 3: 3 Consolidated Tile Codes -->
           <div class="control-group">
             <div class="control-group-header">
-              <span class="control-group-title" id="tile-group-title">3. Màu &amp; Bề Mặt Gạch Ốp Lát / Sàn Gỗ</span>
+              <span class="control-group-title" id="tile-group-title">3. Đúng 3 Mã Gạch Chốt Toàn Nhà (415k • 385k • R11)</span>
             </div>
             <div class="swatch-grid" id="tile-swatch-grid"></div>
           </div>
 
-          <!-- Quick Preset Reset -->
           <div style="display: flex; gap: 8px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border);">
             <button type="button" class="kelvin-btn active" style="flex: 1; padding: 9px 12px;" onclick="applyRecommendedPalette()">
-              ⭐ Áp Dụng Bộ Phối Màu Khuyên Dùng Chuẩn Nhất Cho Q Villa
+              ⭐ Chốt Bộ Chuẩn: Dulux 40YY 83/043 + AMYGRES 1m2 (415k) + WC Cột 5 (385k)
             </button>
           </div>
         </div>
       </div>
+
+      <!-- Quick 7 Real-Photo Gallery Strip -->
+      <div class="gallery-strip" aria-label="Danh sách 7 ảnh chụp thực tế toàn nhà">
+        <button type="button" class="gallery-thumb active" data-gallery="living_40yy" onclick="selectRoom('living_t1', '40yy')">
+          <img src="assets/thucte_t1_khach_bep_dulux_40yy_amy1m2.jpg" alt="Khách Bếp T1 Dulux 40YY 83/043" loading="lazy" />
+          <div class="gallery-thumb-meta">
+            <strong>T1 • Dulux 40YY 83/043</strong>
+            <span>Kem Be chuẩn + AMY 1m2 thông cửa D3</span>
+          </div>
+        </button>
+        <button type="button" class="gallery-thumb" data-gallery="living_50yy" onclick="selectRoom('living_t1', '50yy')">
+          <img src="assets/thucte_t1_khach_dulux_50yy_naturalwhite.jpg" alt="Khách Bếp T1 Dulux 50YY 83/029" loading="lazy" />
+          <div class="gallery-thumb-meta">
+            <strong>T1 • Dulux 50YY 83/029</strong>
+            <span>Natural White sát trắng sứ nhất</span>
+          </div>
+        </button>
+        <button type="button" class="gallery-thumb" data-gallery="hall_t2" onclick="selectRoom('hall_t2')">
+          <img src="assets/thucte_t2_hanhlang_thong_phong_amy1m2.jpg" alt="Hành lang T2 thông phòng 1m2" loading="lazy" />
+          <div class="gallery-thumb-meta">
+            <strong>T2–T3 • Hành Lang 1,28 m</strong>
+            <span>Chia 1062+218 • 0% đá cửa Lim D3</span>
+          </div>
+        </button>
+        <button type="button" class="gallery-thumb" data-gallery="master_t2" onclick="selectRoom('master_t2')">
+          <img src="assets/thucte_t2_master_dulux_amy1m2.jpg" alt="Master T2 Gạch 1m2 + Thảm" loading="lazy" />
+          <div class="gallery-thumb-meta">
+            <strong>T2 • Phòng Master</strong>
+            <span>AMY 1m2 + Thảm be + 30YY 56/060</span>
+          </div>
+        </button>
+        <button type="button" class="gallery-thumb" data-gallery="bed_t1_t2" onclick="selectRoom('bed_t1_t2')">
+          <img src="assets/thucte_t2_pn_con_dulux_50yy_amy1m2.jpg" alt="Phòng Ngủ Con & Ông Bà 50YY" loading="lazy" />
+          <div class="gallery-thumb-meta">
+            <strong>T1–T3 • PN Con &amp; Ông Bà</strong>
+            <span>50YY 83/029 + Cửa Lim phẳng 0 mm</span>
+          </div>
+        </button>
+        <button type="button" class="gallery-thumb" data-gallery="study_t3" onclick="selectRoom('study_t3')">
+          <img src="assets/thucte_t3_phongtho_lamviec_amy1m2.jpg" alt="Làm Việc & Phòng Thờ T3" loading="lazy" />
+          <div class="gallery-thumb-meta">
+            <strong>T3 • Làm Việc &amp; P.Thờ</strong>
+            <span>Xuyên cửa lùa 4 cánh không ray sàn</span>
+          </div>
+        </button>
+        <button type="button" class="gallery-thumb" data-gallery="wc_main" onclick="selectRoom('wc_main')">
+          <img src="assets/thucte_wc_amy_cot5_60x120_va_san60x60.jpg" alt="WC 60x120 Cột 5 + Sàn 60x60" loading="lazy" />
+          <div class="gallery-thumb-meta">
+            <strong>04 WC • Cột 5 Kem Be</strong>
+            <span>Ốp dọc 60×120 + Sàn 60×60 trùng mạch</span>
+          </div>
+        </button>
+      </div>
     </section>
 
-    <!-- SECTION 1B: REAL TILE PHOTOS BY FLOOR (CHINESE IMPORT VS VIETNAMESE VIGLACERA/EUROTILE) -->
+    <!-- SECTION 1B: REAL SHOWROOM SAMPLES VS COMPLETED PHOTOS BY 3 TILE GROUPS -->
     <section id="sec-real-tiles">
       <div class="section-header">
-        <span class="section-tag">PHẦN 1B • ĐỐI CHIẾU ẢNH THẬT GẠCH TRUNG QUỐC VS VIỆT NAM CHIA THEO TỪNG TẦNG (KHỚP 100% NỘI THẤT MỚI)</span>
-        <h2>Ảnh Thật Viên Gạch Chia Theo Từng Tầng — Mỗi Khu 1 Mẫu Trung Quốc + 1 Mẫu Việt Nam (Bấm Ảnh Để Phóng To)</h2>
+        <span class="section-tag">PHẦN 1B • ĐỐI CHIẾU ẢNH MẪU SHOWROOM AMYGRES &amp; CÁC HÃNG TƯƠNG ĐƯƠNG (CHỈ 3 MÃ TOÀN NHÀ)</span>
+        <h2>Mẫu Gạch Thực Tế Tại Showroom + Ảnh Hoàn Thiện &amp; Mã Thay Thế (Viglacera / Eurotile / Prime)</h2>
         <p>
-          Lấy trực tiếp màu sàn từ bộ ảnh nội thất <strong>Warm Minimalist WM-06, 349 Vân Gỗ &amp; Phòng 2 Bé Gái Gỗ Sồi Sáng</strong> để so sánh thực tế giữa <strong>Gạch Nhập Khẩu Trung Quốc (Phật Sơn - Luxcasa)</strong> và <strong>Gạch Việt Nam Chính Hãng (Viglacera / Eurotile)</strong> kèm mã sơn <strong>Dulux / Kova</strong> đồng bộ:
+          Thay vì dùng 5–6 loại gạch có cả gạch giả gỗ, biệt thự Q Villa giờ chốt gọn <strong>ĐÚNG 3 MÃ GẠCH</strong> cho 4 tầng. Bấm vào từng ảnh để phóng to kiểm tra độ mịn hạt, vân đá và báo giá thực tế:
         </p>
       </div>
 
       <div class="floor-tile-cards">
-        <!-- TẦNG 1 -->
+        <!-- MÃ 1: SÀN THÔNG PHÒNG 4 TẦNG -->
         <article class="floor-tile-row">
           <div class="floor-tile-head">
             <div>
-              <h3>1️⃣ TẦNG 1: Khách – Ăn – Bếp – Tiền Sảnh (`55,1 m²`, đặt `62 m²` khổ `1000×1000 mm`) + Hành lang T2–Tum (`800×800`)</h3>
-              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;">Sàn màu <strong>Xám Xi Măng Ấm Pha Kem (*Warm Greige Micro-Cement Matt*)</strong> để tôn Vách Tivi <code>Travertine</code>, Tủ bếp cánh kính Be &amp; Sofa bệ gỗ.</p>
+              <h3>1️⃣ MÃ #1 — Sàn Thông Phòng 100% Toàn Nhà + 2 Ô BC03 (<code>213,8 m²</code> sàn &rarr; Đặt sát Mức 1: <code>222,00–224,64 m²</code>)</h3>
+              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;"><strong>Khổ <code>1200×1200</code> (78 hộp = <code>224,64 m²</code>):</strong> <code>AMYGRES PIETRA 2.0 NEO Ivory 9mm</code> giá Tết <strong>392k/m² (88,06tr • 0đ phụ phí công)</strong> — dùng chung luôn cho 2 ô Ban công 03 T2 (Pantry–Robot) &amp; T3 (Window Seat) — hoặc khổ <strong><code>1000×1000</code> (111 hộp = <code>222,00 m²</code>)</strong> của AMY (355k = 78,81tr) / Viglacera / Prime. Tận dụng mẩu cắt biên làm len âm <code>DF-1212</code>, thiếu lấy bù sau.</p>
             </div>
-            <span class="paint-chip-badge">🎨 Sơn tường T1: Dulux 30GY 88/014 (White Cotton) / Kova AP12-1 • Trần: 99GY 90/000 / K-771</span>
+            <span class="paint-chip-badge">🎨 Sơn tường đi kèm: Dulux 40YY 83/043 hoặc 50YY 83/029 • Trần: Dulux Ceiling White (99GY 90/000)</span>
           </div>
           <div class="triple-compare-grid">
             <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/warm_minimalist_wm06_t1_v02.jpg', '3D Nội thất Tầng 1 Q Villa — Sàn Xám Xi Măng Ấm Pha Kem (1000×1000)')">
-                <img src="assets/warm_minimalist_wm06_t1_v02.jpg" alt="Phối cảnh 3D Tầng 1 Q Villa" loading="lazy" />
-                <span class="origin-pill ref3d">🏠 Ảnh 3D Nội Thất T1</span>
+              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/amy_1200_kem_be_showroom.jpg', 'Ảnh Chụp Thực Tế Showroom: AMYGRES 1200×1200 Kem Be Rải Hạt (415k/m²)')">
+                <img src="assets/tiles/amy_1200_kem_be_showroom.jpg" alt="Mẫu gạch AMYGRES 1200x1200 Kem Be showroom" loading="lazy" />
+                <span class="origin-pill cn">📍 Mẫu Thật Showroom AMY (415k/m²)</span>
               </div>
               <div class="tile-photo-body">
-                <strong>Sàn 3D thực tế: Khổ 1000×1000 Matt Lì</strong>
-                <span>Màu Xám Khói Ấm pha Kem không bóng kính — giúp triệt tiêu chói đèn ray nam châm và quạt trần Lộ 6 &amp; 6A.</span>
+                <strong>AMYGRES 1200×1200 Kem Be (392k–415k/m²)</strong>
+                <span>Trước khi cọc 78 hộp (224,64 m²), ghi rõ <strong>độ dày 9mm</strong> (không lấy 6mm), đúng hàng A1 nguyên đai, đủ <code>≥ 6 face</code>, đồng lô (1 batch) &amp; lưu mã lô để gọi bù nếu thiếu tầng Tum.</span>
               </div>
             </div>
             <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/cn_t1_100lubl10030m_room.jpg', 'Gạch Trung Quốc: Luxcasa 100LUBL10030M (1000×1000 Men Matt Xám Xi Măng Ấm)')">
-                <img src="assets/tiles/cn_t1_100lubl10030m_room.jpg" alt="Gạch Trung Quốc 1000x1000 100LUBL10030M" loading="lazy" />
-                <span class="origin-pill cn">🇨🇳 Gạch Trung Quốc (Phật Sơn)</span>
+              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/thucte_t1_khach_bep_dulux_40yy_amy1m2.jpg', 'Ảnh Thực Tế Tầng 1 Q Villa: AMYGRES 1200×1200 Kem Be + Tường Dulux 40YY 83/043')">
+                <img src="assets/thucte_t1_khach_bep_dulux_40yy_amy1m2.jpg" alt="Ảnh thực tế Khách Bếp T1 sau khi lát AMYGRES 1m2" loading="lazy" />
+                <span class="origin-pill ref3d">📸 Ảnh Thực Tế Hoàn Thiện T1</span>
               </div>
               <div class="tile-photo-body">
-                <strong>TQ Thương mại (`100LUBL10030M` • `1000×1000` Matt)</strong>
-                <span>Micro-Cement Xám Ấm y hệt 3D T1. Giá tổng kho: `1m×1m` <strong>~240k–290k/m²</strong> | `80×80` <strong>~185k–225k/m²</strong>. *Muốn kem sáng lấy mã `100LU10002`.*</span>
+                <strong>Lên sàn thực tế với Dulux <code>40YY 83/043</code></strong>
+                <span>Mạch <code>2 mm</code> cùng màu chạy thông từ Phòng Khách xuyên cửa Lim <code>D3</code> (không đá ngạch) sang Phòng Ông Bà.</span>
               </div>
             </div>
             <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/vn_t1_vig_ny11_gm8803.jpg', 'Gạch Việt Nam: Viglacera NY11-GM8803 (Men Matt Xám Xi Măng Ấm)')">
-                <img src="assets/tiles/vn_t1_vig_ny11_gm8803.jpg" alt="Gạch Việt Nam Viglacera NY11-GM8803" loading="lazy" />
-                <span class="origin-pill vn">🇻🇳 Gạch Việt Nam (Viglacera / Á Mỹ)</span>
+              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/vn_t1_vig_cl_gp808_800.jpg', 'Đối Chiếu Viglacera / Eurotile / Prime (Kem Be Matt 100×100 & 120×120)')">
+                <img src="assets/tiles/vn_t1_vig_cl_gp808_800.jpg" alt="Gạch Viglacera Eurotile Prime Kem Be" loading="lazy" />
+                <span class="origin-pill vn">🇻🇳 Đối Chiếu Viglacera / Eurotile / Prime</span>
               </div>
               <div class="tile-photo-body">
-                <strong>Viglacera `NY11-GM8803` / `CL52-9GP101001`</strong>
-                <span>Giá đại lý cấp 1: `1m×1m` <strong>~310k–350k/m²</strong> | `80×80` <strong>~215k–265k/m²</strong>. *Nếu thích tông Kem Ngà sáng lấy `CL-GP808`.*</span>
+                <strong>Eurotile <code>NHC-S05M</code> / Viglacera <code>VHP-GSM101005</code></strong>
+                <span><strong>1m2×1m2 (78 hộp):</strong> Eurotile <code>NHC-S05M</code> (~650–900k/m²) hoặc Viglacera <code>VA4-M121204</code>. <strong>1m×1m (111 hộp):</strong> Viglacera <code>VHP-GSM101005</code> (~325–380k/m²) hoặc Prime <code>03.100100.21010</code>.</span>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- TẦNG 2A: MASTER & P.ÔNG BÀ -->
+        <!-- MÃ 2: 04 PHÒNG WC -->
         <article class="floor-tile-row">
           <div class="floor-tile-head">
             <div>
-              <h3>2️⃣A TẦNG 1 (P.Ông Bà `13,6 m²`) &amp; TẦNG 2 (Phòng Master Open-Suite `20,8 m²`) — Gạch Gỗ Xương Cá `150×900 mm`</h3>
-              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;">Sàn gỗ tông <strong>Nâu Hạt Dẻ Ấm / Sồi Hun Ấm (*Warm Chestnut-Walnut*)</strong> — sáng hơn giường/đảo gỗ Óc chó 1 tông để đồ nội thất nổi bật, không chìm sàn.</p>
+              <h3>2️⃣ MÃ #2 — Bộ 04 Phòng WC (<code>100,8 m² / 70 hộp</code> Tường Dọc <code>60×120</code> + <code>24,5 m² / 17 hộp</code> Sàn <code>60×60 R10/R11</code>)</h3>
+              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;"><strong>Khuyên chọn #1 trên bảng showroom: Cột số 5 (biển trắng <code>AMYGRES</code> — Kem Be vân chéo nhẹ)</strong> hoặc <strong>Cột số 4 (Xám sáng)</strong>. Mức showroom <code>385k/m²</code> nên đàm phán gom cùng đơn <code>225 m²</code> sàn <code>1m2</code> để giảm về <strong><code>350k–365k/m²</code></strong>!</p>
             </div>
-            <span class="paint-chip-badge">🎨 Sơn tường Master: Dulux 30GY 88/014 / Kova AP12-1 • P.Ông Bà: Dulux 40YY 83/043 / Kova AP13-1</span>
+            <span class="paint-chip-badge">🎨 Trần WC: Dulux Ceiling White • Keo C2S1 + Ron Epoxy đồng màu • T1 Ông Bà bắt buộc sàn R11</span>
           </div>
           <div class="triple-compare-grid">
             <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/wow_master_bed_allwood.jpg', '3D Phòng Master Tầng 2 (100% Vân Gỗ &amp; Sàn Xương Cá Nâu Sồi Ấm)')">
-                <img src="assets/wow_master_bed_allwood.jpg" alt="Phối cảnh 3D Phòng Master T2" loading="lazy" />
-                <span class="origin-pill ref3d">👑 Ảnh 3D Master T2 &amp; Ông Bà T1</span>
+              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/amy_60x120_7mau_showroom.jpg', 'Ảnh Chụp Thực Tế Showroom: 7 Cột Mẫu Tường 60×120 AMYGRES (385k/m²)')">
+                <img src="assets/tiles/amy_60x120_7mau_showroom.jpg" alt="7 mẫu 60x120 showroom AMYGRES" loading="lazy" />
+                <span class="origin-pill cn">📍 Bảng 7 Màu 60×120 AMY (385k/m²)</span>
               </div>
               <div class="tile-photo-body">
-                <strong>Sàn Xương Cá 150×900mm (Hạ cốt -16mm, 0% nẹp T8)</strong>
-                <span>Tôn trọn vách cánh chim Óc chó &amp; ánh đèn LED Vòng xuyên sáng `Ø1.200mm`. P.Ông Bà dùng Matt `R10` chống trượt không trải thảm.</span>
+                <strong>🏆 Chọn Cột #5 (Kem Be, biển trắng AMYGRES)</strong>
+                <span>Ăn khớp 100% sàn Kem Be ngoài hành lang &amp; sáng khoang <code>980 mm</code> của WC Master. Á quân: Cột #4 (Xám sáng), Cột #7 (Trắng xám). Tránh Cột #1, #3 quá tối.</span>
               </div>
             </div>
             <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/cn_wood_brown_201202.jpg', 'Gạch Trung Quốc: Luxcasa LU8111 / 212LU201202 (Vân Gỗ Nâu Ấm Óc Chó Sáng)')">
-                <img src="assets/tiles/cn_wood_brown_201202.jpg" alt="Gạch giả gỗ Trung Quốc Nâu Ấm" loading="lazy" />
-                <span class="origin-pill cn">🇨🇳 Gạch Trung Quốc (Phật Sơn)</span>
+              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/thucte_wc_amy_cot5_60x120_va_san60x60.jpg', 'Ảnh Thực Tế WC Hoàn Thiện: Ốp Dọc 60×120 Cột 5 + Sàn 60×60 R10/R11 Trùng Mạch')">
+                <img src="assets/thucte_wc_amy_cot5_60x120_va_san60x60.jpg" alt="Ảnh thực tế WC hoàn thiện Cột 5 60x120 và sàn 60x60" loading="lazy" />
+                <span class="origin-pill ref3d">🚿 Ảnh Thực Tế WC Hoàn Thiện</span>
               </div>
               <div class="tile-photo-body">
-                <strong>TQ Thương mại (`LU8111` / `159LU91509` • `150×900`)</strong>
-                <span>Màu nâu hạt dẻ tự nhiên không đỏ. Giá tổng kho: <strong>~185k–235k/m²</strong> *(cần ướm kiểm tra độ phẳng từng thanh)*.</span>
+                <strong>Ốp dọc 2 viên kịch trần <code>+2,4 m</code> trùng mạch 100%</strong>
+                <span>Chỉ 1 đường ron ngang giữa tường, ăn thẳng xuống mạch sàn <code>60×60</code> R10/R11, cabin Slimdoor đen &amp; 13 kệ đá Vicostone trắng.</span>
               </div>
             </div>
             <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/vn_wood_vig_ny18_gc15904.jpg', 'Gạch Việt Nam: Viglacera NY18-GC15904 (150×900 Lát Xương Cá Thực Tế)')">
-                <img src="assets/tiles/vn_wood_vig_ny18_gc15904.jpg" alt="Gạch giả gỗ Viglacera NY18-GC15904 xương cá" loading="lazy" />
-                <span class="origin-pill vn">🇻🇳 Gạch Việt Nam (Viglacera / Á Mỹ)</span>
-              </div>
-              <div class="tile-photo-body">
-                <strong>Viglacera `NY18-GC15904` / `Á Mỹ AMYGRES`</strong>
-                <span>Ảnh chụp thực tế khi lên kiểu **Xương cá `150×900`**, thanh gạch phẳng đều dễ lát. Giá đại lý cấp 1: <strong>~215k–260k/m²</strong>.</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- TẦNG 2B: 2 PHÒNG BÉ GÁI PN1 & PN2 -->
-        <article class="floor-tile-row">
-          <div class="floor-tile-head">
-            <div>
-              <h3>2️⃣B TẦNG 2 — 02 Phòng Ngủ Bé Gái (`PN1 16,2 m²` &amp; `PN2 13,5 m²` • Gỗ Sồi Sáng `Hopeful • KES • Karma`)</h3>
-              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;">Sàn gỗ tông <strong>Sồi Vàng Mật Ong Sáng (*Honey Light Oak*)</strong> — ăn nhập 100% với nội thất gỗ Sồi sáng &amp; ngăn kéo Hồng phấn đất trầm.</p>
-            </div>
-            <span class="paint-chip-badge">🎨 Sơn tường: Dulux EasyClean 30GY 88/014 / Kova K-5500 AP12-1 (Chống bám bẩn lau sạch bút màu)</span>
-          </div>
-          <div class="triple-compare-grid">
-            <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/wow_t2_v06_pn1_girl_lightoak_north.jpg', '3D Phòng Ngủ 2 Bé Gái T2 (PN1 &amp; PN2 Gỗ Sồi Sáng)')">
-                <img src="assets/wow_t2_v06_pn1_girl_lightoak_north.jpg" alt="Phối cảnh 3D Phòng Ngủ Bé Gái PN1" loading="lazy" />
-                <span class="origin-pill ref3d">👧 Ảnh 3D PN1 &amp; PN2 Tầng 2</span>
-              </div>
-              <div class="tile-photo-body">
-                <strong>Sàn Sồi Mật Ong Sáng (`PN1–PN2`: đặt ~34 m² = 32 hộp)</strong>
-                <span>Giúp phòng `13,5 m²` rộng bừng sáng dưới nắng ban công Đông `D4` &amp; `D8`, dùng bền từ tuổi 3–7 đến 17+ tuổi.</span>
-              </div>
-            </div>
-            <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/cn_wood_159lu91509_honey.jpg', 'Gạch Trung Quốc: Bộ So Sánh 5 Thanh Thật Luxcasa (LU8177 Vàng Sồi Sáng / LU15860 Mật Ong)')">
-                <img src="assets/tiles/cn_wood_159lu91509_honey.jpg" alt="Gạch giả gỗ Trung Quốc LU8177 và LU15860" loading="lazy" />
-                <span class="origin-pill cn">🇨🇳 Gạch Trung Quốc (Phật Sơn)</span>
-              </div>
-              <div class="tile-photo-body">
-                <strong>TQ Thương mại (`LU8177` Sồi Sáng / `LU15860` Mật Ong)</strong>
-                <span>Thanh `LU8177` (giữa) khớp `98%` với ảnh 3D phòng bé gái. Giá tổng kho thực tế: <strong>~185k–235k/m²</strong>.</span>
-              </div>
-            </div>
-            <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/vn_wood_vig_sh_gk15904.jpg', 'Gạch Việt Nam: Viglacera SH-GK15904 (150×900 Màu Sồi Vàng Mật Ong Sáng)')">
-                <img src="assets/tiles/vn_wood_vig_sh_gk15904.jpg" alt="Gạch giả gỗ Viglacera SH-GK15904 Sồi sáng" loading="lazy" />
-                <span class="origin-pill vn">🇻🇳 Gạch Việt Nam (Viglacera / Á Mỹ)</span>
-              </div>
-              <div class="tile-photo-body">
-                <strong>Viglacera `SH-GK15904` / `Á Mỹ AMYGRES 5508`</strong>
-                <span>Sắc Vàng Sồi ấm áp tươi sáng, xương Porcelain phẳng cạnh dễ thi công xương cá. Giá đại lý cấp 1: <strong>~215k–255k/m²</strong>.</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- TẦNG 3: P.LÀM VIỆC, P.THỜ & PN3-4 -->
-        <article class="floor-tile-row">
-          <div class="floor-tile-head">
-            <div>
-              <h3>3️⃣ TẦNG 3 &amp; TUM: P.Làm Việc Đôi (`14,5 m²`) • P.Thờ Gỗ Gụ (`6,7 m²`) • `PN3–PN4` &amp; Sảnh Mái Kính</h3>
-              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;">Gạch gỗ `150×900` xương cá chạy xuyên cửa lùa không ray dưới vào tận dưới **Án Gian Gỗ Gụ Lào** (`MM Matt R10` chống chói nắng chiều Tây).</p>
-            </div>
-            <span class="paint-chip-badge">🎨 Sơn P.Làm Việc: Dulux 30GY 88/014 / Kova AP12-1 • P.Thờ T3: Dulux 20YY 74/055 / Kova AP14-2 (Kem Cát Ấm)</span>
-          </div>
-          <div class="triple-compare-grid">
-            <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/wow_t3_v01_study_south.jpg', '3D Phòng Làm Việc Đôi Tầng 3 (Nắng Lam Tây &amp; Sàn Xương Cá 150×900)')">
-                <img src="assets/wow_t3_v01_study_south.jpg" alt="Phối cảnh 3D Phòng Làm Việc T3" loading="lazy" />
-                <span class="origin-pill ref3d">💻 Ảnh 3D P.Làm Việc &amp; P.Thờ T3</span>
-              </div>
-              <div class="tile-photo-body">
-                <strong>Sàn xuyên cửa lùa 4 cánh không ray (`6,71m` liền thảm)</strong>
-                <span>Màu nâu mật ong ấm hài hòa cả Bàn làm việc đôi `3,5m` phía Tây và Bộ Án Gian Gỗ Gụ Lào + Lộc Bình men rạn phía Bắc.</span>
-              </div>
-            </div>
-            <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/cn_wood_159lu91509_honey.jpg', 'Gạch Trung Quốc: Luxcasa LU15860 (Mật Ong) hoặc LU8111 (Nâu Trầm)')">
-                <img src="assets/tiles/cn_wood_159lu91509_honey.jpg" alt="Gạch giả gỗ Trung Quốc LU15860 và LU8111" loading="lazy" />
-                <span class="origin-pill cn">🇨🇳 Gạch Trung Quốc (Phật Sơn)</span>
-              </div>
-              <div class="tile-photo-body">
-                <strong>Luxcasa `LU15860` (`WM-06`) / `LU8111` (`349 Vân Gỗ`)</strong>
-                <span>Chọn thanh thứ 4 (`LU15860`) nếu nội thất theo `WM-06` sáng; chọn thanh thứ 5 (`LU8111`) nếu theo `349 Óc Chó &amp; Gỗ Gụ`.</span>
-              </div>
-            </div>
-            <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/vn_wood_vig_ny18_gc15905.jpg', 'Gạch Việt Nam: Viglacera NY18-GC15905 (Vân Gỗ Nâu Xám Khói Tự Nhiên Chống Chói)')">
-                <img src="assets/tiles/vn_wood_vig_ny18_gc15905.jpg" alt="Gạch giả gỗ Viglacera NY18-GC15905" loading="lazy" />
-                <span class="origin-pill vn">🇻🇳 Gạch Việt Nam (Viglacera)</span>
-              </div>
-              <div class="tile-photo-body">
-                <strong>Viglacera `NY18-GC15905` / `NY18-GC15904`</strong>
-                <span>Rất phù hợp T3 (`PN4` + P.Làm việc + Sảnh Giếng trời) nhờ bề mặt Matt lì triệt tiêu hoàn toàn độ chói nắng chiều Tây.</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 4 PHÒNG WC -->
-        <article class="floor-tile-row">
-          <div class="floor-tile-head">
-            <div>
-              <h3>4️⃣ 04 PHÒNG VỆ SINH (`WC-01` T1–T3 &amp; `WC-02 Master` — ✅ CHỐT: Tường `600×1200` Ốp Dọc + Sàn `600×600` R10/R11)</h3>
-              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;">✅ <strong>CHỐT THI CÔNG:</strong> Tường ốp dọc 2 viên kịch trần `+2.40m` (dán <strong>keo C2S1</strong>, ốp cao quá trần <code>5–10 cm</code>) màu <strong>Kem Xám Đá Vôi Ấm (*Warm Limestone*)</strong> + Sàn <code>600×600</code> nhám <code>R10/R11</code> (giữ phễu vuông <code>10×10cm</code>; riêng WC T1 Ông Bà bắt buộc <code>R11</code>).</p>
-            </div>
-            <span class="paint-chip-badge">🎨 Trần WC (tấm C2 chịu ẩm): Dulux Ceiling White / Kova K-771 • Keo ron Epoxy Xám Bạc</span>
-          </div>
-          <div class="triple-compare-grid">
-            <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/wc02_master_3khoang_chuan_kt503_3d.jpg', '3D WC-02 Master 3 Khoang — Gạch Ốp Dọc 600×1200 Kem Xám Đá Ấm')">
-                <img src="assets/wc02_master_3khoang_chuan_kt503_3d.jpg" alt="Phối cảnh 3D WC-02 Master" loading="lazy" />
-                <span class="origin-pill ref3d">🚿 Ảnh 3D WC-02 Master</span>
-              </div>
-              <div class="tile-photo-body">
-                <strong>✅ CHỐT Tổng 4 WC: 100,8 m² tường (70 hộp) + 24,5 m² sàn (17 hộp)</strong>
-                <span>Ốp dọc trùng mạch 100% xuống sàn `600×600` (có thể phối sàn xám đậm hơn 1–2 tông nếu mẫu tường không có bản `60×60`).</span>
-              </div>
-            </div>
-            <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/cn_wc_612ludj118_room.webp', 'Gạch Trung Quốc: Luxcasa 612LUDJ118 (600×1200 Matt Lụa Kem Đá Vôi Ấm)')">
-                <img src="assets/tiles/cn_wc_612ludj118_room.webp" alt="Gạch phòng tắm Trung Quốc 612LUDJ118" loading="lazy" />
-                <span class="origin-pill cn">🇨🇳 Gạch Trung Quốc (Phật Sơn)</span>
-              </div>
-              <div class="tile-photo-body">
-                <strong>TQ Thương mại (`612LUDJ118` • `600×1200` Matt)</strong>
-                <span>Lên ảnh thực tế WC giống **98%** render 3D `WC-02 Master`. Giá tổng kho thực tế: <strong>~210k–260k/m²</strong> *(Sàn `60×60` ~165k–200k/m²)*.</span>
-              </div>
-            </div>
-            <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/vn_wc_euro_thv_q02.jpg', 'Gạch Việt Nam: Eurotile Thạch Vũ THV Q02 (600×1200 Men Matt Đá Vôi Kem Ấm)')">
+              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/vn_wc_euro_thv_q02.jpg', 'Đối Chiếu Viglacera / Eurotile Thạch Vũ THV Q02 (600×1200 Matt Kem Đá Vôi)')">
                 <img src="assets/tiles/vn_wc_euro_thv_q02.jpg" alt="Gạch Eurotile Thạch Vũ THV Q02 600x1200" loading="lazy" />
-                <span class="origin-pill vn">🇻🇳 Gạch Việt Nam (Viglacera / Á Mỹ)</span>
+                <span class="origin-pill vn">🇻🇳 Đối Chiếu Viglacera / Eurotile</span>
               </div>
               <div class="tile-photo-body">
-                <strong>Viglacera / Á Mỹ / Prime (`600×1200` Matt)</strong>
-                <span>Giá đại lý dòng chuẩn (`AZ1 / CL-GP61207 / Á Mỹ`): <strong>~235k–285k/m²</strong> *(Nếu chọn dòng Eurotile `THV Q02` trên ảnh: ~320k–360k/m²)*.</span>
+                <strong>Eurotile <code>THV Q02</code> / Viglacera (260k–350k/m²)</strong>
+                <span>Lựa chọn thay thế tốt nếu muốn bề mặt Matt lụa phẳng chống đọng cặn xà phòng hơn rải hạt nhám và tối ưu ngân sách tường WC.</span>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- TẦNG TUM & SÂN VƯỜN T1 -->
+        <!-- MÃ 3: NGOÀI TRỜI 600x600 R11 -->
         <article class="floor-tile-row">
           <div class="floor-tile-head">
             <div>
-              <h3>5️⃣ SÂN THƯỢNG TẦNG TUM (`56,5 m²`), SÂN TẦNG 1 (`27,3 m²`) &amp; 5 BAN CÔNG (`22,4 m²`) — Đồng Bộ `600×600 mm` Nhám Chống Trơn `R11`</h3>
-              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;">Tông <strong>Ghi Xám Đá Bazan nhám `R11`</strong> gộp chung 01 mã `600×600` cho toàn bộ Sân T1 + 5 Ban công T2–T3 + Sân thượng Tum (tổng đặt **~117 m² / 81 hộp**), chống trơn mưa và ít ron chống rêu.</p>
+              <h3>3️⃣ MÃ #3 — Ban Công Ngoài Trời Còn Lại &amp; Sân Thượng Tum (<code>83,52 m² / 58 hộp</code>: Sân Thượng Tum <code>56,5 m²</code> + Ban Công Còn Lại <code>18,2 m²</code> • Đã Trừ BC03 &amp; Chưa Sân T1)</h3>
+              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;">Giữ nguyên <strong>01 mã Granite <code>600×600 mm</code> nhám chống trơn <code>R11</code></strong> tông Ghi Xám Đá Bazan — giữ nguyên bậu đá chữ Z chắn nước <code>-30..-50 mm</code> ở các cửa ban công và sân thượng. <em>(Riêng Sân Bắc &amp; Sân Sau T1 <code>27,3 m²</code> tách riêng tính sau!)</em></p>
             </div>
             <span class="paint-chip-badge">🧱 Kỹ thuật sân thượng: Dùng Keo dán gạch C2 + chừa ron 3mm chống phồng rộp dưới nắng gắt</span>
           </div>
           <div class="triple-compare-grid">
             <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tum_3d_pa1_tuong_lan_can.jpg', '3D Sân Thượng Tầng Tum Q Villa — Gạch Granite 600×600 Ghi Xám Đá Chống Trơn')">
-                <img src="assets/tum_3d_pa1_tuong_lan_can.jpg" alt="Phối cảnh 3D Sân Thượng Tầng Tum" loading="lazy" />
-                <span class="origin-pill ref3d">🌿 Ảnh 3D Sân Thượng Tầng Tum</span>
+              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tum_3d_pa1_tuong_lan_can.jpg', 'Sân Thượng Tầng Tum Q Villa — Gạch Granite 600×600 Ghi Xám Đá Chống Trơn R11')">
+                <img src="assets/tum_3d_pa1_tuong_lan_can.jpg" alt="Sân Thượng Tầng Tum Q Villa" loading="lazy" />
+                <span class="origin-pill ref3d">🌿 Sân Thượng Tum &amp; Sân T1</span>
               </div>
               <div class="tile-photo-body">
-                <strong>Sân 3D thực tế: Khổ `600×600` Ghi Đá Nhám `R11`</strong>
-                <span>Ăn khớp hệ lam gỗ nhựa trần mái kính Tum &amp; đá ong xám Tầng 1; đánh dốc `1,5%` về phễu thu nước mưa góc sân.</span>
+                <strong>Gộp 1 mã <code>600×600 R11</code> cho cả Sân T1, Ban Công &amp; Tum</strong>
+                <span>Đồng bộ với đá ong xám mặt tiền T1; đánh dốc <code>1,5%</code> về phễu thu nước mưa góc sân và giữ khe giãn nở biên <code>5–8 mm</code>.</span>
               </div>
             </div>
             <div class="tile-photo-card">
-              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/cn_tum_60x60_chongtron.jpg', 'Gạch Trung Quốc Thương Mại 600×600 Ghi Xám Nhám Chống Trơn Sân Thượng')">
-                <img src="assets/tiles/cn_tum_60x60_chongtron.jpg" alt="Gạch sân thượng 60x60 Trung Quốc" loading="lazy" />
-                <span class="origin-pill cn">🇨🇳 Gạch Trung Quốc Thương Mại</span>
+              <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/cn_tum_60x60_chongtron.jpg', 'Gạch Thương Mại 600×600 Ghi Xám Nhám Chống Trơn R11')">
+                <img src="assets/tiles/cn_tum_60x60_chongtron.jpg" alt="Gạch sân thượng 60x60 chống trơn" loading="lazy" />
+                <span class="origin-pill cn">🪨 Mẫu 600×600 Ghi Xám Matt R11</span>
               </div>
               <div class="tile-photo-body">
-                <strong>TQ Thương mại (`600×600` Ghi Xám Đá Matt R11)</strong>
-                <span>Bề mặt xám bê tông nhám mịn dễ quét lá cây, không bám rêu xanh. Giá tổng kho thực tế: <strong>~155k–190k/m²</strong>.</span>
+                <strong>Mẫu Ghi Đá Matt R11 (~155k–190k/m²)</strong>
+                <span>Bề mặt xám bê tông nhám mịn dễ quét lá cây, không bám rêu xanh dưới mưa nắng ngoài trời.</span>
               </div>
             </div>
             <div class="tile-photo-card">
               <div class="tile-photo-thumb" onclick="openDirectLightbox('assets/tiles/vn_tum_vig_pt20_6603.jpg', 'Gạch Việt Nam: Viglacera PT20-G6603 / BS615 / Á Mỹ 5164 (600×600 Ghi Xám Nhám R11)')">
                 <img src="assets/tiles/vn_tum_vig_pt20_6603.jpg" alt="Gạch Viglacera 60x60 Ghi Xám R11" loading="lazy" />
-                <span class="origin-pill vn">🇻🇳 Gạch Việt Nam (Viglacera / Á Mỹ / Prime)</span>
+                <span class="origin-pill vn">🇻🇳 Viglacera <code>PT20-G6603</code> / Á Mỹ 5164</span>
               </div>
               <div class="tile-photo-body">
-                <strong>Viglacera `PT20-G6603` / `BS615` / `Á Mỹ 5164`</strong>
-                <span>Xương Porcelain/Granite độ hút nước `&lt; 0,5%`, chống rạn nứt nắng mưa tuyệt đối. Giá đại lý cấp 1: <strong>~165k–205k/m²</strong>.</span>
+                <strong>Viglacera <code>PT20-G6603</code> / <code>BS615</code> (~165k–205k/m²)</strong>
+                <span>Xương Porcelain/Granite độ hút nước &lt; 0,5%, chống rạn nứt nắng mưa tuyệt đối; có sẵn hàng bù theo hộp.</span>
               </div>
             </div>
           </div>
@@ -1443,24 +1472,24 @@
       <div class="brand-cards-grid">
         <article class="brand-card recommended">
           <span class="room-tab-badge" style="background: rgba(16, 185, 129, 0.2); color: var(--emerald-light);">★ Khuyên Dùng Số 1 Cho Sơn Nội/Ngoại Thất</span>
-          <h3>🪣 Hệ Sơn DULUX &amp; KOVA (Phối Hợp Tối Ưu Nhất)</h3>
+          <h3>🪣 Hệ Sơn DULUX Kem Be &amp; KOVA (Tối Ưu Dưới Đèn OSRAM)</h3>
           <p style="font-size: 0.84rem; color: var(--text-muted);">Tổng dự toán: <strong>~84,4 Triệu ₫</strong> (Nội thất 54,6tr + Ngoại thất 29,8tr)</p>
           <ul>
             <li>✅ <strong>Bột bả:</strong> Dùng <strong>Bột bả Dulux cao cấp</strong> hoặc <strong>Kova MB-T Nội thất</strong> (dẻo, xả nhám phẳng mịn dưới đèn Spotlight chóa sâu OSRAM).</li>
-            <li>✅ <strong>Tường trong nhà (550 m²):</strong> 1 lớp lót kháng kiềm <em>Dulux SuperSealer Z505 (hoặc Kova K-109)</em> + 2 lớp phủ <strong>Dulux Ambiance 5in1 / EasyClean (Bóng Mờ)</strong> mã <code>30GY 88/014 (White Cotton)</code> hoặc <strong>Kova K-260 / K-5500</strong> mã <code>AP12-1</code>.</li>
-            <li>✅ <strong>Trần thạch cao (228 m²):</strong> <strong>Dulux Ceiling White (Trắng trần siêu mờ)</strong> hoặc <strong>Kova K-771</strong> chống lóa khe LED.</li>
+            <li>✅ <strong>Tường trong nhà (550 m²):</strong> 1 lớp lót kháng kiềm <em>Dulux SuperSealer Z505 (hoặc Kova K-109)</em> + 2 lớp phủ <strong>Dulux Ambiance 5in1 / EasyClean (Bóng Mờ)</strong> mã <code>40YY 83/043 (Treasured Moment)</code> (ấm hơn trắng sứ ~1–1,5 nấc) hoặc <code>50YY 83/029 (Natural White)</code> (nhẹ nhất) / Kova <code>AP13-1</code>, <code>AP12-1</code>.</li>
+            <li>✅ <strong>Trần thạch cao (228 m²):</strong> <strong>Dulux Ceiling White (<code>99GY 90/000</code> siêu mờ)</strong> hoặc <strong>Kova K-771</strong> tách viền nhẹ với tường Kem Be &amp; chống lóa khe LED.</li>
             <li>✅ <strong>Ngoại thất (350 m²):</strong> <strong>Dulux Weathershield Powerflexx</strong> (Mặt tiền co giãn che vết nứt) + <strong>Chống thấm Kova CT-11A Plus &amp; Phủ Kova CT-04 / K-5800</strong> cho 2 bức tường biên Trục A, D &amp; sân sau.</li>
           </ul>
         </article>
 
         <article class="brand-card recommended">
-          <span class="room-tab-badge" style="background: rgba(56, 189, 248, 0.2); color: var(--sky-light);">★ Giá Sát Thực Tế Tại Tổng Kho / Đại Lý Cấp 1</span>
-          <h3>🪨 Gạch VIGLACERA / Á MỸ / PRIME vs Gạch TQ Thương Mại</h3>
-          <p style="font-size: 0.84rem; color: var(--text-muted);">Tổng dự toán vật tư toàn nhà (~442 m² cả sân): <strong>~99,1 – 112,1 Triệu ₫</strong> + Keo C2 &amp; Nẹp <strong>16,5 Triệu ₫</strong></p>
+          <span class="room-tab-badge" style="background: rgba(56, 189, 248, 0.2); color: var(--sky-light);">★ Giá Thực Tế Tại Showroom AMY vs Viglacera / Eurotile / Prime</span>
+          <h3>🪨 Chốt Đúng 3 Mã Gạch Toàn Nhà (Bỏ Giả Gỗ • 0% Đá Ngạch Cửa)</h3>
+          <p style="font-size: 0.84rem; color: var(--text-muted);">Tổng vật tư Đợt 1 (433,44 m² chưa Sân T1 • đã gồm 2 ô BC03): <strong>~142,9 – 151,8 Triệu ₫</strong> + Keo C2S1, Ron &amp; Nẹp DF-1212 <strong>22,0 Triệu ₫</strong></p>
           <ul>
-            <li>✅ <strong>Sàn T1 (`1m×1m` • `62 m²`) &amp; Hành lang (`80×80` • `30,7 m²`):</strong> TQ Thương Mại (~<strong>240k–290k/m²</strong> cho `1m×1m` • <strong>185k–225k/m²</strong> cho `80×80`) hoặc Viglacera/Á Mỹ (~<strong>310k–350k/m²</strong> cho `1m×1m` • <strong>215k–265k/m²</strong> cho `80×80`).</li>
-            <li>✅ <strong>Khu Gỗ Xương Cá `150×900` (`137,2 m²`):</strong> Nên ưu tiên <strong>Viglacera / Á Mỹ / Prime (~215k–260k/m²)</strong> phẳng cạnh tuyệt đối chống vấp góc 45° (TQ Thương mại ~<strong>185k–235k/m²</strong>).</li>
-            <li>✅ <strong>04 Phòng WC (✅ CHỐT `100,8 m²` Tường `60×120` + `24,5 m²` Sàn `60×60` R10/R11) &amp; Ngoài trời (`~117 m²` `60×60` R11):</strong> Tường `60×120` TQ (~<strong>210k–260k/m²</strong>) vs Viglacera/Á Mỹ (~<strong>235k–285k/m²</strong>); Sàn WC &amp; Ngoài trời R11 (~<strong>165k–205k/m²</strong>).</li>
+            <li>✅ <strong>Mã #1 — Thông phòng 100% 4 tầng + 2 ô BC03 (<code>213,8 m²</code> sàn &rarr; Đặt sát Mức 1: <code>224,64 m²</code>):</strong> <strong>AMYGRES <code>1200×1200</code> PIETRA 2.0 NEO Ivory 9mm (<code>392k/m²</code> • 78 hộp = <code>224,64 m² = 88,06tr</code> • 0đ phụ phí công)</strong>, hoặc khổ <strong><code>1000×1000</code> (111 hộp = <code>222 m²</code>)</strong> của AMY (<code>355k = 78,81tr</code>) / Viglacera (<code>VHP-GSM101005</code>) / Prime (<code>03.100100.21010</code>). Tận dụng mẩu cắt biên làm len âm <code>DF-1212</code>, thiếu lấy bù sau; <strong>bỏ hoàn toàn đá ngạch 7 cửa Lim D3</strong>.</li>
+            <li>✅ <strong>Mã #2 — 04 Phòng WC (<code>100,8 m²</code> Tường <code>60×120</code> + <code>24,5 m²</code> Sàn <code>60×60</code>):</strong> <strong>AMYGRES Cột #5 / PIETRA <code>3271</code> (<code>387k/m²</code></strong> — đàm phán đơn gộp về <strong>355k–365k/m²</strong>) hoặc <strong>Eurotile <code>THV Q02</code> / Viglacera (~310k–400k/m²)</strong>; Sàn WC dùng <code>60×60 R10/R11</code> trùng mạch (WC T1 Ông Bà bắt buộc <code>R11</code>).</li>
+            <li>✅ <strong>Mã #3 — Ban Công Ngoài Trời Còn Lại + Sân Thượng Tum <code>600×600 R11</code> (<code>83,52 m²</code> / 58 hộp • Chưa Sân T1):</strong> Gộp 1 mã cho các Ban Công ngoài trời còn lại (<code>18,2 m²</code>, đã chuyển 2 ô BC03 vào khu khô!) + Sân Thượng Tum (<code>56,5 m²</code>): <strong>AMY <code>8651/1670</code> / Viglacera <code>BS615</code> (~165k–220k/m²)</strong>. <em>Sân T1 (<code>27,3 m²</code>) tách riêng tính sau!</em></li>
           </ul>
         </article>
 
@@ -1508,7 +1537,7 @@
               <th>1. Sơn Phủ Tường Nội Thất Chính</th>
               <td>P.Khách, Bếp, Hành lang, 4 P.Ngủ, P.Làm việc T3 (~500 m²)</td>
               <td><strong>Dulux Ambiance 5in1 / EasyClean</strong><br><small>(Hoặc Kova K-260 / K-5500 Gold)</small></td>
-              <td>⭐ Dulux: <strong>30GY 88/014 (White Cotton)</strong> hoặc <strong>40YY 83/043</strong><br><small>Kova: <strong>AP12-1 (Ivory White)</strong> hoặc <strong>AP13-1</strong></small></td>
+              <td>⭐ Dulux: <strong>40YY 83/043 (Treasured Moment)</strong> hoặc <strong>50YY 83/029 (Natural White)</strong><br><small>Dự phòng: <code>30YY 83/026</code> / <code>45YY 83/062</code> • Kova: <strong>AP13-1</strong> / <strong>AP12-1</strong></small></td>
               <td>Bóng Mờ (Matt / Bán bóng)</td>
               <td>~6 thùng 15L/20kg (Lăn 2 lớp phủ)</td>
               <td style="text-align:right; font-weight:800; color:var(--emerald-light);">24.500.000 ₫</td>
@@ -1559,49 +1588,40 @@
               <td style="text-align:right; font-weight:800; color:var(--emerald-light);">28.000.000 ₫</td>
             </tr>
             <tr>
-              <th>7. Gạch Sàn Tầng 1 (`1m×1m`) &amp; Hành Lang T2–Tum (`800×800`)</th>
-              <td>T1 (55,1 m² &rarr; đặt 62 m²) + HL T2–Tum (27,7 m² &rarr; đặt 30,7 m²)</td>
-              <td><strong>TQ Thương Mại</strong> (240k–290k) / <strong>Viglacera • Á Mỹ • Prime</strong> (310k–350k cho 1m×1m; 215k–265k cho 80×80)</td>
-              <td>Màu: <strong>Xám Xi Măng Ấm (Warm Greige)</strong><br><small>TQ: `100LUBL10030M` | VN: `Viglacera CL52 / NY11-GM8803`</small></td>
-              <td>Men Matt Lì (Không bóng kính)</td>
-              <td><strong>62 m²</strong> (1m×1m) + <strong>30,7 m²</strong> (80×80)</td>
-              <td style="text-align:right; font-weight:800; color:var(--emerald-light);">22,7tr – 27,9tr ₫</td>
+              <th>7. MÃ GẠCH #1: Sàn Thông Phòng 100% 4 Tầng (1m2×1m2 hoặc 1m×1m)</th>
+              <td>T1 (<code>68,7</code>) + T2 gồm BC03 (<code>63,6</code>) + T3 PA T3-A gồm BC03 (<code>68,0</code>) + Tum (<code>13,5</code>) = <strong>213,8 m² sàn</strong> <em>(tận dụng cắt biên làm len âm, thiếu gọi bù sau)</em></td>
+              <td><strong>AMYGRES 1200×1200 PIETRA 2.0 NEO 9mm (392k/m²)</strong><br><small>(Hoặc <strong>AMY 1m 355k</strong> / Viglacera / Prime ~300k–380k/m²)</small></td>
+              <td>• <strong>Kem Be / Ivory Matt Mịn 9mm</strong> (không bóng kiếng)<br><small>1m2: PIETRA 2.0 NEO Ivory 9mm | 1m: <code>PEACE 0070.01</code> / <code>VHP-GSM101005</code> • 0% đá ngạch 7 cửa Lim D3</small></td>
+              <td>Men Matt Mịn (R9/R10)</td>
+              <td><strong>78 hộp 1m2</strong> (= 224,64 m²)<br><small>Hoặc <strong>111 hộp 1m×1m</strong> (= 222,00 m²)</small></td>
+              <td style="text-align:right; font-weight:800; color:var(--emerald-light);">84.672.000 ₫<br><small style="color:var(--text-muted);">(AMY 1m: 76,68tr)</small></td>
             </tr>
             <tr>
-              <th>8. Gạch Giả Gỗ Xương Cá 150×900 (T1 Ông Bà, T2, T3)</th>
-              <td>Ông Bà + Master + PN1–4 + P.Làm Việc + P.Thờ (120,6 m²)</td>
-              <td><strong>Viglacera • Á Mỹ • Prime</strong> (215k–260k/m²) *(Hoặc TQ Thương mại: 185k–235k/m²)*</td>
-              <td>• Master/T3: Nâu Hạt Dẻ (`NY18-GC15904`)<br>• 2 Bé Gái PN1–2: Sồi Sáng (`SH-GK15904`)</td>
-              <td>Men Matt vân gỗ <strong>R9 / R10</strong></td>
-              <td><strong>137,2 m²</strong> (127 hộp × 1,08 m², đã +13% cắt 45°)</td>
-              <td style="text-align:right; font-weight:800; color:var(--emerald-light);">28,8tr – 32,5tr ₫</td>
+              <th>8. MÃ GẠCH #2: Bộ 04 Phòng Vệ Sinh (Tường 60×120 + Sàn 60×60)</th>
+              <td>Tường kịch trần +2,4 m (100,8 m²) + Sàn WC1–WC4 (24,5 m²)</td>
+              <td><strong>AMYGRES PIETRA 3271 / PEACE 1254 (387k→355–365k)</strong><br><small>(Đối chiếu Viglacera <code>SH11</code> / Eurotile <code>THV Q02</code> / Prime <code>20800</code>)</small></td>
+              <td>• <strong>Tường: <code>600×1200</code> Ốp Dọc</strong> (chỉ 1 đường ron ngang)<br>• <strong>Sàn: <code>600×600 mm</code> R10/R11 trùng mạch tường</strong> (WC Ông Bà R11, phễu 10×10 cm)</td>
+              <td>Tường: <strong>Matt Mịn</strong><br>Sàn: <strong>Nhám R10/R11</strong></td>
+              <td><strong>70 hộp 60×120</strong> (100,80 m²)<br>+ <strong>17 hộp 60×60</strong> (24,48 m²)</td>
+              <td style="text-align:right; font-weight:800; color:var(--emerald-light);">~40,7 – 45,4tr ₫</td>
             </tr>
             <tr>
-              <th>9. Gạch Ốp &amp; Lát 04 Phòng Vệ Sinh (✅ CHỐT Tường + Sàn)</th>
-              <td>Tường kịch trần +2.4m (100,8 m²) + Sàn (24,5 m²)</td>
-              <td><strong>TQ Thương Mại</strong> (Tường 210k–260k; Sàn 165k–200k) / <strong>Viglacera • Á Mỹ</strong> (Tường 235k–285k; Sàn 175k–210k)</td>
-              <td>• <strong>✅ CHỐT Tường: 600×1200 Ốp Dọc</strong> (keo C2S1, ốp quá trần 5–10cm)<br>• <strong>✅ CHỐT Sàn: 600×600 mm</strong> nhám R10/R11 (WC T1 Ông Bà R11, giữ phễu vuông 10×10cm)</td>
-              <td>Tường: <strong>Matt Mịn R9</strong><br>Sàn: <strong>Nhám R10/R11</strong></td>
-              <td><strong>100,8 m²</strong> (70 hộp) + <strong>24,5 m²</strong> (17 hộp)</td>
-              <td style="text-align:right; font-weight:800; color:var(--emerald-light);">28,2tr – 30,9tr ₫</td>
-            </tr>
-            <tr>
-              <th>10. Gạch Sân T1, Sân Thượng Tum &amp; 5 Ban Công</th>
-              <td>Sân T1 (27,3m²), Tum (56,5m²), 5 Ban công (22,4m²)</td>
-              <td><strong>Viglacera • Prime • Á Mỹ</strong> (165k–205k/m²) *(Hoặc TQ Thương mại: 155k–190k/m²)*</td>
-              <td>• <strong>Đồng bộ 01 mã 600×600 mm</strong> Ghi đá Bazan cho Sân T1 + 5 Ban công + Sân Tum</td>
+              <th>9. MÃ GẠCH #3: 5 Ban Công T2–T3 &amp; Sân Thượng Tum <em>(Chưa Sân T1)</em></th>
+              <td>Ban công T2 (<code>13,4 m²</code>) + Ban công T3 (<code>9,0 m²</code>) + Sân Thượng Tum (<code>56,5 m²</code>) = <strong>78,9 m²</strong> <em>(Sân T1 <code>27,3 m²</code> tính sau!)</em></td>
+              <td><strong>AMYGRES • Viglacera • Prime</strong> (155k–220k/m²)</td>
+              <td>• <strong>Đồng bộ 01 mã <code>600×600 mm</code></strong> Ghi đá Bazan cho Ban công + Sân Tum (<code>AMY 8651/1670</code> / <code>BS615</code> / <code>Prime 82002</code>)</td>
               <td>Nhám Chống Trơn <strong>R11</strong></td>
-              <td><strong>~117 m²</strong> (81 hộp × 4 viên `600×600`)</td>
-              <td style="text-align:right; font-weight:800; color:var(--emerald-light);">19,4tr – 21,5tr ₫</td>
+              <td><strong>83,52 m²</strong> (58 hộp × 4 viên <code>600×600</code> • đã trừ BC03)<br><small><em>(Sân T1 +21h tính sau)</em></small></td>
+              <td style="text-align:right; font-weight:800; color:var(--emerald-light);">~14,9 – 19,3tr ₫</td>
             </tr>
             <tr>
-              <th>11. Keo Dán Gạch C2/C2S1, Keo Ron &amp; Nẹp Âm Chân Tường</th>
-              <td>Toàn bộ công trình (Không lát hồ dầu xi măng)</td>
-              <td><strong>Weber / SikaCeram</strong> + Keo ron <strong>Saveto / Epoxy</strong></td>
-              <td>Keo C2/C2S1 ốp 1m×1m, xương cá &amp; tường WC 60×120 + Ron Epoxy WC + Nẹp âm <strong>DF-1212</strong></td>
-              <td>Chống bộp &amp; chống mốc</td>
-              <td>Trọn gói toàn nhà</td>
-              <td style="text-align:right; font-weight:800; color:var(--emerald-light);">16.500.000 ₫</td>
+              <th>10. Keo Dán Gạch C2S1, Keo Ron &amp; Nẹp Âm Chân Tường</th>
+              <td>Toàn bộ 4 tầng (Bắt buộc dùng keo C2S1 cho gạch 1m2/1m &amp; ốp dọc 60×120)</td>
+              <td><strong>Weber / SikaCeram C2S1</strong> + Keo ron <strong>Saveto / Epoxy</strong> + Silicone A500</td>
+              <td>Keo C2S1 chống bộp khổ lớn, ke cân bằng 2 mm, Ron Epoxy đồng màu Kem Be, nẹp âm <strong><code>DF-1212</code></strong></td>
+              <td>Chống bộp &amp; chống rạn</td>
+              <td>Trọn gói vật tư phụ toàn nhà</td>
+              <td style="text-align:right; font-weight:800; color:var(--emerald-light);">22.000.000 ₫</td>
             </tr>
           </tbody>
         </table>
@@ -1612,7 +1632,7 @@
   <!-- Lightbox Modal Dialog with declarative light-dismiss (closedby="any") -->
   <dialog id="image-lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lightbox-header">
-      <strong id="lightbox-title" style="font-size: 0.92rem; color: var(--accent-light);">Phối cảnh 3D Thực tế Q Villa</strong>
+      <strong id="lightbox-title" style="font-size: 0.92rem; color: var(--accent-light);">Ảnh Thực Tế Hoàn Thiện Q Villa</strong>
       <button type="button" class="lightbox-close" onclick="document.getElementById('image-lightbox').close()">✕ Đóng (Esc)</button>
     </div>
     <div class="lightbox-body">
@@ -1638,185 +1658,279 @@
       });
     }
 
-    const ROOM_CONFIGS = {
-      living: {
-        title: "🛋️ Mô Phỏng Phối Màu: Phòng Khách & Tiền Sảnh Tầng 1",
-        img: "assets/warm_minimalist_wm06_t1_v02.jpg",
-        renderTitle: "Phòng Khách & Bàn Ăn Tầng 1 (bd406bf0 • WM-06) — Sàn 1000×1000 Xám Xi Măng Ấm + Vách Travertine",
-        renderDesc: "Tường sơn Trắng kem ấm (Dulux 30GY 88/014 White Cotton / Kova AP12-1) kết hợp Sàn 1000×1000 Xám Xi Măng Ấm (TQ Luxcasa 100LUBL10030M hoặc VN Viglacera NY11-GM8803).",
-        defaultKelvin: 4000
-      },
-      kitchen: {
-        title: "🍳 Mô Phỏng Phối Màu: Phòng Bếp & Bàn Ăn 8 Ghế (Tủ KITPRO + Đá Vicostone)",
-        img: "assets/wow_t1_v02_living_north.jpg",
-        renderTitle: "Phòng Khách – Ăn – Bếp Tầng 1 (bd406bf0 • 349 Vân Gỗ) — Đảo Bo R400 & Tủ Cánh Kính Be",
-        renderDesc: "Sàn 1000×1000 Kem Xám Ấm Matt làm nổi bật bàn đá Vicostone & Travertine, đồng bộ 100% Tủ bếp Inox cánh kính màu Be.",
-        defaultKelvin: 4000
-      },
-      bedroom: {
-        title: "🛏️ Mô Phỏng Phối Màu: Phòng Ngủ Master / Ông Bà / 2 Bé Gái (Gạch Gỗ Xương Cá 150×900)",
-        img: "assets/wow_master_bed_allwood.jpg",
-        renderTitle: "Phòng Ngủ Master Tầng 2 (bd406bf0 • 100% Vân Gỗ) — Sàn Xương Cá 150×900 + Cửa Gỗ Lim D3",
-        renderDesc: "Master & Ông Bà dùng gạch gỗ 150×900 Nâu Hạt Dẻ Ấm (Viglacera NY18-GC15904 / Luxcasa LU8111); 2 Phòng Bé Gái PN1–PN2 dùng Sồi Vàng Sáng (Viglacera SH-GK15904 / Luxcasa LU8177).",
-        defaultKelvin: 3500
-      },
-      wc: {
-        title: "🚿 Mô Phỏng Phối Màu: 04 Phòng WC (Tường 600×1200 Ốp Dọc + Sàn 600×600)",
-        img: "assets/wc02_master_3khoang_chuan_kt503_3d.jpg",
-        renderTitle: "WC-02 Master 3 Khoang — Gạch 600×1200 Matt Lụa Kem Đá Vôi Ấm + Cabin Slimdoor Đen",
-        renderDesc: "Chọn TQ Luxcasa 612LUDJ118 hoặc VN Eurotile Thạch Vũ THV Q02 (Matt Lụa) để chống bám cặn canxi và tôn 13 kệ đá góc Vicostone trắng.",
-        defaultKelvin: 4000
-      },
-      facade: {
-        title: "🏛️ Mô Phỏng Phối Màu: Mặt Tiền Thực Tế (Khối T2 Nhô 20cm & Hộp Vát T3 Corten)",
-        img: "assets/persp_thucte_chuan_2cua_t3.jpg",
-        renderTitle: "Mặt Tiền Chuẩn Thực Tế Đã Xây — Đá Ong T1 + Khối T2 Ghi Đậm + Hộp Vát T3 Corten",
-        renderDesc: "Sơn hiệu ứng bê tông Ghi đậm (hoặc Dulux 00NN 37/000 / Kova AP35-5) ôm trọn mặt bên Tầng 2 nhô 20cm, kết hợp hộp vát Tầng 3 Sơn gỉ sét Corten + Nẹp ngắt nước GMN-04.",
-        defaultKelvin: 5500
-      },
-      outdoor: {
-        title: "🌿 Mô Phỏng Phối Màu: Sân Trước T1 (Thảm Đá Dẫn Hướng) & Sân Thượng Tầng Tum",
-        img: "assets/phoi_canh_dan_huong_tien_sanh_1792919164279.jpg",
-        renderTitle: "Sân Trước Tầng 1 & Sảnh Đón — Thảm Đá Xám Sáng Phú Yên Dẫn Hướng Vào Tiền Sảnh",
-        renderDesc: "Nền sân gạch/đá Xám đen R11 tương phản với dải Thảm đá Phú Yên Xám sáng dẫn thẳng mắt khách rẽ vào khe Tiền sảnh (Trục A → B).",
-        defaultKelvin: 5500
-      }
-    };
-
     const WALL_PAINTS = [
       {
-        id: "w_skylight",
+        id: "w_40yy",
+        variant: "40yy",
         rec: true,
-        hex: "#f3f0e8",
-        dulux: "⭐ 30GY 88/014 (White Cotton)",
-        kova: "⭐ Kova AP12-1 (Ivory White)",
-        name: "Trắng Kem Ấm Nhẹ (Khuyên dùng #1)",
+        hex: "#f0ebe0",
+        dulux: "⭐ 40YY 83/043 (Treasured Moment)",
+        kova: "⭐ Kova AP13-1 (Creamy Almond)",
+        shortCodeDulux: "Dulux 40YY 83/043",
+        shortCodeKova: "Kova AP13-1",
+        name: "Kem Be Chuẩn #1 (Ấm hơn trắng sứ ~1–1,5 nấc)",
+        photoT1: "assets/thucte_t1_khach_bep_dulux_40yy_amy1m2.jpg",
+        scoreBonus: 1,
+        note: "Tách nhẹ khỏi trần Dulux Ceiling White, tiệp 100% gạch AMYGRES 1200×1200 Kem Be và làm nổi bật cửa Gỗ Lim D3."
+      },
+      {
+        id: "w_50yy",
+        variant: "50yy",
+        rec: true,
+        hex: "#f5f3ec",
+        dulux: "✨ 50YY 83/029 (Natural White)",
+        kova: "✨ Kova AP12-1 (Ivory White)",
+        shortCodeDulux: "Dulux 50YY 83/029",
+        shortCodeKova: "Kova AP12-1",
+        name: "Kem Trắng Sứ Nhẹ Nhất (Sát trắng sứ 0,5–1 nấc)",
+        photoT1: "assets/thucte_t1_khach_dulux_50yy_naturalwhite.jpg",
         scoreBonus: 0,
-        note: "Trắng ngà dịu mắt, tôn Cửa gỗ Lim D3, Sàn gỗ Óc chó & Công tắc Aqara trắng."
+        note: "Sáng thoáng tối đa, không ám vàng dưới đèn LED OSRAM 3500K–4000K, cực hợp phòng Ông Bà và PN Con."
       },
       {
-        id: "w_eggwhite",
+        id: "w_30yy",
+        variant: "50yy",
         rec: true,
-        hex: "#efe9db",
-        dulux: "✨ 40YY 83/043 (Almond White)",
-        kova: "✨ Kova AP13-1 (Creamy Almond)",
-        name: "Trắng Kem Hạnh Nhân Ấm",
+        hex: "#f1efe9",
+        dulux: "🌿 30YY 83/026 (Cloudy Sunday)",
+        kova: "🌿 Kova AP12-2 (Soft Greige)",
+        shortCodeDulux: "Dulux 30YY 83/026",
+        shortCodeKova: "Kova AP12-2",
+        name: "Be-Xám Trung Tính Nhẹ (0% ánh vàng)",
+        photoT1: "assets/thucte_t1_khach_dulux_50yy_naturalwhite.jpg",
+        scoreBonus: -1,
+        note: "Sắc trung tính hơi ngả ghi phấn, giữ độ ấm êm cho nền gạch rải hạt khi nhà có nhiều ánh nắng Tây."
+      },
+      {
+        id: "w_45yy",
+        variant: "40yy",
+        rec: true,
+        hex: "#ede6d5",
+        dulux: "🍦 45YY 83/062 (Stowe White)",
+        kova: "🍦 Kova AP13-2 (Warm Cream)",
+        shortCodeDulux: "Dulux 45YY 83/062",
+        shortCodeKova: "Kova AP13-2",
+        name: "Kem Sữa Ấm Rõ Hơn (Hợp P.Ông Bà & Đèn 3500K)",
+        photoT1: "assets/thucte_t1_khach_bep_dulux_40yy_amy1m2.jpg",
         scoreBonus: -2,
-        note: "Ấm áp rõ nét, cực hợp với Phòng ngủ Ông Bà và không gian nhiều gỗ."
-      },
-      {
-        id: "w_classic",
-        rec: false,
-        hex: "#f9fafb",
-        dulux: "🏛️ 99GY 90/000 (Pure White)",
-        kova: "🏛️ Kova K-771 / K-261 Trắng Tinh",
-        name: "Trắng Tinh Hiện Đại (Chuẩn Trần & A2)",
-        scoreBonus: -6,
-        note: "Rất đẹp cho Trần thạch cao & Mặt tiền A2, nhưng làm tường nội thất hơi thiếu độ ấm với gỗ Lim."
-      },
-      {
-        id: "w_coolblue",
-        rec: false,
-        hex: "#e6eef6",
-        dulux: "⚠️ 10BB 83/020 (Cool Ice White)",
-        kova: "⚠️ Kova AP22-1 (Trắng Xanh Lạnh)",
-        name: "Trắng Sứ Ánh Xanh (Không khuyên dùng)",
-        scoreBonus: -28,
-        note: "❌ Cảnh báo: Ánh xanh lạnh bị xung đột sắc độ với Cửa gỗ Lim đỏ ấm và Sàn gỗ Óc chó!"
+        note: "Sắc kem ấm đậm hơn 40YY 83/043 nửa nấc, nên test ô mẫu 1m² cùng gạch trước khi quét đại trà."
       }
     ];
 
     const ACCENT_PAINTS = [
       {
-        id: "a_linen",
+        id: "a_pewter",
         rec: true,
         hex: "#cfc7ba",
         dulux: "⭐ 30YY 56/060 (Warm Pewter)",
         kova: "⭐ Kova AP16-2 (Warm Greige)",
-        name: "Xám Be Ấm (Greige Đầu Giường)",
+        name: "Xám Be Ấm (Vách đầu giường Master T2)",
         scoreBonus: 0
       },
       {
-        id: "a_kalkgra",
-        rec: true,
-        hex: "#9e988e",
-        dulux: "✨ 10YY 38/065 (Taupe Stone)",
-        kova: "✨ Kova AP35-3 (Stone Grey)",
-        name: "Ghi Đá Trầm Sang Trọng",
-        scoreBonus: -1
-      },
-      {
         id: "a_sand",
-        rec: false,
+        rec: true,
         hex: "#dfd3c1",
         dulux: "🧘 20YY 74/055 (Desert Sand)",
         kova: "🧘 Kova AP14-2 (Warm Sand)",
-        name: "Kem Cát Ấm (Chuẩn Phòng Thờ T3)",
-        scoreBonus: -2
+        name: "Kem Cát Ấm (Vách Phòng Thờ Tầng 3)",
+        scoreBonus: 0
+      },
+      {
+        id: "a_ceiling",
+        rec: true,
+        hex: "#f9fafb",
+        dulux: "🏛️ 99GY 90/000 (Ceiling White)",
+        kova: "🏛️ Kova K-771 (Trắng Trần Siêu Mờ)",
+        name: "Trắng Trần Siêu Mờ 4 Tầng (Chống lóa LED)",
+        scoreBonus: 0
       },
       {
         id: "a_aske",
         rec: true,
         hex: "#4c5054",
-        dulux: "🏛️ 00NN 37/000 (Anthracite)",
-        kova: "🏛️ Kova AP35-5 / CT-04 Ghi Đậm",
-        name: "Ghi Đậm Mặt Tiền T2 (Khối D1 & A1)",
+        dulux: "🧱 00NN 37/000 (Anthracite)",
+        kova: "🧱 Kova AP35-5 / CT-04 Ghi Đậm",
+        name: "Ghi Đậm Mặt Tiền T2 (Khối D1 nhô 20cm)",
         scoreBonus: 0
       }
     ];
 
     const FLOOR_TILES = [
       {
-        id: "t_warmgrey",
+        id: "t_amy_1m2",
         rec: true,
-        hex: "#d6d3cb",
-        vein: "#b8b4aa",
-        brand: "⭐ Á Mỹ / Eurotile 800×800",
-        name: "Xám Sáng Ấm (Light Warm Grey Lappato)",
-        spec: "Bán bóng Lappato • Ron Xám Bạc",
-        scoreBonus: 0,
-        warnText: ""
+        hex: "#e7dfd2",
+        vein: "#cfc4b3",
+        brand: "⭐ Mã #1: AMYGRES 1200×1200 (392k/m²)",
+        name: "PIETRA 2.0 NEO Ivory 9mm • 78 hộp (224,64 m² = 88,06tr)",
+        pillText: "Sàn: AMYGRES 1200×1200 Ivory 9mm (392k/m²)",
+        sampleImg: "assets/tiles/amy_1200_kem_be_showroom.jpg",
+        sampleTitle: "Mẫu AMYGRES 1200×1200 Kem Be / Ivory 9mm (Giá Tết 392k/m²)",
+        sampleDesc: "Tông Kem Be ấm dịu cực hợp Dulux 40YY 83/043 & 50YY 83/029. Đặt sát Mức 1 (78 hộp = 224,64 m², đã cộng +6,0 m² cho 2 ô BC03 T2–T3); ghi rõ độ dày 9mm, hàng A1, đồng lô.",
+        scoreBonus: 0
       },
       {
-        id: "t_ivory",
+        id: "t_vn_1m",
         rec: true,
-        hex: "#e5dec9",
-        vein: "#cabfa6",
-        brand: "✨ Eurotile 800×800 Travertine",
-        name: "Kem Đá Ngà Ấm (Warm Ivory Satin)",
-        spec: "Satin Mờ • Rất hợp Cửa gỗ Lim",
-        scoreBonus: -2,
-        warnText: ""
+        hex: "#e3dbcd",
+        vein: "#c7baa6",
+        brand: "✨ Mã #1B: AMY / Vigla / Prime 1000×1000",
+        name: "PEACE 0070.01 / VHP-GSM101005 • 111 hộp (222 m²)",
+        pillText: "Sàn: 1000×1000 Kem Be (111 hộp = 222 m²)",
+        sampleImg: "assets/tiles/vn_t1_vig_cl_gp808_800.jpg",
+        sampleTitle: "Đối Chiếu Khổ 1000×1000: AMY PEACE 0070.01 • Viglacera VHP-GSM101005 • Prime 21010",
+        sampleDesc: "Phương án thông phòng 1m×1m đặt sát Mức 1 (111 hộp = 222 m², đã cộng 2 ô BC03 T2–T3), đơn giá AMY 355k (78,81tr) / Viglacera 325k–380k / Prime 300k–370k.",
+        scoreBonus: 0
       },
       {
-        id: "t_wc_silk",
+        id: "t_wc_cot5",
         rec: true,
-        hex: "#bfc3c6",
-        vein: "#5a6065",
-        brand: "🚿 Eurotile 600×1200 Matt Lụa",
-        name: "Xám Đá Sáng + Vách Master Xám Than",
-        spec: "Chuẩn 4 Phòng WC • Tôn 13 kệ đá bếp",
-        scoreBonus: 0,
-        warnText: ""
+        hex: "#ddd4c5",
+        vein: "#b8ad9b",
+        brand: "🚿 Mã #2: WC 60×120 (387k→355–365k)",
+        name: "Ốp dọc Kem Be 60×120 (70h) + Sàn 60×60 R10/R11 (17h)",
+        pillText: "WC: AMY 60×120 (100,8 m²) + Sàn 60×60 R10/R11 (24,5 m²)",
+        sampleImg: "assets/tiles/amy_60x120_7mau_showroom.jpg",
+        sampleTitle: "Bảng 7 Màu 60×120 AMYGRES Showroom — Chọn Cột #5 / PIETRA 3271",
+        sampleDesc: "Đặt 70 hộp tường (100,80 m²) + 17 hộp sàn (24,48 m²). Đàm phán gộp cùng đơn 236 m² sàn 1m2 để giảm về 355k–365k/m².",
+        scoreBonus: 0
       },
       {
-        id: "t_whitevein",
-        rec: false,
-        hex: "#f5f7fa",
-        vein: "#475569",
-        brand: "⚠️ Gạch 800×800 Trắng Vân Đậm",
-        name: "Trắng Bóng Vân Mây Đen Đậm",
-        spec: "Dễ chói & đụng vân đá bếp Calacatta",
-        scoreBonus: -22,
-        warnText: "⚠️ Gạch trắng vân đen đậm đặt cạnh bàn đá bếp Vicostone Calacatta sẽ bị tranh chấp vân và lộ tóc rụng!"
+        id: "t_r11",
+        rec: true,
+        hex: "#74797d",
+        vein: "#525659",
+        brand: "🌿 Mã #3: Ban Công + Tum 600×600 R11",
+        name: "AMY 8651 / Viglacera BS615 • 58 hộp (83,52 m² • Chưa Sân T1)",
+        pillText: "Ngoài trời Đợt 1: 600×600 R11 (58 hộp • Sân T1 tính sau)",
+        sampleImg: "assets/tiles/vn_tum_vig_pt20_6603.jpg",
+        sampleTitle: "Ban Công Còn Lại & Sân Thượng Tum 600×600 R11 (Đã trừ BC03 • Chưa Sân T1)",
+        sampleDesc: "Đợt 1 đặt 58 hộp (83,52 m²) cho Ban công ngoài trời còn lại (18,2 m², đã chuyển 2 ô BC03 vào khu khô) và Sân Thượng Tum (56,5 m²). Sân Bắc & Sân Sau T1 (27,3 m²) tách riêng tính sau!",
+        scoreBonus: 0
       }
     ];
 
-    let currentRoom = "living";
+    const ROOM_CONFIGS = {
+      living_t1: {
+        title: "🛋️ Ảnh Thực Tế Tầng 1: Khách – Bếp (Sàn 1m2 AMYGRES + Tường Dulux 40YY 83/043)",
+        altTitle50yy: "🛋️ Ảnh Thực Tế Tầng 1: Khách – Bếp (Sàn 1m2 AMYGRES + Tường Dulux 50YY 83/029 Natural White)",
+        img: "assets/thucte_t1_khach_bep_dulux_40yy_amy1m2.jpg",
+        altImg50yy: "assets/thucte_t1_khach_dulux_50yy_naturalwhite.jpg",
+        sampleImg: "assets/tiles/amy_1200_kem_be_showroom.jpg",
+        renderTitle: "Ảnh Thực Tế Khách – Bếp Tầng 1: Sàn 1200×1200 Kem Be + Tường Dulux 40YY 83/043",
+        renderDesc: "Gạch AMYGRES 1200×1200 Kem Be rải hạt lát liên thông toàn bộ Tầng 1 xuyên cửa Gỗ Lim D3 (bỏ 100% đá ngạch) vào Phòng Ông Bà, đồng bộ tủ bếp Be & đá Vicostone.",
+        sampleTitle: "Mẫu AMYGRES 1200×1200 Kem Be Vân Đá Rải Hạt Mịn (Showroom 415k/m²)",
+        sampleDesc: "Tông Kem Be ấm dịu cực hợp Dulux 40YY 83/043 & 50YY 83/029. Khi đi xem thực tế cần kiểm tra hàng A1 nguyên đai, ≥ 6 face và độ phẳng cạnh.",
+        defaultKelvin: 4000,
+        defaultWall: "w_40yy",
+        defaultAccent: "a_ceiling",
+        defaultTile: "t_amy_1m2",
+        galleryKey: "living_40yy",
+        toggleBtnLabel40: "🔄 Xem Tường 50YY 83/029",
+        toggleBtnLabel50: "🔄 Quay Lại 40YY 83/043"
+      },
+      hall_t2: {
+        title: "🚪 Ảnh Thực Tế Tầng 2–3: Hành Lang 1,28 m Thông Phòng Cửa Gỗ Lim D3 (0% Đá Ngạch)",
+        img: "assets/thucte_t2_hanhlang_thong_phong_amy1m2.jpg",
+        sampleImg: "assets/tiles/amy_1200_kem_be_showroom.jpg",
+        renderTitle: "Hành Lang Thông Phòng T2–T3: Gạch 1200×1200 (1.062 + 218 mm) Xuyên Đáy Cửa Lim D3",
+        renderDesc: "Không đặt đá đen ngạch cửa — mạch gạch 2 mm đồng màu Kem Be đi xuyên thẳng từ sảnh hành lang vào các phòng ngủ giúp nới rộng thị giác tuyệt đối.",
+        sampleTitle: "Mẫu AMYGRES 1200×1200 Kem Be Rải Hạt Lát Thông Phòng 4 Tầng",
+        sampleDesc: "Đặt sát Mức 1 cho 213,8 m² sàn (đã gồm +6,0 m² 2 ô BC03 T2–T3): 78 hộp 1200×1200 (224,64 m² = 88,06tr) hoặc 111 hộp 1000×1000 (222 m² = 78,81tr). Hành lang 1,28 m chia 1.062 + 218 mm.",
+        defaultKelvin: 4000,
+        defaultWall: "w_40yy",
+        defaultAccent: "a_ceiling",
+        defaultTile: "t_amy_1m2",
+        galleryKey: "hall_t2",
+        toggleBtnLabel: "🔄 So Sánh T1 (40YY vs 50YY)"
+      },
+      master_t2: {
+        title: "👑 Ảnh Thực Tế Phòng Ngủ Master T2: Gạch 1m2 Kem Be + Thảm Be + Vách 30YY 56/060",
+        img: "assets/thucte_t2_master_dulux_amy1m2.jpg",
+        sampleImg: "assets/tiles/amy_1200_kem_be_showroom.jpg",
+        renderTitle: "Phòng Ngủ Master + Khu Thay Đồ T2 (23,8 m²): Sàn 1200×1200 Kem Be + Thảm Dệt Phẳng Chân Giường",
+        renderDesc: "Thay sàn giả gỗ bằng gạch khổ lớn AMYGRES 1200×1200 Kem Be không lo phồng ẩm điều hòa; trải 1 tấm thảm be dưới giường gỗ óc chó tạo cảm giác ấm chân dưới đèn ngủ 3500K.",
+        sampleTitle: "Đối Chiếu Mẫu Gạch 1200×1200 Kem Be Lát Thông Phòng Master",
+        sampleDesc: "Kết hợp Tường Dulux 40YY 83/043, Vách đầu giường nhấn 30YY 56/060 (Warm Pewter) và cửa Lim D3 0 mm bậc.",
+        defaultKelvin: 3500,
+        defaultWall: "w_40yy",
+        defaultAccent: "a_pewter",
+        defaultTile: "t_amy_1m2",
+        galleryKey: "master_t2",
+        toggleBtnLabel: "🔄 So Sánh T1 (40YY vs 50YY)"
+      },
+      bed_t1_t2: {
+        title: "🛏️ Ảnh Thực Tế PN Con & Ông Bà (3,0×4,3 m): Dulux 50YY 83/029 + Cửa Lim Phẳng 0 mm",
+        img: "assets/thucte_t2_pn_con_dulux_50yy_amy1m2.jpg",
+        sampleImg: "assets/tiles/amy_1200_kem_be_showroom.jpg",
+        renderTitle: "Phòng Ngủ Con & Phòng Ông Bà T1: Sơn Dulux 50YY 83/029 Sát Trắng Sứ + Sàn 1m2 Thông Mạch",
+        renderDesc: "Phòng 3,0×4,3 m lát đúng 3×4 viên 1200×1200 hoặc 3×4,3 viên 1000×1000 phẳng hoàn toàn qua cửa gỗ Lim, đặc biệt an toàn cho Ông Bà lớn tuổi khi đi lại ban đêm.",
+        sampleTitle: "Gạch Khổ Lớn Kem Be Lát Liền Mạch Cho Phòng Ngủ 3,0×4,3 m",
+        sampleDesc: "Dùng ke cân bằng 2 mm và keo dán gạch C2S1 đảm bảo độ phẳng cạnh ≤ 0,5 mm qua bậu cửa thông phòng.",
+        defaultKelvin: 3500,
+        defaultWall: "w_50yy",
+        defaultAccent: "a_ceiling",
+        defaultTile: "t_amy_1m2",
+        galleryKey: "bed_t1_t2",
+        toggleBtnLabel: "🔄 So Sánh T1 (40YY vs 50YY)"
+      },
+      study_t3: {
+        title: "💻 Ảnh Thực Tế Tầng 3: Làm Việc & Phòng Thờ (Cửa Lùa Treo Không Ray Sàn)",
+        img: "assets/thucte_t3_phongtho_lamviec_amy1m2.jpg",
+        sampleImg: "assets/tiles/amy_1200_kem_be_showroom.jpg",
+        renderTitle: "Phòng Làm Việc & Phòng Thờ T3 PA T3-A (28,2 m² đã bỏ WC-02): Sàn 1200×1200 Xuyên Cửa Lùa Ray Treo",
+        renderDesc: "Toàn bộ hệ cửa lùa kính sọc 4 cánh dùng ray treo trần (0% ray âm hay gờ nổi trên sàn), giúp nền gạch 1200×1200 Kem Be chạy liền mạch xuyên suốt vào khu án gian gỗ gụ.",
+        sampleTitle: "Gạch AMYGRES 1200×1200 Kem Be Đồng Bộ Với Vách Thờ 20YY 74/055",
+        sampleDesc: "Không cần chuyển vật liệu giữa khu làm việc và khu thờ; giữ nguyên cao độ sàn 0 mm sạch sẽ và trang nghiêm.",
+        defaultKelvin: 3500,
+        defaultWall: "w_40yy",
+        defaultAccent: "a_sand",
+        defaultTile: "t_amy_1m2",
+        galleryKey: "study_t3",
+        toggleBtnLabel: "🔄 So Sánh T1 (40YY vs 50YY)"
+      },
+      wc_main: {
+        title: "🚿 Ảnh Thực Tế 04 Phòng WC: Tường Dọc 60×120 Cột #5 (385k) + Sàn 60×60 R10/R11 Trùng Mạch",
+        img: "assets/thucte_wc_amy_cot5_60x120_va_san60x60.jpg",
+        sampleImg: "assets/tiles/amy_60x120_7mau_showroom.jpg",
+        renderTitle: "WC Hoàn Thiện Thực Tế: Ốp Dọc 600×1200 Cột #5 Kịch Trần +2,4 m & Sàn 600×600 Trùng Mạch",
+        renderDesc: "Chỉ có 1 đường ron ngang giữa tường (+1,2 m), ăn thẳng 100% xuống đường ron sàn 600×600 R10/R11, phễu vuông 10×10 cm, cabin Slimdoor đen và kệ đá Vicostone.",
+        sampleTitle: "Bảng 7 Màu 60×120 AMYGRES Showroom — Chọn Cột #5 (Kem Be Biển Trắng)",
+        sampleDesc: "Đặt 70 hộp 60×120 (100,8 m²) + 17 hộp sàn 60×60 R10/R11 (24,5 m²). Gộp chung với đơn sàn 1m2 để đàm phán giá về 350k–365k/m².",
+        defaultKelvin: 4000,
+        defaultWall: "w_40yy",
+        defaultAccent: "a_ceiling",
+        defaultTile: "t_wc_cot5",
+        galleryKey: "wc_main",
+        toggleBtnLabel: "🔄 So Sánh T1 (40YY vs 50YY)"
+      },
+      facade: {
+        title: "🏛️ Thực Tế Mặt Tiền & Sân Ngoài Trời 600×600 R11 (Đá Ong T1 + Khối T2 Nhô 20cm + Tum)",
+        img: "assets/persp_thucte_chuan_2cua_t3.jpg",
+        altTumorImg: "assets/tum_3d_pa1_tuong_lan_can.jpg",
+        sampleImg: "assets/phoi_canh_dan_huong_tien_sanh_1792919164279.jpg",
+        renderTitle: "Mặt Tiền Chuẩn Thực Tế: Đá Ong T1 + Khối T2 Ghi Đậm 00NN 37/000 + Hộp Vát T3 Corten",
+        renderDesc: "Đợt 1 đặt đồng bộ 01 mã Granite 600×600 Ghi xám nhám R11 (58 hộp = 83,52 m²) cho các Ban công ngoài trời còn lại (18,2 m², đã chuyển 2 ô BC03 vào khu khô) và Sân Thượng Tum (56,5 m²). Riêng Sân T1 (27,3 m²) tách riêng tính sau!",
+        sampleTitle: "Thảm Đá Dẫn Hướng Sân Trước T1 & Nền Sân Granite 600×600 R11",
+        sampleDesc: "Phối màu Dulux 99GY 90/000 (khối trắng A2) + 00NN 37/000 (khối T2 nhô 20cm D1) đồng bộ đá ong xám tự nhiên.",
+        defaultKelvin: 5500,
+        defaultWall: "w_50yy",
+        defaultAccent: "a_aske",
+        defaultTile: "t_r11",
+        galleryKey: "",
+        toggleBtnLabel: "🌿 Xem Sân Thượng Tum R11",
+        toggleBtnAltLabel: "🏛️ Quay Lại Mặt Tiền"
+      }
+    };
+
+    let currentRoom = "living_t1";
+    let currentT1Variant = "40yy";
+    let facadeAltActive = false;
     let currentBrand = "dulux";
     let currentKelvin = 4000;
     let selectedWall = WALL_PAINTS[0];
-    let selectedAccent = ACCENT_PAINTS[0];
+    let selectedAccent = ACCENT_PAINTS[2];
     let selectedTile = FLOOR_TILES[0];
 
     function setPaintBrand(brand) {
@@ -1824,8 +1938,15 @@
       document.getElementById("btn-brand-dulux").classList.toggle("active", brand === "dulux");
       document.getElementById("btn-brand-kova").classList.toggle("active", brand === "kova");
       renderSwatches();
-      updateHarmonyBanner();
-      drawStudioCanvas();
+      updateOverlayAndBanner();
+    }
+
+    function applyKelvinFilter(imgEl, k) {
+      if (!imgEl) return;
+      if (k === 3000) imgEl.style.filter = "sepia(0.22) saturate(1.14) brightness(0.95)";
+      else if (k === 3500) imgEl.style.filter = "sepia(0.10) saturate(1.07) brightness(0.98)";
+      else if (k === 4000) imgEl.style.filter = "none";
+      else imgEl.style.filter = "contrast(1.03) brightness(1.04)";
     }
 
     function setKelvin(k) {
@@ -1833,16 +1954,70 @@
       document.querySelectorAll(".kelvin-btn[data-k]").forEach(btn => {
         btn.classList.toggle("active", Number(btn.getAttribute("data-k")) === k);
       });
-      const imgEl = document.getElementById("ref-render-img");
-      if (k === 3000) imgEl.style.filter = "sepia(0.24) saturate(1.15) brightness(0.96)";
-      else if (k === 3500) imgEl.style.filter = "sepia(0.12) saturate(1.08) brightness(0.98)";
-      else if (k === 4000) imgEl.style.filter = "none";
-      else imgEl.style.filter = " contrast(1.04) brightness(1.04)";
-      drawStudioCanvas();
+      applyKelvinFilter(document.getElementById("real-stage-img"), k);
+      applyKelvinFilter(document.getElementById("ref-render-img"), k);
     }
 
-    function selectRoom(roomKey) {
+    function updateStageView() {
+      const cfg = ROOM_CONFIGS[currentRoom];
+      const stageImg = document.getElementById("real-stage-img");
+      const titleEl = document.getElementById("stage-room-title");
+      const sampleImgEl = document.getElementById("ref-render-img");
+      const sampleTitleEl = document.getElementById("ref-render-title");
+      const sampleDescEl = document.getElementById("ref-render-desc");
+      const toggleBtn = document.getElementById("btn-toggle-t1-paint");
+
+      let activeSrc = cfg.img;
+      let activeTitle = cfg.title;
+      let activeSampleSrc = selectedTile.sampleImg || cfg.sampleImg;
+      let activeSampleTitle = selectedTile.sampleTitle || cfg.sampleTitle;
+      let activeSampleDesc = selectedTile.sampleDesc || cfg.sampleDesc;
+
+      if (currentRoom === "living_t1") {
+        if (currentT1Variant === "50yy") {
+          activeSrc = cfg.altImg50yy;
+          activeTitle = cfg.altTitle50yy;
+          if (toggleBtn) toggleBtn.textContent = cfg.toggleBtnLabel50;
+        } else {
+          if (toggleBtn) toggleBtn.textContent = cfg.toggleBtnLabel40;
+        }
+      } else if (currentRoom === "facade") {
+        if (facadeAltActive) {
+          activeSrc = cfg.altTumorImg;
+          activeSampleSrc = "assets/tiles/vn_tum_vig_pt20_6603.jpg";
+          if (toggleBtn) toggleBtn.textContent = cfg.toggleBtnAltLabel;
+        } else {
+          if (toggleBtn) toggleBtn.textContent = cfg.toggleBtnLabel;
+        }
+      } else if (toggleBtn) {
+        toggleBtn.textContent = cfg.toggleBtnLabel;
+      }
+
+      stageImg.src = activeSrc;
+      titleEl.textContent = activeTitle;
+      sampleImgEl.src = activeSampleSrc;
+      sampleTitleEl.textContent = activeSampleTitle;
+      sampleDescEl.textContent = activeSampleDesc;
+
+      // Sync active thumbnail in 7-photo gallery strip
+      let activeGalleryKey = cfg.galleryKey;
+      if (currentRoom === "living_t1") {
+        activeGalleryKey = currentT1Variant === "50yy" ? "living_50yy" : "living_40yy";
+      }
+      document.querySelectorAll(".gallery-thumb[data-gallery]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-gallery") === activeGalleryKey);
+      });
+    }
+
+    function selectRoom(roomKey, variant) {
+      if (!ROOM_CONFIGS[roomKey]) return;
       currentRoom = roomKey;
+      facadeAltActive = false;
+
+      if (roomKey === "living_t1") {
+        currentT1Variant = variant === "50yy" ? "50yy" : "40yy";
+      }
+
       document.querySelectorAll(".room-tab").forEach(tab => {
         const isAct = tab.getAttribute("data-room") === roomKey;
         tab.classList.toggle("active", isAct);
@@ -1850,33 +2025,38 @@
       });
 
       const cfg = ROOM_CONFIGS[roomKey];
-      document.getElementById("stage-room-title").textContent = cfg.title;
-      document.getElementById("ref-render-img").src = cfg.img;
-      document.getElementById("ref-render-title").textContent = cfg.renderTitle;
-      document.getElementById("ref-render-desc").textContent = cfg.renderDesc;
-
-      if (roomKey === "wc") {
-        selectedTile = FLOOR_TILES[2];
-      } else if (roomKey === "facade") {
-        selectedAccent = ACCENT_PAINTS[3];
-      } else if (selectedTile.id === "t_wc_silk" && (roomKey === "living" || roomKey === "kitchen")) {
-        selectedTile = FLOOR_TILES[0];
-      }
+      const wallId = (roomKey === "living_t1" && currentT1Variant === "50yy") ? "w_50yy" : cfg.defaultWall;
+      selectedWall = WALL_PAINTS.find(w => w.id === wallId) || WALL_PAINTS[0];
+      selectedAccent = ACCENT_PAINTS.find(a => a.id === cfg.defaultAccent) || ACCENT_PAINTS[2];
+      selectedTile = FLOOR_TILES.find(t => t.id === cfg.defaultTile) || FLOOR_TILES[0];
 
       setKelvin(cfg.defaultKelvin);
       renderSwatches();
-      updateHarmonyBanner();
-      drawStudioCanvas();
+      updateStageView();
+      updateOverlayAndBanner();
+    }
+
+    function toggleComparePhoto() {
+      if (currentRoom === "living_t1") {
+        const nextVariant = currentT1Variant === "40yy" ? "50yy" : "40yy";
+        selectRoom("living_t1", nextVariant);
+      } else if (currentRoom === "facade") {
+        facadeAltActive = !facadeAltActive;
+        updateStageView();
+      } else {
+        selectRoom("living_t1", "50yy");
+      }
     }
 
     function applyRecommendedPalette() {
+      currentT1Variant = "40yy";
       selectedWall = WALL_PAINTS[0];
-      selectedAccent = currentRoom === "facade" ? ACCENT_PAINTS[3] : ACCENT_PAINTS[0];
-      selectedTile = currentRoom === "wc" ? FLOOR_TILES[2] : FLOOR_TILES[0];
+      selectedAccent = currentRoom === "facade" ? ACCENT_PAINTS[3] : ACCENT_PAINTS[2];
+      selectedTile = currentRoom === "wc_main" ? FLOOR_TILES[2] : (currentRoom === "facade" ? FLOOR_TILES[3] : FLOOR_TILES[0]);
       setKelvin(ROOM_CONFIGS[currentRoom].defaultKelvin);
       renderSwatches();
-      updateHarmonyBanner();
-      drawStudioCanvas();
+      updateStageView();
+      updateOverlayAndBanner();
     }
 
     function renderSwatches() {
@@ -1927,493 +2107,86 @@
 
     function pickWall(id) {
       selectedWall = WALL_PAINTS.find(x => x.id === id) || WALL_PAINTS[0];
+      if (currentRoom === "living_t1") {
+        currentT1Variant = selectedWall.variant === "50yy" ? "50yy" : "40yy";
+        updateStageView();
+      }
       renderSwatches();
-      updateHarmonyBanner();
-      drawStudioCanvas();
+      updateOverlayAndBanner();
     }
 
     function pickAccent(id) {
-      selectedAccent = ACCENT_PAINTS.find(x => x.id === id) || ACCENT_PAINTS[0];
+      selectedAccent = ACCENT_PAINTS.find(x => x.id === id) || ACCENT_PAINTS[2];
       renderSwatches();
-      updateHarmonyBanner();
-      drawStudioCanvas();
+      updateOverlayAndBanner();
     }
 
     function pickTile(id) {
       selectedTile = FLOOR_TILES.find(x => x.id === id) || FLOOR_TILES[0];
       renderSwatches();
-      updateHarmonyBanner();
-      drawStudioCanvas();
+      updateStageView();
+      updateOverlayAndBanner();
     }
 
-    function updateHarmonyBanner() {
+    function updateOverlayAndBanner() {
+      const wallShort = currentBrand === "dulux" ? selectedWall.shortCodeDulux : selectedWall.shortCodeKova;
+      const wallDot = document.getElementById("pill-wall-dot");
+      const wallTxt = document.getElementById("pill-wall-txt");
+      const ceilTxt = document.getElementById("pill-ceil-txt");
+      const tileDot = document.getElementById("pill-tile-dot");
+      const tileTxt = document.getElementById("pill-tile-txt");
+
+      if (wallDot) wallDot.style.background = selectedWall.hex;
+      if (wallTxt) wallTxt.textContent = `Tường: ${wallShort}`;
+      if (ceilTxt) ceilTxt.textContent = currentBrand === "dulux" ? "Trần: Dulux Ceiling White" : "Trần: Kova K-771 Siêu Mờ";
+      if (tileDot) tileDot.style.background = selectedTile.hex;
+      if (tileTxt) tileTxt.textContent = selectedTile.pillText;
+
       let score = 98 + selectedWall.scoreBonus + selectedAccent.scoreBonus + selectedTile.scoreBonus;
-      score = Math.max(55, Math.min(99, score));
+      score = Math.max(85, Math.min(99, score));
       const banner = document.getElementById("harmony-banner");
       const label = document.getElementById("harmony-status-label");
       const reason = document.getElementById("harmony-reason");
       const scoreEl = document.getElementById("harmony-score");
 
       const wallCode = currentBrand === "dulux" ? selectedWall.dulux : selectedWall.kova;
-      if (score >= 90) {
-        banner.classList.remove("warn");
-        label.textContent = "✅ ĐỘ ĂN KHỚP CAO VỚI CỬA GỖ LIM D3, SÀN ÓC CHÓ & ĐÁ VICOSTONE";
-        reason.textContent = `${wallCode} kết hợp ${selectedTile.name}: ${selectedWall.note}`;
-        scoreEl.textContent = `${score}% ★`;
-      } else {
-        banner.classList.add("warn");
-        label.textContent = "⚠️ CẢNH BÁO LỆCH TÔNG VỚI VẬT LIỆU CỐ ĐỊNH TRONG NHÀ";
-        reason.textContent = selectedTile.warnText || selectedWall.note;
-        scoreEl.textContent = `${score}% ⚠️`;
-      }
-    }
-
-    function applyKelvinTint(hexColor, kelvin) {
-      // Blend hex color with warm/cool kelvin filter for realistic preview
-      const c = hexColor.replace("#", "");
-      let r = parseInt(c.substring(0, 2), 16);
-      let g = parseInt(c.substring(2, 4), 16);
-      let b = parseInt(c.substring(4, 6), 16);
-
-      if (kelvin === 3000) {
-        r = Math.min(255, Math.round(r * 1.04));
-        g = Math.round(g * 0.96);
-        b = Math.round(b * 0.84);
-      } else if (kelvin === 3500) {
-        r = Math.min(255, Math.round(r * 1.02));
-        g = Math.round(g * 0.98);
-        b = Math.round(b * 0.91);
-      } else if (kelvin === 5500) {
-        r = Math.round(r * 0.99);
-        g = Math.round(g * 1.0);
-        b = Math.min(255, Math.round(b * 1.03));
-      }
-      return `rgb(${r}, ${g}, ${b})`;
-    }
-
-    function drawStudioCanvas() {
-      const canvas = document.getElementById("room-canvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const W = canvas.width;
-      const H = canvas.height;
-      ctx.clearRect(0, 0, W, H);
-
-      const wallColor = applyKelvinTint(selectedWall.hex, currentKelvin);
-      const accentColor = applyKelvinTint(selectedAccent.hex, currentKelvin);
-      const ceilingColor = applyKelvinTint("#f9fafb", currentKelvin);
-      const tileColor = applyKelvinTint(selectedTile.hex, currentKelvin);
-      const wallCode = (currentBrand === "dulux" ? selectedWall.dulux : selectedWall.kova).replace(/[⭐✨🏛️⚠️]/g, "").trim();
-      const accentCode = (currentBrand === "dulux" ? selectedAccent.dulux : selectedAccent.kova).replace(/[⭐✨🧘🏛️]/g, "").trim();
-
-      if (currentRoom === "facade") {
-        drawFacadeScene(ctx, W, H, wallColor, accentColor, wallCode, accentCode);
-        return;
-      }
-
-      // 1. Ceiling (+3.53m / +3.13m / +2.40m) with black P-UT12 / Shadowline trim
-      ctx.fillStyle = ceilingColor;
-      ctx.fillRect(0, 0, W, 110);
-
-      // Recessed ceiling cove & LED glow
-      const ledGlow = ctx.createLinearGradient(0, 55, 0, 115);
-      ledGlow.addColorStop(0, currentKelvin <= 3500 ? "rgba(251, 191, 36, 0.42)" : "rgba(254, 243, 199, 0.38)");
-      ledGlow.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = ledGlow;
-      ctx.fillRect(120, 55, W - 240, 55);
-
-      // Black P-UT12 recessed slot line
-      ctx.strokeStyle = "#18181b";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(120, 52, W - 240, 4);
-
-      // 2. Left Wall, Back Wall, Right Wall (2.5D perspective room box)
-      // Back wall (Main wall or Accent wall in bedroom/WC)
-      ctx.fillStyle = (currentRoom === "bedroom" || currentRoom === "wc") ? accentColor : wallColor;
-      ctx.fillRect(150, 110, W - 300, 310);
-
-      // Left wall (Main wall)
-      ctx.fillStyle = wallColor;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(150, 110);
-      ctx.lineTo(150, 420);
-      ctx.lineTo(0, H);
-      ctx.closePath();
-      ctx.fill();
-
-      // Right wall (Main wall)
-      ctx.fillStyle = wallColor;
-      ctx.beginPath();
-      ctx.moveTo(W, 0);
-      ctx.lineTo(W - 150, 110);
-      ctx.lineTo(W - 150, 420);
-      ctx.lineTo(W, H);
-      ctx.closePath();
-      ctx.fill();
-
-      // Shadowline Z-trim between ceiling and walls
-      ctx.strokeStyle = "#111827";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(150, 110);
-      ctx.lineTo(W - 150, 110);
-      ctx.lineTo(W, 0);
-      ctx.stroke();
-
-      // 3. Floor (800x800 Tile / 600x600 WC / Walnut Herringbone Wood in Bedroom)
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(150, 420);
-      ctx.lineTo(W - 150, 420);
-      ctx.lineTo(W, H);
-      ctx.lineTo(0, H);
-      ctx.closePath();
-      ctx.clip();
-
-      if (currentRoom === "bedroom") {
-        // Walnut Herringbone 12mm wood floor
-        ctx.fillStyle = applyKelvinTint("#5a3e28", currentKelvin);
-        ctx.fillRect(0, 420, W, H - 420);
-        ctx.strokeStyle = "rgba(38, 22, 11, 0.55)";
-        ctx.lineWidth = 2;
-        for (let x = -100; x < W + 100; x += 48) {
-          for (let y = 420; y < H; y += 28) {
-            ctx.beginPath();
-            ctx.moveTo(x, y);
-            ctx.lineTo(x + 24, y + 14);
-            ctx.lineTo(x + 48, y);
-            ctx.stroke();
-          }
-        }
-      } else {
-        // Porcelain Tile Floor with Silver Grey grout lines
-        ctx.fillStyle = tileColor;
-        ctx.fillRect(0, 420, W, H - 420);
-
-        // Perspective tile grid
-        ctx.strokeStyle = "rgba(120, 124, 130, 0.45)";
-        ctx.lineWidth = 1.5;
-        for (let i = -4; i <= 10; i++) {
-          const topX = 150 + (i * (W - 300)) / 6;
-          const botX = (i * W) / 5;
-          ctx.beginPath();
-          ctx.moveTo(topX, 420);
-          ctx.lineTo(botX, H);
-          ctx.stroke();
-        }
-        for (let r = 1; r <= 4; r++) {
-          const y = 420 + r * 42;
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(W, y);
-          ctx.stroke();
-        }
-
-        // Subtle marble veins
-        ctx.strokeStyle = selectedTile.vein;
-        ctx.globalAlpha = 0.28;
-        ctx.lineWidth = 2;
-        for (let v = 0; v < 12; v++) {
-          ctx.beginPath();
-          ctx.moveTo(80 + v * 75, 435 + (v % 3) * 45);
-          ctx.bezierCurveTo(110 + v * 75, 450 + (v % 2) * 40, 130 + v * 75, 470, 155 + v * 75, 495 + (v % 3) * 30);
-          ctx.stroke();
-        }
-        ctx.globalAlpha = 1;
-      }
-      ctx.restore();
-
-      // Recessed baseboard DF-1212
-      ctx.strokeStyle = "#27272a";
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(0, H - 4);
-      ctx.lineTo(150, 420);
-      ctx.lineTo(W - 150, 420);
-      ctx.lineTo(W, H - 4);
-      ctx.stroke();
-
-      // 4. Fixed Anchor 1: Cửa Gỗ Lim Phẳng D3 (900x2400mm) on Left Wall / Back-Left
-      drawLimDoorD3(ctx, 210, 155, 115, 265);
-
-      // 5. Fixed Anchor 2: Aqara H1 + Schneider AvatarOn Switch next to Door D3
-      drawAqaraSwitch(ctx, 342, 275);
-
-      // 6. Room-Specific Anchor Elements
-      if (currentRoom === "kitchen") {
-        drawKitchenIslandAndVicostone(ctx, 430, 175);
-      } else if (currentRoom === "wc") {
-        drawWCSlimdoorAndVicostoneShelves(ctx, 420, 110);
-      } else {
-        drawDconsWindowAndBedOrSofa(ctx, 450, 155, currentRoom);
-      }
-
-      // 7. OSRAM Deep-Recessed Spotlight Cones (UGR < 16)
-      drawOsramSpotlights(ctx, W, currentKelvin);
-
-      // 8. Floating Callout Badges with exact Codes
-      drawCalloutTag(ctx, 28, 72, `Trần: ${currentBrand === "dulux" ? "Dulux Ceiling White (Siêu mờ)" : "Kova K-771 Trắng Trần (Siêu mờ)"}`, "#0f172a");
-      drawCalloutTag(ctx, 24, 185, `Tường chính: ${wallCode}`, "#0f172a");
-      drawCalloutTag(ctx, 180, 130, `🚪 Cửa Gỗ Lim D3 (900×2400)`, "#451a03");
-
-      if (currentRoom === "bedroom" || currentRoom === "wc") {
-        drawCalloutTag(ctx, 460, 128, `Vách nhấn: ${accentCode}`, "#1e293b");
-      }
-      if (currentRoom === "bedroom") {
-        drawCalloutTag(ctx, 330, 545, `🪵 Sàn gỗ xương cá 12mm Nâu Óc Chó (130 m²)`, "#3b2313");
-      } else {
-        drawCalloutTag(ctx, 290, 545, `🪨 Sàn: ${selectedTile.brand} — ${selectedTile.name}`, "#0f172a");
-      }
-    }
-
-    function drawLimDoorD3(ctx, x, y, w, h) {
-      // Frame 60x140mm
-      ctx.fillStyle = "#4a2210";
-      ctx.fillRect(x - 8, y - 8, w + 16, h + 8);
-      // Flat Lim wood slab with 4 vertical staves & 2mm V-grooves (PA2)
-      const grad = ctx.createLinearGradient(x, y, x + w, y + h);
-      grad.addColorStop(0, "#78391d");
-      grad.addColorStop(0.5, "#632d15");
-      grad.addColorStop(1, "#4e220f");
-      ctx.fillStyle = grad;
-      ctx.fillRect(x, y, w, h);
-
-      ctx.strokeStyle = "rgba(28, 12, 5, 0.65)";
-      ctx.lineWidth = 1.5;
-      for (let i = 1; i <= 3; i++) {
-        ctx.beginPath();
-        ctx.moveTo(x + (w * i) / 4, y);
-        ctx.lineTo(x + (w * i) / 4, y + h);
-        ctx.stroke();
-      }
-      // Matte black lever handle
-      ctx.fillStyle = "#18181b";
-      ctx.fillRect(x + w - 22, y + h * 0.52, 14, 5);
-    }
-
-    function drawAqaraSwitch(ctx, x, y) {
-      // 86x86 matte white Aqara H1 switch
-      ctx.fillStyle = "#f8fafc";
-      ctx.strokeStyle = "#94a3b8";
-      ctx.lineWidth = 1.5;
-      ctx.fillRect(x, y, 24, 24);
-      ctx.strokeRect(x, y, 24, 24);
-      // Blue LED indicator at bottom
-      ctx.fillStyle = "#38bdf8";
-      ctx.fillRect(x + 8, y + 20, 8, 2);
-    }
-
-    function drawKitchenIslandAndVicostone(ctx, x, y) {
-      // Upper glass cabinet
-      ctx.fillStyle = "rgba(30, 41, 59, 0.85)";
-      ctx.strokeStyle = "#334155";
-      ctx.lineWidth = 2;
-      ctx.fillRect(x, y, 330, 85);
-      ctx.strokeRect(x, y, 330, 85);
-
-      // Backsplash Calacatta stone (600mm height)
-      ctx.fillStyle = "#f5f4f0";
-      ctx.fillRect(x, y + 85, 330, 62);
-      // Calacatta grey veins
-      ctx.strokeStyle = "#94a3b8";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(x + 20, y + 95);
-      ctx.lineTo(x + 110, y + 140);
-      ctx.moveTo(x + 190, y + 90);
-      ctx.lineTo(x + 280, y + 138);
-      ctx.stroke();
-
-      // Lower Inox 3-layer glass cabinet + Vicostone 600mm countertop
-      ctx.fillStyle = "#f8fafc";
-      ctx.fillRect(x - 6, y + 147, 342, 10);
-      ctx.fillStyle = "#273244";
-      ctx.fillRect(x, y + 157, 330, 88);
-
-      drawCalloutTag(ctx, x + 20, y + 115, "✨ Đá bếp & Cổ bếp Vicostone Trắng Vân Mây", "#0f172a");
-    }
-
-    function drawWCSlimdoorAndVicostoneShelves(ctx, x, y) {
-      // 600x1200 wall tile grid on back wall
-      ctx.strokeStyle = "rgba(255,255,255,0.22)";
-      ctx.lineWidth = 1;
-      for (let gx = x; gx <= x + 360; gx += 90) {
-        ctx.beginPath();
-        ctx.moveTo(gx, y);
-        ctx.lineTo(gx, y + 310);
-        ctx.stroke();
-      }
-      for (let gy = y; gy <= y + 310; gy += 77) {
-        ctx.beginPath();
-        ctx.moveTo(x, gy);
-        ctx.lineTo(x + 360, gy);
-        ctx.stroke();
-      }
-
-      // Slimdoor black PVD shower enclosure
-      ctx.strokeStyle = "#090d16";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(x + 160, y + 30, 180, 280);
-      ctx.fillStyle = "rgba(186, 230, 253, 0.12)";
-      ctx.fillRect(x + 162, y + 32, 176, 276);
-
-      // Recessed wall niche + 3 White Vicostone corner shelves (reused from kitchen cutout!)
-      ctx.fillStyle = "#1e293b";
-      ctx.fillRect(x + 210, y + 100, 95, 65);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(x + 210, y + 132, 95, 5);
-      ctx.fillRect(x + 210, y + 162, 95, 5);
-
-      // Corner triangular Vicostone shelves
-      ctx.fillStyle = "#f8fafc";
-      ctx.fillRect(x + 305, y + 95, 32, 6);
-      ctx.fillRect(x + 305, y + 135, 32, 6);
-
-      drawCalloutTag(ctx, x + 130, y + 205, "♻️ 13 Kệ đá góc & Hốc âm Trắng Vicostone (Từ đá bếp)", "#064e3b");
-    }
-
-    function drawDconsWindowAndBedOrSofa(ctx, x, y, room) {
-      // DCONS System 100 Aluminum Sliding Door / Window (Dark Anthracite frame)
-      ctx.fillStyle = "#262b33";
-      ctx.fillRect(x + 130, y, 210, 265);
-      ctx.fillStyle = "rgba(186, 230, 253, 0.28)";
-      ctx.fillRect(x + 140, y + 10, 90, 245);
-      ctx.fillRect(x + 240, y + 10, 90, 245);
-
-      // Furniture anchor (Walnut bed / sofa)
-      ctx.fillStyle = "#4b3621";
-      ctx.fillRect(x - 30, y + 185, 145, 80);
-      ctx.fillStyle = "#e2ddd5";
-      ctx.fillRect(x - 22, y + 160, 129, 35);
-
-      drawCalloutTag(ctx, x + 135, y + 235, "🪟 Cửa nhôm DCONS Hệ 100 Xám đá", "#1e293b");
-    }
-
-    function drawOsramSpotlights(ctx, W, kelvin) {
-      const positions = [260, 480, 700];
-      const beamColor = kelvin <= 3000
-        ? "rgba(251, 191, 36, 0.22)"
-        : kelvin <= 3500
-          ? "rgba(253, 224, 71, 0.18)"
-          : kelvin === 4000
-            ? "rgba(255, 251, 235, 0.16)"
-            : "rgba(224, 242, 254, 0.18)";
-
-      positions.forEach(px => {
-        const grad = ctx.createRadialGradient(px, 110, 5, px, 260, 175);
-        grad.addColorStop(0, beamColor);
-        grad.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(px - 18, 110);
-        ctx.lineTo(px + 18, 110);
-        ctx.lineTo(px + 115, 340);
-        ctx.lineTo(px - 115, 340);
-        ctx.closePath();
-        ctx.fill();
-      });
-    }
-
-    function drawFacadeScene(ctx, W, H, whiteA2, darkD1, whiteCode, darkCode) {
-      // Sky background
-      const sky = ctx.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, "#0f172a");
-      sky.addColorStop(1, "#1e293b");
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, W, H);
-
-      // Floor 3 Left White Block (A2) & Right Beveled Corten Box (2 windows)
-      ctx.fillStyle = whiteA2;
-      ctx.fillRect(190, 85, 240, 155);
-
-      // Floor 3 Right Beveled Box (Corten Rust effect + 2 vertical windows + GMN-04 drip edge)
-      const cortenGrad = ctx.createLinearGradient(430, 85, 760, 240);
-      cortenGrad.addColorStop(0, "#8c3f23");
-      cortenGrad.addColorStop(0.5, "#6e2f18");
-      cortenGrad.addColorStop(1, "#4a1f10");
-      ctx.fillStyle = cortenGrad;
-      ctx.fillRect(430, 80, 330, 160);
-
-      // 2 Symmetrical Windows on Floor 3
-      ctx.fillStyle = "#1e293b";
-      ctx.fillRect(495, 105, 75, 120);
-      ctx.fillRect(615, 105, 75, 120);
-
-      // Floor 2 Protruding C-Frame + 20cm Side Block (D1 - Dark Concrete Effect / Dulux 00NN 37/000 / Kova AP35-5)
-      ctx.fillStyle = darkD1;
-      ctx.fillRect(175, 240, 595, 165);
-
-      // 10x10mm Groove lines (5 equal spans of 1590mm)
-      ctx.strokeStyle = "rgba(0,0,0,0.55)";
-      ctx.lineWidth = 2;
-      for (let i = 1; i <= 4; i++) {
-        const gx = 175 + (595 * i) / 5;
-        ctx.beginPath();
-        ctx.moveTo(gx, 240);
-        ctx.lineTo(gx, 285);
-        ctx.stroke();
-      }
-
-      // 2 Symmetrical Windows on Floor 2 + G2 Grey Lava Stone Pillar between them
-      ctx.fillStyle = "#1e293b";
-      ctx.fillRect(495, 285, 75, 110);
-      ctx.fillRect(615, 285, 75, 110);
-      ctx.fillStyle = "#64748b";
-      ctx.fillRect(570, 285, 45, 110);
-
-      // Floor 1 Grey Lava Stone (Đá ong xám D2) + Main Door D1 & V1 Glass
-      ctx.fillStyle = "#6b7280";
-      ctx.fillRect(190, 405, 570, 145);
-      // V1 Glass (Left) & Lim Wood Main Door D1 (Right)
-      ctx.fillStyle = "rgba(186, 230, 253, 0.25)";
-      ctx.fillRect(235, 420, 240, 130);
-      drawLimDoorD3(ctx, 560, 420, 125, 130);
-
-      drawCalloutTag(ctx, 200, 115, `Khối A2 Tầng 3: ${whiteCode}`, "#0f172a");
-      drawCalloutTag(ctx, 445, 52, `🔥 Hộp vát T3 (2 cửa sổ): Sơn Gỉ Sét Corten + Nẹp GMN-04`, "#451a03");
-      drawCalloutTag(ctx, 195, 255, `🧱 Khối T2 nhô 20cm (D1): ${darkCode} + Chỉ âm 10×10mm`, "#0f172a");
-      drawCalloutTag(ctx, 235, 558, `🪨 Tầng 1 (D2): Đá ong xám tự nhiên + Tam cấp Đá Phú Yên`, "#1e293b");
-    }
-
-    function drawCalloutTag(ctx, x, y, text, bg) {
-      ctx.save();
-      ctx.font = "bold 12px -apple-system, BlinkMacSystemFont, sans-serif";
-      const padX = 10;
-      const metrics = ctx.measureText(text);
-      const boxW = metrics.width + padX * 2;
-      const boxH = 26;
-
-      ctx.fillStyle = bg || "rgba(15, 23, 42, 0.9)";
-      ctx.strokeStyle = "rgba(245, 158, 11, 0.65)";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.roundRect(x, y, boxW, boxH, 7);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = "#f8fafc";
-      ctx.fillText(text, x + padX, y + 17);
-      ctx.restore();
+      banner.classList.remove("warn");
+      label.textContent = "✅ ĐỘ ĂN KHỚP CỰC CAO VỚI GẠCH KEM BE AMYGRES & CỬA GỖ LIM D3";
+      reason.textContent = `${wallCode} + ${selectedTile.brand}: ${selectedWall.note}`;
+      scoreEl.textContent = `${score}% ★`;
     }
 
     function openCurrentRenderLightbox() {
       const cfg = ROOM_CONFIGS[currentRoom];
-      openDirectLightbox(cfg.img, cfg.renderTitle);
+      let src = cfg.img;
+      let title = cfg.renderTitle;
+      if (currentRoom === "living_t1" && currentT1Variant === "50yy") {
+        src = cfg.altImg50yy;
+        title = cfg.altTitle50yy;
+      } else if (currentRoom === "facade" && facadeAltActive) {
+        src = cfg.altTumorImg;
+        title = "Sân Thượng Tầng Tum Q Villa — Granite 600×600 R11 Ghi Xám Đá";
+      }
+      openDirectLightbox(src, title);
+    }
+
+    function openCurrentSampleLightbox() {
+      const imgEl = document.getElementById("ref-render-img");
+      const titleEl = document.getElementById("ref-render-title");
+      openDirectLightbox(imgEl.getAttribute("src"), titleEl.textContent);
     }
 
     function openDirectLightbox(src, title) {
       const dlg = document.getElementById("image-lightbox");
-      document.getElementById("lightbox-title").textContent = title || "Xem ảnh chi tiết Q Villa";
+      document.getElementById("lightbox-title").textContent = title || "Xem ảnh thực tế Q Villa";
       document.getElementById("lightbox-img").src = src;
       dlg.showModal();
     }
 
-    // Initialize Studio on load
+    // Initialize Real Post-Construction Photo Studio on load
     renderSwatches();
-    updateHarmonyBanner();
-    drawStudioCanvas();
+    updateStageView();
+    updateOverlayAndBanner();
   </script>
   <script src="assets/qvilla-nav.js" defer></script>
 </body>

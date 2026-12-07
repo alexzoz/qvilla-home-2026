@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Điện Nhẹ, Mạng LAN 4 Tầng, Tủ TĐN &amp; Solar Tum — Q-Villa</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111827;
+      --bg-soft: #1e293b;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --sky: #38bdf8;
+      --blue: #0ea5e9;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --orange: #f97316;
+      --purple: #a78bfa;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 42%, #090d16 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--sky); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 1360px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.04rem; color: #fff;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #fff; font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .nav-links {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .nav-links a, .btn-copy {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 9px; font-size: 0.84rem; font-weight: 700;
+      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.72);
+      color: #e2e8f0; cursor: pointer; transition: all 0.18s ease;
+    }
+    .nav-links a:hover, .btn-copy:hover {
+      border-color: var(--sky); color: #fff; background: rgba(14, 165, 233, 0.2); text-decoration: none;
+    }
+    .btn-copy {
+      background: linear-gradient(135deg, #059669, #0284c7);
+      border-color: rgba(56, 189, 248, 0.65); color: #fff;
+    }
+
+    .container { max-width: 1360px; margin: 0 auto; padding: 26px 20px 72px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.12) 55%, rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px; padding: 26px 28px; margin-bottom: 24px;
+    }
+    .hero-eyebrow {
+      display: inline-block; font-size: 0.78rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #7dd3fc; background: rgba(2, 132, 199, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.45); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .hero h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; color: #fff; }
+    .hero p { color: #cbd5e1; font-size: 0.98rem; max-width: 980px; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px; margin-top: 20px;
+    }
+    .kpi {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px;
+    }
+    .kpi.sky { border-color: rgba(56, 189, 248, 0.48); }
+    .kpi.emerald { border-color: rgba(16, 185, 129, 0.48); }
+    .kpi.purple { border-color: rgba(167, 139, 250, 0.48); }
+    .kpi.amber { border-color: rgba(245, 158, 11, 0.5); }
+    .kpi-lbl { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; color: #fff; margin: 4px 0; }
+    .kpi.sky .kpi-val { color: #7dd3fc; }
+    .kpi.emerald .kpi-val { color: #6ee7b7; }
+    .kpi.purple .kpi-val { color: #ddd6fe; }
+    .kpi.amber .kpi-val { color: #fde68a; }
+    .kpi-sub { font-size: 0.84rem; color: #cbd5e1; }
+
+    /* Quick Jump Pills */
+    .jump-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;
+    }
+    .jump-bar a {
+      padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+      background: rgba(30, 41, 59, 0.85); border: 1px solid var(--border); color: #e2e8f0;
+    }
+    .jump-bar a:hover { border-color: var(--sky); color: #7dd3fc; text-decoration: none; }
+
+    /* Section */
+    .sec {
+      background: rgba(17, 24, 39, 0.88); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px 26px; margin-bottom: 24px;
+    }
+    .sec-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px;
+      margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .sec-tag {
+      display: inline-block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #6ee7b7; margin-bottom: 4px;
+    }
+    .sec-head h2 { font-size: 1.32rem; font-weight: 800; color: #fff; }
+    .sec-head p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+
+    /* Image Frame */
+    .img-frame {
+      background: #0f172a; border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px; overflow: hidden; cursor: zoom-in;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .img-frame:hover { border-color: var(--sky); }
+    .img-frame img { width: 100%; height: auto; display: block; }
+    .img-cap {
+      padding: 11px 16px; background: rgba(15, 23, 42, 0.96);
+      border-top: 1px solid var(--border); font-size: 0.86rem; color: #cbd5e1;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* 3-Switch Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-top: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
+    .card {
+      background: rgba(15, 23, 42, 0.82); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px;
+    }
+    .card h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 10px; color: #fff; }
+    .card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .card li { font-size: 0.9rem; color: #cbd5e1; padding-left: 16px; position: relative; }
+    .card li::before { content: "•"; position: absolute; left: 0; color: var(--sky); font-weight: 900; }
+
+    .card.c-sky { border-color: rgba(56, 189, 248, 0.45); }
+    .card.c-purple { border-color: rgba(167, 139, 250, 0.45); }
+    .card.c-amber { border-color: rgba(245, 158, 11, 0.5); }
+    .card.c-emerald { border-color: rgba(16, 185, 129, 0.48); }
+    .card.c-rose { border-color: rgba(244, 63, 94, 0.5); background: rgba(136, 19, 55, 0.14); }
+
+    /* Pills */
+    .pill {
+      display: inline-block; padding: 2px 9px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800; white-space: nowrap;
+    }
+    .pill-poe { background: rgba(14, 165, 233, 0.22); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.5); }
+    .pill-lan { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .pill-trunk { background: rgba(167, 139, 250, 0.22); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.5); }
+    .pill-solar { background: rgba(249, 115, 22, 0.22); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.55); }
+    .pill-warn { background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.5); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+    th {
+      background: #0f172a; color: #7dd3fc; font-weight: 800; text-align: left;
+      padding: 11px 12px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    td {
+      padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); color: #e2e8f0;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: rgba(30, 41, 59, 0.32); }
+    tr.row-done td { opacity: 0.55; text-decoration: line-through; }
+    tr.row-solar td { background: rgba(234, 88, 12, 0.12); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(15, 23, 42, 0.85); color: #fde68a;
+      padding: 1px 6px; border-radius: 5px; font-size: 0.84em;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    /* Checklist items */
+    .check-row {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 13px 16px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border);
+      margin-bottom: 10px; cursor: pointer; transition: border-color 0.15s ease;
+    }
+    .check-row:hover { border-color: var(--amber); }
+    .check-row input[type="checkbox"] {
+      width: 19px; height: 19px; margin-top: 3px; accent-color: #10b981; flex-shrink: 0; cursor: pointer;
+    }
+    .check-row.checked { opacity: 0.65; border-color: rgba(16, 185, 129, 0.45); }
+    .check-title { font-weight: 800; color: #fde68a; font-size: 0.95rem; margin-bottom: 3px; }
+    .check-desc { font-size: 0.88rem; color: #cbd5e1; }
+
+    /* Alert Banner */
+    .callout {
+      padding: 15px 18px; border-radius: 12px; margin-top: 16px;
+      border-left: 4px solid var(--amber); background: rgba(245, 158, 11, 0.1);
+      color: #fef3c7; font-size: 0.91rem;
+    }
+    .callout.sky { border-left-color: var(--sky); background: rgba(14, 165, 233, 0.1); color: #e0f2fe; }
+    .callout.emerald { border-left-color: var(--emerald); background: rgba(16, 185, 129, 0.1); color: #d1fae5; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 999; display: none;
+      background: rgba(2, 6, 23, 0.94); backdrop-filter: blur(8px);
+      flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 84vh; border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); }
+    .lightbox-cap { margin-top: 12px; color: #e2e8f0; font-size: 0.94rem; text-align: center; max-width: 960px; }
+    .lightbox-close {
+      position: fixed; top: 18px; right: 24px; background: rgba(30, 41, 59, 0.9);
+      color: #fff; border: 1px solid var(--border); border-radius: 999px;
+      padding: 8px 16px; font-weight: 800; cursor: pointer; font-size: 0.9rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 1000;
+      background: #059669; color: #fff; padding: 12px 18px; border-radius: 12px;
+      font-weight: 700; font-size: 0.9rem; box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 680px) {
+      .hero { padding: 18px; }
+      .hero h1 { font-size: 1.35rem; }
+      .sec { padding: 16px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>📡 ĐIỆN NHẸ • MẠNG LAN 4 TẦNG • TỦ TĐN &amp; SOLAR TUM</span>
+        <span class="brand-badge">Q-VILLA</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">🏠 Trang Chủ</a>
+        <a href="aqara-smarthome.html">⚡ Công Tắc Aqara</a>
+        <a href="tang-tum-3d.html">🧊 3D Tầng Tum</a>
+        <a href="phong-lam-viec-tang3.html">💻 P. Làm Việc T3</a>
+        <button type="button" class="btn-copy" onclick="copyZaloNote()">📋 Copy Gửi Thợ Điện (Zalo)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <span class="hero-eyebrow">📡 HỒ SƠ CHUYÊN ĐỀ ĐIỆN NHẸ ĐỘC LẬP • CẬP NHẬT MỚI NHẤT</span>
+      <h1>Hệ Thống Mạng LAN Cat6 4 Tầng, Tủ Điện Nhẹ (TĐN), Wi-Fi 6 PoE, Camera &amp; Phòng Kho Solar Tum</h1>
+      <p>
+        Trang này tách riêng 100% phần <strong>Điện nhẹ — Mạng — Camera — Điều hòa &amp; Tự động hóa Kho Solar</strong> để bạn dễ theo dõi khi làm việc với <strong>Đội Thợ Điện Nước</strong>, <strong>Đội Smarthome (Thái Hưng)</strong> và <strong>Đội Điện Mặt Trời (12 kWp / 16 kWh)</strong>, tuyệt đối không bị sót dây ngầm hay thiếu cổng Switch.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi sky">
+          <div class="kpi-lbl">Kiến Trúc Switch Chốt</div>
+          <div class="kpi-val">1 Tổng + 2 Phụ</div>
+          <div class="kpi-sub">TĐN T1 (24P PoE+) • P.Làm Việc T3 (5P) • Kho Tum (5P PoE+ 65W)</div>
+        </div>
+        <div class="kpi emerald">
+          <div class="kpi-lbl">Tổng Cáp Cat6 Về TĐN</div>
+          <div class="kpi-val">17 Sợi Cat6</div>
+          <div class="kpi-sub">T1: 7 (đã bỏ G400) • T2: 5 • T3: 4 • Tum: 1 trục (+1 sợi dự phòng)</div>
+        </div>
+        <div class="kpi purple">
+          <div class="kpi-lbl">Phủ Sóng &amp; An Ninh</div>
+          <div class="kpi-val">4 Wifi 6 + 3 Cam</div>
+          <div class="kpi-sub">04 Đĩa Wifi 6 PoE trần (T1–T2–T3–Tum) + 03 Cam IP Hikvision 2K</div>
+        </div>
+        <div class="kpi amber">
+          <div class="kpi-lbl">Kho Solar Tầng Tum</div>
+          <div class="kpi-val">12 kWp / 16 kWh</div>
+          <div class="kpi-sub">Tận dụng Daikin 12k Inverter cũ + Aqara Hub M200/M2 Quốc tế</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK JUMP -->
+    <div class="jump-bar">
+      <a href="#sec-master">1. Sơ Đồ Mạng 4 Tầng &amp; Tủ TĐN</a>
+      <a href="#sec-cables">2. Bảng Kê 17 Sợi Cat6 (Check Thi Công)</a>
+      <a href="#sec-solar-ac">3. Phòng Kho Solar &amp; Điều Hòa Daikin</a>
+      <a href="#sec-ask-solar">4. ⚠️ Mục Cần Hỏi Lại Bên Solar</a>
+      <a href="#sec-cad">5. Bản Vẽ CĐ-08, CĐ-09, CĐ-10</a>
+      <a href="#sec-bom">6. Danh Mục Mua Thiết Bị Điện Nhẹ</a>
+    </div>
+
+    <!-- SECTION 1: MASTER SCHEMATIC & 3 SWITCHES -->
+    <section class="sec" id="sec-master">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">PHẦN 1 • SƠ ĐỒ TRỤC ĐỨNG &amp; BỐ TRÍ TỦ RACK 6U</span>
+          <h2>1. Sơ Đồ Đi Dây Mạng 4 Tầng &amp; Tủ Điện Nhẹ TĐN (Giao Thợ Điện Nước)</h2>
+          <p>Bấm trực tiếp vào bản vẽ để phóng to toàn màn hình — đã bỏ Chuông cổng G400, cập nhật 04 Wifi 6 PoE (gồm cả Tầng Tum) và chốt 1 Switch Tổng + 2 Switch Phụ.</p>
+        </div>
+      </div>
+
+      <div class="img-frame" onclick="openLightbox('assets/so_do_di_day_mang_va_tu_dien_nhe_qvilla.png', 'Sơ đồ đi dây mạng Cat6 4 tầng, Tủ Điện Nhẹ (TĐN) Rack 6U &amp; đường dây tín hiệu Solar — Biệt thự Q-Villa')">
+        <img src="assets/so_do_di_day_mang_va_tu_dien_nhe_qvilla.png" alt="Sơ đồ đi dây mạng Cat6 4 tầng và Tủ điện nhẹ TĐN Q-Villa" />
+        <div class="img-cap">
+          <span><strong>📐 Sơ đồ chuẩn giao thợ điện nước:</strong> 17 sợi Cat6 tập trung về TĐN Tầng 1 + 02 Switch phụ (P.Làm Việc T3 &amp; Phòng Kho Tum) + 01 sợi RS485/CT chờ riêng cho Solar.</span>
+          <span class="pill pill-poe">🔍 Bấm để phóng to</span>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card c-sky">
+          <h3>① Switch Tổng — Tủ TĐN Gầm Thang Tầng 1</h3>
+          <ul>
+            <li><strong>Mã khuyên dùng:</strong> <code>TP-Link TL-SG1428PE</code> (24 cổng Gigabit PoE+ tổng 250W + 2 cổng SFP).</li>
+            <li><strong>Phân bổ cổng thực tế:</strong> Đang dùng <strong>19 / 24 cổng</strong> (<code>7 PoE+</code> + <code>8 LAN</code> + <code>2 Trục Switch phụ</code> + <code>1 Router ER605</code> + <code>1 Đầu ghi NVR</code>).</li>
+            <li><strong>Dư sẵn 05 cổng PoE+ trống</strong> — hoàn toàn không lo thiếu cổng về sau.</li>
+            <li><em>Mẹo tiết kiệm:</em> Nếu mua Đầu ghi NVR Hikvision loại tích hợp sẵn 4 cổng PoE (cắm thẳng 3 Camera vào NVR), tổng chỉ còn 16 cổng → dùng Switch <code>TL-SG1218MP</code> (16 PoE+ &amp; 2 Uplink) cũng vừa khít.</li>
+          </ul>
+        </div>
+
+        <div class="card c-purple">
+          <h3>② Switch Phụ #1 — Phòng Làm Việc Đôi Tầng 3</h3>
+          <ul>
+            <li><strong>Mã khuyên dùng:</strong> <code>TP-Link TL-SG105</code> (5 cổng Gigabit thường, vỏ thép, ~320k).</li>
+            <li><strong>Vị trí đặt:</strong> Gầm tủ máy in <code>E2</code> (tường Tây giữa 2 bàn làm việc), ăn đúng <strong>01 sợi Cat6</strong> từ TĐN Tầng 1.</li>
+            <li><strong>Chia 4 cổng Gigabit tại chỗ:</strong>
+              Cổng 1 → Bàn làm việc 1 (<code>E1</code>), Cổng 2 → Bàn làm việc 2 (<code>E3</code>), Cổng 3 → Máy in mạng LAN, Cổng 4 → Dự phòng / Hub IR.</li>
+          </ul>
+        </div>
+
+        <div class="card c-amber">
+          <h3>③ Switch Phụ #2 — Phòng Kho Solar Tầng Tum</h3>
+          <ul>
+            <li><strong>Mã khuyên dùng:</strong> <code>TP-Link TL-SG1005P</code> (5 cổng Gigabit, 4 cổng PoE+ 65W, ~850k).</li>
+            <li><strong>Vị trí đặt:</strong> Cạnh Tủ Solar (phòng kín mát 28°C), ăn đúng <strong>01 sợi Cat6 (1000 Mbps)</strong> từ TĐN Tầng 1.</li>
+            <li><strong>Chia 3 thiết bị chính + 1 cổng dự phòng (tổng tải PoE chỉ ~20W / 65W):</strong>
+              <br>• Cổng 1 (PoE ~12W): <strong>Đĩa Wifi 6 PoE trần Hành lang Tum</strong> (phủ cả Sân Trước &amp; Sân Gym/BBQ).
+              <br>• Cổng 2 (PoE ~6W): <strong>Aqara Hub M200 / M2 (Quốc tế)</strong> bắn IR Điều hòa kho.
+              <br>• Cổng 3 (LAN): <strong>Biến tần Hybrid 12 kW</strong>.
+              <br>• Cổng 4 (PoE+ trống): Dự phòng gắn <strong>Camera IP Sân Thượng</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout sky">
+        <strong>📌 5 Quy tắc vàng bắt buộc dặn thợ điện nước khi kéo dây:</strong>
+        (1) <strong>Chỉ dùng cáp Cat6 lõi đồng nguyên chất 100%</strong> (Commscope / AMP / Golden Link) — cấm dùng dây CCA nhôm mạ đồng vì cấp PoE sẽ nóng dây &amp; chập chờn;
+        (2) <strong>Tách ống gen mạng khỏi dây điện lực 220V/380V tối thiểu 20 cm</strong> để chống nhiễu;
+        (3) <strong>Đánh nhãn 2 đầu tất cả các sợi dây</strong> trước khi đóng trần;
+        (4) <strong>Chừa dây dư ≥ 1,5 m tại Tủ TĐN</strong> và <strong>≥ 0,8 m tại vị trí Wifi trần / Hub M3</strong>;
+        (5) <strong>Nên kéo thêm 01 sợi Cat6 dự phòng từ TĐN lên Kho Tum</strong> nếu ống trục <code>TX2</code> còn rộng (~150k tiền dây, phòng đứt ngầm trọn đời).
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE CABLE CHECKLIST -->
+    <section class="sec" id="sec-cables">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">PHẦN 2 • DANH SÁCH 17 SỢI CAT6 + 01 SỢI RS485 CHỜ SOLAR</span>
+          <h2>2. Bảng Kê Toàn Bộ Đầu Dây Mạng 4 Tầng (Tick Nghiệm Thu Trực Tiếp Tại Công Trường)</h2>
+          <p>Trạng thái đánh dấu được lưu tự động trên trình duyệt máy của bạn — dùng để kiểm đếm từng sợi dây với thợ trước khi trát tường &amp; đóng trần thạch cao.</p>
+        </div>
+        <div id="cable-progress" class="pill pill-lan" style="font-size:0.86rem;padding:6px 14px;">Đã xong: 0 / 18 sợi</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px;text-align:center;">Xong</th>
+              <th>Cổng TĐN</th>
+              <th>Nhãn 2 Đầu</th>
+              <th>Tầng</th>
+              <th>Vị Trí &amp; Thiết Bị Đấu Nối</th>
+              <th>Loại Tín Hiệu</th>
+              <th>Lưu Ý Cho Thợ Kéo Dây</th>
+            </tr>
+          </thead>
+          <tbody id="cable-tbody">
+            <tr><td style="text-align:center;">☐</td><td><code>#1</code></td><td><code>W1-T1</code></td><td><strong>Tầng 1</strong></td><td>Đĩa Wifi 6 PoE gắn trần Phòng Khách – Bếp (EAP610/650)</td><td><span class="pill pill-poe">Cat6 PoE+</span></td><td>Dời từ kệ TV lên giữa trần thạch cao P.Khách–Bếp, chừa dây dư 0,8m.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#2</code></td><td><code>W2-T2</code></td><td><strong>Tầng 2</strong></td><td>Đĩa Wifi 6 PoE gắn trần Hành lang Tầng 2 (EAP610/650)</td><td><span class="pill pill-poe">Cat6 PoE+</span></td><td>Giữ đúng điểm Wifi gắn sát trần trên CĐ-09.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#3</code></td><td><code>W3-T3</code></td><td><strong>Tầng 3</strong></td><td>Đĩa Wifi 6 PoE gắn trần Hành lang Tầng 3 (EAP610/650)</td><td><span class="pill pill-poe">Cat6 PoE+</span></td><td>Giữ đúng điểm Wifi gắn sát trần trên CĐ-10.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#4</code></td><td><code>M3-T1</code></td><td><strong>Tầng 1</strong></td><td>Aqara Hub M3 PoE gắn trần Phòng Khách (Leader Hub tổng)</td><td><span class="pill pill-poe">Cat6 PoE+</span></td><td>Chạy PoE trực tiếp từ Switch TĐN, không cần ổ 220V trên trần.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#5</code></td><td><code>CAM-1</code></td><td><strong>Tầng 1</strong></td><td>Camera IP PoE #1 — Mặt tiền Sân Trước &amp; Cổng (+3,0m)</td><td><span class="pill pill-poe">Cat6 PoE+</span></td><td>Cắm Switch TĐN hoặc cắm thẳng cổng PoE của Đầu ghi NVR.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#6</code></td><td><code>CAM-2</code></td><td><strong>Tầng 1</strong></td><td>Camera IP PoE #2 — Góc trần Phòng Khách (Dome 2K)</td><td><span class="pill pill-poe">Cat6 PoE+</span></td><td>Thay thế Camera Aqara G350 cũ, lưu ổ cứng 30 ngày.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#7</code></td><td><code>CAM-3</code></td><td><strong>Tầng 1</strong></td><td>Camera IP PoE #3 — Sân Sau Giặt Phơi (+3,0m)</td><td><span class="pill pill-poe">Cat6 PoE+</span></td><td>Đi ống gen chống nắng mưa, bảo vệ đầu nối chống nước.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#8</code></td><td><code>T1-TV</code></td><td><strong>Tầng 1</strong></td><td>Ổ cắm LAN Cat6 Kệ Tivi Phòng Khách (+1,2m)</td><td><span class="pill pill-lan">Cat6 LAN</span></td><td>Hạt mạng Schneider AvatarOn đồng bộ ổ cắm TV.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#9</code></td><td><code>T1-OB</code></td><td><strong>Tầng 1</strong></td><td>Ổ cắm LAN Cat6 Phòng Ngủ Ông Bà (+1,2m)</td><td><span class="pill pill-lan">Cat6 LAN</span></td><td>Hạt mạng Schneider AvatarOn theo CĐ-08.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#10</code></td><td><code>T2-MBP</code></td><td><strong>Tầng 2</strong></td><td>Ổ cắm LAN Cat6 Đầu giường / Bàn phấn Master (+0,4m)</td><td><span class="pill pill-lan">Cat6 LAN</span></td><td>Theo CĐ-09.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#11</code></td><td><code>T2-MTV</code></td><td><strong>Tầng 2</strong></td><td>Ổ cắm LAN Cat6 Kệ Tivi Phòng Ngủ Master (+1,2m)</td><td><span class="pill pill-lan">Cat6 LAN</span></td><td>Đặt cạnh Aqara Hub M2 IR điều hòa Master.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#12</code></td><td><code>T2-PN1</code></td><td><strong>Tầng 2</strong></td><td>Ổ cắm LAN Cat6 Phòng Ngủ Con 1 (+1,2m)</td><td><span class="pill pill-lan">Cat6 LAN</span></td><td>Đặt cạnh Aqara Hub M2 IR điều hòa PN Con 1.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#13</code></td><td><code>T2-PN2</code></td><td><strong>Tầng 2</strong></td><td>Ổ cắm LAN Cat6 Bàn học Phòng Ngủ Con 2 (+1,2m)</td><td><span class="pill pill-lan">Cat6 LAN</span></td><td>Theo CĐ-09.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#14</code></td><td><code>T3-PN3</code></td><td><strong>Tầng 3</strong></td><td>Ổ cắm LAN Cat6 Phòng Ngủ 3 (+1,2m)</td><td><span class="pill pill-lan">Cat6 LAN</span></td><td>Theo CĐ-10.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#15</code></td><td><code>T3-PN2</code></td><td><strong>Tầng 3</strong></td><td>Ổ cắm LAN Cat6 Phòng Ngủ Phụ 2 / Phòng Thờ (+1,2m)</td><td><span class="pill pill-lan">Cat6 LAN</span></td><td>Theo CĐ-10.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#16</code></td><td><code>T3-SW1</code></td><td><strong>Tầng 3</strong></td><td>Đường trục cấp cho SWITCH PHỤ #1 (P.Làm Việc Đôi E2)</td><td><span class="pill pill-trunk">Trục Switch Phụ</span></td><td>Cắm Switch 5P TL-SG105 gầm tủ máy in → chia Bàn 1, Bàn 2, Máy in.</td></tr>
+            <tr><td style="text-align:center;">☐</td><td><code>#17</code></td><td><code>TUM-SW2</code></td><td><strong>Tầng Tum</strong></td><td>Đường trục cấp cho SWITCH PHỤ #2 PoE+ (Phòng Kho Solar)</td><td><span class="pill pill-trunk">Trục Switch Phụ</span></td><td>Qua trục TX2 → Switch 5P PoE+ chia Wifi Tum + Hub M200 + Biến tần (+1 sợi dự phòng nếu ống rộng).</td></tr>
+            <tr class="row-solar"><td style="text-align:center;">☐</td><td><code>TỦ TỔNG</code></td><td><code>SOLAR-CT</code></td><td><strong>Tum→T1</strong></td><td>Dây tín hiệu bám tải 3 pha (Biến tần 12kW ↔ Tủ Điện Tổng T1)</td><td><span class="pill pill-solar">RS485 / CT Solar</span></td><td>⚠️ KHÔNG CẮM SWITCH MẠNG! Hỏi lại bên Solar rồi kéo riêng ống D20 cách dây điện ≥20cm.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SOLAR ROOM AC + AQARA IR -->
+    <section class="sec" id="sec-solar-ac">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">PHẦN 3 • PHÒNG KHO TẦNG TUM (4,86 m² • V5 &amp; S6 ĐÃ XÂY KÍN 100%)</span>
+          <h2>3. Bố Trí Hệ Solar 12 kWp / 16 kWh, Điều Hòa Daikin Inverter Cũ &amp; Aqara Quốc Tế</h2>
+          <p>Tận dụng máy Daikin 12.000 BTU Inverter cũ chạy bằng điện mặt trời dư buổi trưa (~300–450W) giúp Pin 16 kWh bền 12–15 năm và chống nồm ẩm tuyệt đối.</p>
+        </div>
+      </div>
+
+      <div class="img-frame" onclick="openLightbox('assets/so_do_vi_tri_dieu_hoa_phong_kho_solar.png', 'Sơ đồ vị trí lắp Điều hòa Daikin 12.000 BTU Inverter và Hệ Solar 12 kWp / 16 kWh trong Phòng Kho Tầng Tum')">
+        <img src="assets/so_do_vi_tri_dieu_hoa_phong_kho_solar.png" alt="Sơ đồ vị trí lắp Điều hòa và Hệ Solar Phòng Kho Tầng Tum" />
+        <div class="img-cap">
+          <span><strong>📐 Vị trí Điều hòa &amp; 3 thành phần Solar:</strong> Dàn lạnh treo tường Trục 3 đối diện cụm Biến tần/Pin; Tủ Solar đặt mảng tường Trục A (900mm) sát hộp TX2; đổi chiều cửa DW2 mở ra ngoài.</span>
+          <span class="pill pill-poe">🔍 Bấm để phóng to</span>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:18px;">
+        <div class="card c-emerald">
+          <h3>⚡ 3 Thành Phần Hệ Solar (12 kWp / 16 kWh)</h3>
+          <ul>
+            <li><strong>1. Tủ điện Solar (AC/DC + SPD + ATS):</strong> Treo trên <strong>mảng tường Trục A rộng 900 mm</strong> nằm giữa hộp <code>TX2</code> và tường <code>V5</code> (cao <code>+1,40 → +1,95 m</code>, bắt cách tường 1–2 cm chống nóng Tây). Dây DC/AC từ <code>TX2</code> rẽ đúng 10 cm vào tủ.</li>
+            <li><strong>2. Biến tần Hybrid 12 kW (~40 kg):</strong> Treo giữa <strong>vách Cầu thang (2.160 mm)</strong> ở tâm <code>+1,65 m</code>, chừa thoáng ≥ 30 cm hai bên &amp; ≥ 50 cm trên đỉnh.</li>
+            <li><strong>3. Pin lưu trữ LFP 16 kWh (~140 kg):</strong> Đặt sàn sát góc <code>TX2</code> trên vách Cầu thang (kê bệ cao 15 cm chống ẩm, lệch ngang Biến tần ≥ 30 cm).</li>
+          </ul>
+        </div>
+
+        <div class="card c-sky">
+          <h3>❄️ Điều Hòa Daikin 12.000 BTU Inverter Cũ</h3>
+          <ul>
+            <li><strong>Dàn lạnh (Chốt duy nhất 1 chỗ):</strong> Treo trên <strong>tường Trục 3 (1.710 mm)</strong>, đáy <code>+2,48 m</code> (hở trần cách nhiệt ≥ 15 cm), thổi thẳng sang mặt Biến tần/Pin cách 2,2 m → <strong>0% rủi ro rỏ nước vào điện</strong>.</li>
+            <li><strong>Ống nước ngưng:</strong> Khoan xuyên thẳng 30 cm qua tường Trục 3 xả ngay ra Sân Sau (không đi ngang trên đầu Tủ Solar!).</li>
+            <li><strong>Chống nóng trần kho (~5 m²):</strong> Dán xốp <code>XPS 50 mm</code> + tấm thạch cao chống ẩm để giảm 4–6°C nhiệt mái.</li>
+            <li><strong>Cửa <code>DW2</code>:</strong> Đóng kín gioăng (không khoét chớp), đổi mở <strong>ra ngoài Sảnh thang</strong> (hoặc bản lề phải) để không va Biến tần &amp; dễ đưa Pin 140 kg vào kho.</li>
+          </ul>
+        </div>
+
+        <div class="card c-rose">
+          <h3>🤖 Điều Khiển Tự Động (Bắt Buộc Bản Quốc Tế!)</h3>
+          <ul>
+            <li><strong>Hệ nhà bạn (Thái Hưng):</strong> Đang dùng <strong>100% Aqara Quốc tế</strong> → Phòng Kho Tum phải dùng <strong>Aqara Hub M200 (Quốc tế) hoặc Hub M2 (Quốc tế) + Cảm biến Nhiệt ẩm T1 (Quốc tế)</strong> để chung 1 App và báo động quá nhiệt thẳng ra Loa Hub M3 Tầng 1!</li>
+            <li><strong>❌ KHÔNG dùng Aqara Hub M100:</strong> M100 không có mắt phát hồng ngoại IR, không khiển được điều hòa Daikin.</li>
+            <li><strong>❌ Tránh Aqara P3 nội địa TQ:</strong> Lệch Server Quốc tế + phải chế mặt ổ cắm 16A chuẩn Trung Quốc.</li>
+            <li><strong>Kịch bản tự động:</strong> <code>&gt;31°C</code> tự bật <code>Cool 28–29°C</code> (ăn điện nắng trưa); ẩm <code>&gt;75%</code> tự bật <code>Dry</code> chống nồm; <code>&gt;40°C</code> hú còi báo động khẩn cấp!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ITEMS TO CLARIFY WITH SOLAR CONTRACTOR (DON'T FORGET!) -->
+    <section class="sec" id="sec-ask-solar" style="border-color: rgba(245, 158, 11, 0.55); background: linear-gradient(180deg, rgba(120, 53, 15, 0.16), rgba(17, 24, 39, 0.92));">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag" style="color:#fde68a;">PHẦN 4 • GHI CHÚ TRÁNH QUÊN — HỎI LẠI BÊN ĐIỆN MẶT TRỜI &amp; ĐIỆN LẠNH</span>
+          <h2>4. Danh Sách 4 Việc Cần Hỏi Lại &amp; Chốt Trước Khi Trát Tường / Đóng Trần</h2>
+          <p>Những hạng mục chưa chốt dứt điểm hôm nay được tách riêng vào đây để bạn tiện tick khi làm việc với đội Solar và thợ điện lạnh.</p>
+        </div>
+      </div>
+
+      <label class="check-row" id="ask-row-1">
+        <input type="checkbox" data-ask="ask1" onchange="toggleAsk(this)" />
+        <div>
+          <div class="check-title">1. Hỏi bên Solar về sợi dây tín hiệu bám tải 3 pha (Kẹp CT / Smart Meter — RS485)</div>
+          <div class="check-desc">
+            Hỏi rõ xem nhà mình đấu <strong>điện tổng 3 pha EVN vào Tủ Điện Tổng Tầng 1 trước</strong> (95% nhà 4 tầng dùng kiểu này) hay kéo thẳng điện tổng lên Tầng Tum. Nếu vào Tầng 1 trước → dặn thợ điện nước kéo sẵn <strong>01 sợi Cat6 lõi đồng 100% riêng biệt (không qua Switch!)</strong> chạy 1 mạch từ vị trí Biến tần (Kho Tum) xuyên hộp <code>TX2</code> thẳng xuống <strong>Tủ Điện Tổng 3 pha Tầng 1</strong> để chờ đấu kẹp đo bám tải chống phát ngược EVN!
+          </div>
+        </div>
+      </label>
+
+      <label class="check-row" id="ask-row-2">
+        <input type="checkbox" data-ask="ask2" onchange="toggleAsk(this)" />
+        <div>
+          <div class="check-title">2. Kéo 01 lộ nguồn Backup từ Biến tần 12 kW / Pin 16 kWh xuống cấp riêng cho Tủ Điện Nhẹ TĐN (Tầng 1)</div>
+          <div class="check-desc">
+            Đấu thanh nguồn 6 lỗ trong Tủ Rack 6U TĐN vào nhánh tải ưu tiên (<code>Backup / Load</code>) của hệ Solar để khi mất điện lưới EVN toàn bộ Modem, Router, Switch 24P, 4 đĩa Wifi 6, 3 Camera an ninh &amp; Hub Aqara vẫn chạy bình thường 24/7.
+          </div>
+        </div>
+      </label>
+
+      <label class="check-row" id="ask-row-3">
+        <input type="checkbox" data-ask="ask3" onchange="toggleAsk(this)" />
+        <div>
+          <div class="check-title">3. Chốt vị trí đặt Cục nóng Điều hòa Daikin 12.000 BTU của Phòng Kho Solar</div>
+          <div class="check-desc">
+            Chọn 1 trong 2 vị trí hợp lệ (<strong>cấm treo giữa Trục 3</strong> vì vướng Thang Inox 304 <code>450 mm</code> và <strong>cấm treo sát cửa D10</strong> vì vướng cánh gập <code>705 mm</code>):
+            <br>• <strong>PA A (Đẹp nhất 10/10):</strong> Đưa ống đồng dọc trần tường <code>V5</code> vào cổ ngỗng <code>TX2</code> → lên Nóc Tum <code>+14.580</code> xếp tầng 2 ngay trên cục nóng <code>CN-09</code> (sân sau sạch bóng 100%).
+            <br>• <strong>PA B (Gọn rẻ, dễ bảo trì):</strong> Treo mặt ngoài tường Trục 3 tại đúng mảng gạch đặc vừa bịt kín ô <code>S6</code> cũ (bên trái Thang Inox, cách thang ≥ 40 cm, cao độ đáy <code>+2,10 m</code>).
+          </div>
+        </div>
+      </label>
+
+      <label class="check-row" id="ask-row-4">
+        <input type="checkbox" data-ask="ask4" onchange="toggleAsk(this)" />
+        <div>
+          <div class="check-title">4. Đặt sẵn nguồn điện chờ cho Điều hòa Kho Solar + Vị trí Đĩa Wifi 6 trần Hành lang Tum</div>
+          <div class="check-desc">
+            • Dặn thợ điện kéo sẵn <strong>1 lộ dây nguồn <code>2×2.5 mm²</code> + CB <code>16A</code> riêng</strong> cho Điều hòa Daikin kho ra góc cao tường Trục 3 (<code>+2,65 m</code>).<br>
+            • Kéo sẵn <strong>1 đoạn cáp Cat6 (~2–3 m)</strong> từ vị trí đặt Switch phụ #2 trong Phòng Kho xuyên vách ra <strong>giữa trần thạch cao Hành lang Tầng Tum</strong> để gắn Đĩa Wifi 6 PoE #4.
+          </div>
+        </div>
+      </label>
+    </section>
+
+    <!-- SECTION 5: FLOOR-BY-FLOOR CAD DRAWINGS -->
+    <section class="sec" id="sec-cad">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">PHẦN 5 • ĐỐI CHIẾU MẶT BẰNG ĐIỆN NHẸ TỪNG TẦNG</span>
+          <h2>5. Bản Vẽ Mặt Bằng CĐ-08 (T1), CĐ-09 (T2), CĐ-10 (T3) &amp; Zoom Bàn Làm Việc Đôi</h2>
+          <p>Bấm vào từng bản vẽ để phóng to — lưu ý trên CĐ-08 đã <strong>bỏ Chuông hình cổng G400</strong> so với ghi chú cũ.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="img-frame" onclick="openLightbox('assets/cd08_diennhe_t1_crop.png', 'Bản vẽ CĐ-08: Mặt bằng Điện nhẹ Tầng 1 (7 sợi Cat6 về TĐN — đã bỏ Chuông cổng G400)')">
+          <img src="assets/cd08_diennhe_t1_crop.png" alt="Mặt bằng điện nhẹ Tầng 1 CĐ-08" loading="lazy" />
+          <div class="img-cap"><span><strong>Tầng 1 (CĐ-08):</strong> 7 sợi Cat6 (Wifi trần, Hub M3 trần, 3 Cam IP, 2 ổ LAN) • <em>Bỏ Chuông cổng G400</em>.</span></div>
+        </div>
+        <div class="img-frame" onclick="openLightbox('assets/cd09_diennhe_t2_crop.png', 'Bản vẽ CĐ-09: Mặt bằng Điện nhẹ Tầng 2 (5 sợi Cat6 về TĐN)')">
+          <img src="assets/cd09_diennhe_t2_crop.png" alt="Mặt bằng điện nhẹ Tầng 2 CĐ-09" loading="lazy" />
+          <div class="img-cap"><span><strong>Tầng 2 (CĐ-09):</strong> 5 sợi Cat6 (1 Wifi 6 trần Hành lang + 4 ổ LAN phòng ngủ Master, PN1, PN2).</span></div>
+        </div>
+        <div class="img-frame" onclick="openLightbox('assets/cd10_diennhe_t3_crop.png', 'Bản vẽ CĐ-10: Mặt bằng Điện nhẹ Tầng 3 (4 sợi Cat6 về TĐN)')">
+          <img src="assets/cd10_diennhe_t3_crop.png" alt="Mặt bằng điện nhẹ Tầng 3 CĐ-10" loading="lazy" />
+          <div class="img-cap"><span><strong>Tầng 3 (CĐ-10):</strong> 4 sợi Cat6 (1 Wifi 6 trần Hành lang + 2 ổ LAN PN + 1 sợi cấp Switch P.Làm Việc).</span></div>
+        </div>
+        <div class="img-frame" onclick="openLightbox('assets/tang3_cd10_dien_nhe_zoom_tho_dien.png', 'Bản vẽ Zoom chi tiết mạng LAN Phòng Làm Việc Đôi Tầng 3 (Switch phụ #1 TL-SG105)')">
+          <img src="assets/tang3_cd10_dien_nhe_zoom_tho_dien.png" alt="Zoom chi tiết điện nhẹ Phòng làm việc Tầng 3" loading="lazy" />
+          <div class="img-cap"><span><strong>Zoom P.Làm Việc Đôi T3:</strong> 1 dây Cat6 vào cụm E2 → Switch phụ #1 (5P) chia cho Bàn 1, Bàn 2, Máy in.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: HARDWARE BOM -->
+    <section class="sec" id="sec-bom">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">PHẦN 6 • DANH MỤC THIẾT BỊ MẠNG, CAMERA &amp; TỦ RACK</span>
+          <h2>6. Bảng Tổng Hợp Thiết Bị Điện Nhẹ Cần Mua (Tham Khảo Giá Thị Trường)</h2>
+          <p>Đã tách sạch khỏi báo giá công tắc đèn Aqara — bạn có thể tự mua hoặc gửi đội thi công điện nhẹ báo giá đúng từng mã máy chuẩn.</p>
+        </div>
+      </div>
+
+      <div class="img-frame" style="margin-bottom:18px;" onclick="openLightbox('assets/mau_tu_rack_6u_d400_d450_qvilla.png', 'Mẫu thực tế Tủ Rack mạng 6U treo tường (D400/D450 — Trắng &amp; Đen, mở cửa nội thất &amp; kích thước chuẩn 600×400/450×350mm)')">
+        <img src="assets/mau_tu_rack_6u_d400_d450_qvilla.png" alt="Mẫu thực tế Tủ Rack 6U D400/D450 Maxtel Unirack" loading="lazy" />
+        <div class="img-cap">
+          <span><strong>🗄️ Mẫu Tủ Rack 6U thực tế (Maxtel / Unirack / Vietrack — ~950k–1,45 triệu trên Shopee):</strong> Kèm sẵn Quạt hút nóc + Thanh nguồn 6 lỗ PDU có CB riêng + Đồng hồ nhiệt độ.</span>
+          <span class="pill pill-poe">🔍 Bấm để phóng to</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hạng Mục Thiết Bị</th>
+              <th>Mã Model Khuyên Dùng</th>
+              <th>SL</th>
+              <th>Vị Trí Lắp Đặt</th>
+              <th>Đơn Giá Dự Kiến</th>
+              <th>Thành Tiền</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Router cân bằng tải chịu tải cao</strong></td>
+              <td><code>TP-Link Omada ER605</code> (V2)</td>
+              <td>01</td>
+              <td>Tủ TĐN Tầng 1 (Modem nhà mạng chuyển Bridge)</td>
+              <td>1.350.000 ₫</td>
+              <td><strong>1.350.000 ₫</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Switch Tổng 24 cổng PoE+ Gigabit</strong></td>
+              <td><code>TP-Link TL-SG1428PE</code> (24 PoE+ 250W)</td>
+              <td>01</td>
+              <td>Tủ TĐN Tầng 1 (dùng 19/24 cổng, dư 5 cổng)</td>
+              <td>4.500.000 ₫</td>
+              <td><strong>4.500.000 ₫</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Switch Phụ #1 (5 cổng Gigabit)</strong></td>
+              <td><code>TP-Link TL-SG105</code> (vỏ sắt)</td>
+              <td>01</td>
+              <td>Gầm tủ máy in E2 — P.Làm Việc Đôi T3</td>
+              <td>320.000 ₫</td>
+              <td><strong>320.000 ₫</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Switch Phụ #2 (5 cổng PoE+ 65W)</strong></td>
+              <td><code>TP-Link TL-SG1005P</code> (4 PoE+)</td>
+              <td>01</td>
+              <td>Phòng Kho Solar Tầng Tum (chia 3 TB + 1 dư)</td>
+              <td>850.000 ₫</td>
+              <td><strong>850.000 ₫</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Đĩa Wi-Fi 6 PoE gắn trần (Roaming mượt)</strong></td>
+              <td><code>TP-Link Omada EAP610 / EAP650</code></td>
+              <td>04</td>
+              <td>Trần P.Khách T1 • Hành lang T2 • T3 • Hành lang Tum</td>
+              <td>2.150.000 ₫</td>
+              <td><strong>8.600.000 ₫</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Bộ 03 Camera IP PoE 2K + Đầu ghi NVR</strong></td>
+              <td><code>Hikvision 2K ColorVu/Dome + NVR + HDD 4TB</code></td>
+              <td>01 bộ</td>
+              <td>Sân Trước • Góc trần P.Khách • Sân Sau T1 (NVR ở TĐN)</td>
+              <td>6.800.000 ₫</td>
+              <td><strong>6.800.000 ₫</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Tủ Rack 6U treo tường + Thanh nguồn 6 lỗ</strong></td>
+              <td><code>Tủ Rack 6U D450 + Quạt tản nhiệt + PDU 6 lỗ</code></td>
+              <td>01 bộ</td>
+              <td>Gầm cầu thang Tầng 1 (Tủ Điện Nhẹ TĐN)</td>
+              <td>1.350.000 ₫</td>
+              <td><strong>1.350.000 ₫</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Cáp mạng Cat6 đồng 100% + Hạt RJ45</strong></td>
+              <td><code>Commscope / AMP Cat6 UTP (1 thùng 305m)</code></td>
+              <td>01–1,5 thùng</td>
+              <td>Kéo toàn nhà 4 tầng + dây dự phòng Tum &amp; CT Solar</td>
+              <td>2.600.000 ₫</td>
+              <td><strong>3.200.000 ₫</strong></td>
+            </tr>
+            <tr style="background:rgba(16,185,129,0.14);">
+              <td colspan="5" style="text-align:right;font-weight:800;color:#6ee7b7;">TỔNG DỰ TOÁN THAM KHẢO HỆ MẠNG 4 TẦNG + CAMERA + TỦ TĐN (CHƯA GỒM HUB AQARA):</td>
+              <td style="font-weight:900;font-size:1.02rem;color:#6ee7b7;">~26,97 Triệu ₫</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout emerald">
+        <strong>💡 Ghi chú thêm cho báo giá Thái Hưng Smarthome (Aqara Quốc tế):</strong>
+        (1) <strong>Trừ bỏ Chuông hình G400 PoE</strong> (tiết kiệm ngay <code>~3,49 triệu</code>);
+        (2) <strong>Cộng thêm 01 Aqara Hub M200 (hoặc Hub M2 Quốc tế) + 01 Cảm biến Nhiệt ẩm T1 (Quốc tế)</strong> đặt trong Phòng Kho Solar Tầng Tum (<code>~1,6–2,2 triệu</code>) → Tổng tiền Smarthome vẫn <strong>giảm ròng được ~1,3–1,9 triệu</strong> mà có điều khiển điều hòa tự động cực xịn cho phòng Solar!
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event, true)">✕ Đóng</button>
+    <img id="lb-img" src="" alt="" />
+    <div id="lb-cap" class="lightbox-cap"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast">✅ Đã copy ghi chú gửi thợ điện nước vào bộ nhớ tạm!</div>
+
+  <script>
+    const CABLES = [
+      { id: "c1",  port: "#1",  lbl: "W1-T1",   fl: "Tầng 1",  desc: "Đĩa Wifi 6 PoE gắn trần Phòng Khách – Bếp (EAP610/650)", type: "POE",   note: "Dời từ kệ TV lên giữa trần thạch cao P.Khách–Bếp, chừa dây dư 0,8m." },
+      { id: "c2",  port: "#2",  lbl: "W2-T2",   fl: "Tầng 2",  desc: "Đĩa Wifi 6 PoE gắn trần Hành lang Tầng 2 (EAP610/650)",  type: "POE",   note: "Giữ đúng điểm Wifi gắn sát trần trên CĐ-09." },
+      { id: "c3",  port: "#3",  lbl: "W3-T3",   fl: "Tầng 3",  desc: "Đĩa Wifi 6 PoE gắn trần Hành lang Tầng 3 (EAP610/650)",  type: "POE",   note: "Giữ đúng điểm Wifi gắn sát trần trên CĐ-10." },
+      { id: "c4",  port: "#4",  lbl: "M3-T1",   fl: "Tầng 1",  desc: "Aqara Hub M3 PoE gắn trần Phòng Khách (Leader Hub tổng)", type: "POE",   note: "Chạy PoE trực tiếp từ Switch TĐN, không cần ổ 220V trên trần." },
+      { id: "c5",  port: "#5",  lbl: "CAM-1",   fl: "Tầng 1",  desc: "Camera IP PoE #1 — Mặt tiền Sân Trước & Cổng (+3,0m)",    type: "POE",   note: "Cắm Switch TĐN hoặc cắm thẳng cổng PoE của Đầu ghi NVR." },
+      { id: "c6",  port: "#6",  lbl: "CAM-2",   fl: "Tầng 1",  desc: "Camera IP PoE #2 — Góc trần Phòng Khách (Dome 2K)",      type: "POE",   note: "Thay thế Camera Aqara G350 cũ, lưu ổ cứng 30 ngày." },
+      { id: "c7",  port: "#7",  lbl: "CAM-3",   fl: "Tầng 1",  desc: "Camera IP PoE #3 — Sân Sau Giặt Phơi (+3,0m)",            type: "POE",   note: "Đi ống gen chống nắng mưa, bảo vệ đầu nối chống nước." },
+      { id: "c8",  port: "#8",  lbl: "T1-TV",   fl: "Tầng 1",  desc: "Ổ cắm LAN Cat6 Kệ Tivi Phòng Khách (+1,2m)",              type: "LAN",   note: "Hạt mạng Schneider AvatarOn đồng bộ ổ cắm TV." },
+      { id: "c9",  port: "#9",  lbl: "T1-OB",   fl: "Tầng 1",  desc: "Ổ cắm LAN Cat6 Phòng Ngủ Ông Bà (+1,2m)",                 type: "LAN",   note: "Hạt mạng Schneider AvatarOn theo CĐ-08." },
+      { id: "c10", port: "#10", lbl: "T2-MBP",  fl: "Tầng 2",  desc: "Ổ cắm LAN Cat6 Đầu giường / Bàn phấn Master (+0,4m)",     type: "LAN",   note: "Theo CĐ-09." },
+      { id: "c11", port: "#11", lbl: "T2-MTV",  fl: "Tầng 2",  desc: "Ổ cắm LAN Cat6 Kệ Tivi Phòng Ngủ Master (+1,2m)",         type: "LAN",   note: "Đặt cạnh Aqara Hub M2 IR điều hòa Master." },
+      { id: "c12", port: "#12", lbl: "T2-PN1",  fl: "Tầng 2",  desc: "Ổ cắm LAN Cat6 Phòng Ngủ Con 1 (+1,2m)",                  type: "LAN",   note: "Đặt cạnh Aqara Hub M2 IR điều hòa PN Con 1." },
+      { id: "c13", port: "#13", lbl: "T2-PN2",  fl: "Tầng 2",  desc: "Ổ cắm LAN Cat6 Bàn học Phòng Ngủ Con 2 (+1,2m)",          type: "LAN",   note: "Theo CĐ-09." },
+      { id: "c14", port: "#14", lbl: "T3-PN3",  fl: "Tầng 3",  desc: "Ổ cắm LAN Cat6 Phòng Ngủ 3 (+1,2m)",                      type: "LAN",   note: "Theo CĐ-10." },
+      { id: "c15", port: "#15", lbl: "T3-PN2",  fl: "Tầng 3",  desc: "Ổ cắm LAN Cat6 Phòng Ngủ Phụ 2 / Phòng Thờ (+1,2m)",     type: "LAN",   note: "Theo CĐ-10." },
+      { id: "c16", port: "#16", lbl: "T3-SW1",  fl: "Tầng 3",  desc: "Đường trục cấp cho SWITCH PHỤ #1 (P.Làm Việc Đôi E2)",    type: "TRUNK", note: "Cắm Switch 5P TL-SG105 gầm tủ máy in → chia Bàn 1, Bàn 2, Máy in." },
+      { id: "c17", port: "#17", lbl: "TUM-SW2", fl: "Tầng Tum",desc: "Đường trục cấp cho SWITCH PHỤ #2 PoE+ (Phòng Kho Solar)", type: "TRUNK", note: "Qua trục TX2 → Switch 5P PoE+ chia Wifi Tum + Hub M200 + Biến tần (+1 sợi dự phòng nếu ống rộng)." },
+      { id: "c18", port: "TỦ TỔNG", lbl: "SOLAR-CT", fl: "Tum→T1", desc: "Dây tín hiệu bám tải 3 pha (Biến tần 12kW ↔ Tủ Điện Tổng T1)", type: "SOLAR", note: "⚠️ KHÔNG CẮM SWITCH MẠNG! Hỏi lại bên Solar rồi kéo riêng ống D20 cách dây điện ≥20cm." }
+    ];
+
+    const STORE_CABLE = "qvilla_diennhe_cables_v1";
+    const STORE_ASK   = "qvilla_diennhe_ask_v1";
+
+    function loadState(key) {
+      try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; }
+    }
+    function saveState(key, obj) {
+      try { localStorage.setItem(key, JSON.stringify(obj)); } catch {}
+    }
+
+    function pillFor(t) {
+      if (t === "POE")   return '<span class="pill pill-poe">Cat6 PoE+</span>';
+      if (t === "LAN")   return '<span class="pill pill-lan">Cat6 LAN</span>';
+      if (t === "TRUNK") return '<span class="pill pill-trunk">Trục Switch Phụ</span>';
+      return '<span class="pill pill-solar">RS485 / CT Solar</span>';
+    }
+
+    function renderCables() {
+      const st = loadState(STORE_CABLE);
+      const tb = document.getElementById("cable-tbody");
+      let done = 0;
+      tb.innerHTML = CABLES.map(c => {
+        const ck = !!st[c.id];
+        if (ck) done++;
+        const cls = (c.type === "SOLAR" ? "row-solar " : "") + (ck ? "row-done" : "");
+        return `<tr class="${cls}">
+          <td style="text-align:center;"><input type="checkbox" ${ck ? "checked" : ""} onchange="toggleCable('${c.id}', this.checked)" style="width:17px;height:17px;accent-color:#10b981;cursor:pointer;" /></td>
+          <td><code>${c.port}</code></td>
+          <td><code>${c.lbl}</code></td>
+          <td><strong>${c.fl}</strong></td>
+          <td>${c.desc}</td>
+          <td>${pillFor(c.type)}</td>
+          <td style="color:#cbd5e1;font-size:0.85rem;">${c.note}</td>
+        </tr>`;
+      }).join("");
+      document.getElementById("cable-progress").textContent = `Đã xong: ${done} / ${CABLES.length} sợi`;
+    }
+
+    function toggleCable(id, val) {
+      const st = loadState(STORE_CABLE);
+      st[id] = val;
+      saveState(STORE_CABLE, st);
+      renderCables();
+    }
+
+    function initAsk() {
+      const st = loadState(STORE_ASK);
+      document.querySelectorAll('input[data-ask]').forEach(el => {
+        const k = el.getAttribute('data-ask');
+        el.checked = !!st[k];
+        el.closest('.check-row').classList.toggle('checked', el.checked);
+      });
+    }
+
+    function toggleAsk(el) {
+      const st = loadState(STORE_ASK);
+      const k = el.getAttribute('data-ask');
+      st[k] = el.checked;
+      saveState(STORE_ASK, st);
+      el.closest('.check-row').classList.toggle('checked', el.checked);
+    }
+
+    function openLightbox(src, cap) {
+      document.getElementById("lb-img").src = src;
+      document.getElementById("lb-cap").textContent = cap;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox(e, force) {
+      if (force || e.target.id === "lightbox") {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(e, true); });
+
+    function copyZaloNote() {
+      const txt = `CHỐT ĐI DÂY MẠNG CAT6 & TỦ ĐIỆN NHẸ (TĐN) — Q-VILLA (BỎ CHUÔNG CỔNG G400)
+
+1. TỔNG SỐ DÂY CAT6 KÉO VỀ TỦ ĐIỆN NHẸ TĐN (GẦM THANG TẦNG 1): 17 SỢI
+- Tầng 1 (7 sợi): 01 Wifi 6 trần P.Khách + 01 Hub M3 trần P.Khách + 03 Camera IP PoE (Sân trước, P.Khách, Sân sau) + 02 Ổ LAN (TV P.Khách, PN Ông Bà). [ĐÃ BỎ CHUÔNG CỔNG G400]
+- Tầng 2 (5 sợi): 01 Wifi 6 trần Hành lang + 04 Ổ LAN (Đầu giường Master, TV Master, PN1, PN2).
+- Tầng 3 (4 sợi): 01 Wifi 6 trần Hành lang + 02 Ổ LAN (PN3, PN phụ 2) + 01 dây trục vào Switch phụ #1 (5 cổng) gầm tủ máy in Phòng Làm Việc Đôi.
+- Tầng Tum (1 sợi chính — kéo thêm 1 sợi dự phòng nếu ống rộng): Qua trục TX2 lên Switch phụ #2 (5 cổng PoE+ 65W) trong Phòng Kho Solar → chia tại chỗ cho:
+  + 01 Đĩa Wifi 6 trần Hành lang Tum (kéo sẵn 2–3m Cat6 từ Phòng Kho ra trần Hành lang Tum)
+  + 01 Aqara Hub M200 / M2 (Quốc tế) bắn IR Điều hòa kho
+  + 01 Biến tần Solar 12 kW (+ dư 1 cổng PoE+ Camera Sân Thượng)
+
+2. CẤU HÌNH SWITCH (1 TỔNG + 2 PHỤ):
+- TĐN Tầng 1 (Rack 6U): Router ER605 + Switch Tổng 24 cổng PoE+ (TL-SG1428PE — dùng 19/24 cổng, dư 5 cổng) + Đầu ghi NVR Hikvision.
+- P.Làm Việc T3: Switch phụ #1 (TP-Link TL-SG105 — 5 cổng Gigabit).
+- Kho Solar Tum: Switch phụ #2 (TP-Link TL-SG1005P — 5 cổng PoE+ 65W).
+
+3. PHÒNG KHO SOLAR TUM & CẦN XÁC NHẬN LẠI VỚI BÊN SOLAR:
+- Dây tín hiệu bám tải 3 pha (RS485/CT): Hỏi bên Solar xem điện tổng EVN vào Tủ Tổng T1 trước không → nếu có, kéo thêm 01 sợi Cat6 riêng (KHÔNG qua Switch!) từ Biến tần Kho Tum thẳng xuống Tủ Điện Tổng 3 pha Tầng 1 (ống D20 tách dây điện ≥20cm).
+- Kéo sẵn 01 lộ nguồn riêng 2×2.5mm² + CB 16A cho Điều hòa Daikin kho ra góc cao tường Trục 3 (+2,65m).
+- Cấp nguồn cho Tủ TĐN Tầng 1 từ nhánh tải Backup Solar 16 kWh.
+
+4. YÊU CẦU THI CÔNG BẮT BUỘC:
+- Chỉ dùng cáp Cat6 lõi đồng 100% (Commscope/AMP/Golden Link), cấm dây CCA nhôm mạ đồng.
+- Tách ống gen mạng khỏi dây điện lực ≥20cm; đánh nhãn 2 đầu tất cả các sợi; chừa dư ≥1,5m tại TĐN & ≥0,8m tại Wifi/Hub trần.`;
+
+      navigator.clipboard.writeText(txt).then(() => {
+        const t = document.getElementById("toast");
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2600);
+      });
+    }
+
+    renderCables();
+    initAsk();
+  </script>
+</body>
+</html>
