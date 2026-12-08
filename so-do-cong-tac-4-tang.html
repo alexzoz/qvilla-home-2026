@@ -1402,9 +1402,9 @@
       <div id="sec-switch-circuit-maps" style="margin-top:20px;background:linear-gradient(135deg,rgba(16,185,129,0.14),rgba(56,189,248,0.10));border:1px solid rgba(16,185,129,0.45);border-radius:14px;padding:18px 20px;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
           <div>
-            <span style="display:inline-block;font-size:0.72rem;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#6ee7b7;">🆕 BẢN VẼ CHIA LỘ CÔNG TẮC MỚI NHẤT (ĐỒNG BỘ 167 ĐÈN FINAL · TÔ MÀU THEO TỪNG NÚT)</span>
+            <span style="display:inline-block;font-size:0.72rem;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#6ee7b7;">🆕 BẢN VẼ CHIA LỘ CÔNG TẮC MỚI NHẤT (ĐỒNG BỘ 176 ĐÈN FINAL · TÔ MÀU THEO TỪNG NÚT)</span>
             <h3 style="font-size:1.15rem;font-weight:900;color:#fff;margin-top:3px;">4 Mặt Bằng Tô Màu Chia Lộ Đèn Theo Nút Công Tắc (Khớp 100% Đế Âm Đã Chôn)</h3>
-            <p style="font-size:0.84rem;color:#cbd5e1;margin-top:3px;">Đã đồng bộ đủ 5 thay đổi đèn chốt cuối: <strong>bỏ L2 LED Sảnh &amp; bỏ Ray L5/L12</strong> • <strong>Bếp tách 2 nút L12a/L12b (Đảo 36°)</strong> • <strong>6 P.Ngủ tách 3 CT + LED (CT3 Mini Φ45)</strong> • <strong>Tận dụng đế T2-02 (Pantry D7A) &amp; T3-02 (Đọc Sách D7A)</strong> • <strong>P.Thờ 4 nút PA1+W7</strong> &amp; <strong>P.LV 3 nút 5000K</strong>.</p>
+            <p style="font-size:0.84rem;color:#cbd5e1;margin-top:3px;">Đã đồng bộ đủ toàn bộ <strong>176 đèn Final</strong> (135 thạch cao + 24 Trần nhôm Basi + 09 Ống bơ bê tông + 08 Tường/Mái kính IP65): <strong>bổ sung L3A Mặt tiền &amp; Đường luồng (04 đèn tường)</strong> • <strong>L4B Mái sân ô tô Basi (04 bóng, tận dụng nút trống T1-01)</strong> • <strong>Sân sau T1-07 tách 2 nút L13a (4K) / L13b Vườn cây Ông Bà (3K)</strong> • <strong>Bếp tách L12a/L12b (Đảo 36°)</strong> • <strong>6 P.Ngủ tách 3 CT + LED</strong> • <strong>T2-02 / T3-02 cho D7A</strong>.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <a href="So_Do_Chia_Lo_Cong_Tac_4_Tang_QVilla_Final.pdf" target="_blank" class="nav-btn primary">⬇️ In PDF 4 Tờ A3 Chia Lộ Công Tắc</a>
@@ -1415,7 +1415,7 @@
           <a href="assets/tran_den_final/circuits_01.jpg" target="_blank" style="display:block;background:#0f172a;border:1px solid rgba(148,163,184,0.28);border-radius:10px;padding:10px;text-decoration:none;color:#e2e8f0;">
             <img src="assets/tran_den_final/circuits_01.jpg" alt="Sơ đồ chia lộ công tắc Tầng 1" loading="lazy" style="width:100%;border-radius:7px;background:#fff;margin-bottom:7px;"/>
             <div style="font-weight:800;font-size:0.84rem;color:#6ee7b7;">1. Lộ Công Tắc Tầng 1 (T1-01 → T1-09)</div>
-            <div style="font-size:0.76rem;color:#94a3b8;">Sảnh chỉ L1 • Bỏ Ray L5 • Bếp tách L12a/L12b Đảo 36° • Ông Bà 3 CT</div>
+            <div style="font-size:0.76rem;color:#94a3b8;">Đủ L3A (Mặt tiền &amp; Luồng) • L4B (Mái sân ô tô) • T1-07 tách 2 nút Sân/Vườn</div>
           </a>
           <a href="assets/tran_den_final/circuits_02.jpg" target="_blank" style="display:block;background:#0f172a;border:1px solid rgba(148,163,184,0.28);border-radius:10px;padding:10px;text-decoration:none;color:#e2e8f0;">
             <img src="assets/tran_den_final/circuits_02.jpg" alt="Sơ đồ chia lộ công tắc Tầng 2" loading="lazy" style="width:100%;border-radius:7px;background:#fff;margin-bottom:7px;"/>
@@ -2193,11 +2193,11 @@
     const PINS = [
       // ==================== TẦNG 1 ====================
       {
-        id: 'T1-01', floor: 'T1', room: 'Cửa Chính Tiền Sảnh', circuits: '(3A,4A,L1) (L4,L6 — bỏ L2,L5) (L3)',
+        id: 'T1-01', floor: 'T1', room: 'Cửa Chính Tiền Sảnh', circuits: '(3A,4A,L1) (L4B,L4,L6 — bỏ L2,L5) (L3)',
         x: 19.4, y: 69.2, lx: 10.5, ly: 76.5,
-        PA1: { cat: 'sch2', boxes: '3M', short: '3M: 3N1C+2N1C+1N2C', full: 'Sch 3N-1C (3A,4A, L1 3 bóng Sảnh phẳng) + Sch 2N-1C (L4 LED Khách, L6 Quạt đèn — bỏ L2,L5) + Sch 1N-2C (L3)', note: '3 đế âm liền kề. Đã bỏ L2 LED Tiền Sảnh & bỏ Ray L5 P.Khách. Lộ (L3) 12 bóng Khách đảo chiều về Chân thang T1.' },
-        PA2: { cat: 'mixed', boxes: '3M', short: '3M: Aq S1E + 3N1C + 1N2C', full: 'Aqara S1E (3A,4A, L1 Sảnh + Rèm 2 lớp) + Sch 3N-1C (L4 LED, L6 Quạt, 1 nút trống) + Sch 1N-2C (L3)', note: '3 đế âm sâu ≥50mm. Đã bỏ L2 Sảnh & Ray L5 P.Khách; Lộ (L3) giữ đảo chiều về Chân thang.' },
-        PA3: { cat: 'aqara', boxes: '3M', short: '3M: Aq S1E + H1-2N + 1N', full: 'Aqara S1E (3A,4A, L1 Sảnh + Rèm) + Aq H1-2N (L4 LED, L6 Quạt) + Aq H1-1N (L3)', note: '100% Aqara (đã bỏ L2 Sảnh & Ray L5). Lộ (L3) đảo chiều ảo không dây với Chân thang T1.' }
+        PA1: { cat: 'sch2', boxes: '3M', short: '3M: 3N1C+3N1C+1N2C', full: 'Sch 3N-1C (3A: 04 tường Mặt tiền+Luồng, 4A: 02 Hiên Basi, L1: 03 Sảnh phẳng) + Sch 3N-1C (L4B: 04 Mái sân ô tô Basi, L4 LED Khách, L6 Quạt đèn) + Sch 1N-2C (L3)', note: '3 đế âm liền kề vừa khít 100%! Bỏ L2 LED Sảnh & Ray L5 nên có ngay nút trống tách riêng L4B Mái sân ô tô. Lộ (L3) 12 bóng Khách đảo chiều về Chân thang T1.' },
+        PA2: { cat: 'mixed', boxes: '3M', short: '3M: Aq S1E + 3N1C + 1N2C', full: 'Aqara S1E (3A: 04 tường Mặt tiền+Luồng, 4A: 02 Hiên Basi, L1 Sảnh + Rèm 2 lớp) + Sch 3N-1C (L4B: 04 Mái sân ô tô Basi, L4 LED Khách, L6 Quạt) + Sch 1N-2C (L3)', note: '3 đế âm sâu ≥50mm khớp 100%! Nút trống trên Sch 3N-1C (do bỏ L2/L5) dùng tách riêng L4B Mái sân ô tô; Lộ (L3) giữ đảo chiều về Chân thang.' },
+        PA3: { cat: 'aqara', boxes: '3M', short: '3M: Aq S1E + H1-3N + 1N', full: 'Aqara S1E (3A Mặt tiền+Luồng, 4A Hiên, L1 Sảnh + Rèm) + Aq H1-3N (L4B Mái sân ô tô, L4 LED Khách, L6 Quạt) + Aq H1-1N (L3)', note: '100% Aqara trên đúng 3 đế âm (không đục tường). Lộ (L3) đảo chiều ảo không dây với Chân thang T1.' }
       },
       {
         id: 'T1-02', floor: 'T1', room: 'Chân Cầu Thang T1', circuits: '(3, T1)',
@@ -2242,11 +2242,11 @@
         PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-2N (Bếp+Đảo)', full: 'Aqara H1-2N (L1: 04 bóng Bếp • L2: 03 bóng Đảo Bếp 36°)', note: 'Đấu L, N, L1, L2 — tạo ngữ cảnh Ăn tối chỉ bật Đảo Bếp 36° & Quạt bàn ăn.' }
       },
       {
-        id: 'T1-07', floor: 'T1', room: 'Cửa Sân Sau Giặt Phơi', circuits: '(13)',
+        id: 'T1-07', floor: 'T1', room: 'Cửa Sân Sau Mái Kính (Tách 2 Nút)', circuits: '(13a Công năng 4K, 13b Vườn 3K)',
         x: 78.4, y: 44.3, lx: 88.0, ly: 39.0,
-        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C', full: 'Sch 1N-1C (Lộ 13 đèn sân sau)', note: '1 chiều bình thường + dây N chờ.' },
-        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C', full: 'Sch 1N-1C (Lộ 13 đèn sân sau)', note: '1 chiều bình thường + dây N chờ.' },
-        PA3: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C', full: 'Sch 1N-1C (Lộ 13 đèn sân sau)', note: 'Khu phụ giữ Schneider 1 chiều + dây N chờ.' }
+        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 2N-1C (Sân+Vườn)', full: 'Sch 2N-1C (Nút 1 L13a 4K: Giặt/Rửa + Bếp phụ xà gồ + Cụm Lọc góc Nam • Nút 2 L13b 3K: 01 đèn Vườn WPC view Ông Bà)', note: 'Khớp đúng 1 đế âm cạnh cửa D5 (không gắn đáy ban công T2 vì trên mái kính!). Tách riêng Nút 2 bật Vườn cây 3000K buổi tối nhìn từ cửa sổ Ông Bà S1B cực chill!' },
+        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 2N-1C (Sân+Vườn)', full: 'Sch 2N-1C (Nút 1 L13a: 03 đèn IP65 4K Giặt/Bếp/Lọc • Nút 2 L13b: 01 đèn Vườn cây WPC 3K)', note: 'Khớp 1 đế âm + dây N chờ (sau nâng Aq H1-2N hẹn giờ tắt Vườn cây buổi tối rất tiện).' },
+        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-2N (Sân+Vườn)', full: 'Aqara H1-2N (L1: 03 đèn IP65 4K Giặt/Bếp/Lọc • L2: 01 đèn Vườn cây WPC 3K hẹn giờ)', note: 'Đấu L, N, L1, L2 — tự động bật Vườn cây 3000K lúc 18h00 và tắt 22h30 cho Ông Bà ngắm cây.' }
       },
       {
         id: 'T1-08', floor: 'T1', room: 'Cửa PN Ông Bà T1 (3 CT + LED)', circuits: '(CT2: L14, CT3: Φ45, L15 LED)',
@@ -2481,8 +2481,8 @@
       {
         id: 'TUM-02', floor: 'TUM', room: 'Cửa Ra Sân Thượng & BBQ (Trần Basi)', circuits: '(L4 Trước, L5 BBQ, L6 Phơi)',
         x: 50.8, y: 54.9, lx: 52.0, ly: 43.0,
-        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 3N-1C (Basi)', full: 'Sch 3N-1C (L4: 03 Ống bơ Sân trước 3K • L5: 08 Ống bơ BBQ 3K • L6: 04 Ống bơ Giặt phơi 4K)', note: 'Toàn bộ 15 đèn lắp nổi IP54 dưới Trần nhôm Basi + dây N chờ.' },
-        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 3N-1C (Basi)', full: 'Sch 3N-1C (L4: 03 Sân trước 3K • L5: 08 BBQ 3K • L6: 04 Giặt phơi 4K)', note: 'Trần nhôm Basi dùng Ống bơ nổi OPPLE IP54 + dây N chờ.' },
+        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 3N-1C (Basi)', full: 'Sch 3N-1C (L4: 03 Downlight Basi Sân trước 3K • L5: 08 Downlight Basi BBQ 3K • L6: 04 Downlight Basi Giặt phơi 4K)', note: 'Toàn bộ 15 đèn khoét âm Trần nhôm Basi (chọn bản thanh ≥150mm, OPPLE Rc-U / IP44) + dây N chờ.' },
+        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 3N-1C (Basi)', full: 'Sch 3N-1C (L4: 03 Sân trước 3K • L5: 08 BBQ 3K • L6: 04 Giặt phơi 4K)', note: 'Trần nhôm Basi khoét Downlight âm trần OPPLE phẳng đẹp & tiết kiệm + dây N chờ.' },
         PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-3N (Basi)', full: 'Aqara H1-3N (L4 Sân trước • L5 BBQ • L6 Giặt phơi)', note: 'Đấu L, N, L1, L2, L3 — hẹn giờ tắt đèn sân thượng nếu quên.' }
       },
       {
