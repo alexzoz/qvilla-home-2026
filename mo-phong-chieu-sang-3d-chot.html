@@ -177,7 +177,7 @@
     .cct-swatch { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
 
     section { padding: 30px 0; border-bottom: 1px solid var(--border); }
-    .heavy-section-deferred { content-visibility: auto; contain-intrinsic-size: auto none auto 700px; }
+    .heavy-section-deferred { content-visibility: auto; contain-intrinsic-size: auto 700px; }
     .section-header { margin-bottom: 16px; }
     .section-eyebrow {
       display: inline-block; color: #6ee7b7; font-size: 0.75rem; font-weight: 800;
@@ -435,6 +435,57 @@
       padding: 6px 13px; border-radius: 8px; font-weight: 700; cursor: pointer;
     }
 
+    /* Collapsible Internal Pricing Block (Bottom of Page) */
+    details.internal-price-box {
+      background: var(--surface);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    details.internal-price-box summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      background: var(--surface-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #fde68a;
+    }
+    details.internal-price-box summary::-webkit-details-marker { display: none; }
+    details.internal-price-box summary .price-toggle-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+    .internal-price-body {
+      padding: 16px 18px 18px;
+      border-top: 1px solid var(--border);
+    }
+    table.price-mini {
+      width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 10px;
+    }
+    table.price-mini th, table.price-mini td {
+      padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left;
+    }
+    table.price-mini thead th {
+      background: var(--surface-3); color: var(--text-muted);
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    table.price-mini .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.price-mini .c { text-align: center; }
+    table.price-mini tr.sub td { background: rgba(16, 185, 129, 0.12); font-weight: 800; color: #6ee7b7; }
+    table.price-mini tr.tot td { background: rgba(245, 158, 11, 0.14); font-weight: 900; color: #fde68a; font-size: 0.88rem; }
+
     footer {
       padding: 26px 0 42px; text-align: center; color: var(--text-muted); font-size: 0.82rem;
     }
@@ -465,15 +516,15 @@
     <div class="container">
       <div class="hero-banner">
         <div class="hero-banner-txt">
-          <strong>✅ BẢN MÔ PHỎNG 3D CHỐT THI CÔNG CHÍNH THỨC (ĐỒNG BỘ 100% CAD &amp; BÁO GIÁ THỰC TẾ):</strong>
-          Đã áp dụng trọn bộ thay đổi cuối: mẫu thật <code>IMG_2943/44</code> (<code>65°</code> đen <code>Φ75</code>) &amp; <code>IMG_2938</code> (<code>24°/36°</code> <code>Φ75</code>),
+          <strong>✅ BẢN MÔ PHỎNG 3D CHỐT THI CÔNG CHÍNH THỨC (ĐỒNG BỘ 100% HỒ SƠ KỸ THUẬT CAD):</strong>
+          Đã áp dụng trọn bộ cấu hình chốt: mẫu đèn thực tế <code>IMG_2943/44</code> (<code>65°</code> lòng đen <code>Φ75</code>) &amp; <code>IMG_2938</code> (<code>24°/36°</code> <code>Φ75</code>),
           <strong>bỏ 100% Ray nam châm 48V</strong>, <strong>Tiền Sảnh T1 trần phẳng +3.400m (bỏ LED, 3 bóng thẳng tâm)</strong>,
           <strong>Đảo Bếp <code>36°</code></strong>, <strong>6 P.Ngủ đồng bộ <code>4000K</code> (3 CT + Mini <code>Φ45</code> đuôi giường)</strong>,
           <strong>P.Thờ <code>PA1+W7</code> tường Đông <code>08</code> bóng <code>65° 3000K</code></strong>, <strong>P.Làm Việc Đôi duy nhất <code>5000K</code></strong>,
           <strong>Pantry RO &amp; Đọc Sách <code>D7A</code></strong>, <strong>Lavabo dịch gương <code>380mm</code></strong>, và <strong>Tum Trần nhôm Basi (<code>15</code> Ống bơ <code>IP54</code>)</strong>.
         </div>
         <div class="hero-actions">
-          <a href="ho-so-tran-den-final.html" class="hero-btn emerald">📐 Xem Hồ Sơ 11+6 Tờ &amp; Zalo Chốt Đơn →</a>
+          <a href="ho-so-tran-den-final.html" class="hero-btn emerald">📐 Hồ Sơ Bản Vẽ 11+6 Tờ →</a>
           <a href="Thiet_Ke_Anh_Sang_2D_BeamAngle_QVilla_OSRAM_OPPLE.pdf" target="_blank" class="hero-btn amber">⬇️ PDF Ánh Sáng 6 Tờ</a>
           <a href="HO_SO_TRAN_THACH_CAO_FINAL_IN_CHO_THO_QVilla.pdf" target="_blank" class="hero-btn sky">⬇️ PDF Thạch Cao 11 Tờ</a>
         </div>
@@ -481,9 +532,9 @@
 
       <div class="kpi-grid">
         <div class="kpi-card emerald">
-          <div class="kpi-label">Tổng Khối Lượng &amp; Dự Toán 167 Đèn</div>
-          <div class="kpi-val" style="color:#6ee7b7;">167 Đèn • 47,22 Tr Âm Trần</div>
-          <div class="kpi-sub"><code>123</code> lỗ <code>Φ75</code> (<code>109</code> OSRAM lòng đen CRI 97 + <code>14</code> OPPLE 9W HL/Tum) + <code>12</code> Mini <code>Φ45</code> + <code>32</code> Ống bơ <code>IP54</code> (tổng gói Mục 8 gồm LED &amp; 2 Quạt: <code>74,07 Tr</code>)</div>
+          <div class="kpi-label">Tổng Khối Lượng &amp; Mũi Khoét Toàn Nhà</div>
+          <div class="kpi-val" style="color:#6ee7b7;">167 Đèn • 123 Φ75 + 12 Φ45</div>
+          <div class="kpi-sub"><code>109</code> OSRAM lòng đen CRI 97 (<code>IMG_2943/44</code> &amp; <code>2938</code>) + <code>12</code> OSRAM Mini <code>Φ45</code> + <code>14</code> OPPLE <code>Rc-U 9W</code> (HL/Tum) + <code>32</code> Ống bơ nổi OPPLE <code>IP54</code></div>
         </div>
         <div class="kpi-card sky">
           <div class="kpi-label">Phân Tầng Nhiệt Độ Màu Chuẩn</div>
@@ -951,6 +1002,104 @@
           </tbody>
         </table>
       </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 (BOTTOM OF PAGE, COLLAPSIBLE): INTERNAL COST ESTIMATE (OSRAM -43% • OPPLE -40%) -->
+  <section id="sec-budget-ref" style="border-bottom:none;padding-bottom:14px;">
+    <div class="container">
+      <details class="internal-price-box">
+        <summary>
+          <span>💰 4. Dự Toán Chi Phí Tham Khảo Nội Bộ (Chiết Khấu OSRAM -43% • OPPLE -40% Theo Báo Giá)</span>
+          <span class="price-toggle-pill">Bấm để Mở / Thu gọn bảng giá ▾</span>
+        </summary>
+        <div class="internal-price-body">
+          <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:8px;">
+            Mục dự toán đặt cuối trang (thu gọn mặc định) để tiện chia sẻ phần mô hình 3D &amp; bản vẽ kỹ thuật phía trên cho đối tác review. Đơn giá tính đúng <strong>OSRAM chiết khấu <code>43%</code></strong> và <strong>OPPLE chiết khấu <code>40%</code></strong> theo báo giá gốc:
+          </p>
+          <div style="overflow-x:auto;">
+            <table class="price-mini">
+              <thead>
+                <tr>
+                  <th>Chủng loại đèn chốt</th>
+                  <th>Mã &amp; Chiết khấu</th>
+                  <th class="c">SL đúng CAD</th>
+                  <th class="num">Giá niêm yết</th>
+                  <th class="num">Đơn giá sau CK</th>
+                  <th class="num">Thành tiền (CAD)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>OSRAM Downlight 65° Lòng Đen 10W (CRI 97)</strong></td>
+                  <td><code>IMG_2943/44</code> · OSRAM <strong>-43%</strong></td>
+                  <td class="c"><strong>78</strong> (62×4K · 7×5K · 9×3K)</td>
+                  <td class="num">656.880 ₫</td>
+                  <td class="num">374.422 ₫</td>
+                  <td class="num">29.204.916 ₫</td>
+                </tr>
+                <tr>
+                  <td><strong>OSRAM Spotlight 10W 36° Lòng Đen (Tủ Master)</strong></td>
+                  <td><code>IMG_2938</code> · OSRAM <strong>-43%</strong></td>
+                  <td class="c"><strong>04</strong> (4K)</td>
+                  <td class="num">728.280 ₫</td>
+                  <td class="num">415.120 ₫</td>
+                  <td class="num">1.660.480 ₫</td>
+                </tr>
+                <tr>
+                  <td><strong>OSRAM Spotlight 8W 24°/36° Lòng Đen (Đảo 36°, Ngủ, Tranh, Tủ sách, WC IP44)</strong></td>
+                  <td><code>IMG_2938</code> · OSRAM <strong>-43%</strong></td>
+                  <td class="c"><strong>27</strong> (25×4K · 2×5K)</td>
+                  <td class="num">699.720 ₫</td>
+                  <td class="num">398.840 ₫</td>
+                  <td class="num">10.768.680 ₫</td>
+                </tr>
+                <tr>
+                  <td><strong>OSRAM Mini Φ45 6W 24° 4000K (CT3 Đuôi Giường 6 P.Ngủ)</strong></td>
+                  <td><code>LEDCOMFO D45</code> · OSRAM <strong>-43%</strong></td>
+                  <td class="c"><strong>12</strong> (4K)</td>
+                  <td class="num">544.320 ₫</td>
+                  <td class="num">310.262 ₫</td>
+                  <td class="num">3.723.144 ₫</td>
+                </tr>
+                <tr>
+                  <td><strong>OPPLE Downlight Rc-U 9W 55° Lòng Đen (HL T2/T3 &amp; Tum)</strong></td>
+                  <td><code>Rc-U-R75-9W-BK</code> · OPPLE <strong>-40%</strong></td>
+                  <td class="c"><strong>14</strong> (4K)</td>
+                  <td class="num">190.000 ₫</td>
+                  <td class="num">114.000 ₫</td>
+                  <td class="num">1.596.000 ₫</td>
+                </tr>
+                <tr class="sub">
+                  <td colspan="2">CỘNG 135 ĐÈN ÂM TRẦN (123 Φ75MM + 12 MINI Φ45MM)</td>
+                  <td class="c">135</td>
+                  <td class="num">—</td>
+                  <td class="num">—</td>
+                  <td class="num">46.953.220 ₫</td>
+                </tr>
+                <tr>
+                  <td><strong>32 Ống bơ nổi ngoài trời OPPLE IP54/IP65 (Ban công &amp; Trần nhôm Basi Tum)</strong></td>
+                  <td>OPPLE Outdoor · <strong>-40%</strong></td>
+                  <td class="c"><strong>32</strong> (25×3K · 7×4K)</td>
+                  <td class="num">~265k – 365k</td>
+                  <td class="num">~160k – 220k</td>
+                  <td class="num">~5,12 – 7,04 Tr</td>
+                </tr>
+                <tr class="tot">
+                  <td colspan="2">TỔNG 167 ĐÈN TOÀN NHÀ (CHƯA GỒM 108M LED 24V, 13 NGUỒN &amp; 02 QUẠT TRẦN)</td>
+                  <td class="c">167</td>
+                  <td class="num">—</td>
+                  <td class="num">—</td>
+                  <td class="num">~52,1 – 54,0 Tr</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:9px;">
+            • Cộng thêm hệ LED dây <code>24V</code> (<code>108m</code> khô + <code>20m</code> WC IP68 + <code>13</code> nguồn OSRAM + Vòm Barrisol <code>Ø1.2m</code> ≈ <code>14,65 Tr</code>) &amp; <code>02</code> Quạt trần T1 (<code>5,00 Tr</code>) → Tổng toàn bộ Mục 8 trên trang chủ ≈ <strong><code>72,70 Triệu ₫</code></strong> (đặt thêm dự phòng 150 âm trần + 35 ống bơ sẽ tăng tương ứng theo báo giá chốt thực tế).
+          </p>
+        </div>
+      </details>
     </div>
   </section>
 
