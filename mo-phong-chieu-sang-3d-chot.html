@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mô Phỏng Chiếu Sáng 3D Chốt Thi Công • OSRAM CRI 97 + OPPLE (167 Đèn · 123 Φ75 + 12 Mini Φ45) — Q Villa</title>
+  <script src="assets/three.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b12;
+      --surface: #0f172a;
+      --surface-2: #172337;
+      --surface-3: #1e2d45;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.15);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.15);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.15);
+      --pink: #ec4899;
+      --border: rgba(148, 163, 184, 0.2);
+      --radius: 14px;
+      --shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.72);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 5%, rgba(16, 185, 129, 0.10), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(245, 158, 11, 0.10), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--sky); text-decoration: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+      color: #fde68a;
+    }
+
+    .container { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Header */
+    header {
+      background: rgba(11, 17, 29, 0.92);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(14px);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150e;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .brand-title h1 { font-size: 1.08rem; font-weight: 800; color: #fff; line-height: 1.22; }
+    .brand-title p { font-size: 0.77rem; color: var(--text-muted); }
+
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      font-size: 0.78rem; font-weight: 600; color: var(--text-muted);
+      padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03); transition: all 0.16s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #fff; border-color: var(--emerald); background: var(--emerald-soft);
+    }
+
+    /* Hero */
+    .hero { padding: 22px 0 18px; border-bottom: 1px solid var(--border); }
+    .hero-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.10), rgba(245, 158, 11, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.48);
+    }
+    .hero-banner-txt { flex: 1 1 540px; font-size: 0.87rem; color: #e2e8f0; }
+    .hero-banner-txt strong { color: #6ee7b7; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-btn {
+      padding: 8px 14px; border-radius: 9px; font-weight: 800; font-size: 0.8rem;
+      display: inline-flex; align-items: center; gap: 6px; transition: transform 0.14s ease;
+    }
+    .hero-btn:hover { transform: translateY(-1px); }
+    .hero-btn.emerald { background: #10b981; color: #03150e; }
+    .hero-btn.amber { background: rgba(245, 158, 11, 0.22); border: 1px solid rgba(245, 158, 11, 0.55); color: #fde68a; }
+    .hero-btn.sky { background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.5); color: #bae6fd; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 13px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: ""; position: absolute; inset-block-start: 0; inset-inline-start: 0;
+      inline-size: 4px; block-size: 100%; background: var(--accent);
+    }
+    .kpi-card.emerald::before { background: var(--emerald); }
+    .kpi-card.sky::before { background: var(--sky); }
+    .kpi-card.pink::before { background: var(--pink); }
+    .kpi-card.purple::before { background: var(--purple); }
+
+    .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 800; }
+    .kpi-val { font-size: 1.24rem; font-weight: 900; margin: 4px 0; color: #fff; }
+    .kpi-sub { font-size: 0.77rem; color: var(--text-muted); line-height: 1.42; }
+
+    /* Color Temp Legend Strip */
+    .cct-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 13px;
+      padding: 10px 14px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+    .cct-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+      font-weight: 700; color: #e2e8f0;
+    }
+    .cct-swatch { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+
+    section { padding: 30px 0; border-bottom: 1px solid var(--border); }
+    .heavy-section-deferred { content-visibility: auto; contain-intrinsic-size: auto none auto 700px; }
+    .section-header { margin-bottom: 16px; }
+    .section-eyebrow {
+      display: inline-block; color: #6ee7b7; font-size: 0.75rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;
+    }
+    .section-title { font-size: 1.42rem; font-weight: 900; color: #fff; line-height: 1.25; margin-bottom: 6px; }
+    .section-desc { color: var(--text-muted); font-size: 0.9rem; max-width: 1150px; }
+
+    /* ==================== 3D STUDIO SHELL ==================== */
+    .opple-studio-shell {
+      background: var(--surface);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .studio-top-bar {
+      padding: 13px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .zone-tab-group { display: flex; flex-wrap: wrap; gap: 7px; }
+    .zone-tab-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 13px; border-radius: 9px; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .zone-tab-btn:hover { border-color: var(--emerald); color: #fff; }
+    .zone-tab-btn.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150e; border-color: #10b981; font-weight: 800;
+    }
+    .studio-quick-bar { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+    .studio-main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.56fr) minmax(360px, 0.94fr);
+    }
+    @media (max-width: 1100px) {
+      .studio-main-grid { grid-template-columns: 1fr; }
+    }
+
+    .studio-viewport-col {
+      display: flex; flex-direction: column;
+      border-right: 1px solid var(--border);
+      background: #060b13;
+    }
+    .studio-zone-banner {
+      padding: 11px 15px;
+      background: rgba(15, 23, 42, 0.94);
+      border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .studio-zone-title { font-size: 0.94rem; font-weight: 800; color: #fff; }
+    .studio-zone-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+
+    .opple-3d-canvas-wrap {
+      position: relative; width: 100%; height: 575px; background: #060b13; overflow: hidden;
+    }
+    .opple-3d-canvas-wrap canvas { width: 100% !important; height: 100% !important; display: block; }
+    .opple-3d-labels-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+    .label-3d-pin {
+      position: absolute;
+      background: rgba(10, 16, 28, 0.90);
+      border: 1px solid rgba(245, 158, 11, 0.70);
+      color: #fde68a;
+      font-size: 0.71rem; font-weight: 700;
+      padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+    }
+    .label-3d-pin.emerald { border-color: #10b981; color: #6ee7b7; }
+    .label-3d-pin.sky { border-color: #38bdf8; color: #bae6fd; }
+    .label-3d-pin.rose { border-color: #f43f5e; color: #fda4af; }
+    .label-3d-pin.purple { border-color: #a855f7; color: #e9d5ff; }
+
+    .studio-hud-bar {
+      position: absolute; top: 11px; left: 11px; right: 11px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 7px; pointer-events: none;
+    }
+    .hud-pill {
+      background: rgba(10, 16, 28, 0.88);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      padding: 5px 10px; border-radius: 8px;
+      font-size: 0.74rem; color: var(--text-muted);
+    }
+    .hud-pill strong { color: #fff; font-weight: 800; margin-left: 4px; }
+
+    .studio-bottom-toolbar {
+      padding: 11px 15px; background: var(--surface-2); border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .studio-cam-buttons, .studio-overlay-toggles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .studio-chip {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 7px; font-size: 0.76rem; font-weight: 650;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .studio-chip:hover { border-color: var(--sky); color: #fff; }
+    .studio-chip.active { background: var(--sky-soft); border-color: var(--sky); color: #bae6fd; }
+
+    /* Sidebar Controls */
+    .studio-sidebar-col {
+      padding: 15px; background: var(--surface);
+      display: flex; flex-direction: column; gap: 14px;
+      max-height: 775px; overflow-y: auto;
+    }
+    .control-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 12px 13px;
+    }
+    .control-box-title {
+      font-size: 0.78rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; color: #fde68a; margin-bottom: 9px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .slider-row { margin-bottom: 9px; }
+    .slider-row label {
+      display: flex; justify-content: space-between;
+      font-size: 0.77rem; font-weight: 700; color: #e2e8f0; margin-bottom: 4px;
+    }
+    .slider-row input[type="range"] { width: 100%; accent-color: var(--emerald); cursor: pointer; }
+
+    .aim-quick-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+    .btn-aim-zero, .btn-aim-optimal {
+      padding: 7px 9px; border-radius: 8px; font-size: 0.74rem; font-weight: 750;
+      cursor: pointer; border: 1px solid var(--border);
+    }
+    .btn-aim-zero { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.45); color: #fda4af; }
+    .btn-aim-optimal { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+
+    .studio-scene-list { display: flex; flex-direction: column; gap: 6px; }
+    .scene-card-btn {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px 10px; text-align: left; cursor: pointer; transition: all 0.14s ease; color: var(--text);
+    }
+    .scene-card-btn:hover { border-color: var(--accent); }
+    .scene-card-btn.active { background: rgba(16, 185, 129, 0.14); border-color: var(--emerald); }
+    .scene-card-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.8rem; color: #fff; margin-bottom: 3px;
+    }
+    .scene-lux-pill {
+      font-size: 0.69rem; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+      background: rgba(56, 189, 248, 0.18); color: #bae6fd; white-space: nowrap;
+    }
+    .scene-card-desc { font-size: 0.73rem; color: var(--text-muted); line-height: 1.35; }
+
+    .studio-circuit-list { display: flex; flex-direction: column; gap: 6px; }
+    .circuit-switch-btn {
+      display: flex; align-items: center; gap: 9px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 9px; cursor: pointer; transition: all 0.14s ease;
+    }
+    .circuit-switch-btn.on { border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.08); }
+    .circuit-switch-btn.off { opacity: 0.56; }
+    .circuit-dot { width: 9px; height: 9px; border-radius: 50%; background: #475569; flex-shrink: 0; }
+    .circuit-switch-btn.on .circuit-dot { background: #10b981; box-shadow: 0 0 8px #10b981; }
+    .circuit-state-tag {
+      font-size: 0.69rem; font-weight: 800; padding: 2px 7px; border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08); color: #cbd5e1;
+    }
+    .circuit-switch-btn.on .circuit-state-tag { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+
+    /* 2D Blueprint Gallery Cards */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .info-card h3 { font-size: 0.98rem; font-weight: 800; color: #fff; }
+    .info-card img {
+      width: 100%; border-radius: 9px; border: 1px solid var(--border);
+      cursor: zoom-in; background: #fff; transition: transform 0.16s ease;
+    }
+    .info-card img:hover { transform: scale(1.01); }
+    .info-card ul { padding-left: 18px; color: #cbd5e1; font-size: 0.83rem; }
+    .info-card li { margin-bottom: 5px; }
+
+    /* Responsive Sticky Table */
+    .table-wrapper {
+      overflow: auto; max-inline-size: 100%; max-block-size: min(720px, 84vh);
+      container-type: inline-size;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    table.aiming-table {
+      width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.82rem;
+      --label-2: "Tầng / Cốt Trần";
+      --label-3: "Cấu Hình Đèn Chốt (OSRAM / OPPLE)";
+      --label-4: "Số Lượng & Lỗ Khoét";
+      --label-5: "Màu CCT & Độ Rọi";
+      --label-6: "Chỉnh Góc Chóa & Lưu Ý Thi Công";
+      --label-7: "Kịch Bản Aqara H1 (Không Cần Dim)";
+    }
+    table.aiming-table caption {
+      text-align: left; padding: 13px 16px; font-weight: 800; color: #6ee7b7;
+      background: var(--surface-2); border-bottom: 1px solid var(--border);
+    }
+    table.aiming-table thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--surface-3); }
+    table.aiming-table th, table.aiming-table td {
+      padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top;
+    }
+    table.aiming-table thead th {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 800;
+    }
+    table.aiming-table tbody th {
+      position: sticky; inset-inline-start: 0; background: var(--surface);
+      color: #fff; font-weight: 800; min-width: 170px;
+    }
+    table.aiming-table tbody tr:hover td, table.aiming-table tbody tr:hover th { background: var(--surface-2); }
+
+    @container (width < 600px) {
+      table.aiming-table, table.aiming-table thead, table.aiming-table tbody,
+      table.aiming-table tr, table.aiming-table th, table.aiming-table td { display: block; }
+      table.aiming-table thead { display: none; }
+      table.aiming-table tr { margin-block-end: 1.1rem; border: 1px solid var(--border); }
+      table.aiming-table tbody th { position: sticky; inset-block-start: 0; z-index: 2; background: var(--surface-3); }
+      table.aiming-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; color: var(--accent); }
+      table.aiming-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; color: var(--accent); }
+      table.aiming-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; color: var(--accent); }
+      table.aiming-table td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 700; color: var(--accent); }
+      table.aiming-table td:nth-child(6)::before { content: var(--label-6) ": "; font-weight: 700; color: var(--accent); }
+      table.aiming-table td:nth-child(7)::before { content: var(--label-7) ": "; font-weight: 700; color: var(--accent); }
+    }
+
+    /* Light-Dismiss Blueprint Dialog */
+    dialog.blueprint-dialog {
+      margin: auto; max-width: 96vw; width: 96vw; max-height: 94vh;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--emerald); border-radius: var(--radius);
+      padding: 0; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.88);
+    }
+    dialog.blueprint-dialog::backdrop { background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(5px); }
+    .dialog-inner { padding: 16px 20px; display: flex; flex-direction: column; gap: 11px; height: 89vh; }
+    .dialog-header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+    .dialog-close-btn {
+      background: var(--surface-3); color: #fff; border: 1px solid var(--border);
+      padding: 6px 13px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+
+    footer {
+      padding: 26px 0 42px; text-align: center; color: var(--text-muted); font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="brand" title="Về Trang Chủ Tổng Hợp Dự Toán Q Villa">
+        <span class="brand-badge">3D CHỐT THI CÔNG</span>
+        <div class="brand-title">
+          <h1>Mô Phỏng Chiếu Sáng 3D Chốt Thi Công • OSRAM CRI 97 + OPPLE (167 Đèn)</h1>
+          <p>Đồng bộ 100% Hồ Sơ Final: 123 Φ75 + 12 Mini Φ45 + 32 Ống bơ IP54 • Bỏ Ray 48V • 4000K 6 P.Ngủ • Đảo 36° • P.Thờ PA1+W7 65°</p>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng">
+        <a href="index.html">🏠 Trang Chủ</a>
+        <a href="#sec-3d-studio" class="active">🧊 1. Mô Phỏng 3D (6 Khu)</a>
+        <a href="#sec-2d-final">📐 2. Bản Vẽ 2D Chốt</a>
+        <a href="#sec-spec-table">📋 3. Bảng 167 Đèn &amp; Chỉnh Chóa</a>
+        <a href="ho-so-tran-den-final.html">📄 Hồ Sơ In Giao Thợ</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container">
+      <div class="hero-banner">
+        <div class="hero-banner-txt">
+          <strong>✅ BẢN MÔ PHỎNG 3D CHỐT THI CÔNG CHÍNH THỨC (ĐỒNG BỘ 100% CAD &amp; BÁO GIÁ THỰC TẾ):</strong>
+          Đã áp dụng trọn bộ thay đổi cuối: mẫu thật <code>IMG_2943/44</code> (<code>65°</code> đen <code>Φ75</code>) &amp; <code>IMG_2938</code> (<code>24°/36°</code> <code>Φ75</code>),
+          <strong>bỏ 100% Ray nam châm 48V</strong>, <strong>Tiền Sảnh T1 trần phẳng +3.400m (bỏ LED, 3 bóng thẳng tâm)</strong>,
+          <strong>Đảo Bếp <code>36°</code></strong>, <strong>6 P.Ngủ đồng bộ <code>4000K</code> (3 CT + Mini <code>Φ45</code> đuôi giường)</strong>,
+          <strong>P.Thờ <code>PA1+W7</code> tường Đông <code>08</code> bóng <code>65° 3000K</code></strong>, <strong>P.Làm Việc Đôi duy nhất <code>5000K</code></strong>,
+          <strong>Pantry RO &amp; Đọc Sách <code>D7A</code></strong>, <strong>Lavabo dịch gương <code>380mm</code></strong>, và <strong>Tum Trần nhôm Basi (<code>15</code> Ống bơ <code>IP54</code>)</strong>.
+        </div>
+        <div class="hero-actions">
+          <a href="ho-so-tran-den-final.html" class="hero-btn emerald">📐 Xem Hồ Sơ 11+6 Tờ &amp; Zalo Chốt Đơn →</a>
+          <a href="Thiet_Ke_Anh_Sang_2D_BeamAngle_QVilla_OSRAM_OPPLE.pdf" target="_blank" class="hero-btn amber">⬇️ PDF Ánh Sáng 6 Tờ</a>
+          <a href="HO_SO_TRAN_THACH_CAO_FINAL_IN_CHO_THO_QVilla.pdf" target="_blank" class="hero-btn sky">⬇️ PDF Thạch Cao 11 Tờ</a>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card emerald">
+          <div class="kpi-label">Tổng Khối Lượng &amp; Dự Toán 167 Đèn</div>
+          <div class="kpi-val" style="color:#6ee7b7;">167 Đèn • 47,22 Tr Âm Trần</div>
+          <div class="kpi-sub"><code>123</code> lỗ <code>Φ75</code> (<code>109</code> OSRAM lòng đen CRI 97 + <code>14</code> OPPLE 9W HL/Tum) + <code>12</code> Mini <code>Φ45</code> + <code>32</code> Ống bơ <code>IP54</code> (tổng gói Mục 8 gồm LED &amp; 2 Quạt: <code>74,07 Tr</code>)</div>
+        </div>
+        <div class="kpi-card sky">
+          <div class="kpi-label">Phân Tầng Nhiệt Độ Màu Chuẩn</div>
+          <div class="kpi-val" style="color:#bae6fd;">4000K Nhà • 5000K LV • 3000K Thờ</div>
+          <div class="kpi-sub"><strong>Toàn bộ khu ở &amp; 6 P.Ngủ (3 CT): <code>4000K</code></strong> • <strong>Duy nhất P.Làm Việc Đôi T3: <code>5000K</code></strong> • P.Thờ (<code>65°</code>), Đọc Sách <code>D7A</code> &amp; LED hắt <code>24V</code>: <code>3000K</code></div>
+        </div>
+        <div class="kpi-card pink">
+          <div class="kpi-label">Chống Chói Tuyệt Đối (UGR &lt; 16)</div>
+          <div class="kpi-val" style="color:#fbcfe8;">12 Mini Φ45 + Chóa Đen Sâu</div>
+          <div class="kpi-sub">Cặp <code>Mini Φ45</code> đặt cách mép đuôi giường <code>200mm</code> (bước <code>150mm</code>, chiếu thẳng <code>0°</code>) → nằm ngửa <strong>0% chói mắt</strong>; bỏ hẳn cụm đèn giữa giường cũ</div>
+        </div>
+        <div class="kpi-card purple">
+          <div class="kpi-label">Bỏ 100% Ray 48V • LED 24V (13 Nguồn)</div>
+          <div class="kpi-val" style="color:#e9d5ff;">108m LED Khô + 20m IP68 WC</div>
+          <div class="kpi-sub">Đã bỏ LED dây Tiền Sảnh (<code>-6,6m</code>, giảm còn <code>13</code> nguồn OSRAM dư tải <code>&gt;50%</code>) • 02 Quạt trần T1 (<code>L6/L6A</code>) • Vòm Barrisol <code>Ø1.2m</code> Master • Tum Trần nhôm Basi</div>
+        </div>
+      </div>
+
+      <div class="cct-strip" aria-label="Chú thích màu ánh sáng trong không gian 3D">
+        <strong style="color:#fff;margin-right:4px;">🎨 Quy ước màu ánh sáng thực trong 3D:</strong>
+        <span class="cct-pill"><span class="cct-swatch" style="background:#ffb24c;box-shadow:0 0 8px #ffb24c;"></span>2700K — Tranh Trúc Chỉ &amp; LED Viền Vách W7 P.Thờ</span>
+        <span class="cct-pill"><span class="cct-swatch" style="background:#ffd082;box-shadow:0 0 8px #ffd082;"></span>3000K — P.Thờ 65°, Đọc Sách D7A, LED Hắt 24V &amp; BBQ Tum</span>
+        <span class="cct-pill"><span class="cct-swatch" style="background:#fff7e8;box-shadow:0 0 8px #fff7e8;"></span>4000K — Toàn Bộ Nhà Ở, Đảo Bếp 36°, 6 P.Ngủ (3 CT) &amp; 4 WC</span>
+        <span class="cct-pill"><span class="cct-swatch" style="background:#cfe6ff;box-shadow:0 0 8px #93c5fd;"></span>5000K — Duy Nhất Phòng Làm Việc Đôi Tầng 3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: INTERACTIVE 3D LIGHTING STUDIO (FINALIZED 6 ZONES) -->
+  <section id="sec-3d-studio">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">1. PHÒNG LAB MÔ PHỎNG CHIẾU SÁNG 3D CHỐT THI CÔNG (THREE.JS WEBGL • 6 KHU VỰC)</span>
+        <h2 class="section-title">Xoay Camera 360° • Kiểm Chứng Chống Chói Mini Φ45 • Phân Tầng 3 Màu (3K / 4K / 5K) • Bật/Tắt Lộ Aqara H1</h2>
+        <p class="section-desc">
+          Chọn từng khu vực bên dưới để trực tiếp trải nghiệm <strong>đúng cấu hình chốt thi công cuối cùng</strong>: kiểm tra Tiền Sảnh T1 trần phẳng 3 bóng thẳng tâm, Đảo Bếp <code>36°</code>, nằm ngửa trên giường nhìn lên cặp <code>Mini Φ45</code> đuôi giường, đứng trước Ban Gia Tiên <code>PA1 + Vách W7 Trúc Chỉ</code> tường Đông (cạnh P.Làm Việc <code>5000K</code> và Window Seat <code>D7A</code>), cũng như Trần nhôm Basi Tầng Tum &amp; khoảng cách gương WC <code>380mm</code>!
+        </p>
+      </div>
+
+      <div class="opple-studio-shell js-qvilla-3d-final">
+        <div class="studio-top-bar">
+          <div class="zone-tab-group" role="tablist" aria-label="Chọn không gian 3D chốt thi công">
+            <button type="button" class="zone-tab-btn active" data-zone-tab="T1">🛋️ Tầng 1: Sảnh Phẳng 3 Bóng • 2 Quạt • Đảo 36°</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="T2">🛌 Tầng 2: Master PA2 • Mini Φ45 • Pantry D7A</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="T3">🪷 Tầng 3: P.Thờ PA1+W7 (3K) • P.LV (5K) • D7A</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="BED_AB">🛏️ P.Ngủ A–B (4000K • 3 CT + Mini Φ45)</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="BED_BD">🛌 P.Ngủ B–D (4000K • Bỏ Ray • Mini Φ45)</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="TUM_WC">🪵 Tum (Trần Basi + OPPLE) &amp; WC (380mm)</button>
+          </div>
+          <div class="studio-quick-bar">
+            <button type="button" class="studio-chip btn-toggle-alt-option" style="border-color:rgba(245,158,11,0.55);color:#fde68a;">🔄 So sánh Chốt Final ↔ Bản Cũ</button>
+            <button type="button" class="studio-chip" style="border-color:rgba(16,185,129,0.5);color:#6ee7b7;" onclick="openBlueprintModal('assets/tran_den_final/lighting_02.jpg', 'Mặt Bằng Ánh Sáng Chốt Tầng 1 (Sảnh Phẳng 3 Bóng • 2 Quạt L6/L6A • Đảo Bếp 36° • 4000K)')">📐 CAD Đèn T1</button>
+            <button type="button" class="studio-chip" style="border-color:rgba(56,189,248,0.5);color:#bae6fd;" onclick="openBlueprintModal('assets/tran_den_final/lighting_03.jpg', 'Mặt Bằng Ánh Sáng Chốt Tầng 2 (Master PA2 + Vòm Ø1.2m + Pantry D7A + 06 Mini Φ45 4000K)')">📐 CAD Đèn T2</button>
+            <button type="button" class="studio-chip" style="border-color:rgba(168,85,247,0.5);color:#e9d5ff;" onclick="openBlueprintModal('assets/tran_den_final/lighting_04.jpg', 'Mặt Bằng Ánh Sáng Chốt Tầng 3 (P.Thờ PA1+W7 65° 3K • P.LV 5000K • Đọc Sách D7A 3K)')">📐 CAD Đèn T3</button>
+            <button type="button" class="studio-chip" style="border-color:rgba(244,63,94,0.5);color:#fda4af;" onclick="openBlueprintModal('assets/tran_den_final/lighting_06.jpg', 'Bảng Tổng Hợp 167 Bộ Đèn OSRAM + OPPLE & Cẩm Nang Chỉnh Góc Chóa (Trang 6/6)')">📋 Bảng BOQ 167 Đèn</button>
+          </div>
+        </div>
+
+        <div class="studio-main-grid">
+          <!-- Left: 3D Viewport -->
+          <div class="studio-viewport-col">
+            <div class="studio-zone-banner">
+              <div>
+                <div class="studio-zone-title">Đang khởi tạo mô phỏng 3D...</div>
+                <div class="studio-zone-sub">Giữ chuột trái xoay 360° • Chuột phải (hoặc Shift + Chuột trái) kéo Pan • Lăn chuột Zoom</div>
+              </div>
+              <button type="button" class="studio-chip btn-toggle-autorotate">🔄 Tự Động Xoay 360°</button>
+            </div>
+
+            <div class="opple-3d-canvas-wrap">
+              <div class="opple-3d-labels-layer"></div>
+              <div class="studio-hud-bar">
+                <div class="hud-pill">Độ rọi vùng chính: <strong class="hud-val-lux" style="color:#fde68a;">485 Lux</strong></div>
+                <div class="hud-pill">Công suất bật: <strong class="hud-val-watt" style="color:#38bdf8;">— W</strong></div>
+                <div class="hud-pill">Spotlight chỉnh góc: <strong class="hud-val-tilt">—</strong></div>
+                <div class="hud-pill">Chống chói: <strong class="hud-val-ugr" style="color:#34d399;">UGR &lt; 15</strong></div>
+              </div>
+            </div>
+
+            <div class="studio-bottom-toolbar">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <span style="font-size:0.73rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;">🎥 Góc Quay Camera 3D Chuyên Biệt:</span>
+                <div class="studio-overlay-toggles">
+                  <button type="button" class="studio-chip active btn-toggle-cones">🔦 Phễu Tia Sáng 3D</button>
+                  <button type="button" class="studio-chip active btn-toggle-heatmap">🌡️ Bản Đồ Nhiệt Lux</button>
+                  <button type="button" class="studio-chip active btn-toggle-labels">🏷️ Nhãn Chú Thích 3D</button>
+                </div>
+              </div>
+              <div class="studio-cam-buttons"></div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Controls -->
+          <aside class="studio-sidebar-col" aria-label="Bảng điều khiển mô phỏng ánh sáng chốt thi công">
+            <div class="control-box">
+              <div class="control-box-title">
+                <span>🎯 1. CHỈNH GÓC NGHIÊNG &amp; GÓC MỞ SPOTLIGHT (IMG_2938)</span>
+              </div>
+              <div class="slider-row">
+                <label>
+                  <span>Góc bẻ nghiêng chóa Spotlight (Tilt):</span>
+                  <span class="slider-tilt-label" style="color:#6ee7b7;font-weight:800;">0°</span>
+                </label>
+                <input type="range" class="opple-slider-tilt" min="-25" max="30" step="1" value="0">
+              </div>
+              <div class="slider-row">
+                <label>
+                  <span>Góc xoay hướng chóa phụ (Yaw):</span>
+                  <span class="slider-yaw-label" style="color:var(--sky);font-weight:800;">0°</span>
+                </label>
+                <input type="range" class="opple-slider-yaw" min="-180" max="180" step="5" value="0">
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;">
+                <span style="font-size:0.74rem;color:var(--text-muted);font-weight:700;">Góc mở Spot:</span>
+                <div style="display:flex;gap:5px;">
+                  <button type="button" class="studio-chip" data-beam-deg="24">24° (Tranh/Tủ sách/CT1)</button>
+                  <button type="button" class="studio-chip active" data-beam-deg="36">36° (Đảo Bếp/Tủ Master)</button>
+                </div>
+              </div>
+              <div class="aim-quick-btns">
+                <button type="button" class="btn-aim-zero">↩️ Đặt Thẳng 0°</button>
+                <button type="button" class="btn-aim-optimal">✅ Về Chuẩn Chốt Thi Công</button>
+              </div>
+              <p style="font-size:0.71rem;color:#94a3b8;margin-top:7px;line-height:1.38;">
+                <em>Ghi chú:</em> Đèn nền Downlight <code>65°</code> (<code>IMG_2943/44</code>), <code>Mini Φ45</code> đuôi giường và <code>OPPLE 55°</code> giữ cố định chiếu thẳng <code>0°</code>; thanh trượt chỉ điều chỉnh các cụm <strong>Spotlight có mũi tên xanh</strong> (Đảo Bếp, Tranh Master, Tủ Master, Tủ Sách T3, CT1 Đầu Giường).
+              </p>
+            </div>
+
+            <div class="control-box">
+              <div class="control-box-title">
+                <span>🎭 2. KỊCH BẢN ÁNH SÁNG ON/OFF (KHÔNG CẦN DIMMER)</span>
+              </div>
+              <div class="studio-scene-list"></div>
+            </div>
+
+            <div class="control-box">
+              <div class="control-box-title">
+                <span>⚡ 3. BẬT/TẮT TỪNG LỘ CÔNG TẮC AQARA H1</span>
+              </div>
+              <div class="studio-circuit-list"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 6 FINALIZED 2D LIGHTING SHEETS (CLICK TO ZOOM) -->
+  <section id="sec-2d-final" class="heavy-section-deferred">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">2. ĐỐI CHIẾU TRỰC TIẾP 06 BẢN VẼ ÁNH SÁNG 2D CHỐT THI CÔNG (OSRAM + OPPLE)</span>
+        <h2 class="section-title">Soi Khớp 1:1 Giữa Mô Hình 3D Phía Trên Và Bộ Bản Vẽ A3 Giao Thợ Điện &amp; Đặt Hàng</h2>
+        <p class="section-desc">
+          Bấm vào bất kỳ bản vẽ nào để mở hộp thoại phóng to 100%–400% (hỗ trợ lăn chuột Zoom, kéo Pan và nhấn <code>Esc</code> hoặc bấm ra ngoài để đóng).
+        </p>
+      </div>
+
+      <div class="cards-3">
+        <div class="info-card" style="border-top:4px solid var(--emerald);">
+          <h3>1. Trang Bìa &amp; 04 Quy Chuẩn Chốt Thi Công (1/6)</h3>
+          <img src="assets/tran_den_final/lighting_01.jpg" alt="Bìa Hồ Sơ Thiết Kế Ánh Sáng Final OSRAM + OPPLE Q Villa" loading="lazy" onclick="openBlueprintModal(this.src, this.alt)">
+          <ul>
+            <li>Chốt đúng mẫu thực tế <code>IMG_2943/44</code> (<code>OSRAM EMS 10W 65°</code> lòng đen <code>Φ75</code>) và <code>IMG_2938</code> (<code>OSRAM ELEMENT Spot 24°/36° Φ75</code>).</li>
+            <li>Tổng <code>123</code> lỗ <code>Φ75mm</code> + <code>12</code> lỗ <code>Mini Φ45mm</code> + <code>32</code> Ống bơ nổi <code>IP54</code> = <strong><code>167</code> đèn toàn nhà</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="info-card" style="border-top:4px solid var(--accent);">
+          <h3>2. Mặt Bằng Ánh Sáng Tầng 1 Chốt Final (2/6)</h3>
+          <img src="assets/tran_den_final/lighting_02.jpg" alt="Mặt Bằng Ánh Sáng Tầng 1 Chốt Thi Công Q Villa" loading="lazy" onclick="openBlueprintModal(this.src, this.alt)">
+          <ul>
+            <li><strong>Tiền Sảnh trần phẳng <code>+3.400m</code> (bỏ LED dây):</strong> <code>03</code> bóng thẳng tâm <code>65° 4000K</code> (bước <code>562-562mm</code>, cách Nam <code>845mm</code>).</li>
+            <li><strong>Đảo Bếp <code>[4d]</code>:</strong> <code>03</code> bóng <code>OSRAM Spot 8W 4000K 36°</code> êm rộng (bước <code>250-250mm</code>) · <strong>02 Quạt trần <code>L6/L6A</code></strong> · <strong>Bỏ 100% Ray 48V</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="info-card" style="border-top:4px solid var(--sky);">
+          <h3>3. Mặt Bằng Ánh Sáng Tầng 2 Master PA2 &amp; Pantry D7A (3/6)</h3>
+          <img src="assets/tran_den_final/lighting_03.jpg" alt="Mặt Bằng Ánh Sáng Tầng 2 Master PA2 và Pantry D7A" loading="lazy" onclick="openBlueprintModal(this.src, this.alt)">
+          <ul>
+            <li><strong>Master PA2 + Ngủ 1, 2:</strong> Đồng bộ <strong><code>4000K</code></strong> cả 3 công tắc (<code>CT3</code> dùng <code>06</code> <code>Mini Φ45</code> đuôi giường) · Vòm <code>Ø1.2m</code> · Bàn phấn &amp; WC dịch gương <code>380mm</code>.</li>
+            <li><strong>Pantry RO <code>D7A</code>:</strong> Đóng trần phẳng <code>+3.000m</code> (không hộc rèm giấu ống T3), <code>01</code> bóng <code>65° 4000K</code> · Hành lang dùng <code>04</code> <code>OPPLE 9W</code>.</li>
+          </ul>
+        </div>
+
+        <div class="info-card" style="border-top:4px solid var(--purple);">
+          <h3>4. Mặt Bằng Ánh Sáng Tầng 3: P.Thờ 65° &amp; P.Làm Việc 5000K (4/6)</h3>
+          <img src="assets/tran_den_final/lighting_04.jpg" alt="Mặt Bằng Ánh Sáng Tầng 3 Phòng Thờ PA1 W7 và Phòng Làm Việc 5000K" loading="lazy" onclick="openBlueprintModal(this.src, this.alt)">
+          <ul>
+            <li><strong>Phòng Thờ (<code>PA1 + Vách W7</code> tường Đông):</strong> Toàn bộ <strong><code>08</code> bóng <code>65° 3000K</code> êm dịu</strong> (<code>L14a/L14b</code>, bỏ rọi gắt <code>24°</code>) + Đèn lồng <code>L16</code> tôn Tranh Trúc Chỉ &amp; LED viền <code>2700K</code>.</li>
+            <li><strong>P.Làm Việc Đôi:</strong> Trần phẳng <code>+3.130m</code>, <strong>duy nhất <code>5000K</code></strong> (<code>07</code> nền <code>65°</code> + <code>02</code> Tủ sách <code>24°</code>) · <strong>Góc Đọc Sách <code>D7A</code>:</strong> <code>01</code> bóng <code>65° 3000K</code>.</li>
+          </ul>
+        </div>
+
+        <div class="info-card" style="border-top:4px solid var(--rose);">
+          <h3>5. Mặt Bằng Ánh Sáng Tầng Tum — Trần Nhôm Basi &amp; OPPLE (5/6)</h3>
+          <img src="assets/tran_den_final/lighting_05.jpg" alt="Mặt Bằng Ánh Sáng Tầng Tum Trần Nhôm Basi và OPPLE" loading="lazy" onclick="openBlueprintModal(this.src, this.alt)">
+          <ul>
+            <li><strong>Trong nhà (Trần thạch cao):</strong> <code>07</code> bóng <code>OPPLE Rc-U 9W 55°</code> lòng đen (Hành lang <code>04</code> + Kho Solar <code>03</code>) + LED khe hắt <code>L2</code>.</li>
+            <li><strong>Ngoài trời (Trần nhôm Basi):</strong> <code>15</code> Ống bơ nổi <code>OPPLE IP54</code> (<code>11</code> bộ <code>3000K</code> Sân trước/BBQ + <code>04</code> bộ <code>4000K</code> Giặt phơi).</li>
+          </ul>
+        </div>
+
+        <div class="info-card" style="border-top:4px solid var(--pink);">
+          <h3>6. Bảng Bóc Tách 167 Đèn &amp; Cẩm Nang Chỉnh Góc Chóa (6/6)</h3>
+          <img src="assets/tran_den_final/lighting_06.jpg" alt="Bảng Bóc Tách 167 Đèn OSRAM OPPLE và Cẩm Nang Chỉnh Góc Chóa" loading="lazy" onclick="openBlueprintModal(this.src, this.alt)">
+          <ul>
+            <li>Đếm khớp 1:1 theo tọa độ CAD: <strong><code>78</code> DL <code>65°</code> Đen + <code>31</code> Spot <code>24°/36°</code> + <code>12</code> Mini <code>Φ45</code> + <code>14</code> OPPLE <code>9W</code> + <code>32</code> Ống bơ <code>IP54</code></strong>.</li>
+            <li>Bố trí rõ vị trí đặt <code>13</code> bộ nguồn <code>24V OSRAM</code> (chạy dư tải <code>&gt;50%</code>) và lưu ý lùi lỗ tránh cánh tủ đợt 2.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: FINALIZED 167-FIXTURE CONSTRUCTION & AIMING SPEC TABLE -->
+  <section id="sec-spec-table" class="heavy-section-deferred">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">3. BẢNG TRA CỨU CHỐT THI CÔNG 167 BỘ ĐÈN • KHOÉT LỖ • MÀU CCT &amp; CHỈNH GÓC CHÓA</span>
+        <h2 class="section-title">Bảng Tổng Hợp Giao Thợ Thạch Cao (Khoét Lỗ Φ75 / Φ45) • Thợ Điện (Đi Lộ Aqara) &amp; Nghiệm Thu Buổi Tối</h2>
+        <p class="section-desc">
+          Dữ liệu khớp chính xác 100% với bộ PDF 11 trang Thạch Cao, 6 trang Ánh Sáng và trang chốt đơn <a href="ho-so-tran-den-final.html">ho-so-tran-den-final.html</a>.
+        </p>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="final-spec-caption" class="table-wrapper">
+        <table class="aiming-table">
+          <caption id="final-spec-caption">Bảng chốt thi công chi tiết 167 bộ đèn OSRAM CRI 97 + OPPLE theo từng khu vực (4 tầng — Q Villa)</caption>
+          <thead>
+            <tr>
+              <th>Phòng / Khu Vực</th>
+              <th>Tầng / Cốt Trần</th>
+              <th>Cấu Hình Đèn Chốt (OSRAM / OPPLE)</th>
+              <th>SL &amp; Lỗ Khoét</th>
+              <th>Màu CCT &amp; Độ Rọi</th>
+              <th>Chỉnh Góc Chóa &amp; Lưu Ý Thi Công</th>
+              <th>Kịch Bản Aqara H1 (Không Cần Dim)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>1. Tiền Sảnh &amp; Phòng Khách</th>
+              <td><strong>Tầng 1</strong><br>Sảnh: Phẳng <code>+3.40m</code><br>Khách: <code>+3.53m / +3.40m</code></td>
+              <td>
+                • <code>Lộ 1 (Tiền Sảnh)</code>: <strong>03 DL OSRAM <code>65°</code> Đen <code>10W</code> (<code>IMG_2943</code>)</strong> thẳng tâm dọc (đã bỏ hộp trần &amp; bỏ LED dây Sảnh)<br>
+                • <code>Lộ 3 (Viền Khách)</code>: <strong>12 DL OSRAM <code>65°</code> Đen <code>10W</code></strong> khung <code>4×4</code> ngoài 2 khe gió ĐH<br>
+                • <code>Lộ 4</code>: LED dây COB <code>24V 3000K</code> hắt khe Khách &amp; khe rèm Tây (<strong>bỏ 100% Ray nam châm <code>L5</code></strong>)<br>
+                • <code>Lộ 6</code>: <strong>01 Quạt trần 5 cánh gỗ kèm đèn LED <code>24W</code></strong> (bỏ 3 chấm mini giữa trần)
+              </td>
+              <td>
+                • <code>15</code> lỗ <code>Φ75mm</code><br>
+                • <code>02</code> Ống bơ Hiên <code>IP54</code><br>
+                • <code>01</code> Ty sắt <code>M10/M12</code> sàn T2
+              </td>
+              <td>
+                • <code>4000K</code> (Đèn trần)<br>
+                • <code>3000K</code> (LED <code>L4</code> &amp; Hiên)<br>
+                • <strong>55 – 485 Lux</strong>
+              </td>
+              <td>
+                • <strong>Tiền Sảnh:</strong> Cách tường Tây/Đông <code>1065mm</code>, bước <code>562-562mm</code>, lỗ Nam cách tường sau tủ giày <code>845mm</code>.<br>
+                • <strong>Tất cả <code>15</code> bóng đều chiếu thẳng <code>0°</code> (<code>65°</code> chóa đen sâu chống chói)</strong>; cấy ty quạt <code>L6</code> trước khi bắn thạch cao.
+              </td>
+              <td>
+                • <strong>Đón khách:</strong> <code>L1 + L3 + L4 + L6</code>.<br>
+                • <strong>Gió mát tự nhiên:</strong> <code>L6 + L4</code>.<br>
+                • <strong>Xem phim:</strong> Chỉ <code>L4</code> (<code>55 Lux</code>).
+              </td>
+            </tr>
+            <tr>
+              <th>2. Phòng Ăn, Bếp Chữ L &amp; Đảo Bếp</th>
+              <td><strong>Tầng 1</strong><br>Phẳng <code>+3.40m</code></td>
+              <td>
+                • <code>Lộ 5A</code>: <strong>06 DL OSRAM <code>65°</code> Đen <code>10W</code></strong> (<code>04</code> dọc Đông + <code>02</code> hành lang thang/WC1)<br>
+                • <code>Lộ 6A</code>: <strong>01 Quạt trần 5 cánh kèm đèn LED <code>24W</code></strong> tâm Bàn Ăn 8 ghế<br>
+                • <code>Lộ 12 [4d] (Đảo Bếp)</code>: <strong>03 Spot OSRAM Đen (<code>IMG_2938</code> · <code>8W</code> · Góc <code>36°</code> rộng êm)</strong> bước <code>250-250mm</code><br>
+                • <code>Lộ 12 (Bếp)</code>: <strong>04 DL OSRAM <code>65°</code> Đen <code>10W</code></strong> + LED đáy tủ bếp <code>L10</code> (<code>4000K</code>)
+              </td>
+              <td>
+                • <code>13</code> lỗ <code>Φ75mm</code><br>
+                • <code>03</code> Ống bơ Sân sau <code>IP54</code><br>
+                • <code>01</code> Ty sắt <code>M10/M12</code> bàn ăn
+              </td>
+              <td>
+                • <code>4000K CRI 97</code> (Bếp, Đảo, Sân sau)<br>
+                • <strong>380 – 550 Lux</strong>
+              </td>
+              <td>
+                • <strong>Cụm Đảo Bếp <code>36°</code>:</strong> Kẻ laser xanh chấm cùng lúc <code>3</code> tâm bước <code>250-250mm</code> (sai số <code>±2mm</code>), chiếu thẳng <code>0°</code> phủ mặt đá rộng êm.<br>
+                • <strong>Dãy Bếp Bắc:</strong> Cách tường Bắc <code>1000mm</code> (tránh cánh tủ bếp trên sâu <code>380mm</code>).
+              </td>
+              <td>
+                • <strong>Nấu ăn (<code>550 Lux</code>):</strong> <code>L12 + L10 + L5A</code>.<br>
+                • <strong>Ăn tối mát mẻ:</strong> <code>L6A + L5A + Đảo 36°</code>.
+              </td>
+            </tr>
+            <tr>
+              <th>3. Phòng Master PA2 &amp; Pantry RO D7A</th>
+              <td><strong>Tầng 2</strong><br>Ngủ/Thay đồ: <code>+3.13m / +3.00m</code><br>Pantry D7A: <code>+3.00m</code></td>
+              <td>
+                • <strong>Khu Ngủ (<code>4000K</code>):</strong> <code>CT1</code> <code>02</code> Spot <code>8W 24°</code> đầu giường + <code>CT2</code> <code>02</code> DL <code>65°</code> Tủ #3 + <code>CT3</code> <strong><code>02</code> Mini <code>Φ45 6W 24°</code> đuôi giường</strong> + <code>02</code> Spot <code>8W 24°</code> rọi Vách Tranh PA2 + LED <code>L14 3000K</code><br>
+                • <strong>Thay Đồ (<code>4000K</code>):</strong> Vòm Barrisol <code>Ø1.2m</code> (<code>L17</code>) + <code>01</code> OPPLE cửa <code>O1</code> + <code>L18</code> (<code>04</code> Spot <code>10W 36°</code> Tủ Đảo/#1/#2 + <code>02</code> DL <code>65°</code> Bàn Phấn) + LED tủ <code>L19</code><br>
+                • <strong>Pantry RO <code>D7A</code>:</strong> <code>01</code> DL OSRAM <code>65° 10W 4000K</code> trần phẳng (không hộc rèm)
+              </td>
+              <td>
+                • <code>14</code> lỗ <code>Φ75mm</code> (Master + Pantry)<br>
+                • <code>02</code> lỗ <code>Mini Φ45mm</code><br>
+                • <code>01</code> Vòm <code>Ø1.200mm</code><br>
+                • <code>03</code> Ống bơ Logia <code>IP54</code>
+              </td>
+              <td>
+                • <code>4000K</code> (Ngủ 3 CT, Tủ, Pantry)<br>
+                • <code>3000K</code> (LED hắt <code>L14</code>, Logia)<br>
+                • <strong>85 – 440 Lux</strong>
+              </td>
+              <td>
+                • <strong><code>02</code> Spot Vách Tranh PA2:</strong> Cách mặt vách <code>300mm</code>, <strong>bẻ <code>18°</code> hướng Nam</strong>.<br>
+                • <strong><code>04</code> Spot Tủ Thay Đồ (<code>36°</code>):</strong> <strong>Bẻ <code>18°</code></strong> vào Tủ Đảo PA2 &amp; Tủ #1-#2.<br>
+                • <strong><code>02</code> Bàn Phấn O2:</strong> Dịch cách tường gương Tây đúng <strong><code>380mm</code></strong>.<br>
+                • <strong><code>02</code> Mini <code>Φ45</code>:</strong> Đuôi giường bước <code>150mm</code>, chiếu thẳng <code>0°</code>, giấu nguồn ra khe trần.
+              </td>
+              <td>
+                • <strong>Chill trước ngủ:</strong> <code>L14 (3K) + Mini Φ45</code>.<br>
+                • <strong>Phối đồ (<code>440 Lux</code>):</strong> <code>Vòm Ø1.2m + L18 + L19</code>.<br>
+                • <strong>Pantry:</strong> Bật riêng độc lập.
+              </td>
+            </tr>
+            <tr>
+              <th>4. Phòng Thờ Gia Tiên (PA 1 + Vách W7)</th>
+              <td><strong>Tầng 3 (Bắc)</strong><br><code>+3.15m / +3.00m</code></td>
+              <td>
+                • <code>Lộ 14a &amp; Lộ 14b</code>: <strong>Toàn bộ <code>08</code> DL OSRAM <code>65°</code> Đen (<code>IMG_2943</code> · <code>10W</code> · <code>3000K</code>)</strong> chiếu nền êm dịu — <strong>0% Spotlight rọi gắt <code>24°</code>!</strong><br>
+                • <code>Lộ 16</code>: <strong>Đèn lồng thả trần sát trần (<code>~45cm</code>, 0% quạt trần)</strong><br>
+                • <code>Lộ 15 + W7</code>: LED hắt trần <code>3000K</code> + <strong>Vách W7 Đá Kem tường Đông (LED viền <code>2700K</code> + Tranh Trúc Chỉ <code>110×42cm</code> + Đôi đèn sen)</strong>
+              </td>
+              <td>
+                • <code>08</code> lỗ <code>Φ75mm</code> (bước <code>1420mm</code>)<br>
+                • <code>01</code> Móc đèn lồng <code>L16</code><br>
+                • <code>03</code> Ống bơ Logia <code>IP54</code>
+              </td>
+              <td>
+                • <code>3000K</code> (Trần <code>65°</code>)<br>
+                • <code>2700K</code> (Trúc Chỉ &amp; Vách W7)<br>
+                • <strong>215 – 345 Lux</strong>
+              </td>
+              <td>
+                • <strong>Ban Gia Tiên <code>PA 1</code> (<code>1,77m</code>) tựa tường Đông:</strong> Toàn bộ <code>08</code> bóng trần để thẳng <strong><code>0°</code> (<code>65°</code> dịu)</strong>, tuyệt đối không rọi gắt làm nhạt ánh sáng Tranh Trúc Chỉ &amp; LED viền <code>2700K</code>.<br>
+                • Gia cố thép hộp <code>50×50</code> tại Trục B cho cửa lùa 4 cánh.
+              </td>
+              <td>
+                • <strong>Ngày thường:</strong> <code>Trúc Chỉ W7 + L16</code> (+ <code>L14a</code> nếu cần).<br>
+                • <strong>Giỗ Tết:</strong> <code>L14a + L14b + W7 + L16</code>.
+              </td>
+            </tr>
+            <tr>
+              <th>5. Phòng Làm Việc Đôi (5000K) &amp; Đọc Sách D7A</th>
+              <td><strong>Tầng 3 (Nam &amp; Đông)</strong><br>P.LV: Phẳng <code>+3.13m</code><br>Đọc sách: Phẳng <code>+3.00m</code></td>
+              <td>
+                • <code>Lộ S1</code>: <strong>03 DL OSRAM <code>65°</code> Đen <code>10W</code> <code>5000K</code></strong> dọc 2 Bàn đôi tường Tây (bỏ Ray 48V)<br>
+                • <code>Lộ S3</code>: <strong>04 DL OSRAM <code>65°</code> Đen <code>10W</code> <code>5000K</code></strong> khu Sofa &amp; Bắc<br>
+                • <code>Lộ S2</code>: <strong>02 Spot OSRAM Đen (<code>IMG_2938</code> · <code>8W</code> · <code>5000K</code> · <code>24°</code>)</strong> rọi Tủ Sách Nam <code>2.44m</code> + LED kệ sách <code>3000K</code><br>
+                • <code>Góc Đọc Sách D7A</code>: <strong>01 DL OSRAM <code>65°</code> Đen <code>10W</code> <code>3000K</code></strong> trần phẳng <code>+3.00m</code>
+              </td>
+              <td>
+                • <code>09</code> lỗ <code>Φ75mm</code> (P.LV <code>5K</code>)<br>
+                • <code>01</code> lỗ <code>Φ75mm</code> (Đọc sách <code>3K</code>)<br>
+                • <code>03</code> lỗ <code>Φ75mm</code> OPPLE HL T3
+              </td>
+              <td>
+                • <strong>Duy nhất <code>5000K</code></strong> (P.Làm Việc)<br>
+                • <code>3000K</code> (Đọc sách D7A)<br>
+                • <strong>220 – 530 Lux</strong>
+              </td>
+              <td>
+                • <strong>P.Làm Việc:</strong> Trần phẳng 1 cốt <code>+3.13m</code>, không khe hắt; dãy Tây cách tường <code>450mm</code> bước <code>1280mm</code>.<br>
+                • <strong><code>02</code> bóng Tủ Sách <code>S2</code>:</strong> Cách tường Nam <code>850mm</code> (cách tủ <code>350mm</code>), cách nhau <code>1000mm</code>, <strong>bẻ góc <code>24°</code> hướng Nam</strong> quét 4 khoang tủ sách.
+              </td>
+              <td>
+                • <strong>Làm việc đôi (<code>530 Lux</code>):</strong> <code>S1 + S2 + S3</code>.<br>
+                • <strong>Làm khuya / Đọc sách:</strong> <code>S2</code> (phản xạ tủ) hoặc <code>Đọc sách D7A (3K)</code>.
+              </td>
+            </tr>
+            <tr>
+              <th>6. Năm Phòng Ngủ Con &amp; Ông Bà (Trục A–B &amp; B–D)</th>
+              <td><strong>Tầng 1, 2, 3</strong><br><code>+3.13m / +3.00m</code></td>
+              <td>
+                • <strong>Đồng bộ <code>4000K</code> tách 3 công tắc độc lập:</strong><br>
+                &nbsp;– <code>CT1</code>: <code>02</code> Spot OSRAM <code>8W 4000K 24°</code> đầu giường (<code>10</code> bóng / 5 phòng)<br>
+                &nbsp;– <code>CT2</code>: DL OSRAM <code>65° 10W 4000K</code> (<code>04</code> bóng/phòng A–B; <code>05</code> bóng/phòng B–D — <strong>đã bỏ Ray Lộ 12!</strong>)<br>
+                &nbsp;– <code>CT3</code>: <strong><code>02</code> OSRAM Mini <code>Φ45 6W 4000K 24°</code> đuôi giường/phòng</strong> (<code>10</code> bóng / 5 phòng)<br>
+                • <code>LED Hắt 24V</code>: <code>3000K</code> hắt 4 cạnh khe trần &amp; khe rèm (bật chill tối)
+              </td>
+              <td>
+                • <code>32</code> lỗ <code>Φ75mm</code> (5 phòng)<br>
+                • <code>10</code> lỗ <code>Mini Φ45mm</code> (5 phòng)<br>
+                • <code>06</code> Ống bơ Ban công Đông <code>IP54</code>
+              </td>
+              <td>
+                • <strong><code>4000K</code> cả 3 CT</strong><br>
+                • <code>3000K</code> (LED hắt <code>24V</code>)<br>
+                • <strong>48 – 390 Lux</strong>
+              </td>
+              <td>
+                • <strong>Mũi khoét riêng <code>Φ45mm</code>:</strong> Cấm khoét nhầm mũi <code>Φ75</code> vào <code>12</code> vị trí Mini đuôi giường! Cách tâm <code>150mm</code>, cách mép đuôi giường <code>200mm</code>, chiếu thẳng <code>0°</code>.<br>
+                • <strong>Giấu Driver <code>6W</code> Mini <code>Φ45</code>:</strong> Kéo dây thứ cấp đặt cục nguồn trên gờ khe hắt trần gần nhất để bảo trì dễ dàng.
+              </td>
+              <td>
+                • <strong>Sinh hoạt / Học bài:</strong> <code>CT2 (+ CT1)</code>.<br>
+                • <strong>Tối nhẹ nhàng:</strong> <code>CT3 Mini Φ45 + LED 3K</code>.<br>
+                • <strong>Đi ngủ:</strong> Chỉ <code>LED Hắt 3000K</code>.
+              </td>
+            </tr>
+            <tr>
+              <th>7. Bốn Phòng Vệ Sinh (WC-01, WC2 Master, WC T2, WC T3)</th>
+              <td><strong>Tầng 1, 2, 3</strong><br>Chịu ẩm xanh <code>+2.40m</code></td>
+              <td>
+                • <code>[8a] Lavabo &amp; Sảnh</code>: <strong>10 DL OSRAM <code>65°</code> Đen <code>10W 4000K</code></strong> (<code>07</code> Lavabo dịch gương <code>380mm</code> + <code>03</code> giữa sảnh WC chung)<br>
+                • <code>[8] Tắm &amp; Bồn Cầu</code>: <strong>08 Spot OSRAM <code>8W 36° 4000K IP44</code></strong> (<code>04</code> buồng tắm + <code>04</code> bồn cầu — đã bổ sung WC-01)<br>
+                • <code>LED WC</code>: <code>20m</code> LED đúc đặc <code>24V IP68 4000K</code> + <code>04</code> nguồn <code>200W IP67</code>
+              </td>
+              <td>
+                • <code>18</code> lỗ <code>Φ75mm</code> (4 WC)<br>
+                • <code>04</code> Nắp thăm nhôm <code>450×450</code>
+              </td>
+              <td>
+                • <code>4000K CRI 97</code><br>
+                • <strong>65 – 390 Lux</strong>
+              </td>
+              <td>
+                • <strong>QUY TẮC <code>380MM</code>:</strong> Toàn bộ <code>07</code> bóng Lavabo ở 4 WC bắt buộc dịch cách tường gương đúng <strong><code>380mm</code></strong> (<code>350–400mm</code>) để soi sáng thẳng mặt không đổ bóng hốc mắt.<br>
+                • Nguồn <code>IP67</code> đặt ngay trên lỗ thăm trần quạt hút mùi.
+              </td>
+              <td>
+                • <strong>Ban ngày / Tối:</strong> Cảm biến <code>FP1E</code> bật Trần + LED Gương.<br>
+                • <strong>Sau 22h:</strong> Chỉ bật LED Gương <code>IP68</code> (<code>65 Lux</code>).
+              </td>
+            </tr>
+            <tr>
+              <th>8. Tầng Tum (Trong Nhà OPPLE &amp; Ngoài Trời Trần Nhôm Basi)</th>
+              <td><strong>Tầng Tum</strong><br>Trong nhà: <code>+3.13m / +3.00m</code><br>Ngoài trời: <strong>Trần Nhôm Basi</strong></td>
+              <td>
+                • <strong>Trong nhà (<code>[1a]</code>):</strong> <strong>07 DL <code>OPPLE Rc-U 9W 55°</code> lòng đen <code>4000K</code></strong> (<code>04</code> Hành lang thang + <code>03</code> Phòng Kho Solar) + LED khe hắt <code>L2</code> (<code>1</code> nguồn <code>200W</code>)<br>
+                • <strong>Ngoài trời Trần nhôm Basi (<code>[9b]</code> &amp; <code>[9a]</code>):</strong> <strong>15 Ống bơ nổi <code>OPPLE IP54/IP65</code></strong> (<code>03</code> Sân trước <code>3K</code> + <code>08</code> Lam BBQ/Yoga <code>3K</code> + <code>04</code> Sân giặt phơi <code>4K</code>)
+              </td>
+              <td>
+                • <code>07</code> lỗ <code>Φ75mm</code> trong nhà<br>
+                • <code>15</code> Ống bơ nổi <code>IP54</code> (<strong>KHÔNG khoét thạch cao</strong>)
+              </td>
+              <td>
+                • <code>4000K</code> (Trong nhà &amp; Giặt phơi)<br>
+                • <code>3000K</code> (Sân trước &amp; BBQ)<br>
+                • <strong>180 – 260 Lux</strong>
+              </td>
+              <td>
+                • <strong>Khu ngoài trời làm Trần nhôm Basi:</strong> Lắp Ống bơ nổi <code>OPPLE IP54</code> giữ nguyên kết cấu nan nhôm và chống mưa tạt 100% (chỉ dùng âm trần <code>IP54</code> vùng mái kín nếu muốn; tuyệt đối tránh <code>IP20</code> ngoài trời).<br>
+                • Đặt nguồn LED <code>200W</code> đầu khe hắt sát cửa phòng Kho Solar.
+              </td>
+              <td>
+                • <strong>Tiệc BBQ tối:</strong> <code>11</code> Ống bơ <code>3000K</code> + HL.<br>
+                • <strong>Giặt phơi tối:</strong> <code>04</code> Ống bơ <code>4000K</code> + Kho Solar.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <strong>Q Villa (2026) — Mô Phỏng Chiếu Sáng 3D Chốt Thi Công (OSRAM CRI 97 + OPPLE · 167 Bộ Đèn)</strong><br>
+      Xem trọn bộ hồ sơ giấy &amp; Zalo chốt đơn tại <a href="ho-so-tran-den-final.html">ho-so-tran-den-final.html</a> • Về <a href="index.html">Trang Chủ Tổng Dự Toán</a> • Bản mô phỏng thử nghiệm cũ lưu trữ tại <a href="chieu-sang-osram-3d.html">chieu-sang-osram-3d.html</a>
+    </div>
+  </footer>
+
+  <!-- Light-Dismiss Zoom/Pan Modal -->
+  <dialog id="lightingBlueprintDialog" class="blueprint-dialog" closedby="any" aria-labelledby="lightingDialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="lightingDialogTitle" style="font-size:0.98rem;font-weight:800;color:#fff;">Bản Vẽ Chiếu Sáng Chốt Thi Công — Q Villa</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="studio-chip" onclick="setDialogZoom(1)">100%</button>
+          <button type="button" class="studio-chip" onclick="setDialogZoom(2)">200%</button>
+          <button type="button" class="studio-chip" onclick="setDialogZoom(3)">300%</button>
+          <span id="dialogZoomReadout" style="font-size:0.79rem;font-weight:800;color:#fde68a;min-width:46px;text-align:center;">100%</span>
+          <a id="dialogRawLink" href="assets/tran_den_final/lighting_02.jpg" target="_blank" rel="noopener" class="studio-chip" style="border-color:#10b981;color:#6ee7b7;">↗️ Mở Ảnh Gốc</a>
+          <form method="dialog" style="margin:0;">
+            <button type="submit" class="dialog-close-btn">✕ Đóng (Esc)</button>
+          </form>
+        </div>
+      </div>
+      <div id="lightingDialogStage" style="flex:1;overflow:auto;background:#090f1a;border-radius:8px;padding:10px;cursor:zoom-in;user-select:none;">
+        <img id="lightingDialogImg" src="assets/tran_den_final/lighting_02.jpg" alt="Bản vẽ phóng to" draggable="false" style="width:100%;max-width:none;height:auto;border-radius:8px;background:#fff;display:block;margin:auto;">
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/qvilla-3d-lighting-final.js"></script>
+  <script>
+    let dlgZoom = 1, dlgDrag = false, dlgMoved = false, dlgSX = 0, dlgSY = 0, dlgSL = 0, dlgST = 0;
+
+    function setDialogZoom(z) {
+      dlgZoom = Math.min(5, Math.max(1, Math.round(z * 100) / 100));
+      const img = document.getElementById('lightingDialogImg');
+      const stage = document.getElementById('lightingDialogStage');
+      const readout = document.getElementById('dialogZoomReadout');
+      if (img) img.style.width = Math.round(dlgZoom * 100) + '%';
+      if (readout) readout.textContent = Math.round(dlgZoom * 100) + '%';
+      if (stage) stage.style.cursor = dlgZoom > 1.02 ? 'grab' : 'zoom-in';
+    }
+
+    function openBlueprintModal(src, title) {
+      const dialog = document.getElementById('lightingBlueprintDialog');
+      const img = document.getElementById('lightingDialogImg');
+      const titleEl = document.getElementById('lightingDialogTitle');
+      const rawLink = document.getElementById('dialogRawLink');
+      if (img && src) img.src = src;
+      if (rawLink && src) rawLink.href = src;
+      if (titleEl && title) titleEl.textContent = title;
+      setDialogZoom(1);
+      if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+    }
+
+    (function initDialogZoomPan() {
+      const stage = document.getElementById('lightingDialogStage');
+      const img = document.getElementById('lightingDialogImg');
+      if (!stage || !img) return;
+      stage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        setDialogZoom(dlgZoom + (e.deltaY < 0 ? 0.35 : -0.35));
+      }, { passive: false });
+      stage.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        dlgDrag = true; dlgMoved = false;
+        dlgSX = e.clientX; dlgSY = e.clientY;
+        dlgSL = stage.scrollLeft; dlgST = stage.scrollTop;
+        if (dlgZoom > 1.02) stage.style.cursor = 'grabbing';
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!dlgDrag) return;
+        const dx = e.clientX - dlgSX, dy = e.clientY - dlgSY;
+        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) dlgMoved = true;
+        if (dlgZoom > 1.02) { stage.scrollLeft = dlgSL - dx; stage.scrollTop = dlgST - dy; }
+      });
+      window.addEventListener('mouseup', () => {
+        if (!dlgDrag) return;
+        dlgDrag = false;
+        if (dlgZoom > 1.02) stage.style.cursor = 'grab';
+      });
+      img.addEventListener('click', () => {
+        if (dlgMoved) return;
+        setDialogZoom(dlgZoom < 1.8 ? 2.2 : (dlgZoom < 3.0 ? 3.2 : 1));
+      });
+    })();
+  </script>
+  <script src="assets/qvilla-nav.js" defer></script>
+</body>
+</html>

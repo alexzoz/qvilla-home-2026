@@ -100,7 +100,8 @@
             { href: "aqara-smarthome.html", icon: "⚡", title: "Bản Đồ Công Tắc Aqara, Schneider & Mạng Wifi PoE" },
             { href: "so-do-cong-tac-4-tang.html", icon: "🔌", title: "Sơ Đồ Công Tắc 4 Tầng & Giỏ Săn Sale Shopee", badge: "MỚI" },
             { href: "ho-so-tran-den-final.html", icon: "💡", title: "Hồ Sơ Ánh Sáng & Khoét Lỗ Final OSRAM + OPPLE (167 Đèn)", badge: "FINAL" },
-            { href: "chieu-sang-osram-3d.html", icon: "🔦", title: "Phòng Lab Chiếu Sáng 3D OSRAM & Quạt Trần" }
+            { href: "mo-phong-chieu-sang-3d-chot.html", icon: "🧊", title: "Mô Phỏng Chiếu Sáng 3D Chốt Thi Công (6 Khu • 167 Đèn)", badge: "3D CHỐT" },
+            { href: "chieu-sang-osram-3d.html", icon: "🔦", title: "Phòng Lab Chiếu Sáng 3D Bản Thử Nghiệm Cũ" }
           ]
         }
       ]
