@@ -81,6 +81,7 @@
           items: [
             { href: "op-lat-chia-gach.html", icon: "📐", title: "Chia Khổ Gạch 1m/1m2 T1, Gỗ Xương Cá & 4 WC" },
             { href: "tran-thach-cao.html", icon: "✨", title: "Trần Thạch Cao 4 Tầng (T1 → T2 → T3 → Tum)" },
+            { href: "ho-so-tran-den-final.html", icon: "📐", title: "Hồ Sơ Final Giao Thợ: 11 Tờ Thạch Cao + 6 Tờ Đèn (167 Bộ)", badge: "FINAL" },
             { href: "son-gach-phoi-mau.html", icon: "🎨", title: "Bảng Phối Màu Sơn Nội/Ngoại Thất & Gạch Đá" },
             { href: "giam-sat-wc.html", icon: "🚽", title: "Giám Sát Kỹ Thuật & Thiết Bị 04 Phòng Vệ Sinh" }
           ]
@@ -97,7 +98,9 @@
           heading: "⚡ Điện Thông Minh, Chiếu Sáng & Quạt Trần",
           items: [
             { href: "aqara-smarthome.html", icon: "⚡", title: "Bản Đồ Công Tắc Aqara, Schneider & Mạng Wifi PoE" },
-            { href: "chieu-sang-osram-3d.html", icon: "💡", title: "Phòng Lab Chiếu Sáng 3D OSRAM & Quạt Trần" }
+            { href: "so-do-cong-tac-4-tang.html", icon: "🔌", title: "Sơ Đồ Công Tắc 4 Tầng & Giỏ Săn Sale Shopee", badge: "MỚI" },
+            { href: "ho-so-tran-den-final.html", icon: "💡", title: "Hồ Sơ Ánh Sáng & Khoét Lỗ Final OSRAM + OPPLE (167 Đèn)", badge: "FINAL" },
+            { href: "chieu-sang-osram-3d.html", icon: "🔦", title: "Phòng Lab Chiếu Sáng 3D OSRAM & Quạt Trần" }
           ]
         }
       ]
