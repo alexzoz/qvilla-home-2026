@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sơ Đồ Lắp Đặt Công Tắc &amp; Đấu Dây 4 Tầng (3 Phương Án: Cơ XHOME • Hybrid Tinh Gọn • Hybrid Đầy Đủ) — Q Villa</title>
+  <title>Sơ Đồ Công Tắc 4 Tầng &amp; Giỏ Hàng Săn Sale Shopee (Schneider AvatarOn × Aqara) — Q Villa</title>
+  <script src="assets/qvilla-nav.js" defer></script>
   <style>
     :root {
       color-scheme: dark;
@@ -327,6 +328,92 @@
       font-size: 0.88rem;
       max-width: 1000px;
     }
+
+    /* Critical Top Section (Priority 1 for Electrician) */
+    .verified-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 95, 70, 0.28));
+      border: 1.5px solid rgba(16, 185, 129, 0.65);
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: #ecfdf5;
+    }
+
+    .critical-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .crit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--emerald);
+      border-radius: 13px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .crit-card.amber { border-top-color: var(--amber); }
+    .crit-card.sky { border-top-color: var(--sky); }
+
+    .crit-card h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.35;
+    }
+
+    .crit-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .crit-card li strong { color: #f8fafc; }
+
+    .danger-strip {
+      background: rgba(220, 38, 38, 0.14);
+      border: 1.5px solid rgba(239, 68, 68, 0.55);
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-size: 0.84rem;
+      color: #fecaca;
+      margin-bottom: 18px;
+    }
+
+    .danger-strip strong { color: #fff; }
+
+    .sched-toggle-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .sched-toggle-btn:hover { border-color: var(--sky); }
+    .collapsed-on-screen { display: none; }
 
     /* Floor Plan Toolbar & Legend */
     .map-toolbar {
@@ -765,7 +852,9 @@
         print-color-adjust: exact !important;
       }
       header, .pdf-bar, .map-toolbar, .inspector-panel, .no-print,
-      .hero h2, .hero-sub, .pa-switcher,
+      .hero h2, .hero-sub, .pa-switcher, .verified-strip, .pa2-subbar, .quick-jump-bar,
+      .shopee-toolbar, .shopee-extra-block,
+      #sec-critical,
       #sec-floorplans .sec-head, #sec-wiring .sec-head,
       .floor-mini-table {
         display: none !important;
@@ -781,8 +870,8 @@
         background: #f1f5f9 !important;
         border: 1.5px solid #0f172a !important;
         border-radius: 6px;
-        padding: 6px 10px;
-        margin-bottom: 5px;
+        padding: 4px 10px;
+        margin-bottom: 4px;
         color: #0f172a !important;
       }
       .legend-bar {
@@ -795,25 +884,28 @@
       /* Clean block layout for reliable Chrome PDF pagination */
       .print-page1-boq {
         display: block !important;
-        margin-top: 4px;
+        margin-top: 3px;
       }
       .print-page1-boq table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 0.71rem !important;
+        font-size: 10px !important;
       }
       .print-page1-boq th, .print-page1-boq td {
-        padding: 3.5px 7px !important;
+        padding: 2px 6px !important;
         border: 1px solid #cbd5e1 !important;
         color: #0f172a !important;
       }
       .print-page1-boq thead th { background: #e2e8f0 !important; }
       #sec-boq > .container > .sec-head,
+      #sec-boq > .container > details.boq-collapse,
+      #sec-boq > .container > details,
       #sec-boq > .container > .table-wrap,
-      #sec-boq > .container > div:last-child,
-      #sec-floorplans .legend-bar {
+      #sec-floorplans .legend-bar,
+      .sched-toggle-btn {
         display: none !important;
       }
+      .collapsed-on-screen { display: block !important; }
       .map-workspace { grid-template-columns: 1fr !important; }
       .floor-sheet {
         display: block !important;
@@ -882,6 +974,195 @@
     }
 
     .print-banner, .print-page1-boq { display: none; }
+
+    /* PA2 Staircase Sub-selector & Quick Jump Bar */
+    .pa2-subbar {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pa2-subbar-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+
+    .pa2-subpills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .sub-pill {
+      background: var(--surface);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sub-pill:hover { border-color: #10b981; color: #fff; }
+    .sub-pill.active {
+      background: #10b981;
+      color: #022c22;
+      border-color: #10b981;
+      font-weight: 800;
+    }
+
+    .quick-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--surface);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .jump-pill:hover { border-color: var(--sky); color: #fff; }
+    .jump-pill.shopee {
+      background: rgba(249, 115, 22, 0.16);
+      border-color: rgba(249, 115, 22, 0.55);
+      color: #fdba74;
+    }
+    .jump-pill.shopee:hover { background: rgba(249, 115, 22, 0.28); color: #fff; }
+
+    /* Shopee Cart Controls */
+    .shopee-toolbar {
+      background: linear-gradient(145deg, rgba(249, 115, 22, 0.12), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .shopee-toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shopee-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+    }
+
+    .shop-opt-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.81rem;
+      color: #e2e8f0;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .shop-opt-lbl input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #f97316;
+      cursor: pointer;
+    }
+
+    .shopee-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-copy-shopee {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-copy-shopee:hover { filter: brightness(1.08); }
+
+    .btn-reset-shopee {
+      background: var(--surface-2);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset-shopee:hover { border-color: var(--rose); color: #fecaca; }
+
+    .shop-progress-pill {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 0.77rem;
+      font-weight: 800;
+    }
+
+    .buy-chk {
+      width: 17px;
+      height: 17px;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+
+    tr.bought-row td {
+      opacity: 0.48;
+      text-decoration: line-through;
+    }
+    tr.bought-row td:first-child { opacity: 1; text-decoration: none; }
+
+    .shopee-note-banner {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: #fde68a;
+      margin-bottom: 14px;
+    }
   </style>
 </head>
 <body>
@@ -889,19 +1170,16 @@
   <header>
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <span class="brand-badge">Hồ Sơ Điện 4 Tầng</span>
-        <div>
-          <h1>Sơ Đồ Lắp Đặt Công Tắc &amp; Đấu Dây Cho Thợ Điện Nước</h1>
-          <p>Biệt Thự Q Villa (XHOME) — Đối chiếu trực tiếp CĐ-11, CĐ-12, CĐ-13, CĐ-14 • Không Giá Tiền</p>
+        <span class="brand-badge">Điện &amp; Đèn • 4 Tầng</span>
+        <div class="brand-title">
+          <h1>Sơ Đồ Công Tắc 4 Tầng &amp; Giỏ Săn Sale Shopee</h1>
+          <p>Biệt Thự Q Villa (XHOME) — Đối chiếu CĐ-03..14 • Không Giá Tiền</p>
         </div>
       </a>
       <nav class="nav-links" aria-label="Điều hướng">
         <a href="index.html">🏠 Trang Chủ</a>
         <a href="aqara-smarthome.html">🤖 Smarthome Aqara</a>
-        <a href="#sec-floorplans">🗺️ 1. Mặt Bằng 4 Tầng</a>
-        <a href="#sec-wiring">🔌 2. 5 Sơ Đồ Đấu Dây</a>
-        <a href="#sec-boq">📋 3. Bảng Mã Thiết Bị</a>
-        <button type="button" class="nav-btn primary" onclick="triggerPrint()">🖨️ In / Xuất PDF Phương Án Đang Chọn</button>
+        <button type="button" class="nav-btn primary" onclick="triggerPrint()">🖨️ In / Xuất PDF</button>
       </nav>
     </div>
   </header>
@@ -915,7 +1193,12 @@
         <!-- Auto-populated BOQ summary & rules on Page 1 of PDF -->
       </div>
 
-      <span class="eyebrow no-print">CHỌN PHƯƠNG ÁN THI CÔNG ĐỂ XEM MẶT BẰNG &amp; DANH SÁCH ĐẾ ÂM TƯƠNG ỨNG</span>
+      <div class="verified-strip">
+        <span style="background:#10b981;color:#022c22;font-weight:900;font-size:0.74rem;padding:3px 10px;border-radius:99px;text-transform:uppercase;white-space:nowrap;">✅ Đã Nghiệm Thu Thực Tế Công Trường</span>
+        <span><strong>Đế âm vuông 86×86mm loại sâu (≥ 50mm) + đã chừa khe hở 1,2 – 1,5 cm</strong> &rarr; Tương thích <strong>100% cả PA 1, PA 2 và PA 3</strong>. Có thể lắp PA 1 (cơ 100%) trước rồi nâng cấp dần sang PA 2 bất cứ lúc nào mà <strong>KHÔNG cần đục thêm hay đập bỏ đế âm!</strong></span>
+      </div>
+
+      <span class="eyebrow no-print">CHỌN PHƯƠNG ÁN THI CÔNG ĐỂ XEM MẶT BẰNG &amp; BẢNG MÃ TƯƠNG ỨNG</span>
       <h2>Hồ Sơ Sơ Đồ Mặt Bằng 4 Tầng &amp; Sơ Đồ Đấu Dây Công Tắc (3 Phương Án)</h2>
       <p class="hero-sub">
         Bấm chọn <strong>1 trong 3 phương án</strong> bên dưới: toàn bộ <strong>chấm vị trí trên 4 bản vẽ CAD XHOME</strong>, <strong>số đế âm cần đục (1M / 2M / 3M)</strong>, <strong>loại công tắc 1 chiều hay 2 chiều</strong> và <strong>bảng tổng hợp mã thiết bị Schneider / Aqara</strong> sẽ tự động cập nhật đồng bộ 100% để bàn giao thợ điện nước.
@@ -939,14 +1222,14 @@
         <button type="button" class="pa-card active" id="tab-PA2" role="tab" aria-selected="true" onclick="selectPA('PA2')">
           <div class="pa-card-top">
             <span class="pa-tag">Phương Án 2 • Đề Xuất</span>
-            <span style="font-size:0.75rem;color:#6ee7b7;font-weight:700;">Tinh Gọn — Thực Dụng</span>
+            <span style="font-size:0.75rem;color:#6ee7b7;font-weight:700;">Khớp 100% Đế Đã Chôn</span>
           </div>
           <div class="pa-title">Hybrid Tinh Gọn: Rèm 2 Lớp + 4 WC + Cầu Thang</div>
-          <div class="pa-desc">Dùng Aqara đúng 3 khu thiết thực nhất (Màn hình S1E P.Khách + 4 WC tự động + Cầu thang 4 tầng + Đầu giường Master bấm Rèm). Bỏ dây đảo chiều cơ cầu thang &amp; đế trong WC.</div>
-          <div class="pa-counts">
-            <span class="count-pill green">14 mặt Aqara</span>
-            <span class="count-pill blue">32 mặt Schneider</span>
-            <span class="count-pill amber">46 đế âm 86×86 (-7 đế)</span>
+          <div class="pa-desc" id="pa2-card-desc">Dùng Aqara đúng 3 khu thiết thực nhất (S1E P.Khách + 4 WC + Cầu thang 2 chiều 2 đầu Aqara + Master bấm Rèm). Khớp khít 1 đế T1-02 &amp; T2-05, không đục tường!</div>
+          <div class="pa-counts" id="pa2-card-counts">
+            <span class="count-pill green">18 mặt Aqara</span>
+            <span class="count-pill blue">28 mặt Schneider</span>
+            <span class="count-pill amber">46 mặt (7 đế dư → Ổ cắm/Mặt che)</span>
           </div>
         </button>
 
@@ -960,9 +1243,18 @@
           <div class="pa-counts">
             <span class="count-pill green">28 mặt Aqara</span>
             <span class="count-pill blue">16 mặt Schneider</span>
-            <span class="count-pill amber">44 đế âm 86×86 (-9 đế)</span>
+            <span class="count-pill amber">44 mặt (9 đế dư)</span>
           </div>
         </button>
+      </div>
+
+      <div class="pa2-subbar no-print" id="pa2-subbar">
+        <span class="pa2-subbar-label">🪜 Tùy chỉnh trục Cầu thang cho PA 2 (tự nhảy số lượng săn sale Shopee):</span>
+        <div class="pa2-subpills" role="group" aria-label="Chọn cấu hình cầu thang cho PA 2">
+          <button type="button" class="sub-pill active" id="st-2way_aqara" onclick="selectStairMode('2way_aqara')">⭐ 2 Đầu Aqara (2 Chiều + Cảm Biến • 18 Aq + 28 Sch)</button>
+          <button type="button" class="sub-pill" id="st-1way_aqara" onclick="selectStairMode('1way_aqara')">1 Đầu Aqara/Tầng (Tinh Gọn • 16 Aq + 28 Sch)</button>
+          <button type="button" class="sub-pill" id="st-mech_sch" onclick="selectStairMode('mech_sch')">Cầu Thang Cơ Schneider (Chỉ WC + Rèm • 11 Aq + 38 Sch)</button>
+        </div>
       </div>
 
       <div class="pdf-bar">
@@ -970,19 +1262,105 @@
           <strong>📄 Tải File PDF Đã Xuất Sẵn (Khổ A4 Ngang — Gửi Thẳng Zalo Cho Thợ Điện Nước):</strong>
         </div>
         <div class="pdf-bar-links">
+          <a class="pdf-btn recommended" href="So_Do_Chia_Lo_Cong_Tac_4_Tang_QVilla_Final.pdf" target="_blank" style="background:linear-gradient(135deg,#9333ea,#7c3aed);border-color:#c084fc;color:#fff;">⚡ PDF Chia Lộ Đèn 4 Tầng (A3 Mới)</a>
           <a class="pdf-btn recommended" href="Bo_So_Do_Lap_Dat_Cong_Tac_4_Tang_PA2_Hybrid_Tinh_Gon.pdf" download>⬇️ PDF PA 2: Hybrid Tinh Gọn</a>
           <a class="pdf-btn" href="Bo_So_Do_Lap_Dat_Cong_Tac_4_Tang_PA1_100_Co_XHOME.pdf" download>⬇️ PDF PA 1: 100% Cơ XHOME</a>
           <a class="pdf-btn" href="Bo_So_Do_Lap_Dat_Cong_Tac_4_Tang_PA3_Hybrid_Day_Du.pdf" download>⬇️ PDF PA 3: Hybrid Đầy Đủ</a>
         </div>
       </div>
+
+      <div class="quick-jump-bar no-print">
+        <a class="jump-pill shopee" href="#sec-boq">🛒 Nhảy nhanh: Giỏ Hàng Chuẩn Săn Sale Shopee (Công tắc • Ổ cắm • Aqara)</a>
+        <a class="jump-pill" href="#sec-critical">⚠️ 1. Lưu Ý Kéo Dây &amp; Đế Đã Chôn</a>
+        <a class="jump-pill" href="#sec-floorplans">🗺️ 2. Mặt Bằng 4 Tầng</a>
+        <a class="jump-pill" href="#sec-switch-circuit-maps" style="border-color:rgba(192,132,252,0.6);color:#e9d5ff;">⚡ 2B. 4 Tờ Chia Lộ Đèn Theo Nút</a>
+        <a class="jump-pill" href="#sec-wiring">🔌 3. 5 Sơ Đồ Đấu Dây</a>
+      </div>
     </div>
   </section>
 
-  <!-- SECTION 1: INTERACTIVE 4-FLOOR ANNOTATED CAD BLUEPRINTS -->
+  <!-- SECTION 1 (TOP PRIORITY): CRITICAL WIRING CHECKLIST & EXISTING BACKBOX GUIDE -->
+  <section id="sec-critical">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" style="color:#f59e0b;">1. PHẦN QUAN TRỌNG NHẤT — GIAO NGAY CHO THỢ ĐIỆN NƯỚC &amp; THẠCH CAO TRƯỚC KHI KÉO DÂY / ĐÓNG TRẦN</span>
+        <h2>⚠️ Checklist 3 Việc Bắt Buộc Khi Kéo Dây &amp; Cách Tận Dụng Đế Âm Đã Chôn (Không Đục Tường)</h2>
+        <p>Vì thợ điện đã chôn xong đế âm vuông loại sâu đúng khe <code>1,2 – 1,5 cm</code>, bạn chỉ cần kiểm soát đúng <strong>3 bước kéo dây + đầu chờ trần</strong> bên dưới là sau này lắp <strong>PA 1, PA 2 hay PA 3</strong> đều vừa khít 100%.</p>
+      </div>
+
+      <div class="critical-grid">
+        <div class="crit-card">
+          <h3>🔌 1. Khi Kéo Dây Vào Các Hộp Đế Công Tắc Đã Chôn</h3>
+          <ul>
+            <li>• <strong>Luồn dây Nguội <code>N</code> chờ đáy MỌI đế âm:</strong> Bắt buộc kéo kèm <code>01 sợi dây màu xanh 1.5mm²</code> bọc băng dính gập gọn dưới đáy <strong>TẤT CẢ các đế công tắc</strong> trên 4 tầng (kể cả 2 đầu công tắc đảo chiều).</li>
+            <li>• <strong>Đường ống "thông cửa" cho 4 Phòng WC:</strong> Dây đèn bồn cầu &amp; quạt hút <code>(11,Q) / (4,Q)</code> phải <strong>kéo đi qua hộp đế âm ngoài cửa WC trước rồi mới thông tiếp vào đế cạnh Lavabo bên trong WC</strong>. Làm đúng 1 đường này là chọn PA 1 hay chuyển sang PA 2 đều đổi dây trong 5 phút!</li>
+          </ul>
+        </div>
+
+        <div class="crit-card amber">
+          <h3>🔥 2. Nguồn Công Suất Lớn (2×2.5mm² + PE) &amp; Trần 4 Buồng Tắm</h3>
+          <ul>
+            <li>• <strong>4 Bình nóng lạnh (2500W):</strong> Đi dây riêng <code>2×2.5mm² + PE</code> từ <strong>RCBO chống giật 20A</strong> &rarr; qua đế công tắc <code>20A</code> ngoài cửa WC &rarr; lên bình nóng lạnh.</li>
+            <li>• <strong>4 Máy sưởi nhà tắm <code>Aqara T1 (2800W)</code>:</strong> Từ <strong>CB 20A</strong> kéo thẳng dây <code>2×2.5mm² + PE</code> lên trần buồng tắm kính (<strong>TUYỆT ĐỐI KHÔNG qua công tắc tường</strong>).</li>
+            <li>• <strong>Chờ sẵn lắp sau cho 2 WC phụ (Chung T2 &amp; T3):</strong> Đặt sẵn đoạn <strong>ống gió mềm bạc <code>Φ100</code></strong> ra hộp kỹ thuật + dặn thợ thạch cao đóng sẵn <strong>ô khung xương <code>305×605mm</code></strong> ngay tâm buồng tắm kính (không đi xương cắt ngang ô).</li>
+          </ul>
+        </div>
+
+        <div class="crit-card sky">
+          <h3>📡 3. Đầu Chờ Ổ Cắm 220V Trên Trần (Trước Khi Đóng Kín Thạch Cao)</h3>
+          <ul>
+            <li>• <strong>Trần 4 Phòng WC &amp; 4 Sảnh Thang (Cảm biến <code>FP1E</code>):</strong> Chờ sẵn mỗi WC (và 4 sảnh thang đúng ghi chú XHOME) <code>01 ổ cắm đơn 220V</code> nguồn trực tiếp trên trần (không qua công tắc) để cắm củ sạc <strong>Ugreen / Anker 5V-2A</strong> — <em>100% điện lưới, khỏi lo thay pin!</em></li>
+            <li>• <strong>Hốc Rèm 2 Lớp (P.Khách T1 &amp; Master T2):</strong> Chừa hốc rèm thạch cao rộng <strong><code>22 – 25 cm</code></strong> (gia cố xương gỗ/sắt) + đặt <strong>ổ cắm đôi 220V</strong> góc phải hốc rèm (cho 2 motor Vải + Voan).</li>
+            <li>• <strong>Cửa sổ Tây P.Làm Việc Đôi T3:</strong> Chờ <code>01 đầu nguồn 220V</code> góc trên hốc rèm cuốn (lắp motor rèm cuốn <code>Aqara E1</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="danger-strip">
+        <strong>⛔ QUY TẮC CẤM KỴ KHI ĐẤU DÂY:</strong> Tuyệt đối <strong>KHÔNG</strong> đấu 1 đầu công tắc thông minh <code>Aqara H1</code> đảo chiều dây cơ với 1 đầu công tắc cơ <code>Schneider 2 chiều (L2LED)</code> trên cùng 1 bóng đèn! Mạch đảo chiều cơ phải dùng 2 đầu cùng là Schneider 2 chiều; mạch thông minh Aqara chỉ dùng 1 đầu cấp nguồn chính (đầu kia đảo chiều không dây qua Zigbee hoặc để cảm biến tự bật/tắt).
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:0;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:210px;">4 Vị Trí Chênh Đế Đã Chôn (Theo XHOME)</th>
+              <th style="width:190px;">Nếu Lắp PA 1 (100% Cơ)</th>
+              <th>Cách Lắp PA 2 (Aqara) Trên ĐÚNG Đế Đã Chôn — KHÔNG PHẢI ĐỤC TƯỜNG!</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Chân Cầu Thang T1 (<code>T1-02</code>)</strong><br><span style="color:var(--text-muted);font-size:0.76rem;">Thợ đã chôn sẵn 1 đế âm</span></td>
+              <td>Lắp <code>01 Sch 2N-2C</code><br>(Lộ 3 P.Khách + Thang T1)</td>
+              <td><strong>Không cần đục thêm đế thứ 2!</strong> Ở Cửa Chính (3 đế có sẵn), đổi mặt lộ <code>(3)</code> sang <code>Aqara H1 1 nút</code> &rarr; Lúc đó Chân thang T1 chỉ cần lắp gọn <strong><code>01 mặt Aqara H1 2 nút</code></strong> vào đúng 1 đế đã chôn (<em>Nút 1: đảo chiều ảo lộ 3; Nút 2: đèn thang T1</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>2. Đầu Giường Master (<code>T2-05</code>)</strong><br><span style="color:var(--text-muted);font-size:0.76rem;">Tùy thực tế chôn 1 hay 2 đế</span></td>
+              <td>• Nếu 2 đế: <code>2N-2C</code> + <code>1N-1C</code><br>• Nếu 1 đế: <code>01 Sch 3N-2C</code></td>
+              <td>• <strong>Chốt lắp <code>01 Aqara Z1 Pro 4 nút</code> (Bản Quốc tế — Trắng) vào đúng 1 đế:</strong> Đổi mặt <code>(14,15)</code> cửa Master sang <code>Aqara H1 2 nút</code> &rarr; Đầu giường lắp gọn <code>Z1 Pro 4 nút</code> (<em>Nút 1: Đèn ngủ 16 • Nút 2: Đảo chiều 14,15 • Nút 3: Rèm Vải • Nút 4: Rèm Voan + Thanh trượt vuốt % rèm!</em>).<br>• <em>Nếu thực tế thợ đã chôn 2 đế:</em> Đế 2 lắp thành Ổ cắm đầu giường sạc điện thoại cực tiện!</td>
+            </tr>
+            <tr>
+              <td><strong>3. 03 Đế Trong WC Cạnh Lavabo</strong><br><span style="color:var(--text-muted);font-size:0.76rem;"><code>T1-05B</code>, <code>T2-03B</code>, <code>T3-03B</code></span></td>
+              <td>Lắp <code>Sch 2N-1C</code><br>(Đèn bồn cầu + Quạt Q)</td>
+              <td>Cắt nối dây đèn &amp; quạt ngay tại hộp đế ngoài cửa WC vào mặt <code>Aqara H1 3 nút</code>. Với 3 đế dư cạnh gương Lavabo: <strong>(1) Câu dây <code>2×2.5mm² + PE</code> từ ổ cắm chống giật <code>+1.2m</code> bên cạnh sang</strong> (KHÔNG dùng dây đèn 1.5mm²) làm ổ cắm chống nước thứ 2, <strong>(2) Dán bảng điều khiển Máy sưởi T1 che lên</strong>, hoặc <strong>(3) Ốp gạch phủ kín</strong> trước khi ốp lát WC!</td>
+            </tr>
+            <tr>
+              <td><strong>4. Các Đế Đảo Chiều Cầu Thang T2, T3, Tum</strong><br><span style="color:var(--text-muted);font-size:0.76rem;"><code>T2-01B</code>, <code>T3-01B</code> &amp; đế phụ</span></td>
+              <td>Lắp <code>Sch 2N-2C</code><br>(Đảo chiều cơ 2 đầu)</td>
+              <td><strong>Cách bền bỉ nhất (mặc định PA 2):</strong> Tận dụng luôn đế <code>T2-01B</code> &amp; <code>T3-01B</code> để lắp <strong><code>Aqara H1 2 nút</code> (cấp L+N 220V, đảo chiều 2 đầu)</strong> — hỏng cảm biến vẫn bấm tay 2 đầu bình thường! Các đế phụ còn lại trong cụm 2 đế sảnh thang lắp <strong>Ổ cắm hành lang</strong> (máy hút bụi) hoặc đậy <strong>Mặt che trơn trắng <code>E8330X_WE_G19</code></strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE 4-FLOOR ANNOTATED CAD BLUEPRINTS -->
   <section id="sec-floorplans">
     <div class="container">
       <div class="sec-head">
-        <span class="eyebrow">1. BẢN VẼ MẶT BẰNG ĐỊNH VỊ CÔNG TẮC 4 TẦNG (ĐÓNG DẤU TRỰC TIẾP LÊN CAD XHOME)</span>
+        <span class="eyebrow">2. BẢN VẼ MẶT BẰNG ĐỊNH VỊ CÔNG TẮC 4 TẦNG (ĐÓNG DẤU TRỰC TIẾP LÊN CAD XHOME)</span>
         <h2 id="floorplan-heading">Mặt Bằng Bố Trí Công Tắc &amp; Đế Âm — Phương Án 2 (Hybrid Tinh Gọn)</h2>
         <p>Bấm vào từng nhãn trên bản vẽ để xem hướng dẫn đấu dây chi tiết tại vị trí đó. Chọn <strong>"Xem Cả 4 Tầng"</strong> để xem toàn bộ 4 tầng nối tiếp nhau trước khi in.</p>
       </div>
@@ -1006,7 +1384,7 @@
         <span class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span> Schneider 1 chiều (L1LED)</span>
         <span class="legend-item"><span class="legend-dot" style="background:#ea580c;"></span> Schneider 2 chiều đảo chiều (L2LED)</span>
         <span class="legend-item"><span class="legend-dot" style="background:#7c3aed;"></span> Cụm ghép Aqara + Schneider đứng cạnh nhau</span>
-        <span class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span> ✕ BỎ ĐẾ ÂM so với XHOME (đã gom gọn)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span> ✕ Đế dư đã chôn (Tận dụng lắp Ổ cắm / Đậy mặt che)</span>
       </div>
 
       <div class="map-workspace" id="map-workspace">
@@ -1021,14 +1399,49 @@
           <div class="pin-list-mini" id="pin-list-mini"></div>
         </aside>
       </div>
+      <div id="sec-switch-circuit-maps" style="margin-top:20px;background:linear-gradient(135deg,rgba(16,185,129,0.14),rgba(56,189,248,0.10));border:1px solid rgba(16,185,129,0.45);border-radius:14px;padding:18px 20px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+          <div>
+            <span style="display:inline-block;font-size:0.72rem;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#6ee7b7;">🆕 BẢN VẼ CHIA LỘ CÔNG TẮC MỚI NHẤT (ĐỒNG BỘ 167 ĐÈN FINAL · TÔ MÀU THEO TỪNG NÚT)</span>
+            <h3 style="font-size:1.15rem;font-weight:900;color:#fff;margin-top:3px;">4 Mặt Bằng Tô Màu Chia Lộ Đèn Theo Nút Công Tắc (Khớp 100% Đế Âm Đã Chôn)</h3>
+            <p style="font-size:0.84rem;color:#cbd5e1;margin-top:3px;">Đã đồng bộ đủ 5 thay đổi đèn chốt cuối: <strong>bỏ L2 LED Sảnh &amp; bỏ Ray L5/L12</strong> • <strong>Bếp tách 2 nút L12a/L12b (Đảo 36°)</strong> • <strong>6 P.Ngủ tách 3 CT + LED (CT3 Mini Φ45)</strong> • <strong>Tận dụng đế T2-02 (Pantry D7A) &amp; T3-02 (Đọc Sách D7A)</strong> • <strong>P.Thờ 4 nút PA1+W7</strong> &amp; <strong>P.LV 3 nút 5000K</strong>.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="So_Do_Chia_Lo_Cong_Tac_4_Tang_QVilla_Final.pdf" target="_blank" class="nav-btn primary">⬇️ In PDF 4 Tờ A3 Chia Lộ Công Tắc</a>
+            <a href="mo-phong-chieu-sang-3d-chot.html" class="nav-btn">🧊 Xem Mô Phỏng 3D Chốt Thi Công</a>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;">
+          <a href="assets/tran_den_final/circuits_01.jpg" target="_blank" style="display:block;background:#0f172a;border:1px solid rgba(148,163,184,0.28);border-radius:10px;padding:10px;text-decoration:none;color:#e2e8f0;">
+            <img src="assets/tran_den_final/circuits_01.jpg" alt="Sơ đồ chia lộ công tắc Tầng 1" loading="lazy" style="width:100%;border-radius:7px;background:#fff;margin-bottom:7px;"/>
+            <div style="font-weight:800;font-size:0.84rem;color:#6ee7b7;">1. Lộ Công Tắc Tầng 1 (T1-01 → T1-09)</div>
+            <div style="font-size:0.76rem;color:#94a3b8;">Sảnh chỉ L1 • Bỏ Ray L5 • Bếp tách L12a/L12b Đảo 36° • Ông Bà 3 CT</div>
+          </a>
+          <a href="assets/tran_den_final/circuits_02.jpg" target="_blank" style="display:block;background:#0f172a;border:1px solid rgba(148,163,184,0.28);border-radius:10px;padding:10px;text-decoration:none;color:#e2e8f0;">
+            <img src="assets/tran_den_final/circuits_02.jpg" alt="Sơ đồ chia lộ công tắc Tầng 2" loading="lazy" style="width:100%;border-radius:7px;background:#fff;margin-bottom:7px;"/>
+            <div style="font-weight:800;font-size:0.84rem;color:#38bdf8;">2. Lộ Công Tắc Tầng 2 (T2-01 → T2-13)</div>
+            <div style="font-size:0.76rem;color:#94a3b8;">T2-02 → Pantry D7A • Master PA2 (2 đế + Z1 Pro) • PN1/2 tách 3 CT</div>
+          </a>
+          <a href="assets/tran_den_final/circuits_03.jpg" target="_blank" style="display:block;background:#0f172a;border:1px solid rgba(148,163,184,0.28);border-radius:10px;padding:10px;text-decoration:none;color:#e2e8f0;">
+            <img src="assets/tran_den_final/circuits_03.jpg" alt="Sơ đồ chia lộ công tắc Tầng 3" loading="lazy" style="width:100%;border-radius:7px;background:#fff;margin-bottom:7px;"/>
+            <div style="font-weight:800;font-size:0.84rem;color:#c084fc;">3. Lộ Công Tắc Tầng 3 (T3-01 → T3-12)</div>
+            <div style="font-size:0.76rem;color:#94a3b8;">T3-04 P.Thờ (4N) • T3-06 P.LV 5K (3N) • T3-02 → Đọc Sách D7A</div>
+          </a>
+          <a href="assets/tran_den_final/circuits_04.jpg" target="_blank" style="display:block;background:#0f172a;border:1px solid rgba(148,163,184,0.28);border-radius:10px;padding:10px;text-decoration:none;color:#e2e8f0;">
+            <img src="assets/tran_den_final/circuits_04.jpg" alt="Sơ đồ chia lộ công tắc Tầng Tum" loading="lazy" style="width:100%;border-radius:7px;background:#fff;margin-bottom:7px;"/>
+            <div style="font-weight:800;font-size:0.84rem;color:#fbbf24;">4. Lộ Công Tắc Tầng Tum (TUM-01 → TUM-03)</div>
+            <div style="font-size:0.76rem;color:#94a3b8;">TUM-01 (HL/LED/T3) • TUM-02 Trần Basi (L4/L5/L6) • TUM-03 Kho</div>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- SECTION 2: 5 FULL-COLOR SVG WIRING DIAGRAMS FOR ELECTRICIAN -->
+  <!-- SECTION 3: 5 FULL-COLOR SVG WIRING DIAGRAMS FOR ELECTRICIAN -->
   <section id="sec-wiring">
     <div class="container">
       <div class="sec-head">
-        <span class="eyebrow">2. BỘ 5 SƠ ĐỒ ĐẤU DÂY NGUYÊN LÝ MÀU (CHUẨN MÀU DÂY CADIVI GIAO THỢ ĐIỆN NƯỚC)</span>
+        <span class="eyebrow">3. BỘ 5 SƠ ĐỒ ĐẤU DÂY NGUYÊN LÝ MÀU (CHUẨN MÀU DÂY CADIVI GIAO THỢ ĐIỆN NƯỚC)</span>
         <h2>5 Sơ Đồ Kỹ Thuật Thợ Điện Chỉ Cần Nhìn Là Đấu Chuẩn 100%</h2>
         <p>Quy ước màu dây thống nhất toàn bộ 5 sơ đồ: <strong style="color:#ef4444;">Đỏ = Dây Lửa (L)</strong> • <strong style="color:#38bdf8;">Xanh Dương = Dây Nguội (N)</strong> • <strong style="color:#f59e0b;">Vàng / Cam = Dây Tải Lên Đèn (L1, L2, L3)</strong> • <strong style="color:#a855f7;">Tím = Dây Liên Thông Đảo Chiều (2 Chiều)</strong> • <strong style="color:#22c55e;">Xanh Lá = Tiếp Địa (PE)</strong>.</p>
       </div>
@@ -1556,62 +1969,134 @@
     </div>
   </section>
 
-  <!-- SECTION 3: DYNAMIC BOQ SUMMARY & FULL ROOM SCHEDULE (ZERO PRICES!) -->
+  <!-- SECTION 4: COMPLETE SHOPEE SALE SHOPPING CART & FULL SCHEDULE -->
   <section id="sec-boq">
     <div class="container">
       <div class="sec-head">
-        <span class="eyebrow">3. BẢNG TỔNG HỢP MÃ THIẾT BỊ &amp; SỐ LƯỢNG CHỐT (KHÔNG GIÁ TIỀN)</span>
-        <h2 id="boq-heading">Bảng Tổng Hợp Mã Công Tắc — Phương Án 2 (Hybrid Tinh Gọn)</h2>
-        <p>Tự động tính đúng số lượng từng mã <strong>Schneider AvatarOn (Màu Trắng <code>_WE_G19</code>)</strong> và <strong>Aqara Quốc Tế</strong> khớp 100% với bản vẽ ở Mục 1 để gửi tổng kho &amp; thợ điện.</p>
+        <span class="eyebrow" style="color:#fb923c;">4. GIỎ HÀNG CHUẨN SĂN SALE SHOPEE — ĐẾM CHUẨN 100% TỪ CAD XHOME (CĐ-03..14)</span>
+        <h2 id="boq-heading">Giỏ Hàng Săn Sale Shopee (Công Tắc • Ổ Cắm • Aqara) — Phương Án 2</h2>
+        <p>Số lượng từng mã <strong>Schneider AvatarOn (Màu Trắng <code>_WE_G19</code>)</strong> và <strong>Aqara Quốc Tế (Global)</strong> đã đối chiếu khớp 100% với đế âm đã chôn thực tế. Tick vào từng dòng khi đã săn xong để theo dõi tiến độ (tự động lưu trên trình duyệt).</p>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:52px;">TT</th>
-              <th style="width:150px;">Hãng</th>
-              <th style="width:210px;">Mã Sản Phẩm Chuẩn</th>
-              <th>Tên Thiết Bị &amp; Quy Cách</th>
-              <th style="width:110px;">Số Lượng</th>
-              <th>Khu Vực Lắp Đặt</th>
-            </tr>
-          </thead>
-          <tbody id="boq-tbody"></tbody>
-        </table>
-      </div>
-
-      <div id="sec-full-schedule" style="margin-top:26px;">
-        <div class="sec-head" style="margin-bottom:12px;">
-          <h2 style="font-size:1.18rem;">📋 Bảng Kiểm Tra Chi Tiết Từng Vị Trí Công Tắc Trên 4 Tầng (<span id="sched-pa-label">PA 2</span>)</h2>
+      <div class="shopee-toolbar no-print">
+        <div class="shopee-toolbar-top">
+          <div style="font-size:0.86rem;font-weight:800;color:#fff;">🛒 Tùy chọn nhanh giỏ hàng săn sale Shopee (tự nhảy số lượng chuẩn từng cái):</div>
+          <div class="shopee-actions">
+            <span class="shop-progress-pill" id="shop-progress-pill">Đã săn: 0 / 0 mã</span>
+            <button type="button" class="btn-copy-shopee" id="btn-copy-shopee" onclick="copyShopeeList()">📋 Copy Danh Sách Săn Sale</button>
+            <button type="button" class="btn-reset-shopee" onclick="resetBoughtChecks()">↺ Bỏ tick đã mua</button>
+          </div>
         </div>
-        <div class="table-wrap">
+        <div class="shopee-opts">
+          <label class="shop-opt-lbl">
+            <input type="checkbox" id="opt-lavabo-socket" onchange="renderShopeeCart()">
+            <span>Tận dụng 3 đế dư cạnh Lavabo WC làm ổ cắm chống nước thứ 2 (<code>+3 ổ đôi 16A</code> + <code>+3 nắp che</code>)</span>
+          </label>
+          <label class="shop-opt-lbl">
+            <input type="checkbox" id="opt-stair-fp1e" checked onchange="renderShopeeCart()">
+            <span>Cảm biến cầu thang dùng <code>FP1E</code> chạy điện 220V trần (không pin, thay cho <code>P1</code> pin)</span>
+          </label>
+          <label class="shop-opt-lbl">
+            <input type="checkbox" id="opt-all4-heaters" onchange="renderShopeeCart()">
+            <span>Săn gom đủ cả <strong>04 Máy sưởi T1</strong> ngay đợt này (bỏ tick = mua trước <strong>02 bộ</strong> WC T1 &amp; Master T2)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="shopee-note-banner no-print">
+        <strong>⚠️ Lưu ý vàng khi săn sale Shopee:</strong>
+        (1) <strong>Schneider AvatarOn</strong> chọn đúng đuôi mã <strong><code>_WE_G19</code> (Màu Trắng)</strong> để trùng màu mặt vuông <code>86×86mm</code> với Aqara;
+        (2) <strong>Aqara</strong> bắt buộc chọn <strong>Bản Quốc Tế (Global / EU-VN, Có dây Nguội N)</strong> — <strong>KHÔNG</strong> mua bản Nội địa Trung (CN) vì khác Server &amp; dễ không khớp mặt/đế!
+      </div>
+
+      <!-- TABLE 4A: SWITCHES -->
+      <details class="rule-details boq-collapse" open>
+        <summary>🔌 4A. Giỏ Công Tắc Tường — Schneider AvatarOn &amp; Aqara (Khớp 100% Đế Âm Đã Chôn)</summary>
+        <div class="table-wrap" style="margin:0;border:none;border-radius:0;">
           <table>
             <thead>
               <tr>
-                <th style="width:72px;">Mã Vị Trí</th>
-                <th style="width:190px;">Khu Vực / Phòng</th>
-                <th style="width:140px;">Lộ Đèn (CAD)</th>
-                <th style="width:90px;">Số Đế Âm</th>
-                <th style="width:260px;">Công Tắc Lắp Đặt</th>
-                <th>Hướng Dẫn Đấu Dây Cho Thợ Điện</th>
+                <th style="width:48px;text-align:center;">Đã mua</th>
+                <th style="width:44px;">TT</th>
+                <th style="width:110px;">Hãng</th>
+                <th style="width:205px;">Mã Chuẩn (Tìm Shopee)</th>
+                <th>Tên Thiết Bị &amp; Quy Cách</th>
+                <th style="width:100px;">Số Lượng</th>
+                <th>Khu Vực Lắp Đặt</th>
               </tr>
             </thead>
-            <tbody id="full-schedule-tbody"></tbody>
+            <tbody id="boq-tbody"></tbody>
           </table>
         </div>
-      </div>
+      </details>
 
-      <!-- 3 Golden Rules -->
-      <div style="margin-top:24px;">
-        <details class="rule-details" open>
-          <summary>⚠️ 3 Quy Tắc Vàng Thợ Điện Phải Kiểm Tra Trước Khi Trát Tường &amp; Kéo Dây</summary>
-          <div class="rule-body">
-            <p style="margin-bottom:6px;"><strong>1. Tuyệt đối KHÔNG đấu 1 đầu Aqara H1 với 1 đầu Schneider 2 chiều trên cùng 1 bóng đèn:</strong> Mạch đảo chiều cơ phải dùng 2 đầu cùng là <code>Schneider 2 chiều (L2LED)</code>. Mạch thông minh (Cầu thang, 4 WC) dùng duy nhất 1 đầu <code>Aqara H1</code> cấp nguồn (đầu kia bỏ đế âm hoặc đảo chiều ảo Zigbee).</p>
-            <p style="margin-bottom:6px;"><strong>2. Luồn sẵn 1 sợi dây Nguội (<code>N</code> màu xanh) vào đáy TẤT CẢ đế âm Schneider:</strong> Quấn băng dính cách điện gập gọn dưới đáy hộp đế sâu <code>≥ 50mm</code>. Sau này muốn đổi bất kỳ công tắc cơ nào sang Aqara H1 chỉ tốn 3 phút vặn 2 con ốc.</p>
-            <p><strong>3. Kiểm tra 4 đường nguồn riêng công suất lớn &amp; chờ trần:</strong> (a) 4 đường <code>2×2.5mm² + PE</code> từ RCBO 20A cho 4 Bình nóng lạnh qua công tắc <code>20A</code>; (b) 4 đường <code>2×2.5mm² + PE</code> từ CB 20A lên thẳng trần buồng tắm cho Máy sưởi <code>Aqara T1</code> + ống gió <code>Φ100</code> + ô xương trần <code>305×605mm</code>; (c) Ổ cắm đơn 220V trên trần 4 WC cho Cảm biến <code>FP1E</code>; (d) Ổ cắm đôi 220V góc hốc rèm rộng <code>22–25cm</code> tại Phòng Khách T1 &amp; PN Master T2.</p>
+      <!-- TABLE 4B: SCHNEIDER OUTLETS, LAN & ACCESSORIES (CAD CĐ-03..06 & CĐ-08..10) -->
+      <details class="rule-details boq-collapse shopee-extra-block" open style="margin-top:12px;">
+        <summary>⚡ 4B. Giỏ Ổ Cắm Điện, Ổ Mạng LAN Cat6 &amp; Phụ Kiện Schneider AvatarOn (Đếm Chuẩn 100% Từ CĐ-03..10)</summary>
+        <div class="table-wrap" style="margin:0;border:none;border-radius:0;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:48px;text-align:center;">Đã mua</th>
+                <th style="width:44px;">TT</th>
+                <th style="width:110px;">Hãng</th>
+                <th style="width:205px;">Mã Chuẩn (Tìm Shopee)</th>
+                <th>Tên Thiết Bị &amp; Quy Cách</th>
+                <th style="width:100px;">Số Lượng</th>
+                <th>Phân Bổ Theo Bản Vẽ CAD (T1 • T2 • T3 • Tum)</th>
+              </tr>
+            </thead>
+            <tbody id="shopee-outlets-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- TABLE 4C: AQARA SMARTHOME ECOSYSTEM (SPLIT BATCH 1 & BATCH 2) -->
+      <details class="rule-details boq-collapse shopee-extra-block" open style="margin-top:12px;">
+        <summary>🤖 4C. Giỏ Thiết Bị Smarthome Aqara Quốc Tế (Hub • Cảm Biến • Rèm 2 Lớp • Máy Sưởi T1 — Chia 2 Đợt Săn Sale)</summary>
+        <div class="table-wrap" style="margin:0;border:none;border-radius:0;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:48px;text-align:center;">Đã mua</th>
+                <th style="width:82px;">Đợt Mua</th>
+                <th style="width:110px;">Hãng</th>
+                <th style="width:205px;">Mã / Từ Khóa Shopee</th>
+                <th>Tên Thiết Bị &amp; Bản Chuẩn</th>
+                <th style="width:100px;">Số Lượng</th>
+                <th>Vị Trí Lắp Đặt &amp; Lưu Ý Săn Sale</th>
+              </tr>
+            </thead>
+            <tbody id="shopee-aqara-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <div id="sec-full-schedule" style="margin-top:16px;">
+        <button type="button" class="sched-toggle-btn" id="btn-toggle-sched" onclick="toggleFullSched()">
+          <span>📋 Bấm để mở rộng / thu gọn: Bảng Kiểm Tra Chi Tiết Toàn Bộ 42 Vị Trí Công Tắc Trên 4 Tầng (<span id="sched-pa-label">PA 2</span>)</span>
+          <span id="sched-toggle-icon">▼ Mở bảng</span>
+        </button>
+        <div id="full-schedule-body" class="collapsed-on-screen">
+          <div class="sec-head" style="margin-bottom:8px;">
+            <h2 style="font-size:1.08rem;">Bảng Kiểm Tra Chi Tiết Từng Vị Trí Công Tắc Trên 4 Tầng (<span id="sched-pa-label-print">PA 2</span>)</h2>
           </div>
-        </details>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:72px;">Mã Vị Trí</th>
+                  <th style="width:190px;">Khu Vực / Phòng</th>
+                  <th style="width:140px;">Lộ Đèn (CAD)</th>
+                  <th style="width:90px;">Số Đế Âm</th>
+                  <th style="width:260px;">Công Tắc Lắp Đặt</th>
+                  <th>Hướng Dẫn Đấu Dây Cho Thợ Điện</th>
+                </tr>
+              </thead>
+              <tbody id="full-schedule-tbody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1632,16 +2117,74 @@
         wiringSummary: 'Kéo đủ dây đảo chiều 2 chiều cơ học cho Cầu thang (T1, T2, T3), Hành lang (HL), P.Khách (3) và 6 Phòng ngủ. Luồn sẵn dây N chờ dưới đáy toàn bộ 53 đế âm.'
       },
       PA2: {
-        name: 'Phương Án 2 — Hybrid Tinh Gọn (Chỉ Rèm 2 Lớp + 4 WC + Cầu Thang Dùng Aqara)',
+        name: 'Phương Án 2 — Hybrid Tinh Gọn: Rèm 2 Lớp + 4 WC + Cầu Thang 2 Chiều Aqara',
         short: 'PA 2: Hybrid Tinh Gọn',
-        summary: '14 mặt Aqara (1 S1E + 6 H1-3N + 3 H1-2N + 4 H1-20A) • 32 mặt Schneider AvatarOn • Tổng 46 đế âm (-7 đế)',
-        wiringSummary: 'BỎ toàn bộ dây đảo chiều cơ cầu thang 4 tầng (gom 1 đế Aqara/tầng) và BỎ công tắc bên trong 4 WC (gom ra cửa WC). Cửa chính lắp S1E vuốt 2 lớp rèm P.Khách; đầu giường Master thêm 1 mặt H1-2N bấm Rèm.'
+        summary: '18 mặt Aqara (1 S1E + 1 Z1 Pro 4N + 1 H1-1N + 4 H1-2N + 7 H1-3N + 4 H1-20A) • 28 mặt Schneider • Tổng 46 mặt (Khớp 100% đế đã chôn)',
+        wiringSummary: 'Khớp khít 1 đế tại T1-02 & T2-05 (Z1 Pro 4N vuốt Rèm Master, 0 đục tường!). Cầu thang 4 tầng dùng 2 đầu Aqara; 4 WC gom ra ngoài cửa.'
       },
       PA3: {
         name: 'Phương Án 3 — Hybrid Đầy Đủ (Toàn Bộ Khu Sinh Hoạt Chung & Phòng Chính Dùng Aqara)',
         short: 'PA 3: Hybrid Đầy Đủ',
-        summary: '28 mặt Aqara (2 S1E + 7 H1-1N + 4 H1-2N + 11 H1-3N + 4 H1-20A) • 16 mặt Schneider AvatarOn • Tổng 44 đế âm (-9 đế)',
-        wiringSummary: 'Toàn bộ Khu sinh hoạt chung (Khách, Bếp, Master, Phòng Thờ, Phòng LV, 4 WC, Cầu thang, Tum) dùng Aqara — bỏ luôn dây đảo chiều cơ Lộ 3 (P.Khách) và Lộ 14,15 (Master). Chỉ 5 Phòng ngủ phụ + Sân sau + Kho dùng Schneider cơ.'
+        summary: '28 mặt Aqara (2 S1E + 1 Z1 Pro 4N + 7 H1-1N + 4 H1-2N + 10 H1-3N + 4 H1-20A) • 16 mặt Schneider AvatarOn • Tổng 44 mặt (-9 đế dư)',
+        wiringSummary: 'Toàn bộ Khu sinh hoạt chung (Khách, Bếp, Master, Phòng Thờ, Phòng LV, 4 WC, Cầu thang, Tum) dùng Aqara — Đầu giường Master dùng Z1 Pro 4N vuốt rèm. Chỉ 5 Phòng ngủ phụ + Sân sau + Kho dùng Schneider cơ.'
+      }
+    };
+
+    const PA2_STAIR_META = {
+      '2way_aqara': {
+        name: 'Phương Án 2 — Hybrid Tinh Gọn: Rèm 2 Lớp + 4 WC + Cầu Thang 2 Chiều Aqara',
+        short: 'PA 2: Hybrid (Thang 2 Đầu Aqara)',
+        cardDesc: 'Dùng Aqara đúng 3 khu thiết thực nhất (S1E P.Khách + 4 WC + Cầu thang 2 chiều 2 đầu Aqara + Z1 Pro 4N đầu giường Master vuốt Rèm). Khớp khít 100% đế đã chôn!',
+        summary: '18 mặt Aqara (1 S1E + 1 Z1 Pro 4N + 1 H1-1N + 4 H1-2N + 7 H1-3N + 4 H1-20A) • 28 mặt Schneider • Tổng 46 mặt (7 đế dư)',
+        wiringSummary: 'Khớp khít 1 đế tại T1-02 & T2-05 (Z1 Pro 4N vuốt rèm, 0 đục tường!). Cầu thang 4 tầng dùng 2 đầu Aqara cấp nguồn L+N 220V (hỏng cảm biến vẫn bấm tay 2 đầu); 4 WC gom ra cửa WC.',
+        aqCount: 18, schCount: 28, leftoverTotal: 7, blankPlates: 4
+      },
+      '1way_aqara': {
+        name: 'Phương Án 2 — Hybrid Tinh Gọn: Rèm 2 Lớp + 4 WC + Cầu Thang 1 Đầu Aqara',
+        short: 'PA 2: Hybrid (Thang 1 Đầu Aqara)',
+        cardDesc: 'Cầu thang chỉ lắp 1 mặt Aqara/tầng kết hợp cảm biến tự bật/tắt (bỏ 2 mặt đầu thang phụ T2-01B, T3-01B). Đầu giường Master dùng Z1 Pro 4N vuốt Rèm.',
+        summary: '16 mặt Aqara (1 S1E + 1 Z1 Pro 4N + 1 H1-1N + 3 H1-2N + 6 H1-3N + 4 H1-20A) • 28 mặt Schneider • Tổng 44 mặt (9 đế dư)',
+        wiringSummary: 'Khớp khít 1 đế T1-02 & T2-05 (Z1 Pro 4N). Cầu thang gom 1 mặt Aqara/tầng kết hợp cảm biến; 2 đế T2-01B, T3-01B đậy mặt che hoặc làm ổ cắm hành lang; 4 WC gom ra cửa WC.',
+        aqCount: 16, schCount: 28, leftoverTotal: 9, blankPlates: 6
+      },
+      'mech_sch': {
+        name: 'Phương Án 2 — Chỉ Smart 4 WC + Rèm 2 Lớp (Cầu Thang Giữ Cơ Schneider XHOME)',
+        short: 'PA 2: Chỉ 4 WC + Rèm (Thang Cơ)',
+        cardDesc: 'Chỉ lắp Aqara cho 4 WC tự động + Rèm 2 lớp P.Khách (S1E) & Master (Z1 Pro 4N). Toàn bộ Cầu thang 4 tầng giữ nguyên công tắc cơ Schneider 2 chiều XHOME — 0 đế dư hành lang!',
+        summary: '11 mặt Aqara (1 S1E + 1 Z1 Pro 4N + 1 H1-2N + 4 H1-3N + 4 H1-20A) • 38 mặt Schneider • Tổng 49 mặt (chỉ dư 4 đế WC)',
+        wiringSummary: 'Cầu thang 4 tầng giữ 100% dây đảo chiều cơ Schneider XHOME (+ để chờ ổ cắm trần sảnh thang nâng cấp T2 + FP1E sau). 4 WC gom ra ngoài cửa; Rèm 2 lớp điều khiển bằng S1E & Z1 Pro Master.',
+        aqCount: 11, schCount: 38, leftoverTotal: 4, blankPlates: 1
+      }
+    };
+
+    const PA2_PIN_OVERRIDES = {
+      '2way_aqara': {
+        'T1-01': { cat: 'mixed', boxes: '3M', short: '3M: Aq S1E + 2N/3N + Aq 1N', full: 'Aqara S1E (3A,4A,L1 Sảnh phẳng + Rèm 2 lớp) + Sch 3N-1C (L4 LED Khách, L6 Quạt đèn, 1 nút trống do bỏ Ray L5) + Aq H1-1N (L3)', note: '3 đế âm sâu ≥50mm đã chôn. Đã bỏ L2 LED Tiền Sảnh & bỏ Ray L5 P.Khách. Đổi lộ (3) sang Aq H1-1N để đảo chiều ảo với Chân thang T1.' },
+        'T1-02': { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-2N (khớp 1 đế)', full: 'Aqara H1-2N (Nút 1: Đảo chiều ảo lộ 3 • Nút 2: Đèn thang T1)', note: 'Khớp đúng 1 đế âm XHOME đã chôn! Đấu L, N + tải đèn thang T1 vào L2; Nút 1 liên kết không dây với Aq H1-1N cửa chính.' },
+        'T2-01': { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-3N (Sảnh T2)', full: 'Aqara H1-3N (L1: Đảo chiều ảo Thang T1 • L2: Trần HL T2 • L3: LED 1+2)', note: 'Gom gọn vào 1 đế (đế phụ cạnh bên lắp Ổ cắm đơn hành lang hoặc đậy Mặt che trơn E8330X_WE_G19). Hỏng cảm biến vẫn bấm tay từ cả 2 đầu!' },
+        'T2-01B': { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-2N (2 chiều T2)', full: 'Aqara H1-2N (L1: Đèn thang T2 • L2: Đảo chiều ảo HL T2)', note: 'Tận dụng luôn đế XHOME đã chôn! Cấp điện L+N 220V (không dùng pin) — bấm tắt/bật 2 chiều đèn thang T2 & hành lang ngay cạnh cửa Master.' },
+        'T2-04': { cat: 'mixed', boxes: '2M', short: '2M: Sch 3N1C + Aq H1-3N', full: 'Sch 3N-1C (L17 Vòm Ø1.2m+O1, L18 6 bóng Thay Đồ, L19 LED) + Aqara H1-3N (L14 LED Ngủ, CT2 Tủ#3+Tranh, CT3 Mini Φ45)', note: '2 đế âm đã chôn. Nâng mặt 2 lên Aq H1-3N để tách đủ CT2 + CT3 Mini Φ45 + LED L14, đảo chiều ảo về Z1 Pro 4N đầu giường Master!' },
+        'T2-05': { cat: 'aqara', boxes: '1M', short: '1M: Aq Z1 Pro 4N (Rèm)', full: 'Aqara Z1 Pro 4 Nút + Thanh Trượt (L1: CT1 02 Đầu giường 24° • Nút 2: Đảo chiều ảo CT2/CT3/L14 • Nút 3: Rèm Vải • Nút 4: Rèm Voan)', note: 'Khớp đúng 1 đế âm đầu giường! Thanh trượt vuốt % Rèm 2 lớp Master; bấm riêng CT1 Đầu giường hoặc tắt/bật Khu Ngủ (CT2/CT3/L14).' },
+        'T3-01': { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-3N (Sảnh T3)', full: 'Aqara H1-3N (L1: Đảo chiều ảo Thang T2 • L2: Trần HL T3 • L3: LED 1+2)', note: '1 đế chính (đế phụ cạnh bên lắp Ổ cắm hành lang hoặc Mặt che trơn). Đồng bộ 2 chiều không dây với T2-01B & T3-01B.' },
+        'T3-01B': { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-2N (2 chiều T3)', full: 'Aqara H1-2N (L1: Đèn thang T3 • L2: Đảo chiều ảo HL T3)', note: 'Tận dụng luôn đế XHOME đã chôn! Cấp L+N 220V làm công tắc 2 chiều đầu thang lên Tum.' },
+        'TUM-01': { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-3N (HL+1,2+T3)', full: 'Aqara H1-3N (L1: Đèn HL Tum • L2: LED 1+2 Tum • Nút 3: Đảo chiều ảo Thang T3)', note: 'Bấm tắt/bật đèn thang T3 ngay trên đỉnh Tum kể cả khi cảm biến hỏng! Đế thứ 2 cạnh bên lắp Ổ cắm sân thượng / Mặt che trơn.' }
+      },
+      '1way_aqara': {
+        'T1-01': { cat: 'mixed', boxes: '3M', short: '3M: Aq S1E + 3N1C + Aq 1N', full: 'Aqara S1E (3A,4A,1+2 + Rèm 2 lớp) + Sch 3N-1C (4,5,6) + Aq H1-1N (lộ 3)', note: '3 đế âm đã chôn. Đổi lộ (3) sang Aq H1-1N để Chân thang T1 khớp 1 đế.' },
+        'T1-02': { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-2N (khớp 1 đế)', full: 'Aqara H1-2N (Nút 1: Đảo chiều ảo lộ 3 • Nút 2: Đèn thang T1)', note: 'Khớp đúng 1 đế âm đã chôn!' },
+        'T2-04': { cat: 'mixed', boxes: '2M', short: '2M: Sch 3N1C + Aq H1-2N', full: 'Sch 3N-1C (17,18,19 Thay đồ) + Aqara H1-2N (Đảo chiều ảo 14,15)', note: 'Đổi mặt (14,15) sang Aq H1-2N để đầu giường Master T2-05 vừa khít 1 đế.' },
+        'T2-05': { cat: 'aqara', boxes: '1M', short: '1M: Aq Z1 Pro 4N (Rèm)', full: 'Aqara Z1 Pro 4 Nút + Thanh Trượt (L1: Đèn ngủ 16 • Nút 2: Ảo 14,15 • Nút 3: Rèm Vải • Nút 4: Rèm Voan)', note: 'Khớp đúng 1 đế âm đầu giường! Vuốt thanh trượt chỉnh % rèm 2 lớp trực tiếp ngay trên giường.' }
+      },
+      'mech_sch': {
+        'T1-01': { cat: 'mixed', boxes: '3M', short: '3M: Aq S1E + 3N1C + 1N2C', full: 'Aqara S1E (3A,4A,1+2 + Rèm 2 lớp) + Sch 3N-1C (4,5,6) + Sch 1N-2C (3)', note: 'Lộ (3) giữ nguyên đảo chiều cơ 2 chiều về Chân thang T1 (đúng XHOME).' },
+        'T1-02': { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C (Cơ XHOME)', full: 'Sch 2N-2C (Lộ 3 P.Khách + Thang T1 — Đảo chiều cơ)', note: 'Giữ nguyên 100% đảo chiều cơ XHOME + luồn dây N chờ.' },
+        'T2-01': { cat: 'sch2', boxes: '2M', short: '2M: 2N1C + 2N2C (Cơ)', full: 'Sch 2N-1C (LED 1,2) + Sch 2N-2C (T1, HL — Đảo chiều cơ)', note: 'Giữ nguyên 2 đế đảo chiều cơ XHOME — 0 đế dư! (Để chờ nguồn trần sảnh thang để sau thích gắn T2 + FP1E vẫn nâng cấp được).' },
+        'T2-01B': { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C (Cơ)', full: 'Sch 2N-2C (Đảo chiều cơ T2 lên T3 & HL)', note: 'Giữ nguyên đảo chiều cơ XHOME — 0 đế dư!' },
+        'T2-04': { cat: 'mixed', boxes: '2M', short: '2M: Sch 3N1C + Aq H1-2N', full: 'Sch 3N-1C (17,18,19 Thay đồ) + Aqara H1-2N (Đảo chiều ảo 14,15)', note: 'Đổi (14,15) sang Aq H1-2N để đầu giường Master bấm Rèm 2 lớp trên đúng 1 đế.' },
+        'T2-05': { cat: 'aqara', boxes: '1M', short: '1M: Aq Z1 Pro 4N (Rèm)', full: 'Aqara Z1 Pro 4 Nút + Thanh Trượt (L1: Đèn ngủ 16 • Nút 2: Ảo 14,15 • Nút 3: Rèm Vải • Nút 4: Rèm Voan)', note: 'Khớp đúng 1 đế đầu giường Master! Bấm riêng Rèm Vải / Voan + vuốt thanh trượt % rèm.' },
+        'T3-01': { cat: 'sch2', boxes: '2M', short: '2M: 2N1C + 2N2C (Cơ)', full: 'Sch 2N-1C (LED 1,2) + Sch 2N-2C (T2, HL — Đảo chiều cơ)', note: 'Giữ nguyên 2 đế đảo chiều cơ XHOME — 0 đế dư!' },
+        'T3-01B': { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C (Cơ)', full: 'Sch 2N-2C (Đảo chiều cơ T3 lên Tum & HL)', note: 'Giữ nguyên đảo chiều cơ XHOME — 0 đế dư!' },
+        'TUM-01': { cat: 'sch2', boxes: '2M', short: '2M: 3N1C + 1N2C (Cơ)', full: 'Sch 3N-1C (HL,1,2) + Sch 1N-2C (Đảo chiều cơ T3)', note: 'Giữ nguyên 2 đế đảo chiều cơ XHOME — 0 đế dư!' }
       }
     };
 
@@ -1650,18 +2193,18 @@
     const PINS = [
       // ==================== TẦNG 1 ====================
       {
-        id: 'T1-01', floor: 'T1', room: 'Cửa Chính Tiền Sảnh', circuits: '(3A,4A) (1,2,4,5,6) (3)',
+        id: 'T1-01', floor: 'T1', room: 'Cửa Chính Tiền Sảnh', circuits: '(3A,4A,L1) (L4,L6 — bỏ L2,L5) (L3)',
         x: 19.4, y: 69.2, lx: 10.5, ly: 76.5,
-        PA1: { cat: 'sch2', boxes: '3M', short: '3M: 2N1C+4N1C+1N2C', full: 'Sch 2N-1C (3A,4A) + Sch 4N-1C (1+2,4,5,6) + Sch 1N-2C (3)', note: 'Chôn 3 đế âm liền kề (cữ 1.5cm). Lộ (3) kéo 2 dây liên thông đảo chiều về Chân cầu thang T1.' },
-        PA2: { cat: 'mixed', boxes: '3M', short: '3M: Aq S1E + 3N1C + 1N2C', full: 'Aqara S1E (3A,4A,1+2 + Rèm 2 lớp) + Sch 3N-1C (4,5,6) + Sch 1N-2C (3)', note: '3 đế âm sâu ≥50mm (cữ 1.5cm). S1E đấu L, N + 3 lộ đèn mặt tiền/hiên/sảnh; Lộ (3) giữ đảo chiều cơ về Chân thang.' },
-        PA3: { cat: 'aqara', boxes: '3M', short: '3M: Aq S1E + H1-3N + 1N', full: 'Aqara S1E (3A,4A,1+2 + Rèm) + Aq H1-3N (4,5,6) + Aq H1-1N (3)', note: '100% Aqara. Lộ (3) đảo chiều ảo không dây với Chân thang T1 (không cần dây liên thông cơ).' }
+        PA1: { cat: 'sch2', boxes: '3M', short: '3M: 3N1C+2N1C+1N2C', full: 'Sch 3N-1C (3A,4A, L1 3 bóng Sảnh phẳng) + Sch 2N-1C (L4 LED Khách, L6 Quạt đèn — bỏ L2,L5) + Sch 1N-2C (L3)', note: '3 đế âm liền kề. Đã bỏ L2 LED Tiền Sảnh & bỏ Ray L5 P.Khách. Lộ (L3) 12 bóng Khách đảo chiều về Chân thang T1.' },
+        PA2: { cat: 'mixed', boxes: '3M', short: '3M: Aq S1E + 3N1C + 1N2C', full: 'Aqara S1E (3A,4A, L1 Sảnh + Rèm 2 lớp) + Sch 3N-1C (L4 LED, L6 Quạt, 1 nút trống) + Sch 1N-2C (L3)', note: '3 đế âm sâu ≥50mm. Đã bỏ L2 Sảnh & Ray L5 P.Khách; Lộ (L3) giữ đảo chiều về Chân thang.' },
+        PA3: { cat: 'aqara', boxes: '3M', short: '3M: Aq S1E + H1-2N + 1N', full: 'Aqara S1E (3A,4A, L1 Sảnh + Rèm) + Aq H1-2N (L4 LED, L6 Quạt) + Aq H1-1N (L3)', note: '100% Aqara (đã bỏ L2 Sảnh & Ray L5). Lộ (L3) đảo chiều ảo không dây với Chân thang T1.' }
       },
       {
         id: 'T1-02', floor: 'T1', room: 'Chân Cầu Thang T1', circuits: '(3, T1)',
         x: 32.9, y: 70.0, lx: 38.2, ly: 77.5,
-        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Lộ 3 P.Khách + Thang T1)', note: 'Đảo chiều cơ 2 mạch: Lộ (3) ra Cửa chính và Lộ (T1) lên Sảnh thang Tầng 2.' },
-        PA2: { cat: 'mixed', boxes: '2M', short: '2M: 1N2C + Aq H1-2N', full: 'Sch 1N-2C (đảo chiều 3) + Aqara H1-2N (L1: Thang T1, L2: Ngữ cảnh)', note: 'Tách riêng 2 đế âm (cữ 1.5cm): Đế 1 đấu 2 chiều cơ Lộ (3); Đế 2 cấp nguồn trực tiếp đèn cầu thang T1 (bỏ dây đảo chiều lên T2).' },
-        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-2N', full: 'Aqara H1-2N (Nút 1: Đảo chiều ảo 3; Nút 2: Thang T1)', note: 'Chỉ cần 1 đế âm! Nút 2 đấu đèn cầu thang T1; Nút 1 để không tải làm nút đảo chiều không dây cho đèn Lộ (3).' }
+        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Lộ 3 P.Khách + Thang T1)', note: 'Đảo chiều cơ 2 mạch: Lộ (3) ra Cửa chính và Lộ (T1) lên Sảnh thang Tầng 2 + dây N chờ.' },
+        PA2: { cat: 'mixed', boxes: '1-2M', short: 'Aq H1-2N (khớp 1 đế!)', full: 'Nếu đã chôn 1 đế: Đổi (3) cửa chính sang Aq H1-1N → lắp 01 Aq H1-2N vào 1 đế này!', note: 'KHÔNG cần đục thêm đế thứ 2! Đổi mặt lộ (3) ở Cửa chính sang Aq H1-1N, lúc đó chân thang lắp gọn 01 Aq H1-2N vào đúng 1 đế đã chôn (Nút 1 đảo chiều ảo lộ 3, Nút 2 đèn thang T1).' },
+        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-2N', full: 'Aqara H1-2N (Nút 1: Đảo chiều ảo 3; Nút 2: Thang T1)', note: 'Khớp đúng 1 đế âm đã chôn! Nút 2 đấu đèn cầu thang T1; Nút 1 làm nút đảo chiều không dây cho đèn Lộ (3).' }
       },
       {
         id: 'T1-03', floor: 'T1', room: 'Góc Khách – Bàn Ăn', circuits: '(7)',
@@ -1687,16 +2230,16 @@
       {
         id: 'T1-05B', floor: 'T1', room: 'Trong WC T1 (Lavabo)', circuits: '(11, Q)',
         x: 50.4, y: 77.3, lx: 55.5, ly: 86.0,
-        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 2N-1C', full: 'Sch 2N-1C (Đèn 11 + Quạt hút Q)', note: 'Lắp bên trong WC cạnh Lavabo theo đúng bản vẽ XHOME.' },
-        PA2: { cat: 'remove', boxes: '0M', short: '✕ BỎ ĐẾ (Gom ra cửa)', full: 'BỎ ĐẾ ÂM — Đã gom đèn 11 & quạt Q ra cửa WC', note: 'KHÔNG đục đế âm trong khu ẩm ướt! Kéo thẳng dây đèn 11 và quạt Q ra mặt Aqara H1-3N ở cửa WC (T1-05).' },
-        PA3: { cat: 'remove', boxes: '0M', short: '✕ BỎ ĐẾ (Gom ra cửa)', full: 'BỎ ĐẾ ÂM — Đã gom đèn 11 & quạt Q ra cửa WC', note: 'KHÔNG đục đế âm trong WC! Đã gom ra mặt Aqara H1-3N ở T1-05.' }
+        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 2N-1C', full: 'Sch 2N-1C (Đèn 11 + Quạt hút Q)', note: 'Kéo dây đi qua hộp đế ngoài cửa WC (T1-05) trước rồi thông vào đế này để sau đổi PA 2 trong 5 phút.' },
+        PA2: { cat: 'remove', boxes: 'Đế dư', short: '✕ Đế dư → Ổ cắm / Mặt che', full: 'Gom (11, Q) ra cửa WC → Tận dụng đế này lắp Ổ cắm chống nước / Mặt che trơn', note: 'Vì đã chôn đế sẵn cạnh Lavabo: cắt nối dây (11,Q) tại hộp ngoài cửa WC (T1-05), còn đế này lắp Ổ cắm có nắp che (máy sấy tóc/bàn chải điện) hoặc đậy mặt che trơn trắng!' },
+        PA3: { cat: 'remove', boxes: 'Đế dư', short: '✕ Đế dư → Ổ cắm / Mặt che', full: 'Gom (11, Q) ra cửa WC → Tận dụng đế này lắp Ổ cắm chống nước / Mặt che trơn', note: 'Gom (11,Q) ra T1-05; đế đã chôn cạnh gương Lavabo lắp Ổ cắm có nắp chống nước hoặc mặt che trơn.' }
       },
       {
-        id: 'T1-06', floor: 'T1', room: 'Khu Bếp Nấu', circuits: '(12)',
+        id: 'T1-06', floor: 'T1', room: 'Khu Bếp & Đảo Bếp (Tách 2 Lộ)', circuits: '(12a Bếp, 12b Đảo 36°)',
         x: 60.3, y: 53.3, lx: 69.5, ly: 53.0,
-        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C', full: 'Sch 1N-1C (Lộ 12 Spotlight bếp)', note: '1 chiều bình thường + dây N chờ.' },
-        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C', full: 'Sch 1N-1C (Lộ 12 Spotlight bếp)', note: '1 chiều bình thường + dây N chờ.' },
-        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-1N', full: 'Aqara H1-1N (Lộ 12 Spotlight bếp)', note: 'Đấu L, N, L1 để tắt toàn bộ Tầng 1 từ giường Master.' }
+        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 2N-1C (Bếp+Đảo)', full: 'Sch 2N-1C (Nút 1: L12a 04 bóng 65° Bếp • Nút 2: L12b 03 bóng 36° Đảo Bếp)', note: 'Tách riêng Đảo Bếp 36° trên đúng 1 đế âm đã chôn — buổi tối bật riêng 3 bóng Đảo rất sang!' },
+        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 2N-1C (Bếp+Đảo)', full: 'Sch 2N-1C (Nút 1: L12a 04 bóng Bếp • Nút 2: L12b 03 bóng Đảo Bếp 36°)', note: 'Khớp đúng 1 đế âm + dây N chờ; tách riêng Bếp chữ L và Đảo Bếp 36°.' },
+        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-2N (Bếp+Đảo)', full: 'Aqara H1-2N (L1: 04 bóng Bếp • L2: 03 bóng Đảo Bếp 36°)', note: 'Đấu L, N, L1, L2 — tạo ngữ cảnh Ăn tối chỉ bật Đảo Bếp 36° & Quạt bàn ăn.' }
       },
       {
         id: 'T1-07', floor: 'T1', room: 'Cửa Sân Sau Giặt Phơi', circuits: '(13)',
@@ -1706,18 +2249,18 @@
         PA3: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C', full: 'Sch 1N-1C (Lộ 13 đèn sân sau)', note: 'Khu phụ giữ Schneider 1 chiều + dây N chờ.' }
       },
       {
-        id: 'T1-08', floor: 'T1', room: 'Cửa PN Ông Bà T1', circuits: '(14, 15)',
+        id: 'T1-08', floor: 'T1', room: 'Cửa PN Ông Bà T1 (3 CT + LED)', circuits: '(CT2: L14, CT3: Φ45, L15 LED)',
         x: 61.5, y: 66.2, lx: 71.5, ly: 63.0,
-        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều 14, 15)', note: 'Kéo 2 cặp dây liên thông đảo chiều về Đầu giường Ông Bà (T1-09) + dây N chờ.' },
-        PA2: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều 14, 15)', note: 'Ông Bà bấm cơ quen tay — đảo chiều 2 đầu với đầu giường + dây N chờ.' },
-        PA3: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều 14, 15)', note: 'Phòng Ông Bà giữ phím cơ Schneider + dây N chờ.' }
+        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 3N-2C', full: 'Sch 3N-2C (CT2 4 bóng 65° + CT3 2 Mini Φ45 đảo chiều + L15 LED hắt 3K)', note: 'Khớp đúng 1 đế cửa: CT2 & CT3 Mini Φ45 kéo 2 chiều về Đầu giường (T1-09); Nút 3 bật LED hắt 3000K + dây N chờ.' },
+        PA2: { cat: 'sch2', boxes: '1M', short: '1M: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + L15 LED hắt 3K)', note: 'Ông Bà bấm cơ quen tay — tách đủ CT2 Nền 4K, CT3 Mini Φ45 đuôi giường 4K & LED hắt 3K.' },
+        PA3: { cat: 'sch2', boxes: '1M', short: '1M: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + L15 LED hắt 3K)', note: 'Phòng Ông Bà giữ phím cơ 3 nút tách rõ CT2 / CT3 Mini Φ45 / LED + dây N chờ.' }
       },
       {
-        id: 'T1-09', floor: 'T1', room: 'Đầu Giường PN Ông Bà', circuits: '(14,15) + (16)',
+        id: 'T1-09', floor: 'T1', room: 'Đầu Giường PN Ông Bà (3 CT)', circuits: '(CT2, CT3 Φ45) + (CT1: L16)',
         x: 64.6, y: 85.4, lx: 72.5, ly: 93.0,
-        PA1: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (Gộp 14,15 đảo chiều + 16 đèn ngủ)', note: 'Gộp 2 ký hiệu XHOME vào đúng 1 đế âm duy nhất: Nút 1,2 đảo chiều (14,15); Nút 3 đấu 1 chiều đèn ngủ (16).' },
-        PA2: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (Gộp 14,15 đảo chiều + 16 đèn ngủ)', note: '1 mặt gọn gàng trên tab đầu giường Ông Bà + luồn sẵn dây N chờ.' },
-        PA3: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (Gộp 14,15 đảo chiều + 16 đèn ngủ)', note: '1 mặt gọn gàng + dây N chờ.' }
+        PA1: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + CT1 02 Đầu giường 24°)', note: 'Gộp chuẩn 3 công tắc 4000K vào đúng 1 đế đầu giường: Nút 1,2 đảo chiều CT2 & CT3 Mini Φ45 về cửa; Nút 3 bật riêng CT1 Đầu giường!' },
+        PA2: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + CT1 02 Đầu giường 24°)', note: '1 mặt gọn gàng tách đủ 3 CT (4000K) trên tab đầu giường Ông Bà + dây N chờ.' },
+        PA3: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + CT1 02 Đầu giường 24°)', note: '1 mặt gọn gàng 3 CT + dây N chờ.' }
       },
 
       // ==================== TẦNG 2 ====================
@@ -1731,16 +2274,16 @@
       {
         id: 'T2-01B', floor: 'T2', room: 'Đầu Thang Lên T3 (Cạnh Master)', circuits: '(T2, HL)',
         x: 33.1, y: 65.5, lx: 39.0, ly: 61.5,
-        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều T2 lên T3 & HL)', note: 'Kéo dây liên thông T2 lên Tầng 3 và dây liên thông HL về T2-01.' },
-        PA2: { cat: 'remove', boxes: '0M', short: '✕ BỎ ĐẾ (Cảm biến P1)', full: 'BỎ ĐẾ ÂM — Cảm biến P1 tự bật/tắt thang & hành lang', note: 'KHÔNG đục đế âm vị trí này! Đèn thang T2 và HL đã gom về mặt Aqara H1-3N tại T2-01.' },
-        PA3: { cat: 'remove', boxes: '0M', short: '✕ BỎ ĐẾ (Cảm biến P1)', full: 'BỎ ĐẾ ÂM — Cảm biến P1 tự bật/tắt', note: 'KHÔNG đục đế âm vị trí này!' }
+        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều T2 lên T3 & HL)', note: 'Kéo dây liên thông T2 lên Tầng 3 và dây liên thông HL về T2-01 + luồn dây N chờ.' },
+        PA2: { cat: 'remove', boxes: 'Đế dư', short: '✕ Đế dư → Mặt che / Ổ cắm', full: 'Gom thang về T2-01 → Đế đã chôn đậy Mặt che trơn / Lắp Ổ cắm hành lang', note: 'Đèn thang T2 và HL đã gom về Aqara H1-3N tại T2-01. Đế đã chôn sẵn ở đây đậy Mặt che trơn trắng, lắp Ổ cắm máy hút bụi, hoặc gắn Aq H1 không tải làm đảo chiều ảo.' },
+        PA3: { cat: 'remove', boxes: 'Đế dư', short: '✕ Đế dư → Mặt che / Ổ cắm', full: 'Gom thang về T2-01 → Đế đã chôn đậy Mặt che trơn / Lắp Ổ cắm hành lang', note: 'Đế đã chôn sẵn đậy Mặt che trơn trắng hoặc lắp Ổ cắm hành lang.' }
       },
       {
-        id: 'T2-02', floor: 'T2', room: 'Góc Khu Thư Giãn T2', circuits: '(27)',
+        id: 'T2-02', floor: 'T2', room: 'Khu Pantry RO & Robot (D7A)', circuits: '(27 · Pantry D7A)',
         x: 38.8, y: 55.0, lx: 46.5, ly: 51.0,
-        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C', full: 'Sch 1N-1C (Đèn thả 27)', note: '1 chiều + dây N chờ.' },
-        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C', full: 'Sch 1N-1C (Đèn thả 27)', note: '1 chiều + dây N chờ.' },
-        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-1N', full: 'Aqara H1-1N (Đèn thả 27)', note: 'Đấu L, N, L1 — tắt chung cùng kịch bản Đi ngủ.' }
+        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C (Pantry)', full: 'Sch 1N-1C (Lộ 27 → 01 bóng 65° 4000K Pantry RO D7A)', note: 'Tận dụng đúng đế âm Lộ 27 đã chôn cạnh ô Pantry RO D7A (không đục tường) + dây N chờ.' },
+        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C (Pantry)', full: 'Sch 1N-1C (Lộ 27 → 01 bóng 65° 4000K Pantry RO D7A)', note: 'Tận dụng đúng đế âm Lộ 27 đã chôn cho trần phẳng +3.000m khu Pantry RO D7A + dây N chờ.' },
+        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-1N (Pantry)', full: 'Aqara H1-1N (01 bóng 65° 4000K Pantry RO D7A)', note: 'Đấu L, N, L1 — tắt chung cùng kịch bản Đi ngủ / Ra khỏi nhà.' }
       },
       {
         id: 'T2-03', floor: 'T2', room: 'Cửa WC Chung T2 (+ BNL)', circuits: '(1,2,3,ĐS) + BNL',
@@ -1752,9 +2295,9 @@
       {
         id: 'T2-03B', floor: 'T2', room: 'Trong WC Chung T2 (Lavabo)', circuits: '(4, Q)',
         x: 50.2, y: 77.3, lx: 54.0, ly: 93.0,
-        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 2N-1C', full: 'Sch 2N-1C (Đèn 4 + Quạt Q)', note: 'Lắp bên trong WC cạnh Lavabo theo XHOME.' },
-        PA2: { cat: 'remove', boxes: '0M', short: '✕ BỎ ĐẾ (Gom ra cửa)', full: 'BỎ ĐẾ ÂM — Đã gom đèn 4 & quạt Q ra cửa WC', note: 'KHÔNG đục đế âm bên trong WC! Gom về T2-03.' },
-        PA3: { cat: 'remove', boxes: '0M', short: '✕ BỎ ĐẾ (Gom ra cửa)', full: 'BỎ ĐẾ ÂM — Đã gom đèn 4 & quạt Q ra cửa WC', note: 'KHÔNG đục đế âm bên trong WC!' }
+        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 2N-1C', full: 'Sch 2N-1C (Đèn 4 + Quạt Q)', note: 'Kéo dây đi qua hộp đế ngoài cửa WC (T2-03) trước rồi mới thông vào đế này.' },
+        PA2: { cat: 'remove', boxes: 'Đế dư', short: '✕ Đế dư → Ổ cắm / Mặt che', full: 'Gom (4, Q) ra cửa WC → Đế đã chôn lắp Ổ cắm chống nước / Mặt che trơn', note: 'Cắt nối dây (4,Q) ngay tại hộp T2-03 ngoài cửa WC; đế đã chôn cạnh Lavabo lắp Ổ cắm có nắp che chống nước hoặc mặt che trơn.' },
+        PA3: { cat: 'remove', boxes: 'Đế dư', short: '✕ Đế dư → Ổ cắm / Mặt che', full: 'Gom (4, Q) ra cửa WC → Đế đã chôn lắp Ổ cắm chống nước / Mặt che trơn', note: 'Gom về T2-03; đế cạnh Lavabo lắp Ổ cắm chống nước hoặc mặt che trơn.' }
       },
       {
         id: 'T2-04', floor: 'T2', room: 'Cửa PN Master T2 (Thay Đồ)', circuits: '(17,18,19) (14,15)',
@@ -1766,9 +2309,9 @@
       {
         id: 'T2-05', floor: 'T2', room: 'Đầu Giường Master T2', circuits: '(14,15) + (16)',
         x: 33.8, y: 30.8, lx: 30.5, ly: 21.0,
-        PA1: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (Gộp 14,15 đảo chiều + 16 đèn ngủ)', note: '1 đế âm duy nhất gộp gọn đèn ngủ (16) vào Nút 3.' },
-        PA2: { cat: 'mixed', boxes: '2M', short: '2M: 2N2C + Aq H1-2N', full: 'Sch 2N-2C (14,15 đảo chiều) + Aqara H1-2N (16 + Rèm 2 lớp)', note: '2 đế âm cữ 1.5cm. Aqara H1-2N đấu đèn ngủ (16) vào L1 (đúp = Rèm Voan), Nút 2 để không tải bấm Rèm Vải!' },
-        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-3N', full: 'Aqara H1-3N (Nút 1: Đèn 16; Nút 2: Tắt cả nhà; Nút 3: Rèm)', note: 'CHỈ CẦN 1 ĐẾ ÂM! Chỉ đấu đèn ngủ (16) vào L1; Nút 2,3 điều khiển không dây đèn phòng, cả nhà & 2 lớp Rèm.' }
+        PA1: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (Gộp 14,15 đảo chiều + 16 đèn ngủ)', note: 'Nếu đã chôn 1 đế: lắp 01 Sch 3N-2C. Nếu đã chôn 2 đế: lắp Sch 2N-2C + Sch 1N-1C (hoặc đế 2 làm ổ cắm).' },
+        PA2: { cat: 'mixed', boxes: '1-2M', short: '2M: 2N2C+H1-2N (hoặc 1M: H1-3N)', full: 'Nếu 2 đế: Sch 2N-2C + Aq H1-2N | Nếu 1 đế: Đổi (14,15) cửa Master sang Aq H1-2N → lắp 01 Aq H1-3N', note: 'Khớp cả trường hợp đã chôn 1 đế hay 2 đế mà không cần đục tường! Đều bấm được đèn ngủ (16) + 2 lớp Rèm ngay đầu giường.' },
+        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq Z1 Pro 4N (Rèm)', full: 'Aqara Z1 Pro 4 Nút + Thanh Trượt (Nút 1: Đèn 16 • Nút 2: Tắt cả nhà • Nút 3,4: Rèm Vải/Voan)', note: 'Khớp đúng 1 đế âm! Thanh trượt vuốt % rèm 2 lớp ngay đầu giường không chói mắt ban đêm.' }
       },
       {
         id: 'T2-06', floor: 'T2', room: 'Ban Công Master T2', circuits: '(26)',
@@ -1785,18 +2328,18 @@
         PA3: { cat: 'aqara', boxes: '2M', short: '2M: Aq H1-3N + 20A', full: 'Aqara H1-3N (Trần 20+21+22+25, Gương 23, Quạt 24) + Aq H1-20A', note: '2 đế ngoài cửa WC Master, kết hợp FP1E + P1 góc bồn cầu.' }
       },
       {
-        id: 'T2-08', floor: 'T2', room: 'Cửa Phòng Ngủ 1 T2', circuits: '(10, 11)',
+        id: 'T2-08', floor: 'T2', room: 'Cửa Phòng Ngủ 1 T2 (Bỏ Ray · 3 CT)', circuits: '(CT2: L10, CT3: Φ45, L13 LED)',
         x: 57.5, y: 51.6, lx: 52.0, ly: 43.0,
-        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều 10, 11)', note: 'Đảo chiều về đầu giường PN1 (T2-09) + dây N chờ.' },
-        PA2: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều 10, 11)', note: 'Đảo chiều về đầu giường PN1 + dây N chờ.' },
-        PA3: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều 10, 11)', note: 'PN phụ giữ Schneider + dây N chờ.' }
+        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 3N-2C', full: 'Sch 3N-2C (CT2 05 bóng 65° bỏ Ray + CT3 02 Mini Φ45 đảo chiều + L13 LED 3K)', note: 'Đã bỏ Ray L12 bàn học Tây! Kéo CT2 & CT3 Mini Φ45 đảo chiều về đầu giường PN1 (T2-09) + dây N chờ.' },
+        PA2: { cat: 'sch2', boxes: '1M', short: '1M: Sch 3N-2C', full: 'Sch 3N-2C (CT2 05 bóng 65° + CT3 Mini Φ45 đảo chiều + L13 LED 3K)', note: 'Khớp 1 đế cửa: tách rõ CT2 nền 4K (phủ cả Bàn học Tây), CT3 Mini Φ45 & LED hắt 3K.' },
+        PA3: { cat: 'sch2', boxes: '1M', short: '1M: Sch 3N-2C', full: 'Sch 3N-2C (CT2 05 bóng 65° + CT3 Mini Φ45 đảo chiều + L13 LED 3K)', note: 'PN phụ giữ Schneider 3N-2C tách đủ 3 lộ + dây N chờ.' }
       },
       {
-        id: 'T2-09', floor: 'T2', room: 'Đầu Giường PN1 T2', circuits: '(10,11) + (12,12*)',
+        id: 'T2-09', floor: 'T2', room: 'Đầu Giường PN1 T2 (3 CT 4K)', circuits: '(CT2, CT3 Φ45) + (CT1: L11)',
         x: 62.8, y: 29.4, lx: 64.5, ly: 21.0,
-        PA1: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (10,11 đảo chiều + gộp 12,12*)', note: 'Gộp 12+12* vào Nút 3 để chỉ cần 1 đế âm gọn đẹp trên tab đầu giường.' },
-        PA2: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (10,11 đảo chiều + gộp 12,12*)', note: '1 đế âm gọn đẹp + dây N chờ.' },
-        PA3: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (10,11 đảo chiều + gộp 12,12*)', note: '1 đế âm gọn đẹp + dây N chờ.' }
+        PA1: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + CT1 02 Đầu giường 24°)', note: 'Đã bỏ Ray L12! 1 đế đầu giường gọn đẹp tách đủ 3 CT 4000K.' },
+        PA2: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + CT1 02 Đầu giường 24°)', note: '1 đế âm gọn đẹp tách đủ CT1 / CT2 / CT3 Mini Φ45 + dây N chờ.' },
+        PA3: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + CT1 02 Đầu giường 24°)', note: '1 đế âm gọn đẹp + dây N chờ.' }
       },
       {
         id: 'T2-10', floor: 'T2', room: 'Ban Công Sau PN1 T2', circuits: '(13)',
@@ -1806,18 +2349,18 @@
         PA3: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C', full: 'Sch 1N-1C (Ban công sau 13)', note: '1 chiều + dây N chờ.' }
       },
       {
-        id: 'T2-11', floor: 'T2', room: 'Cửa Phòng Ngủ 2 T2', circuits: '(5, 6)',
+        id: 'T2-11', floor: 'T2', room: 'Cửa Phòng Ngủ 2 T2 (3 CT + LED)', circuits: '(CT2: L5, CT3: Φ45, L9 LED)',
         x: 59.4, y: 66.2, lx: 70.5, ly: 67.5,
-        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều 5, 6)', note: 'Đảo chiều về đầu giường PN2 (T2-12) + dây N chờ.' },
-        PA2: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều 5, 6)', note: 'Đảo chiều về đầu giường PN2 + dây N chờ.' },
-        PA3: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều 5, 6)', note: 'PN phụ giữ Schneider + dây N chờ.' }
+        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 3N-2C', full: 'Sch 3N-2C (CT2 04 bóng 65° + CT3 Mini Φ45 đảo chiều + L9 LED 3K)', note: 'Đảo chiều CT2 & CT3 Mini Φ45 về đầu giường PN2 (T2-12) + Nút 3 bật LED 3K + dây N chờ.' },
+        PA2: { cat: 'sch2', boxes: '1M', short: '1M: Sch 3N-2C', full: 'Sch 3N-2C (CT2 04 bóng 65° + CT3 Mini Φ45 đảo chiều + L9 LED 3K)', note: 'Khớp 1 đế cửa tách đủ CT2 / CT3 Mini Φ45 / LED hắt 3K + dây N chờ.' },
+        PA3: { cat: 'sch2', boxes: '1M', short: '1M: Sch 3N-2C', full: 'Sch 3N-2C (CT2 04 bóng 65° + CT3 Mini Φ45 đảo chiều + L9 LED 3K)', note: 'PN phụ giữ Schneider 3N-2C + dây N chờ.' }
       },
       {
-        id: 'T2-12', floor: 'T2', room: 'Đầu Giường PN2 T2', circuits: '(5,6) + (7)',
+        id: 'T2-12', floor: 'T2', room: 'Đầu Giường PN2 T2 (3 CT 4K)', circuits: '(CT2, CT3 Φ45) + (CT1: L7)',
         x: 64.8, y: 85.4, lx: 73.0, ly: 93.0,
-        PA1: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (5,6 đảo chiều + 7 đèn ngủ)', note: '1 đế âm gộp gọn đầu giường + dây N chờ.' },
-        PA2: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (5,6 đảo chiều + 7 đèn ngủ)', note: '1 đế âm gộp gọn đầu giường + dây N chờ.' },
-        PA3: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (5,6 đảo chiều + 7 đèn ngủ)', note: '1 đế âm gộp gọn đầu giường + dây N chờ.' }
+        PA1: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + CT1 02 Đầu giường 24°)', note: '1 đế âm đầu giường tách đủ 3 CT 4000K + dây N chờ.' },
+        PA2: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + CT1 02 Đầu giường 24°)', note: '1 đế âm đầu giường tách đủ 3 CT 4000K + dây N chờ.' },
+        PA3: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + CT1 02 Đầu giường 24°)', note: '1 đế âm đầu giường tách đủ 3 CT 4000K + dây N chờ.' }
       },
       {
         id: 'T2-13', floor: 'T2', room: 'Bàn Học & Ban Công PN2 T2', circuits: '(8, 9)',
@@ -1838,16 +2381,16 @@
       {
         id: 'T3-01B', floor: 'T3', room: 'Đầu Thang Lên Tum', circuits: '(T3, HL)',
         x: 33.1, y: 65.5, lx: 39.0, ly: 61.5,
-        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều T3 lên Tum & HL)', note: 'Kéo dây liên thông T3 lên Tum và HL về T3-01.' },
-        PA2: { cat: 'remove', boxes: '0M', short: '✕ BỎ ĐẾ (Cảm biến P1)', full: 'BỎ ĐẾ ÂM — Đã gom về T3-01', note: 'KHÔNG đục đế âm vị trí này!' },
-        PA3: { cat: 'remove', boxes: '0M', short: '✕ BỎ ĐẾ (Cảm biến P1)', full: 'BỎ ĐẾ ÂM — Đã gom về T3-01', note: 'KHÔNG đục đế âm vị trí này!' }
+        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều T3 lên Tum & HL)', note: 'Kéo dây liên thông T3 lên Tum và HL về T3-01 + luồn dây N chờ.' },
+        PA2: { cat: 'remove', boxes: 'Đế dư', short: '✕ Đế dư → Mặt che / Ổ cắm', full: 'Gom thang về T3-01 → Đế đã chôn đậy Mặt che trơn / Lắp Ổ cắm hành lang', note: 'Đế đã chôn sẵn ở đây đậy Mặt che trơn trắng Schneider, lắp Ổ cắm máy hút bụi, hoặc gắn Aq H1 không tải làm đảo chiều ảo.' },
+        PA3: { cat: 'remove', boxes: 'Đế dư', short: '✕ Đế dư → Mặt che / Ổ cắm', full: 'Gom thang về T3-01 → Đế đã chôn đậy Mặt che trơn / Lắp Ổ cắm hành lang', note: 'Đế đã chôn sẵn đậy Mặt che trơn trắng hoặc lắp Ổ cắm hành lang.' }
       },
       {
-        id: 'T3-02', floor: 'T3', room: 'Đèn Thả Thông Tầng T3', circuits: '(27)',
+        id: 'T3-02', floor: 'T3', room: 'Góc Đọc Sách Window Seat (D7A)', circuits: '(27 · Đọc Sách D7A)',
         x: 38.8, y: 55.0, lx: 46.5, ly: 51.0,
-        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C', full: 'Sch 1N-1C (Thông tầng 27)', note: '1 chiều + dây N chờ.' },
-        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C', full: 'Sch 1N-1C (Thông tầng 27)', note: '1 chiều + dây N chờ.' },
-        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-1N', full: 'Aqara H1-1N (Thông tầng 27)', note: 'Đấu L, N, L1 — tắt chung cùng nhà.' }
+        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C (Đọc Sách)', full: 'Sch 1N-1C (Lộ 27 → 01 bóng 65° 3000K Góc Đọc Sách D7A)', note: 'Tận dụng đúng đế âm Lộ 27 đã chôn cho trần phẳng +3.000m Window Seat D7A + dây N chờ.' },
+        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C (Đọc Sách)', full: 'Sch 1N-1C (Lộ 27 → 01 bóng 65° 3000K Góc Đọc Sách D7A)', note: 'Tận dụng đúng đế âm Lộ 27 đã chôn (không đục tường) + dây N chờ.' },
+        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-1N (Đọc Sách)', full: 'Aqara H1-1N (01 bóng 65° 3000K Window Seat D7A)', note: 'Đấu L, N, L1 — tắt chung cùng nhà.' }
       },
       {
         id: 'T3-03', floor: 'T3', room: 'Cửa WC Chung T3 (+ BNL)', circuits: '(1,2,3,ĐS) + BNL',
@@ -1859,16 +2402,16 @@
       {
         id: 'T3-03B', floor: 'T3', room: 'Trong WC Chung T3 (Lavabo)', circuits: '(4, Q)',
         x: 50.2, y: 77.3, lx: 54.0, ly: 93.0,
-        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 2N-1C', full: 'Sch 2N-1C (Đèn 4 + Quạt Q)', note: 'Lắp bên trong WC theo XHOME.' },
-        PA2: { cat: 'remove', boxes: '0M', short: '✕ BỎ ĐẾ (Gom ra cửa)', full: 'BỎ ĐẾ ÂM — Gom về T3-03', note: 'KHÔNG đục đế âm bên trong WC!' },
-        PA3: { cat: 'remove', boxes: '0M', short: '✕ BỎ ĐẾ (Gom ra cửa)', full: 'BỎ ĐẾ ÂM — Gom về T3-03', note: 'KHÔNG đục đế âm bên trong WC!' }
+        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 2N-1C', full: 'Sch 2N-1C (Đèn 4 + Quạt Q)', note: 'Kéo dây đi qua hộp đế ngoài cửa WC (T3-03) trước rồi mới thông vào đế này.' },
+        PA2: { cat: 'remove', boxes: 'Đế dư', short: '✕ Đế dư → Ổ cắm / Mặt che', full: 'Gom (4, Q) ra cửa WC → Đế đã chôn lắp Ổ cắm chống nước / Mặt che trơn', note: 'Cắt nối dây (4,Q) tại hộp ngoài cửa WC (T3-03); đế đã chôn cạnh Lavabo lắp Ổ cắm có nắp che chống nước hoặc mặt che trơn.' },
+        PA3: { cat: 'remove', boxes: 'Đế dư', short: '✕ Đế dư → Ổ cắm / Mặt che', full: 'Gom (4, Q) ra cửa WC → Đế đã chôn lắp Ổ cắm chống nước / Mặt che trơn', note: 'Gom về T3-03; đế cạnh Lavabo lắp Ổ cắm chống nước hoặc mặt che trơn.' }
       },
       {
-        id: 'T3-04', floor: 'T3', room: 'Cửa Phòng Thờ T3', circuits: '(14, 15, 16)',
+        id: 'T3-04', floor: 'T3', room: 'Cửa Phòng Thờ T3 (PA1 + W7)', circuits: '(14a, 14b, 16, 15+W7)',
         x: 32.0, y: 56.2, lx: 24.5, ly: 49.0,
-        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 3N-1C', full: 'Sch 3N-1C (Phòng Thờ 14,15,16)', note: 'Tách riêng khỏi Phòng Làm Việc + dây N chờ.' },
-        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 3N-1C', full: 'Sch 3N-1C (Phòng Thờ 14,15,16)', note: 'Tách riêng khỏi Phòng Làm Việc + dây N chờ (sau muốn hẹn giờ tắt đèn thờ đổi Aqara trong 3 phút).' },
-        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-3N', full: 'Aqara H1-3N (Phòng Thờ 14,15,16)', note: 'Hẹn giờ tự tắt đèn phòng thờ lúc 22h30 & bật ngày Rằm/Mùng 1.' }
+        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 4N-1C (Thờ W7)', full: 'Sch 4N-1C (L14a 04 bóng 65° 3K • L14b 04 bóng 65° 3K • L16 Đèn lồng • L15+W7 Khe hắt & Trúc Chỉ 2700K)', note: 'Mặt 4 nút vừa khít đúng 1 đế âm đã chôn! Tách riêng 2 hàng trần 65° êm dịu, Đèn lồng L16 và Tranh Trúc Chỉ + LED W7.' },
+        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 4N-1C (Thờ W7)', full: 'Sch 4N-1C (L14a 4 bóng • L14b 4 bóng • L16 Đèn lồng • L15+W7 Trúc Chỉ)', note: '1 đế 4 nút tách đủ 4 lớp ánh sáng Phòng Thờ PA1+W7 + kéo sẵn dây N chờ.' },
+        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq Z1 Pro 4N (Thờ)', full: 'Aqara Z1 Pro 4N / H1-3N (L14a, L14b, L16 Đèn lồng, L15+W7 Trúc Chỉ)', note: 'Hẹn giờ tự tắt đèn phòng thờ 22h30 & bật chế độ ngày thường chỉ giữ Trúc Chỉ + Đèn lồng.' }
       },
       {
         id: 'T3-05', floor: 'T3', room: 'Ban Công Phòng Thờ T3', circuits: '(26)',
@@ -1878,25 +2421,25 @@
         PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-1N', full: 'Aqara H1-1N (Ban công T3 hẹn giờ)', note: 'Đồng bộ hẹn giờ mặt tiền 3 tầng.' }
       },
       {
-        id: 'T3-06', floor: 'T3', room: 'Phòng Làm Việc Đôi T3', circuits: '(17, 18, 19)',
+        id: 'T3-06', floor: 'T3', room: 'Phòng Làm Việc Đôi T3 (5000K)', circuits: '(S1, S2, S3 — 5000K)',
         x: 30.4, y: 64.8, lx: 15.0, ly: 67.5,
-        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 3N-1C', full: 'Sch 3N-1C (Bàn LV 17, LED tủ/trần 18, Đèn thả 19)', note: 'Lắp bên trong cửa gỗ Phòng Làm Việc (PA T3-A) + dây N chờ.' },
-        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 3N-1C', full: 'Sch 3N-1C (Bàn LV 17, LED 18, Đèn thả 19)', note: 'Rèm cuốn Tây chạy tự động 13h15 bằng Motor E1 (có nút cứng trên thân motor). Đế âm kéo sẵn dây N chờ.' },
-        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-3N', full: 'Aqara H1-3N (Bàn LV 17, LED 18, Đèn thả 19)', note: 'Kết hợp Motor rèm cuốn E1 chạy kịch bản Họp Zoom / Deep Work.' }
+        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 3N-1C (5000K)', full: 'Sch 3N-1C (S1: 03 bóng Bàn LV Tây • S2: 02 Spot Tủ sách + LED kệ • S3: 04 bóng Nền phẳng & Sofa)', note: 'Trần phẳng +3.13m duy nhất 5000K, đã bỏ Ray 48V! Khớp chính xác 3 nút trên 1 đế âm + dây N chờ.' },
+        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 3N-1C (5000K)', full: 'Sch 3N-1C (S1: Bàn LV • S2: Tủ sách 24° + LED • S3: Nền phẳng Sofa)', note: 'Trần phẳng 5000K (bỏ Ray); Rèm cuốn Tây chạy tự động bằng Motor E1. Đế âm kéo sẵn dây N chờ.' },
+        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-3N (5000K)', full: 'Aqara H1-3N (S1: Bàn LV • S2: Tủ sách 24° • S3: Nền phẳng Sofa)', note: 'Kết hợp Motor rèm cuốn E1 chạy kịch bản Họp Zoom / Deep Work 5000K.' }
       },
       {
-        id: 'T3-07', floor: 'T3', room: 'Cửa Phòng Ngủ 3 T3', circuits: '(10, 11)',
+        id: 'T3-07', floor: 'T3', room: 'Cửa Phòng Ngủ 3 T3 (Bỏ Ray · 3 CT)', circuits: '(CT2: L10, CT3: Φ45, L13 LED)',
         x: 51.6, y: 45.2, lx: 46.2, ly: 37.0,
-        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều 10, 11)', note: 'Đảo chiều về đầu giường PN3 (T3-08) + dây N chờ.' },
-        PA2: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều 10, 11)', note: 'Đảo chiều về đầu giường PN3 + dây N chờ.' },
-        PA3: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều 10, 11)', note: 'PN phụ giữ Schneider + dây N chờ.' }
+        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 3N-2C', full: 'Sch 3N-2C (CT2 05 bóng 65° bỏ Ray + CT3 Mini Φ45 đảo chiều + L13 LED 3K)', note: 'Đã bỏ Ray L12! Đảo chiều CT2 & CT3 Mini Φ45 về đầu giường PN3 (T3-08) + dây N chờ.' },
+        PA2: { cat: 'sch2', boxes: '1M', short: '1M: Sch 3N-2C', full: 'Sch 3N-2C (CT2 05 bóng 65° + CT3 Mini Φ45 đảo chiều + L13 LED 3K)', note: 'Khớp 1 đế cửa tách đủ CT2 / CT3 Mini Φ45 / LED 3K + dây N chờ.' },
+        PA3: { cat: 'sch2', boxes: '1M', short: '1M: Sch 3N-2C', full: 'Sch 3N-2C (CT2 05 bóng 65° + CT3 Mini Φ45 đảo chiều + L13 LED 3K)', note: 'PN phụ giữ Schneider 3N-2C + dây N chờ.' }
       },
       {
-        id: 'T3-08', floor: 'T3', room: 'Đầu Giường PN3 T3', circuits: '(10,11) + (12,12*)',
+        id: 'T3-08', floor: 'T3', room: 'Đầu Giường PN3 T3 (3 CT 4K)', circuits: '(CT2, CT3 Φ45) + (CT1: L11)',
         x: 62.8, y: 29.4, lx: 64.5, ly: 21.0,
-        PA1: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (10,11 đảo chiều + gộp 12,12*)', note: '1 đế âm gộp gọn đầu giường + dây N chờ.' },
-        PA2: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (10,11 đảo chiều + gộp 12,12*)', note: '1 đế âm gộp gọn đầu giường + dây N chờ.' },
-        PA3: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (10,11 đảo chiều + gộp 12,12*)', note: '1 đế âm gộp gọn đầu giường + dây N chờ.' }
+        PA1: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + CT1 02 Đầu giường 24°)', note: '1 đế đầu giường tách đủ 3 CT 4000K + dây N chờ.' },
+        PA2: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + CT1 02 Đầu giường 24°)', note: '1 đế đầu giường tách đủ 3 CT 4000K + dây N chờ.' },
+        PA3: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + CT1 02 Đầu giường 24°)', note: '1 đế đầu giường tách đủ 3 CT 4000K + dây N chờ.' }
       },
       {
         id: 'T3-09', floor: 'T3', room: 'Ban Công Sau PN3 T3', circuits: '(10*)',
@@ -1906,18 +2449,18 @@
         PA3: { cat: 'sch1', boxes: '1M', short: '1M: Sch 1N-1C', full: 'Sch 1N-1C (Ban công sau 10*)', note: '1 chiều + dây N chờ.' }
       },
       {
-        id: 'T3-10', floor: 'T3', room: 'Cửa Phòng Ngủ 2 T3', circuits: '(5, 6)',
+        id: 'T3-10', floor: 'T3', room: 'Cửa Phòng Ngủ 4 T3 (3 CT + LED)', circuits: '(CT2: L5, CT3: Φ45, L9 LED)',
         x: 59.4, y: 66.2, lx: 70.5, ly: 67.5,
-        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều 5, 6)', note: 'Đảo chiều về đầu giường PN2 T3 (T3-11) + dây N chờ.' },
-        PA2: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều 5, 6)', note: 'Đảo chiều về đầu giường PN2 T3 + dây N chờ.' },
-        PA3: { cat: 'sch2', boxes: '1M', short: '1M: Sch 2N-2C', full: 'Sch 2N-2C (Đảo chiều 5, 6)', note: 'PN phụ giữ Schneider + dây N chờ.' }
+        PA1: { cat: 'sch2', boxes: '1M', short: '1M: Sch 3N-2C', full: 'Sch 3N-2C (CT2 04 bóng 65° + CT3 Mini Φ45 đảo chiều + L9 LED 3K)', note: 'Đảo chiều CT2 & CT3 Mini Φ45 về đầu giường PN4 T3 (T3-11) + dây N chờ.' },
+        PA2: { cat: 'sch2', boxes: '1M', short: '1M: Sch 3N-2C', full: 'Sch 3N-2C (CT2 04 bóng 65° + CT3 Mini Φ45 đảo chiều + L9 LED 3K)', note: 'Khớp 1 đế cửa tách đủ CT2 / CT3 Mini Φ45 / LED 3K + dây N chờ.' },
+        PA3: { cat: 'sch2', boxes: '1M', short: '1M: Sch 3N-2C', full: 'Sch 3N-2C (CT2 04 bóng 65° + CT3 Mini Φ45 đảo chiều + L9 LED 3K)', note: 'PN phụ giữ Schneider 3N-2C + dây N chờ.' }
       },
       {
-        id: 'T3-11', floor: 'T3', room: 'Đầu Giường PN2 T3', circuits: '(5,6) + (7)',
+        id: 'T3-11', floor: 'T3', room: 'Đầu Giường PN4 T3 (3 CT 4K)', circuits: '(CT2, CT3 Φ45) + (CT1: L7)',
         x: 64.8, y: 85.4, lx: 73.0, ly: 93.0,
-        PA1: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (5,6 đảo chiều + 7 đèn ngủ)', note: '1 đế âm gộp gọn đầu giường + dây N chờ.' },
-        PA2: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (5,6 đảo chiều + 7 đèn ngủ)', note: '1 đế âm gộp gọn đầu giường + dây N chờ.' },
-        PA3: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (5,6 đảo chiều + 7 đèn ngủ)', note: '1 đế âm gộp gọn đầu giường + dây N chờ.' }
+        PA1: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + CT1 02 Đầu giường 24°)', note: '1 đế đầu giường tách đủ 3 CT 4000K + dây N chờ.' },
+        PA2: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + CT1 02 Đầu giường 24°)', note: '1 đế đầu giường tách đủ 3 CT 4000K + dây N chờ.' },
+        PA3: { cat: 'sch2', boxes: '1M', short: '1M gộp: Sch 3N-2C', full: 'Sch 3N-2C (CT2 65° + CT3 Mini Φ45 đảo chiều + CT1 02 Đầu giường 24°)', note: '1 đế đầu giường tách đủ 3 CT 4000K + dây N chờ.' }
       },
       {
         id: 'T3-12', floor: 'T3', room: 'Bàn Học & Ban Công PN2 T3', circuits: '(8, 9)',
@@ -1936,11 +2479,11 @@
         PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-2N', full: 'Aqara H1-2N (L1: Đèn HL Tum, L2: LED 1+2 Tum)', note: 'CHỈ CẦN 1 ĐẾ ÂM! Liên kết cảm biến P1 đỉnh thang Tum.' }
       },
       {
-        id: 'TUM-02', floor: 'TUM', room: 'Cửa Ra Sân Thượng & BBQ', circuits: '(4, 5, 6)',
+        id: 'TUM-02', floor: 'TUM', room: 'Cửa Ra Sân Thượng & BBQ (Trần Basi)', circuits: '(L4 Trước, L5 BBQ, L6 Phơi)',
         x: 50.8, y: 54.9, lx: 52.0, ly: 43.0,
-        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 3N-1C', full: 'Sch 3N-1C (Sân trước 4, BBQ 5, Sân phơi 6)', note: '1 chiều + dây N chờ.' },
-        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 3N-1C', full: 'Sch 3N-1C (Sân trước 4, BBQ 5, Sân phơi 6)', note: '1 chiều + dây N chờ.' },
-        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-3N', full: 'Aqara H1-3N (Sân trước 4, BBQ 5, Phơi 6)', note: 'Đấu L, N, L1, L2, L3 — hẹn giờ tắt đèn sân thượng nếu quên.' }
+        PA1: { cat: 'sch1', boxes: '1M', short: '1M: Sch 3N-1C (Basi)', full: 'Sch 3N-1C (L4: 03 Ống bơ Sân trước 3K • L5: 08 Ống bơ BBQ 3K • L6: 04 Ống bơ Giặt phơi 4K)', note: 'Toàn bộ 15 đèn lắp nổi IP54 dưới Trần nhôm Basi + dây N chờ.' },
+        PA2: { cat: 'sch1', boxes: '1M', short: '1M: Sch 3N-1C (Basi)', full: 'Sch 3N-1C (L4: 03 Sân trước 3K • L5: 08 BBQ 3K • L6: 04 Giặt phơi 4K)', note: 'Trần nhôm Basi dùng Ống bơ nổi OPPLE IP54 + dây N chờ.' },
+        PA3: { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-3N (Basi)', full: 'Aqara H1-3N (L4 Sân trước • L5 BBQ • L6 Giặt phơi)', note: 'Đấu L, N, L1, L2, L3 — hẹn giờ tắt đèn sân thượng nếu quên.' }
       },
       {
         id: 'TUM-03', floor: 'TUM', room: 'Cửa Phòng Kho Tum', circuits: '(3)',
@@ -1962,23 +2505,51 @@
         { brand: 'Schneider', code: 'E8334L1LED_WE_G19', name: 'Công tắc bốn 1 chiều 16AX (Màu Trắng)', qty: 3, loc: 'T1 Cửa chính (1+2,4,5,6) • T2 Cửa WC Chung (1,2,3,ĐS) • T3 Cửa WC Chung (1,2,3,ĐS)' },
         { brand: 'Schneider', code: 'E8331D20N_WE_G19', name: 'Công tắc đơn 2 cực 20A (Bình nóng lạnh)', qty: 4, loc: 'Cửa 04 Phòng WC (WC T1, WC Chung T2, WC Master T2, WC T3)' }
       ],
-      PA2: [
-        { brand: 'Aqara', code: 'MagicPad S1E (Global)', name: 'Màn hình cảm ứng 4" (3 rơ-le đèn + Vuốt Rèm 2 lớp)', qty: 1, loc: 'Cửa chính Phòng Khách Tầng 1 (lộ 3A, 4A, 1+2 + Rèm Vải & Voan P.Khách)' },
-        { brand: 'Aqara', code: 'Aqara H1 3 Nút Có N', name: 'Công tắc thông minh 3 nút (Bản Quốc tế)', qty: 6, loc: 'Cửa 04 Phòng WC (T1, Chung T2, Master T2, T3) + Sảnh thang Tầng 2 + Sảnh thang Tầng 3' },
-        { brand: 'Aqara', code: 'Aqara H1 2 Nút Có N', name: 'Công tắc thông minh 2 nút (Bản Quốc tế)', qty: 3, loc: 'Chân cầu thang Tầng 1 + Sảnh thang Tầng Tum + Đầu giường Master T2 (bấm Rèm 2 lớp)' },
+      PA2_2way_aqara: [
+        { brand: 'Aqara', code: 'MagicPad S1E (Global)', name: 'Màn hình cảm ứng 4" (3 rơ-le đèn + 6 nút ngữ cảnh/Rèm)', qty: 1, loc: 'Cửa chính P.Khách T1 (lộ 3A, 4A, 1+2 + Nút Rèm 2 lớp & Mở cổng/Ra khỏi nhà)' },
+        { brand: 'Aqara', code: 'Aqara Z1 Pro 4 Nút (Global)', name: 'Công tắc 4 nút + Thanh trượt cảm ứng (Màu Trắng — Bản Quốc tế)', qty: 1, loc: 'Đầu giường Master T2 (T2-05: Đèn ngủ 16, Đảo chiều 14/15, Rèm Vải, Rèm Voan + Vuốt % rèm)' },
+        { brand: 'Aqara', code: 'Aqara H1 1 Nút Có N', name: 'Công tắc thông minh 1 nút (Bản Quốc tế — Có N)', qty: 1, loc: 'Cửa chính P.Khách T1 (lộ 3 — đảo chiều ảo với Chân thang T1)' },
+        { brand: 'Aqara', code: 'Aqara H1 2 Nút Có N', name: 'Công tắc thông minh 2 nút (Bản Quốc tế — Có N)', qty: 4, loc: 'Chân thang T1 (T1-02) • Cửa Master (T2-04) • Đầu thang lên T3 (T2-01B) • Đầu thang lên Tum (T3-01B)' },
+        { brand: 'Aqara', code: 'Aqara H1 3 Nút Có N', name: 'Công tắc thông minh 3 nút (Bản Quốc tế — Có N)', qty: 7, loc: 'Cửa 04 Phòng WC (T1, Chung T2, Master T2, T3) • Sảnh thang T2, T3, Tum' },
         { brand: 'Aqara', code: 'Aqara H1 20A (Global)', name: 'Công tắc thông minh 20A cắt 2 cực Bình nóng lạnh', qty: 4, loc: 'Cửa 04 Phòng WC (T1, Chung T2, Master T2, T3)' },
         { brand: 'Schneider', code: 'E8331L1LED_WE_G19', name: 'Công tắc đơn 1 chiều 16AX (Màu Trắng)', qty: 10, loc: 'T1(7,12,13) • T2(27,26,13) • T3(27,26,10*) • Tum(3)' },
-        { brand: 'Schneider', code: 'E8331L2LED_WE_G19', name: 'Công tắc đơn 2 chiều 16AX (Màu Trắng)', qty: 2, loc: 'T1 Cửa chính (3) ↔ Chân cầu thang T1 (3)' },
         { brand: 'Schneider', code: 'E8332L1LED_WE_G19', name: 'Công tắc đôi 1 chiều 16AX (Màu Trắng)', qty: 3, loc: 'T1 Bàn ăn (5A,6A) • T2 Bàn học/BC PN2 (8,9) • T3 Bàn học/BC PN2 (8,9)' },
-        { brand: 'Schneider', code: 'E8332L2LED_WE_G19', name: 'Công tắc đôi 2 chiều 16AX (Màu Trắng)', qty: 7, loc: 'Cửa PN Ông Bà T1 • Cửa & Đầu giường Master T2 • Cửa PN1, PN2 (T2) • Cửa PN3, PN2 (T3)' },
-        { brand: 'Schneider', code: 'E8333L1LED_WE_G19', name: 'Công tắc ba 1 chiều 16AX (Màu Trắng)', qty: 5, loc: 'T1 Cửa chính (4,5,6) • T2 Cửa Master (17-19) • T3 Phòng Thờ & Phòng LV • Tum Sân thượng' },
+        { brand: 'Schneider', code: 'E8332L2LED_WE_G19', name: 'Công tắc đôi 2 chiều 16AX (Màu Trắng)', qty: 5, loc: 'Cửa 5 Phòng ngủ phụ: Ông Bà T1 • PN1, PN2 (T2) • PN3, PN2 (T3)' },
+        { brand: 'Schneider', code: 'E8333L1LED_WE_G19', name: 'Công tắc ba 1 chiều 16AX (Màu Trắng)', qty: 5, loc: 'T1 Cửa chính (4,5,6) • T2 Cửa Master (17-19) • T3 P.Thờ & P.LV • Tum Sân thượng' },
+        { brand: 'Schneider', code: 'E8333L2LED_WE_G19', name: 'Công tắc ba 2 chiều 16AX (Gộp đầu giường)', qty: 5, loc: 'Đầu giường 5 Phòng ngủ phụ: Ông Bà T1 • PN1, PN2 (T2) • PN3, PN2 (T3)' }
+      ],
+      PA2_1way_aqara: [
+        { brand: 'Aqara', code: 'MagicPad S1E (Global)', name: 'Màn hình cảm ứng 4" (3 rơ-le đèn + 6 nút ngữ cảnh/Rèm)', qty: 1, loc: 'Cửa chính P.Khách T1 (lộ 3A, 4A, 1+2 + Nút Rèm 2 lớp & Mở cổng/Ra khỏi nhà)' },
+        { brand: 'Aqara', code: 'Aqara Z1 Pro 4 Nút (Global)', name: 'Công tắc 4 nút + Thanh trượt cảm ứng (Màu Trắng — Bản Quốc tế)', qty: 1, loc: 'Đầu giường Master T2 (T2-05: Đèn ngủ 16, Đảo chiều 14/15, Rèm Vải, Rèm Voan + Vuốt % rèm)' },
+        { brand: 'Aqara', code: 'Aqara H1 1 Nút Có N', name: 'Công tắc thông minh 1 nút (Bản Quốc tế — Có N)', qty: 1, loc: 'Cửa chính P.Khách T1 (lộ 3 — đảo chiều ảo với Chân thang T1)' },
+        { brand: 'Aqara', code: 'Aqara H1 2 Nút Có N', name: 'Công tắc thông minh 2 nút (Bản Quốc tế — Có N)', qty: 3, loc: 'Chân cầu thang T1 (T1-02) • Cửa Master T2 (14,15) • Sảnh thang Tầng Tum (TUM-01)' },
+        { brand: 'Aqara', code: 'Aqara H1 3 Nút Có N', name: 'Công tắc thông minh 3 nút (Bản Quốc tế — Có N)', qty: 6, loc: 'Cửa 04 Phòng WC (T1, Chung T2, Master T2, T3) • Sảnh thang T2 & T3' },
+        { brand: 'Aqara', code: 'Aqara H1 20A (Global)', name: 'Công tắc thông minh 20A cắt 2 cực Bình nóng lạnh', qty: 4, loc: 'Cửa 04 Phòng WC (T1, Chung T2, Master T2, T3)' },
+        { brand: 'Schneider', code: 'E8331L1LED_WE_G19', name: 'Công tắc đơn 1 chiều 16AX (Màu Trắng)', qty: 10, loc: 'T1(7,12,13) • T2(27,26,13) • T3(27,26,10*) • Tum(3)' },
+        { brand: 'Schneider', code: 'E8332L1LED_WE_G19', name: 'Công tắc đôi 1 chiều 16AX (Màu Trắng)', qty: 3, loc: 'T1 Bàn ăn (5A,6A) • T2 Bàn học/BC PN2 (8,9) • T3 Bàn học/BC PN2 (8,9)' },
+        { brand: 'Schneider', code: 'E8332L2LED_WE_G19', name: 'Công tắc đôi 2 chiều 16AX (Màu Trắng)', qty: 5, loc: 'Cửa 5 Phòng ngủ phụ: Ông Bà T1 • PN1, PN2 (T2) • PN3, PN2 (T3)' },
+        { brand: 'Schneider', code: 'E8333L1LED_WE_G19', name: 'Công tắc ba 1 chiều 16AX (Màu Trắng)', qty: 5, loc: 'T1 Cửa chính (4,5,6) • T2 Cửa Master (17-19) • T3 P.Thờ & P.LV • Tum Sân thượng' },
+        { brand: 'Schneider', code: 'E8333L2LED_WE_G19', name: 'Công tắc ba 2 chiều 16AX (Gộp đầu giường)', qty: 5, loc: 'Đầu giường 5 Phòng ngủ phụ: Ông Bà T1 • PN1, PN2 (T2) • PN3, PN2 (T3)' }
+      ],
+      PA2_mech_sch: [
+        { brand: 'Aqara', code: 'MagicPad S1E (Global)', name: 'Màn hình cảm ứng 4" (3 rơ-le đèn + 6 nút ngữ cảnh/Rèm)', qty: 1, loc: 'Cửa chính P.Khách T1 (lộ 3A, 4A, 1+2 + Nút Rèm 2 lớp & Mở cổng/Ra khỏi nhà)' },
+        { brand: 'Aqara', code: 'Aqara Z1 Pro 4 Nút (Global)', name: 'Công tắc 4 nút + Thanh trượt cảm ứng (Màu Trắng — Bản Quốc tế)', qty: 1, loc: 'Đầu giường Master T2 (T2-05: Đèn ngủ 16, Đảo chiều 14/15, Rèm Vải, Rèm Voan + Vuốt % rèm)' },
+        { brand: 'Aqara', code: 'Aqara H1 2 Nút Có N', name: 'Công tắc thông minh 2 nút (Bản Quốc tế — Có N)', qty: 1, loc: 'Cửa PN Master T2 (T2-04 lộ 14,15 — đảo chiều ảo với đầu giường Master)' },
+        { brand: 'Aqara', code: 'Aqara H1 3 Nút Có N', name: 'Công tắc thông minh 3 nút (Bản Quốc tế — Có N)', qty: 4, loc: 'Cửa 04 Phòng WC (T1, Chung T2, Master T2, T3)' },
+        { brand: 'Aqara', code: 'Aqara H1 20A (Global)', name: 'Công tắc thông minh 20A cắt 2 cực Bình nóng lạnh', qty: 4, loc: 'Cửa 04 Phòng WC (T1, Chung T2, Master T2, T3)' },
+        { brand: 'Schneider', code: 'E8331L1LED_WE_G19', name: 'Công tắc đơn 1 chiều 16AX (Màu Trắng)', qty: 10, loc: 'T1(7,12,13) • T2(27,26,13) • T3(27,26,10*) • Tum(3)' },
+        { brand: 'Schneider', code: 'E8331L2LED_WE_G19', name: 'Công tắc đơn 2 chiều 16AX (Màu Trắng)', qty: 2, loc: 'T1 Cửa chính (3) • Tum Sảnh thang (T3)' },
+        { brand: 'Schneider', code: 'E8332L1LED_WE_G19', name: 'Công tắc đôi 1 chiều 16AX (Màu Trắng)', qty: 5, loc: 'T1 Bàn ăn (5A,6A) • Sảnh thang T2 & T3 (LED 1,2) • Bàn học/BC PN2 (T2, T3)' },
+        { brand: 'Schneider', code: 'E8332L2LED_WE_G19', name: 'Công tắc đôi 2 chiều 16AX (Màu Trắng)', qty: 10, loc: 'Trục thang 4 tầng (T1-02, T2-01, T2-01B, T3-01, T3-01B) + Cửa 5 Phòng ngủ phụ' },
+        { brand: 'Schneider', code: 'E8333L1LED_WE_G19', name: 'Công tắc ba 1 chiều 16AX (Màu Trắng)', qty: 6, loc: 'T1 Cửa chính (4,5,6) • T2 Cửa Master (17-19) • T3 P.Thờ & P.LV • Tum Sảnh thang & Sân thượng' },
         { brand: 'Schneider', code: 'E8333L2LED_WE_G19', name: 'Công tắc ba 2 chiều 16AX (Gộp đầu giường)', qty: 5, loc: 'Đầu giường 5 Phòng ngủ phụ: Ông Bà T1 • PN1, PN2 (T2) • PN3, PN2 (T3)' }
       ],
       PA3: [
-        { brand: 'Aqara', code: 'MagicPad S1E (Global)', name: 'Màn hình cảm ứng 4" (3 rơ-le đèn + Vuốt Rèm 2 lớp)', qty: 2, loc: 'Cửa chính Phòng Khách T1 + Cửa Phòng Ngủ Master T2' },
+        { brand: 'Aqara', code: 'MagicPad S1E (Global)', name: 'Màn hình cảm ứng 4" (3 rơ-le đèn + 6 nút ngữ cảnh/Rèm)', qty: 2, loc: 'Cửa chính Phòng Khách T1 + Cửa Phòng Ngủ Master T2' },
+        { brand: 'Aqara', code: 'Aqara Z1 Pro 4 Nút (Global)', name: 'Công tắc 4 nút + Thanh trượt cảm ứng (Màu Trắng — Bản Quốc tế)', qty: 1, loc: 'Đầu giường Master T2 (T2-05: Đèn ngủ 16, Tắt cả nhà, Rèm Vải, Rèm Voan + Vuốt % rèm)' },
         { brand: 'Aqara', code: 'Aqara H1 1 Nút Có N', name: 'Công tắc thông minh 1 nút (Bản Quốc tế)', qty: 7, loc: 'T1(Lộ 3, Góc bàn ăn 7, Bếp 12) • T2(Thư giãn 27, BC Master 26) • T3(Thông tầng 27, BC P.Thờ 26)' },
         { brand: 'Aqara', code: 'Aqara H1 2 Nút Có N', name: 'Công tắc thông minh 2 nút (Bản Quốc tế)', qty: 4, loc: 'T1(Chân thang 3/T1, Bàn ăn 5A/6A) • T2(Cửa Master 14,15) • Tum(Sảnh thang HL/1+2)' },
-        { brand: 'Aqara', code: 'Aqara H1 3 Nút Có N', name: 'Công tắc thông minh 3 nút (Bản Quốc tế)', qty: 11, loc: 'T1(Cửa chính 4-6, WC T1) • T2(Sảnh T2, WC T2, Giường Master, WC Master) • T3(Sảnh T3, WC T3, P.Thờ, P.LV) • Tum(Sân thượng)' },
+        { brand: 'Aqara', code: 'Aqara H1 3 Nút Có N', name: 'Công tắc thông minh 3 nút (Bản Quốc tế)', qty: 10, loc: 'T1(Cửa chính 4-6, WC T1) • T2(Sảnh T2, WC T2, WC Master) • T3(Sảnh T3, WC T3, P.Thờ, P.LV) • Tum(Sân thượng)' },
         { brand: 'Aqara', code: 'Aqara H1 20A (Global)', name: 'Công tắc thông minh 20A cắt 2 cực Bình nóng lạnh', qty: 4, loc: 'Cửa 04 Phòng WC (T1, Chung T2, Master T2, T3)' },
         { brand: 'Schneider', code: 'E8331L1LED_WE_G19', name: 'Công tắc đơn 1 chiều 16AX (Màu Trắng)', qty: 4, loc: 'T1 Sân sau (13) • T2 Ban công PN1 (13) • T3 Ban công PN3 (10*) • Tum Kho (3)' },
         { brand: 'Schneider', code: 'E8332L1LED_WE_G19', name: 'Công tắc đôi 1 chiều 16AX (Màu Trắng)', qty: 2, loc: 'T2 Bàn học/BC PN2 (8,9) • T3 Bàn học/BC PN2 (8,9)' },
@@ -1992,12 +2563,33 @@
       sch1:   { fill: '#2563eb', stroke: '#1d4ed8', bg: '#eff6ff', text: '#1e3a8a', badge: 'bg-sch1',  label: 'Schneider 1 Chiều' },
       sch2:   { fill: '#ea580c', stroke: '#c2410c', bg: '#fff7ed', text: '#7c2d12', badge: 'bg-sch2',  label: 'Schneider 2 Chiều' },
       mixed:  { fill: '#7c3aed', stroke: '#6d28d9', bg: '#f5f3ff', text: '#4c1d95', badge: 'bg-mixed', label: 'Ghép Aqara + Schneider' },
-      remove: { fill: '#dc2626', stroke: '#b91c1c', bg: '#fef2f2', text: '#991b1b', badge: 'bg-remove', label: 'Bỏ Đế Âm Thừa' }
+      remove: { fill: '#dc2626', stroke: '#b91c1c', bg: '#fef2f2', text: '#991b1b', badge: 'bg-remove', label: 'Đế Dư (Ổ Cắm / Mặt Che)' }
     };
 
     let currentPA = 'PA2';
+    let stairMode = '2way_aqara';
     let currentFloor = 'T1';
     let selectedPinId = 'T1-01';
+    const BOUGHT_KEY = 'qvilla_shopee_bought_v1';
+    let boughtMap = {};
+    try { boughtMap = JSON.parse(localStorage.getItem(BOUGHT_KEY) || '{}') || {}; } catch (_) { boughtMap = {}; }
+
+    function getActiveMeta() {
+      if (currentPA === 'PA2') return PA2_STAIR_META[stairMode];
+      return PA_META[currentPA];
+    }
+
+    function getActiveBoqItems() {
+      if (currentPA === 'PA2') return BOQ_DATA['PA2_' + stairMode];
+      return BOQ_DATA[currentPA];
+    }
+
+    function getPinCfg(pin) {
+      if (currentPA === 'PA2' && PA2_PIN_OVERRIDES[stairMode] && PA2_PIN_OVERRIDES[stairMode][pin.id]) {
+        return PA2_PIN_OVERRIDES[stairMode][pin.id];
+      }
+      return pin[currentPA];
+    }
 
     function selectPA(pa) {
       currentPA = pa;
@@ -2006,7 +2598,31 @@
         btn.classList.toggle('active', k === pa);
         btn.setAttribute('aria-selected', k === pa ? 'true' : 'false');
       });
+      const sub = document.getElementById('pa2-subbar');
+      if (sub) sub.style.display = (pa === 'PA2') ? 'flex' : 'none';
       renderAll();
+    }
+
+    function selectStairMode(mode, keepPA) {
+      if (!PA2_STAIR_META[mode]) return;
+      stairMode = mode;
+      ['2way_aqara', '1way_aqara', 'mech_sch'].forEach(m => {
+        const b = document.getElementById('st-' + m);
+        if (b) b.classList.toggle('active', m === mode);
+      });
+      const sm = PA2_STAIR_META[mode];
+      const descEl = document.getElementById('pa2-card-desc');
+      const cntEl = document.getElementById('pa2-card-counts');
+      if (descEl) descEl.textContent = sm.cardDesc;
+      if (cntEl) {
+        cntEl.innerHTML = `
+          <span class="count-pill green">${sm.aqCount} mặt Aqara</span>
+          <span class="count-pill blue">${sm.schCount} mặt Schneider</span>
+          <span class="count-pill amber">${sm.aqCount + sm.schCount} mặt (${sm.leftoverTotal} đế dư)</span>
+        `;
+      }
+      if (!keepPA && currentPA !== 'PA2') { selectPA('PA2'); return; }
+      if (!keepPA) renderAll();
     }
 
     function selectFloor(fl) {
@@ -2037,7 +2653,7 @@
 
       // Pass 1: Leader lines
       pins.forEach(p => {
-        const cfg = p[currentPA];
+        const cfg = getPinCfg(p);
         const col = CAT_COLORS[cfg.cat];
         const x1 = (p.x / 100) * W;
         const y1 = (p.y / 100) * H;
@@ -2049,7 +2665,7 @@
 
       // Pass 2: Target dots & Label pill boxes
       pins.forEach(p => {
-        const cfg = p[currentPA];
+        const cfg = getPinCfg(p);
         const col = CAT_COLORS[cfg.cat];
         const x1 = (p.x / 100) * W;
         const y1 = (p.y / 100) * H;
@@ -2068,7 +2684,6 @@
         const boxDash = cfg.cat === 'remove' ? 'stroke-dasharray="5,3"' : '';
 
         svg += `<g class="callout-group ${isSel}" data-pin-id="${p.id}" onclick="selectPin('${p.id}')">`;
-        // Target pin marker on exact CAD symbol
         if (cfg.cat === 'remove') {
           svg += `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="10" fill="#dc2626" stroke="#fff" stroke-width="2.5"/>`;
           svg += `<path d="M ${(x1-4.5).toFixed(1)} ${(y1-4.5).toFixed(1)} L ${(x1+4.5).toFixed(1)} ${(y1+4.5).toFixed(1)} M ${(x1+4.5).toFixed(1)} ${(y1-4.5).toFixed(1)} L ${(x1-4.5).toFixed(1)} ${(y1+4.5).toFixed(1)}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
@@ -2076,7 +2691,6 @@
           svg += `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="9.5" fill="${col.fill}" stroke="#fff" stroke-width="2.5"/>`;
           svg += `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3.2" fill="#fff"/>`;
         }
-        // Label pill
         svg += `<rect class="callout-box" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH}" rx="6" fill="${col.bg}" stroke="${col.fill}" stroke-width="2" ${boxDash}/>`;
         svg += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="7" height="${boxH}" rx="3" fill="${col.fill}"/>`;
         svg += `<text x="${(bx + 12).toFixed(1)}" y="${(by + 17).toFixed(1)}" fill="${col.text}" font-size="12.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">${labelText}</text>`;
@@ -2090,7 +2704,7 @@
     function buildFloorMiniTable(floorId) {
       const pins = PINS.filter(p => p.floor === floorId);
       let rows = pins.map(p => {
-        const cfg = p[currentPA];
+        const cfg = getPinCfg(p);
         return `<tr>
           <td><strong>${p.id}</strong></td>
           <td>${p.room}</td>
@@ -2121,14 +2735,15 @@
       ws.classList.toggle('all-floors-mode', showAll);
       document.getElementById('inspector-panel').style.display = showAll ? 'none' : 'block';
 
+      const m = getActiveMeta();
       const floorsToRender = showAll ? FLOORS : FLOORS.filter(f => f.id === currentFloor);
       container.innerHTML = floorsToRender.map(fl => {
         const fPins = PINS.filter(p => p.floor === fl.id);
-        const totalBoxes = fPins.reduce((acc, p) => acc + parseInt(p[currentPA].boxes, 10), 0);
+        const totalBoxes = fPins.reduce((acc, p) => acc + (parseInt(getPinCfg(p).boxes, 10) || 0), 0);
         return `<div class="floor-sheet">
           <div class="floor-sheet-header">
             <h3>${fl.title}</h3>
-            <span class="floor-sheet-meta">${PA_META[currentPA].short} • Tổng tầng này: ${totalBoxes} đế âm 86×86mm</span>
+            <span class="floor-sheet-meta">${m.short} • Tổng tầng này: ${totalBoxes} mặt 86×86mm</span>
           </div>
           <div class="cad-stage">
             <img src="${fl.img}" alt="${fl.title}">
@@ -2143,7 +2758,7 @@
       if (currentFloor === 'ALL') return;
       const pin = PINS.find(p => p.id === selectedPinId) || PINS.find(p => p.floor === currentFloor);
       if (!pin) return;
-      const cfg = pin[currentPA];
+      const cfg = getPinCfg(pin);
       const col = CAT_COLORS[cfg.cat];
 
       document.getElementById('pin-detail-box').innerHTML = `
@@ -2163,7 +2778,7 @@
 
       const fPins = PINS.filter(p => p.floor === currentFloor);
       document.getElementById('pin-list-mini').innerHTML = fPins.map(p => {
-        const c = p[currentPA];
+        const c = getPinCfg(p);
         const cc = CAT_COLORS[c.cat];
         return `<button type="button" class="pin-mini-btn ${p.id === pin.id ? 'active' : ''}" onclick="selectPin('${p.id}')">
           <div class="pin-mini-top">
@@ -2175,13 +2790,178 @@
       }).join('');
     }
 
-    function renderBOQ() {
-      const items = BOQ_DATA[currentPA];
+    function toggleBought(itemKey, checked) {
+      if (checked) boughtMap[itemKey] = true; else delete boughtMap[itemKey];
+      try { localStorage.setItem(BOUGHT_KEY, JSON.stringify(boughtMap)); } catch (_) {}
+      renderShopeeCart();
+    }
+
+    function resetBoughtChecks() {
+      boughtMap = {};
+      try { localStorage.removeItem(BOUGHT_KEY); } catch (_) {}
+      renderShopeeCart();
+    }
+
+    function getShopeeOutletsItems() {
+      const addLavabo = document.getElementById('opt-lavabo-socket')?.checked || false;
+      const stairFp1e = document.getElementById('opt-stair-fp1e')?.checked || false;
+      const hasSmartStair = (currentPA === 'PA3') || (currentPA === 'PA2' && stairMode !== 'mech_sch');
+
+      const wetQty = 15 + (addLavabo ? 3 : 0);
+      const totalSockets = 74 + wetQty;
+      let blankQty = 0;
+      if (currentPA === 'PA2') blankQty = PA2_STAIR_META[stairMode].blankPlates;
+      else if (currentPA === 'PA3') blankQty = 6;
+      const ceilingOutlets = 7 + ((hasSmartStair && stairFp1e) ? 4 : 0);
+
+      const list = [
+        {
+          key: 'out-ues2', brand: 'Schneider', code: 'E83426UES2_WE_G19',
+          name: 'Bộ ổ cắm đôi 3 chấu 16A có màn che (Màu Trắng)',
+          qty: totalSockets, unit: 'cái',
+          loc: `Đếm chuẩn từ CĐ-03..06: <strong>74 cái khô</strong> (T1: 25 • T2: 23 • T3: 25 • Tum: 1) + <strong>${wetQty} cái khu ẩm/ngoài trời</strong> (T1: 6 • T2: 4 • T3: 2 • Tum: 3${addLavabo ? ' + 3 Lavabo WC' : ''}). <em>Mẹo: nên mua dư +2 cái dự phòng.</em>`
+        },
+        {
+          key: 'out-wpbox', brand: 'Phụ kiện', code: 'Hộp chống nước 86×86 IP55',
+          name: 'Hộp nắp che chống nước vuông chuẩn 86×86mm (Trắng/Trong)',
+          qty: wetQty, unit: 'cái',
+          loc: `Bọc ngoài ổ cắm khu ẩm: 4 WC (8 ổ${addLavabo ? ' + 3 ổ Lavabo' : ''}) • Mặt tiền T1 (1) • Máy giặt & Sân sau bếp ướt/bơm SH T1 (3) • Sân thượng Tum (3).`
+        },
+        {
+          key: 'out-lan', brand: 'Schneider', code: 'E8331RJS6_WE_G19',
+          name: 'Bộ ổ cắm mạng LAN Cat6 đơn RJ45 (Màu Trắng)',
+          qty: 10, unit: 'cái',
+          loc: 'Đếm chuẩn từ CĐ-08..10: T1 (2: TV Khách, PN Ông Bà) • T2 (4: Bàn phấn Master, TV Master, PN1, PN2) • T3 (4: 2 Bàn LV đôi, PN3, PN2).'
+        },
+        {
+          key: 'out-floor', brand: 'Âm sàn', code: 'Ổ cắm âm sàn đôi Inox',
+          name: 'Bộ ổ cắm âm sàn đôi 3 chấu chống nước (SinoAmigo / Schneider)',
+          qty: 1, unit: 'bộ',
+          loc: 'Giữa bàn ăn Tầng 1 (ký hiệu S1 +0.0M trên CĐ-03 — ăn lẩu/nướng tại bàn).'
+        }
+      ];
+
+      if (blankQty > 0) {
+        list.push({
+          key: 'out-blank', brand: 'Schneider', code: 'E8330X_WE_G19',
+          name: 'Mặt che trơn vuông 86×86mm AvatarOn (Màu Trắng)',
+          qty: blankQty, unit: 'cái',
+          loc: `Đậy kín ${blankQty} đế âm phụ dư so với XHOME (cụm sảnh thang / ngoài cửa WC Master) — hoặc thay bằng ổ cắm đơn E83426UES2 nếu cần cắm máy hút bụi.`
+        });
+      }
+
+      list.push({
+        key: 'out-ceil', brand: 'Ổ nổi trần', code: 'Ổ cắm nổi 220V Sino/Pana',
+        name: 'Ổ cắm nổi 220V lắp ẩn trên trần thạch cao & hốc rèm',
+        qty: ceilingOutlets, unit: 'cái',
+        loc: `04 ổ đơn trần 4 WC (cắm củ sạc FP1E) + 02 ổ đôi hốc rèm 2 lớp (P.Khách T1 & Master T2) + 01 ổ đơn rèm cuốn T3${(hasSmartStair && stairFp1e) ? ' + 04 ổ đơn trần 4 sảnh thang (FP1E chạy điện)' : ''}.`
+      });
+
+      return list;
+    }
+
+    function getShopeeAqaraItems() {
+      if (currentPA === 'PA1') return [];
+      const stairFp1e = document.getElementById('opt-stair-fp1e')?.checked || false;
+      const all4Heaters = document.getElementById('opt-all4-heaters')?.checked || false;
+      const hasSmartStair = (currentPA === 'PA3') || (currentPA === 'PA2' && stairMode !== 'mech_sch');
+
+      const heaterQty = all4Heaters ? 4 : 2;
+      const fp1eQty = 4 + ((hasSmartStair && stairFp1e) ? 4 : 0);
+      const p1Qty = 1 + ((hasSmartStair && !stairFp1e) ? 5 : 0);
+
+      const list = [
+        {
+          key: 'aq-heater', batch: 'Đợt 1 (Thô)', brand: 'Aqara',
+          code: 'Aqara Heater T1 (Global)',
+          name: 'Máy sưởi nhà tắm âm trần 2800W (kèm khung 300×600mm + BĐK không dây)',
+          qty: heaterQty, unit: 'bộ',
+          loc: all4Heaters
+            ? 'Đủ cả 4 buồng tắm kính (WC T1, WC Chung T2, WC Master T2, WC T3). Hỏi kỹ shop bản Quốc tế đã kèm khung trần 300×600mm!'
+            : 'Mua trước 02 bộ lắp ngay cho WC T1 & WC Master T2 (2 WC phụ Chung T2 & T3 đã chừa sẵn dây 2.5mm² + ống Φ100 + ô trần 305×605mm để mua lắp sau).'
+        },
+        {
+          key: 'aq-hub', batch: 'Đợt 2 (HT)', brand: 'Aqara',
+          code: 'Aqara Hub M3 PoE (Global)',
+          name: 'Bộ điều khiển trung tâm Hub M3 Quốc tế (LAN PoE + IR 360°)',
+          qty: 1, unit: 'bộ',
+          loc: 'Gắn trần P.Khách T1 theo dây mạng Cat6 chờ sẵn trên CĐ-08 (chạy Local Zigbee không cần Internet + bắn IR Điều hòa/TV T1). Có thể thêm 1 Hub M2 ở Master T2 nếu cần IR phòng ngủ.'
+        },
+        {
+          key: 'aq-fp1e', batch: 'Đợt 2 (HT)', brand: 'Aqara',
+          code: 'Aqara FP1E (Global)',
+          name: 'Cảm biến hiện diện Radar mmWave FP1E (Bản Quốc tế — nguồn USB 5V)',
+          qty: fp1eQty, unit: 'cái',
+          loc: (hasSmartStair && stairFp1e)
+            ? '04 cái âm trần 4 phòng WC + 04 cái âm trần 4 sảnh cầu thang (100% chạy điện lưới 220V, cả đời không cần thay pin!).'
+            : '04 cái âm trần 4 phòng WC (nhận diện cả khi ngồi yên, không tắt đèn oan).'
+        },
+        {
+          key: 'aq-charger', batch: 'Đợt 2 (HT)', brand: 'Ugreen/Anker',
+          code: 'Củ sạc Ugreen/Anker 5V-2A',
+          name: 'Củ sạc USB 5V-2A chính hãng chống cháy nuôi FP1E âm trần 24/24',
+          qty: fp1eQty, unit: 'cái',
+          loc: `Đi kèm ${fp1eQty} cảm biến FP1E trên trần thạch cao — TUYỆT ĐỐI không dùng củ sạc rẻ tiền kém chất lượng giấu trên trần nóng!`
+        },
+        {
+          key: 'aq-p1', batch: 'Đợt 2 (HT)', brand: 'Aqara',
+          code: 'Aqara Motion P1 (Global)',
+          name: 'Cảm biến chuyển động P1 (Bản Quốc tế — Pin CR2450 3–5 năm)',
+          qty: p1Qty, unit: 'cái',
+          loc: (hasSmartStair && !stairFp1e)
+            ? '01 cái buồng bồn cầu WC Master T2 + 05 cái dán dọc cầu thang 4 tầng (T1→Tum).'
+            : '01 cái riêng cho buồng bồn cầu ngăn kính của WC Master T2.'
+        },
+        {
+          key: 'aq-curtain', batch: 'Đợt 2 (HT)', brand: 'Aqara',
+          code: 'Aqara Curtain C2 / C3 (Global)',
+          name: 'Động cơ rèm ngang Zigbee C2/C3 Quốc tế (Kéo mồi + 18m Ray đo sau)',
+          qty: 4, unit: 'bộ',
+          loc: '02 bộ P.Khách T1 (Vải + Voan) + 02 bộ PN Master T2 (Vải + Voan). Lưu ý: đo lại hốc rèm thực tế sau khi sơn bả rồi mới đặt cắt ~18m ray.'
+        },
+        {
+          key: 'aq-e1', batch: 'Đợt 2 (HT)', brand: 'Aqara',
+          code: 'Aqara Roller Shade E1 (Global)',
+          name: 'Động cơ kéo rèm cuốn tự động E1 (Bản Quốc tế)',
+          qty: 1, unit: 'bộ',
+          loc: 'Cửa sổ hướng Tây S4 Phòng Làm Việc Đôi T3 (tự hạ rèm chống nắng chiều).'
+        },
+        {
+          key: 'aq-leak', batch: 'Đợt 2 (HT)', brand: 'Aqara',
+          code: 'Aqara Water Leak T1 (Global)',
+          name: 'Cảm biến rò rỉ nước WL-S02D (Bản Quốc tế)',
+          qty: 1, unit: 'cái',
+          loc: 'Đặt dưới gầm chậu rửa / máy rửa bát Khu Bếp T1 báo rò nước qua điện thoại.'
+        },
+        {
+          key: 'aq-t2', batch: 'Đợt 2 (HT)', brand: 'Aqara',
+          code: 'Aqara Dual Relay T2 (Global)',
+          name: 'Module rơ-le 2 kênh Aqara T2 (Tiếp điểm khô — Bản Quốc tế)',
+          qty: 1, unit: 'bộ',
+          loc: 'Tích hợp đóng/mở Cổng tự động T1 trên điện thoại (nếu chọn Cầu thang cơ Schneider muốn nâng cấp cảm biến sau này thì mua thêm +03 bộ T2).'
+        }
+      ];
+      return list;
+    }
+
+    function renderShopeeCart() {
+      const m = getActiveMeta();
+      const swItems = getActiveBoqItems();
+      const outItems = getShopeeOutletsItems();
+      const aqItems = getShopeeAqaraItems();
+
+      let totalTracked = 0, totalBought = 0;
+
+      // 4A. Switches table (Web with checkboxes + Print-clean without checkboxes)
       let aqTotal = 0, schTotal = 0;
-      const rows = items.map((it, idx) => {
+      const webSwRows = swItems.map((it, idx) => {
         if (it.brand === 'Aqara') aqTotal += it.qty; else schTotal += it.qty;
         const bCls = it.brand === 'Aqara' ? 'bg-aqara' : 'bg-sch1';
-        return `<tr>
+        const key = 'sw-' + it.code;
+        const isBought = !!boughtMap[key];
+        totalTracked++; if (isBought) totalBought++;
+        return `<tr class="${isBought ? 'bought-row' : ''}">
+          <td style="text-align:center;"><input type="checkbox" class="buy-chk" ${isBought ? 'checked' : ''} onchange="toggleBought('${key}', this.checked)" aria-label="Đã mua ${it.code}"></td>
           <td><strong>${idx + 1}</strong></td>
           <td><span class="mini-badge ${bCls}">${it.brand}</span></td>
           <td><code>${it.code}</code></td>
@@ -2191,37 +2971,141 @@
         </tr>`;
       }).join('');
 
-      const fullBoqHtml = rows + `
+      document.getElementById('boq-tbody').innerHTML = webSwRows + `
         <tr class="summary-row">
-          <td colspan="4">TỔNG CỘNG TOÀN BỘ 4 TẦNG (${PA_META[currentPA].short})</td>
+          <td colspan="5">TỔNG CỘNG CÔNG TẮC 4 TẦNG (${m.short})</td>
+          <td>${aqTotal + schTotal} mặt</td>
+          <td>Gồm <strong>${aqTotal} mặt Aqara</strong> + <strong>${schTotal} mặt Schneider AvatarOn</strong> (khớp 100% đế vuông 86×86mm sâu ≥ 50mm đã chôn)</td>
+        </tr>
+      `;
+
+      // Print-safe Page 1 BOQ (no checkboxes, no Apple color emojis!)
+      const printSwRows = swItems.map((it, idx) => {
+        const bCls = it.brand === 'Aqara' ? 'bg-aqara' : 'bg-sch1';
+        return `<tr>
+          <td><strong>${idx + 1}</strong></td>
+          <td><span class="mini-badge ${bCls}">${it.brand}</span></td>
+          <td><code>${it.code}</code></td>
+          <td><strong>${it.name}</strong></td>
+          <td style="font-weight:900;font-size:0.92rem;color:${it.brand === 'Aqara' ? '#047857' : '#1d4ed8'};">${String(it.qty).padStart(2, '0')} cái</td>
+          <td>${it.loc}</td>
+        </tr>`;
+      }).join('') + `
+        <tr class="summary-row">
+          <td colspan="4">TỔNG CỘNG TOÀN BỘ 4 TẦNG (${m.short})</td>
           <td>${aqTotal + schTotal} mặt</td>
           <td>Gồm <strong>${aqTotal} mặt Aqara</strong> + <strong>${schTotal} mặt Schneider AvatarOn</strong> (100% đế âm vuông 86×86mm sâu ≥ 50mm)</td>
         </tr>
       `;
-      document.getElementById('boq-tbody').innerHTML = fullBoqHtml;
+
       document.getElementById('print-page1-boq').innerHTML = `
-        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#f8fafc;border:1px solid #94a3b8;border-radius:6px;padding:5px 10px;margin-bottom:6px;font-size:10.5px;font-weight:700;color:#0f172a;">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#f8fafc;border:1px solid #94a3b8;border-radius:6px;padding:4px 10px;margin-bottom:5px;font-size:10px;font-weight:700;color:#0f172a;">
           <span>CHÚ GIẢI MÀU MẶT BẰNG:</span>
           <span><strong style="color:#059669;">●</strong> Xanh Lá = Aqara</span>
           <span><strong style="color:#2563eb;">●</strong> Xanh Dương = Schneider 1 Chiều</span>
           <span><strong style="color:#ea580c;">●</strong> Cam = Schneider 2 Chiều Đảo Chiều</span>
           <span><strong style="color:#7c3aed;">●</strong> Tím = Ghép Aqara + Schneider</span>
-          <span><strong style="color:#dc2626;">✕</strong> Đỏ = Bỏ Đế Âm Thừa</span>
+          <span><strong style="color:#dc2626;">✕</strong> Đỏ = Đế dư (Ổ cắm / Mặt che)</span>
         </div>
-        <div style="font-size:11.5px;font-weight:900;color:#0f172a;margin-bottom:4px;">BẢNG TỔNG HỢP MÃ CÔNG TẮC &amp; SỐ LƯỢNG ĐẾ ÂM CẢ 4 TẦNG (${PA_META[currentPA].short})</div>
+        <div style="font-size:11px;font-weight:900;color:#0f172a;margin-bottom:3px;">BẢNG TỔNG HỢP MÃ CÔNG TẮC &amp; SỐ LƯỢNG ĐẾ ÂM CẢ 4 TẦNG (${m.short})</div>
         <table>
           <thead><tr>
-            <th style="width:36px;">TT</th><th style="width:82px;">Hãng</th><th style="width:155px;">Mã Chuẩn</th><th>Tên Thiết Bị</th><th style="width:68px;">SL</th><th>Khu Vực Lắp Đặt</th>
+            <th style="width:34px;">TT</th><th style="width:78px;">Hãng</th><th style="width:150px;">Mã Chuẩn</th><th>Tên Thiết Bị</th><th style="width:64px;">SL</th><th>Khu Vực Lắp Đặt</th>
           </tr></thead>
-          <tbody>${fullBoqHtml}</tbody>
+          <tbody>${printSwRows}</tbody>
         </table>
-        <div style="margin-top:6px;background:#fffbeb;border:1.5px solid #d97706;border-radius:6px;padding:6px 10px;font-size:10px;color:#0f172a;line-height:1.4;">
-          <strong>LƯU Ý BẮT BUỘC CHO THỢ ĐIỆN NƯỚC:</strong>
-          (1) <strong>KHÔNG</strong> đấu 1 đầu Aqara H1 đảo chiều cơ với 1 đầu Schneider 2 chiều;
-          (2) <strong>100% đế âm vuông 86×86mm sâu ≥ 50mm</strong> — cụm 2–3 đế cạnh nhau kê cữ ống Φ16 cách <strong>15mm (1.5cm)</strong>, luồn sẵn 1 dây Nguội <code>N</code> màu xanh bọc băng dính ở đáy mọi đế Schneider;
-          (3) <strong>4 Bình nóng lạnh &amp; 4 Máy sưởi T1 (2800W)</strong> đi dây nguồn riêng <code>2×2.5mm² + PE</code> từ RCBO/CB 20A (Máy sưởi đi thẳng lên trần + ống gió Φ100 + ô xương 305×605mm, không qua công tắc tường).
+        <div style="margin-top:5px;background:#fffbeb;border:1.5px solid #d97706;border-radius:6px;padding:5px 9px;font-size:9.5px;color:#0f172a;">
+          <strong>LƯU Ý BẮT BUỘC KHI KÉO DÂY (ĐẾ VUÔNG SÂU CỮ 1,2–1,5CM ĐÃ CHÔN ĐẠT CHUẨN):</strong>
+          (1) Luồn sẵn 1 dây Nguội <code>N</code> màu xanh dưới đáy MỌI đế âm; dây <code>(11,Q)/(4,Q)</code> 4 WC đi qua hộp ngoài cửa WC trước rồi thông sang Lavabo (đế Lavabo nếu làm ổ cắm thứ 2 phải câu dây <code>2×2.5mm² + PE</code> từ ổ chống giật <code>+1.2m</code>, KHÔNG lấy dây đèn);
+          (2) <strong>KHÔNG</strong> đấu 1 đầu Aqara H1 với 1 đầu Schneider 2 chiều trên cùng 1 đèn;
+          (3) <strong>4 BNL &amp; 4 Máy sưởi T1 (2800W)</strong> đi nguồn riêng <code>2×2.5mm² + PE</code> từ RCBO/CB 20A (máy sưởi đi thẳng lên trần + ống gió Φ100 + ô xương <code>305×605mm</code>) + Ổ cắm trần WC &amp; Sảnh thang cho <code>FP1E</code> + Hốc rèm rộng <code>22–25cm</code> kèm ổ cắm đôi.
         </div>
       `;
+
+      // 4B. Schneider Outlets & LAN table
+      const outEl = document.getElementById('shopee-outlets-tbody');
+      if (outEl) {
+        outEl.innerHTML = outItems.map((it, idx) => {
+          const isBought = !!boughtMap[it.key];
+          totalTracked++; if (isBought) totalBought++;
+          const bCls = it.brand === 'Schneider' ? 'bg-sch1' : 'bg-sch2';
+          return `<tr class="${isBought ? 'bought-row' : ''}">
+            <td style="text-align:center;"><input type="checkbox" class="buy-chk" ${isBought ? 'checked' : ''} onchange="toggleBought('${it.key}', this.checked)" aria-label="Đã mua ${it.code}"></td>
+            <td><strong>${idx + 1}</strong></td>
+            <td><span class="mini-badge ${bCls}">${it.brand}</span></td>
+            <td><code>${it.code}</code></td>
+            <td><strong>${it.name}</strong></td>
+            <td style="font-weight:900;font-size:0.95rem;color:#93c5fd;">${String(it.qty).padStart(2, '0')} ${it.unit}</td>
+            <td>${it.loc}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      // 4C. Aqara Ecosystem table
+      const aqEl = document.getElementById('shopee-aqara-tbody');
+      if (aqEl) {
+        if (aqItems.length === 0) {
+          aqEl.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:16px;">Bạn đang chọn <strong>PA 1 (100% Công tắc cơ Schneider)</strong> — không cần mua thiết bị Aqara. Chuyển sang <strong>PA 2</strong> hoặc <strong>PA 3</strong> để xem trọn bộ giỏ hàng Smarthome Aqara săn sale Shopee!</td></tr>`;
+        } else {
+          aqEl.innerHTML = aqItems.map(it => {
+            const isBought = !!boughtMap[it.key];
+            totalTracked++; if (isBought) totalBought++;
+            const bCls = it.brand === 'Aqara' ? 'bg-aqara' : 'bg-mixed';
+            const batchColor = it.batch.includes('Đợt 1') ? '#fbbf24' : '#38bdf8';
+            return `<tr class="${isBought ? 'bought-row' : ''}">
+              <td style="text-align:center;"><input type="checkbox" class="buy-chk" ${isBought ? 'checked' : ''} onchange="toggleBought('${it.key}', this.checked)" aria-label="Đã mua ${it.code}"></td>
+              <td><strong style="color:${batchColor};font-size:0.78rem;">${it.batch}</strong></td>
+              <td><span class="mini-badge ${bCls}">${it.brand}</span></td>
+              <td><code>${it.code}</code></td>
+              <td><strong>${it.name}</strong></td>
+              <td style="font-weight:900;font-size:0.95rem;color:#34d399;">${String(it.qty).padStart(2, '0')} ${it.unit}</td>
+              <td>${it.loc}</td>
+            </tr>`;
+          }).join('');
+        }
+      }
+
+      const prog = document.getElementById('shop-progress-pill');
+      if (prog) prog.textContent = `Đã săn: ${totalBought} / ${totalTracked} mã`;
+    }
+
+    function copyShopeeList() {
+      const m = getActiveMeta();
+      const swItems = getActiveBoqItems();
+      const outItems = getShopeeOutletsItems();
+      const aqItems = getShopeeAqaraItems();
+
+      const lines = [
+        `GIỎ HÀNG SĂN SALE SHOPEE — BIỆT THỰ Q VILLA (${m.short})`,
+        `==================================================`,
+        ``,
+        `1. CÔNG TẮC TƯỜNG (SCHNEIDER AVATARON TRẮNG _WE_G19 + AQARA GLOBAL CÓ N):`
+      ];
+      swItems.forEach(it => {
+        lines.push(`- ${String(it.qty).padStart(2, '0')} cái | ${it.brand} | ${it.code} (${it.name})`);
+      });
+      lines.push(``, `2. Ổ CẮM, Ổ MẠNG LAN CAT6 & PHỤ KIỆN SCHNEIDER (ĐẾM CHUẨN CĐ-03..10):`);
+      outItems.forEach(it => {
+        lines.push(`- ${String(it.qty).padStart(2, '0')} ${it.unit} | ${it.code} — ${it.name}`);
+      });
+      if (aqItems.length > 0) {
+        lines.push(``, `3. HỆ SINH THÁI AQARA QUỐC TẾ (GLOBAL):`);
+        aqItems.forEach(it => {
+          lines.push(`- [${it.batch}] ${String(it.qty).padStart(2, '0')} ${it.unit} | ${it.code} — ${it.name}`);
+        });
+      }
+      const txt = lines.join('\n');
+      const btn = document.getElementById('btn-copy-shopee');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          if (btn) { btn.textContent = '✅ Đã copy danh sách!'; setTimeout(() => { btn.textContent = '📋 Copy Danh Sách Săn Sale'; }, 2200); }
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        if (btn) { btn.textContent = '✅ Đã copy danh sách!'; setTimeout(() => { btn.textContent = '📋 Copy Danh Sách Săn Sale'; }, 2200); }
+      }
     }
 
     function renderFullSchedule() {
@@ -2229,7 +3113,7 @@
       FLOORS.forEach(fl => {
         html += `<tr class="floor-divider"><td colspan="6">${fl.title}</td></tr>`;
         PINS.filter(p => p.floor === fl.id).forEach(p => {
-          const cfg = p[currentPA];
+          const cfg = getPinCfg(p);
           const col = CAT_COLORS[cfg.cat];
           html += `<tr>
             <td><strong>${p.id}</strong></td>
@@ -2245,24 +3129,33 @@
     }
 
     function renderAll() {
-      const m = PA_META[currentPA];
+      const m = getActiveMeta();
       document.getElementById('floorplan-heading').textContent = 'Mặt Bằng Bố Trí Công Tắc & Đế Âm — ' + m.name;
-      document.getElementById('boq-heading').textContent = 'Bảng Tổng Hợp Mã Công Tắc — ' + m.name;
+      document.getElementById('boq-heading').textContent = 'Giỏ Hàng Săn Sale Shopee (Công Tắc • Ổ Cắm • Aqara) — ' + m.short;
       document.getElementById('sched-pa-label').textContent = m.short;
+      const spPrint = document.getElementById('sched-pa-label-print');
+      if (spPrint) spPrint.textContent = m.short;
       document.getElementById('print-banner').innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
           <div>
             <div style="font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;">HỒ SƠ BÀN GIAO THỢ ĐIỆN NƯỚC — BIỆT THỰ Q VILLA (XHOME) — KHÔNG GIÁ TIỀN</div>
-            <div style="font-size:17px;font-weight:900;color:#0f172a;margin:2px 0;">${m.name}</div>
-            <div style="font-size:12px;font-weight:700;color:#065f46;">${m.summary}</div>
-            <div style="font-size:11.5px;color:#334155;margin-top:2px;"><strong>Quy tắc đi dây:</strong> ${m.wiringSummary}</div>
+            <div style="font-size:16.5px;font-weight:900;color:#0f172a;margin:2px 0;">${m.name}</div>
+            <div style="font-size:11.8px;font-weight:700;color:#065f46;">${m.summary}</div>
+            <div style="font-size:11.2px;color:#334155;margin-top:2px;"><strong>Quy tắc đi dây:</strong> ${m.wiringSummary}</div>
           </div>
         </div>
       `;
       renderFloorPlans();
       renderInspector();
-      renderBOQ();
+      renderShopeeCart();
       renderFullSchedule();
+    }
+
+    function toggleFullSched() {
+      const body = document.getElementById('full-schedule-body');
+      const icon = document.getElementById('sched-toggle-icon');
+      const isHidden = body.classList.toggle('collapsed-on-screen');
+      icon.textContent = isHidden ? '▼ Mở bảng' : '▲ Thu gọn';
     }
 
     function triggerPrint() {
@@ -2278,15 +3171,18 @@
       }, 120);
     }
 
-    // Parse URL params (?pa=PA1|PA2|PA3&print=1) for headless PDF generation
+    // Parse URL params (?pa=PA1|PA2|PA3&stair=2way_aqara|1way_aqara|mech_sch&print=1)
     (function init() {
       const params = new URLSearchParams(window.location.search);
-      const pa = params.get('pa');
+      const pa = (params.get('pa') || '').toUpperCase();
       if (pa && PA_META[pa]) currentPA = pa;
+      const st = params.get('stair');
+      if (st && PA2_STAIR_META[st]) stairMode = st;
       if (params.get('print') === '1') {
         document.body.classList.add('print-mode');
         currentFloor = 'ALL';
       }
+      selectStairMode(stairMode, true);
       selectPA(currentPA);
     })();
   </script>

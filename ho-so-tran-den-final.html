@@ -541,6 +541,7 @@
       <nav class="nav-links" aria-label="Điều hướng nhanh hồ sơ trần và đèn">
         <a href="#sec-drywall">📐 11 Tờ Thạch Cao</a>
         <a href="#sec-lighting">💡 6 Tờ Ánh Sáng</a>
+        <a href="#sec-circuits">⚡ 4 Tờ Lộ Công Tắc</a>
         <a href="#sec-boq">💰 Dự Toán 167 Đèn</a>
       </nav>
     </div>
@@ -564,6 +565,9 @@
             </a>
             <a href="Thiet_Ke_Anh_Sang_2D_BeamAngle_QVilla_OSRAM_OPPLE.pdf" target="_blank" class="btn btn-amber">
               💡 Mở / In PDF Điện &amp; Đèn OSRAM + OPPLE (6 Tờ A3)
+            </a>
+            <a href="So_Do_Chia_Lo_Cong_Tac_4_Tang_QVilla_Final.pdf" target="_blank" class="btn btn-outline" style="border-color:rgba(168,85,247,0.55);color:#e9d5ff;">
+              ⚡ Mở / In PDF Chia Lộ Công Tắc (4 Tờ A3)
             </a>
             <a href="tran-thach-cao.html" class="btn btn-outline">✨ Xem 3D Thẩm Mỹ Trần (PA1 vs PA2)</a>
             <a href="mo-phong-chieu-sang-3d-chot.html" class="btn btn-outline" style="border-color:rgba(56,189,248,0.55);color:#bae6fd;">🧊 Mô Phỏng 3D Chốt Thi Công (6 Khu)</a>
@@ -642,6 +646,22 @@
       </div>
 
       <div class="sheets-grid" id="lightingGrid"></div>
+    </section>
+
+    <!-- SECTION 2B: 4 COLOR-CODED SWITCH CIRCUIT MAPS -->
+    <section id="sec-circuits" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag" style="background:rgba(168,85,247,0.2);color:#e9d5ff;border-color:rgba(168,85,247,0.45);">PHẦN II-B • BỘ BẢN VẼ CHIA LỘ CÔNG TẮC BẬT/TẮT GIAO THỢ ĐIỆN (4 TỜ A3)</span>
+          <h2>⚡ Xem Online 4 Tờ Sơ Đồ Chia Lộ Công Tắc (Tô Màu Theo Từng Nút &amp; Vị Trí Đế Tường)</h2>
+          <p>Khác với Phần II (tô màu theo <em>mã đèn</em>), 4 bản vẽ này tô màu <strong>theo từng nút công tắc bật/tắt</strong> và vẽ nét đứt kéo dây về đúng đế âm đã chôn (<code>T1-01</code> → <code>TUM-03</code>). Xem kèm mã mặt công tắc tại <a href="so-do-cong-tac-4-tang.html" style="color:#6ee7b7;font-weight:700;">so-do-cong-tac-4-tang.html</a>.</p>
+        </div>
+        <a href="So_Do_Chia_Lo_Cong_Tac_4_Tang_QVilla_Final.pdf" target="_blank" class="btn btn-emerald">
+          ⬇️ Tải PDF Chia Lộ Công Tắc (4 Tờ A3)
+        </a>
+      </div>
+
+      <div class="sheets-grid" id="circuitsGrid"></div>
     </section>
 
     <!-- SECTION 3: 168-FIXTURE BOQ, OPPLE ADVICE & ZALO ORDER COPY -->
@@ -1041,7 +1061,42 @@ Anh lên báo giá chốt chi tiết và gửi giúp em 01 bóng mẫu Φ75 + 01
       }
     ];
 
-    const ALL_ITEMS = [...DRYWALL_SHEETS, ...LIGHTING_SHEETS];
+    const CIRCUIT_SHEETS = [
+      {
+        code: "LỘ CÔNG TẮC 1/4 • T1",
+        cls: "dv",
+        img: "assets/tran_den_final/circuits_01.jpg",
+        title: "Sơ Đồ Chia Lộ Công Tắc Tầng 1 (T1-01 → T1-09)",
+        desc: "Tô màu từng nút công tắc: Sảnh chỉ L1 (bỏ L2 LED), Khách L3 2 chiều (bỏ Ray L5), 02 Quạt L6/L6A, Bếp tách 2 nút L12a/L12b (Đảo 36°), Ông Bà tách 3 CT + LED.",
+        pill: "8 vị trí đế T1"
+      },
+      {
+        code: "LỘ CÔNG TẮC 2/4 • T2",
+        cls: "dv",
+        img: "assets/tran_den_final/circuits_02.jpg",
+        title: "Sơ Đồ Chia Lộ Công Tắc Tầng 2 (T2-01 → T2-13)",
+        desc: "Tận dụng đế T2-02 (L27 cũ) cho Pantry RO D7A, Master PA2 (2 đế + Z1 Pro 4N), Hành lang T2-01⇄T2-01B, PN1 (bỏ Ray L12) & PN2 tách đủ 3 CT + LED.",
+        pill: "14 vị trí đế T2"
+      },
+      {
+        code: "LỘ CÔNG TẮC 3/4 • T3",
+        cls: "dv",
+        img: "assets/tran_den_final/circuits_03.jpg",
+        title: "Sơ Đồ Chia Lộ Công Tắc Tầng 3 (T3-01 → T3-12)",
+        desc: "Phòng Thờ T3-04 (4 nút: L14a tím / L14b đỏ / L16 Đèn lồng / W7 Trúc Chỉ), P.Làm Việc T3-06 (3 nút 5000K: S1/S2/S3), Đọc Sách D7A dùng đế T3-02, PN3/PN4 tách 3 CT.",
+        pill: "13 vị trí đế T3"
+      },
+      {
+        code: "LỘ CÔNG TẮC 4/4 • TUM",
+        cls: "dv",
+        img: "assets/tran_den_final/circuits_04.jpg",
+        title: "Sơ Đồ Chia Lộ Công Tắc Tầng Tum (TUM-01 → TUM-03)",
+        desc: "Trong nhà TUM-01 (HL + LED + Thang T3) & TUM-03 (Kho Solar); Ngoài trời Trần nhôm Basi TUM-02 tách 3 nút L4 (Sân trước 3K) / L5 (BBQ 3K) / L6 (Giặt phơi 4K).",
+        pill: "3 vị trí đế Tum"
+      }
+    ];
+
+    const ALL_ITEMS = [...DRYWALL_SHEETS, ...LIGHTING_SHEETS, ...CIRCUIT_SHEETS];
     let currentIdx = 0;
 
     function renderGrid(containerId, items, offset) {
@@ -1070,6 +1125,7 @@ Anh lên báo giá chốt chi tiết và gửi giúp em 01 bóng mẫu Φ75 + 01
 
     renderGrid("drywallGrid", DRYWALL_SHEETS, 0);
     renderGrid("lightingGrid", LIGHTING_SHEETS, DRYWALL_SHEETS.length);
+    renderGrid("circuitsGrid", CIRCUIT_SHEETS, DRYWALL_SHEETS.length + LIGHTING_SHEETS.length);
 
     // Filter tabs for Drywall 11 sheets
     document.querySelectorAll("#drywallFilters .pill-btn").forEach((btn) => {
