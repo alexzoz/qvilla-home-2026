@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kịch Bản Chiếu Sáng 3D • Dimmer LED 24V • Bản Thạch Cao &amp; Sân Sau / Đường Luồng — Q Villa</title>
+  <script src="assets/three.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #060a12;
+      --surface: #0f172a;
+      --surface-2: #172337;
+      --surface-3: #1e2d45;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.15);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.15);
+      --purple: #a855f7;
+      --border: rgba(148, 163, 184, 0.22);
+      --radius: 14px;
+      --shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.78);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 4%, rgba(245, 158, 11, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.10), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--sky); text-decoration: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px; border-radius: 5px; font-size: 0.85em; color: #fde68a;
+    }
+
+    .container { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: rgba(11, 17, 29, 0.94);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 60;
+      backdrop-filter: blur(14px);
+    }
+    .header-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      padding: 10px 0; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; color: inherit; }
+    .brand-badge {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #1c1002; font-weight: 900; padding: 6px 12px; border-radius: 8px;
+      font-size: 0.76rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+    }
+    .brand-title h1 { font-size: 1.04rem; font-weight: 800; color: #fff; line-height: 1.24; }
+    .brand-title p { font-size: 0.76rem; color: var(--text-muted); }
+
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      font-size: 0.78rem; font-weight: 650; color: var(--text-muted);
+      padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03); transition: all 0.16s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #fff; border-color: var(--accent); background: var(--accent-soft);
+    }
+
+    /* Hero */
+    .hero { padding: 22px 0 20px; border-bottom: 1px solid var(--border); }
+    .hero-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 16px 20px; margin-bottom: 14px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.10));
+      border: 1px solid rgba(245, 158, 11, 0.48);
+    }
+    .hero-banner-txt { flex: 1 1 560px; font-size: 0.88rem; color: #e2e8f0; }
+    .hero-banner-txt strong { color: #fde68a; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-btn {
+      padding: 8px 14px; border-radius: 9px; font-weight: 800; font-size: 0.8rem;
+      display: inline-flex; align-items: center; gap: 6px; transition: transform 0.14s ease;
+    }
+    .hero-btn:hover { transform: translateY(-1px); }
+    .hero-btn.amber { background: #f59e0b; color: #1a0f02; }
+    .hero-btn.emerald { background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(16, 185, 129, 0.55); color: #6ee7b7; }
+    .hero-btn.sky { background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.5); color: #bae6fd; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 13px; }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 16px; position: relative; overflow: hidden;
+    }
+    .kpi-card::before {
+      content: ""; position: absolute; inset-block-start: 0; inset-inline-start: 0;
+      inline-size: 4px; block-size: 100%; background: var(--accent);
+    }
+    .kpi-card.emerald::before { background: var(--emerald); }
+    .kpi-card.sky::before { background: var(--sky); }
+    .kpi-card.purple::before { background: var(--purple); }
+    .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 800; }
+    .kpi-val { font-size: 1.2rem; font-weight: 900; margin: 4px 0; color: #fff; }
+    .kpi-sub { font-size: 0.77rem; color: var(--text-muted); line-height: 1.44; }
+
+    /* Visual Color-Clash Explainer Strip */
+    .clash-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 12px; margin-top: 14px;
+    }
+    .clash-card {
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px;
+    }
+    .clash-card.good { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.07); }
+    .clash-card.warn { border-color: rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.06); }
+    .swatch-bar { display: flex; gap: 6px; margin: 8px 0; height: 14px; border-radius: 999px; overflow: hidden; }
+
+    section { padding: 30px 0; border-bottom: 1px solid var(--border); }
+    .section-header { margin-bottom: 16px; }
+    .section-eyebrow {
+      display: inline-block; color: #fbbf24; font-size: 0.75rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;
+    }
+    .section-title { font-size: 1.42rem; font-weight: 900; color: #fff; line-height: 1.25; margin-bottom: 6px; }
+    .section-desc { color: var(--text-muted); font-size: 0.9rem; max-width: 1180px; }
+
+    /* ==================== 3D STUDIO SHELL ==================== */
+    .opple-studio-shell {
+      background: var(--surface); border: 1px solid rgba(245, 158, 11, 0.40);
+      border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+    }
+    .studio-top-bar {
+      padding: 13px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .zone-tab-group { display: flex; flex-wrap: wrap; gap: 7px; }
+    .zone-tab-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 9px; font-size: 0.79rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .zone-tab-btn:hover { border-color: var(--accent); color: #fff; }
+    .zone-tab-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #1c1002; border-color: #f59e0b; font-weight: 850;
+    }
+    .studio-quick-bar { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+    .studio-main-grid {
+      display: grid; grid-template-columns: minmax(0, 1.56fr) minmax(370px, 0.94fr);
+    }
+    @media (max-width: 1100px) { .studio-main-grid { grid-template-columns: 1fr; } }
+
+    .studio-viewport-col {
+      display: flex; flex-direction: column; border-right: 1px solid var(--border); background: #050911;
+    }
+    .studio-zone-banner {
+      padding: 11px 15px; background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .studio-zone-title { font-size: 0.93rem; font-weight: 800; color: #fff; }
+    .studio-zone-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+
+    .opple-3d-canvas-wrap { position: relative; width: 100%; height: 590px; background: #050911; overflow: hidden; }
+    .opple-3d-canvas-wrap canvas { width: 100% !important; height: 100% !important; display: block; }
+    .opple-3d-labels-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+    .label-3d-pin {
+      position: absolute; background: rgba(10, 16, 28, 0.92);
+      border: 1px solid rgba(245, 158, 11, 0.72); color: #fde68a;
+      font-size: 0.71rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+      white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+    }
+    .label-3d-pin.emerald { border-color: #10b981; color: #6ee7b7; }
+    .label-3d-pin.sky { border-color: #38bdf8; color: #bae6fd; }
+    .label-3d-pin.rose { border-color: #f43f5e; color: #fda4af; }
+    .label-3d-pin.purple { border-color: #a855f7; color: #e9d5ff; }
+
+    .studio-hud-bar {
+      position: absolute; top: 11px; left: 11px; right: 11px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 7px; pointer-events: none;
+    }
+    .hud-pill {
+      background: rgba(10, 16, 28, 0.90); border: 1px solid var(--border);
+      backdrop-filter: blur(8px); padding: 5px 10px; border-radius: 8px;
+      font-size: 0.74rem; color: var(--text-muted);
+    }
+    .hud-pill strong { color: #fff; font-weight: 800; margin-left: 4px; }
+
+    .studio-bottom-toolbar {
+      padding: 11px 15px; background: var(--surface-2); border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .studio-cam-buttons, .studio-overlay-toggles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .studio-chip {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 7px; font-size: 0.76rem; font-weight: 650;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .studio-chip:hover { border-color: var(--sky); color: #fff; }
+    .studio-chip.active { background: var(--sky-soft); border-color: var(--sky); color: #bae6fd; }
+    .studio-chip.amber-active { background: var(--accent-soft); border-color: var(--accent); color: #fde68a; }
+
+    .studio-sidebar-col {
+      padding: 15px; background: var(--surface); display: flex; flex-direction: column;
+      gap: 13px; max-height: 790px; overflow-y: auto;
+    }
+    .control-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 12px 13px;
+    }
+    .control-box.dimmer-box {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.10), rgba(23, 35, 55, 0.92));
+    }
+    .control-box-title {
+      font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      color: #fde68a; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .slider-row { margin-bottom: 8px; }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 0.77rem; font-weight: 700; color: #e2e8f0; margin-bottom: 4px; }
+    .slider-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .dim-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 8px 0; }
+    .dim-preset-btn {
+      padding: 6px 4px; border-radius: 7px; font-size: 0.72rem; font-weight: 750;
+      border: 1px solid rgba(245, 158, 11, 0.35); background: rgba(15, 23, 42, 0.85); color: #fde68a; cursor: pointer;
+    }
+    .dim-preset-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .btn-replay-fade {
+      width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 8px; font-size: 0.77rem; font-weight: 800;
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #1c1002; border: none; cursor: pointer;
+    }
+    .btn-replay-fade:hover { filter: brightness(1.08); }
+
+    .studio-scene-list { display: flex; flex-direction: column; gap: 6px; }
+    .scene-card-btn {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px 10px; text-align: left; cursor: pointer; transition: all 0.14s ease; color: var(--text);
+    }
+    .scene-card-btn:hover { border-color: var(--accent); }
+    .scene-card-btn.active { border-color: var(--accent); background: rgba(245, 158, 11, 0.14); }
+    .scene-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; font-size: 0.8rem; }
+    .scene-lux-pill {
+      font-size: 0.69rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.20); color: #6ee7b7; white-space: nowrap;
+    }
+    .scene-card-desc { font-size: 0.73rem; color: var(--text-muted); margin-top: 3px; line-height: 1.38; }
+
+    .studio-circuit-list { display: flex; flex-direction: column; gap: 6px; }
+    .circuit-switch-btn {
+      display: flex; align-items: center; gap: 9px; width: 100%;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+      padding: 7px 10px; cursor: pointer; transition: all 0.14s ease;
+    }
+    .circuit-switch-btn.on { border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.08); }
+    .circuit-switch-btn.off { opacity: 0.56; }
+    .circuit-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; background: #475569; }
+    .circuit-switch-btn.on .circuit-dot { background: #10b981; box-shadow: 0 0 8px #10b981; }
+    .circuit-state-tag {
+      font-size: 0.68rem; font-weight: 850; padding: 3px 7px; border-radius: 6px;
+      background: rgba(148, 163, 184, 0.15); color: #94a3b8;
+    }
+    .circuit-switch-btn.on .circuit-state-tag { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
+
+    /* SVG Wiring Cards */
+    .diagram-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 16px; }
+    @media (max-width: 600px) { .diagram-grid { grid-template-columns: 1fr; } }
+    .diagram-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+    }
+    .diagram-hdr {
+      padding: 12px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .diagram-hdr h3 { font-size: 0.95rem; font-weight: 850; color: #fff; }
+    .diagram-pill {
+      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .diagram-svg-wrap { background: #ffffff; padding: 10px; }
+    .diagram-svg-wrap svg { width: 100%; height: auto; display: block; }
+    .diagram-foot { padding: 12px 16px; font-size: 0.82rem; color: #cbd5e1; display: grid; gap: 6px; }
+
+    /* Blueprint Gallery Tabs */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .filter-btn {
+      padding: 8px 14px; border-radius: 9px; font-size: 0.81rem; font-weight: 750;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--emerald-soft); border-color: var(--emerald); color: #fff;
+    }
+    .sheet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 13px; }
+    .sheet-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .sheet-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .sheet-card img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; background: #fff; display: block; }
+    .sheet-meta { padding: 10px 12px; }
+    .sheet-tag { font-size: 0.7rem; font-weight: 800; color: #6ee7b7; text-transform: uppercase; }
+    .sheet-name { font-size: 0.84rem; font-weight: 800; color: #fff; margin: 2px 0; }
+    .sheet-note { font-size: 0.74rem; color: var(--text-muted); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); color: #fde68a; font-weight: 800; font-size: 0.77rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .btn-jump-3d {
+      padding: 5px 10px; border-radius: 7px; font-size: 0.74rem; font-weight: 800;
+      background: rgba(245, 158, 11, 0.22); border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fde68a; cursor: pointer; white-space: nowrap;
+    }
+    .btn-jump-3d:hover { background: #f59e0b; color: #1c1002; }
+
+    /* Order Copy Box */
+    .copy-box {
+      background: #0b1220; border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 12px;
+      padding: 15px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem;
+      color: #e2e8f0; white-space: pre-wrap; line-height: 1.55;
+    }
+    .btn-copy-order {
+      margin-top: 10px; padding: 9px 16px; border-radius: 9px; font-weight: 800; font-size: 0.82rem;
+      background: #10b981; color: #03150e; border: none; cursor: pointer;
+    }
+
+    /* Lightbox Dialog */
+    dialog.zoom-dlg {
+      max-width: 96vw; max-height: 94vh; margin: auto; padding: 0; border-radius: 14px;
+      border: 1px solid rgba(245, 158, 11, 0.5); background: #070b12; color: #fff; overflow: hidden;
+    }
+    dialog.zoom-dlg::backdrop { background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(4px); }
+    .dlg-hdr {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 14px; background: #0f172a; border-bottom: 1px solid var(--border);
+    }
+    .dlg-body { overflow: auto; max-height: 84vh; padding: 12px; text-align: center; background: #0b1120; }
+    .dlg-body img { max-width: 100%; height: auto; border-radius: 6px; transition: transform 0.2s ease; cursor: zoom-in; }
+    .dlg-body img.zoomed { max-width: none; width: 190%; cursor: zoom-out; }
+
+    footer { padding: 24px 0 36px; text-align: center; color: var(--text-muted); font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-badge">ZEN 3D + DIMMER</span>
+          <div class="brand-title">
+            <h1>Kịch Bản Chiếu Sáng 3D • Dimmer LED 24V • Bản Thạch Cao &amp; Sân Sau / Đường Luồng</h1>
+            <p>Q-Villa (176 Đèn OSRAM + OPPLE) kết hợp triết lý @thietkechieusang • Đổi 17 Bóng → 3000K • 0% Đèn Cây</p>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="#sec-3d" class="active">🧊 1. Mô Hình 3D (7 Khu)</a>
+          <a href="#sec-dimmer">✨ 2. Sơ Đồ Dimmer 24V</a>
+          <a href="#sec-drywall">📐 3. Bản Thạch Cao &amp; Đèn</a>
+          <a href="#sec-scenarios">🎬 4. 28 Kịch Bản</a>
+          <a href="#sec-order">📋 5. Chốt Đơn &amp; Đo Lux</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-banner">
+          <div class="hero-banner-txt">
+            <strong>✅ PHIÊN BẢN TÍCH HỢP CHỐT NÂNG CẤP (HỒ SƠ 176 ĐÈN + KÊNH @thietkechieusang):</strong>
+            Giữ nguyên 100% mũi khoét thạch cao (<code>123 Φ75</code> + <code>12 Mini Φ45</code>) và <code>13</code> bộ nguồn OSRAM 24V; bổ sung <strong>4 nâng cấp đột phá</strong>:
+            (1) <strong>Đổi 17 bóng điểm nhấn sang <code>3000K</code> (`0₫`)</strong> hết lệch màu buổi tối;
+            (2) <strong>Tách lộ P.Khách <code>L3a / L3b</code> — 0% đèn cây chiếm diện tích</strong>;
+            (3) <strong>Gói Dimmer LED 24V</strong> tạo hiệu ứng bật/tắt chậm <code>Fade-in 1.8s</code> &amp; chỉnh <code>10–100%</code>;
+            (4) <strong>Dựng 3D đầy đủ cả Sân Sau Chữ L (<code>8,1×1,86m</code>), Đường Luồng Bắc (<code>0,9m</code>) &amp; Mặt Tiền Tây</strong>.
+          </div>
+          <div class="hero-actions">
+            <a href="#sec-3d" class="hero-btn amber">🧊 Test Dimmer &amp; Fade-in 3D ↓</a>
+            <a href="HO_SO_TRAN_THACH_CAO_FINAL_IN_CHO_THO_QVilla.pdf" target="_blank" class="hero-btn emerald">📐 PDF 11 Tờ Thạch Cao</a>
+            <a href="So_Do_Chia_Lo_Cong_Tac_4_Tang_QVilla_Final.pdf" target="_blank" class="hero-btn sky">⚡ PDF 4 Tờ Chia Lộ</a>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Đổi 17 Bóng Điểm Nhấn → 3000K (0₫)</div>
+            <div class="kpi-val">Hết Lệch Màu Buổi Tối</div>
+            <div class="kpi-sub"><code>03</code> Đảo Bếp 36° + <code>12</code> Mini Φ45 đuôi giường + <code>02</code> Tranh Master 24° chuyển <strong>3000K</strong> đồng màu LED hắt trần; giữ nguyên đèn nền 65° là <code>4000K</code>.</div>
+          </div>
+          <div class="kpi-card emerald">
+            <div class="kpi-label">0% Đèn Cây • Gọn 100% Mặt Sàn</div>
+            <div class="kpi-val">Tách L3a (4 Bóng) + LED Vách</div>
+            <div class="kpi-sub">Tận dụng nút trống do bỏ Ray <code>L5</code> tại <code>T1-01</code> để tách <code>L3a</code> (4 bóng vách TV/Sofa <code>3K</code>) + <code>L3b</code> (8 bóng nền <code>4K</code>) + LED âm vách TV Đợt 2.</div>
+          </div>
+          <div class="kpi-card sky">
+            <div class="kpi-label">Gói Dimmer LED 24V Hiệu Ứng ZEN</div>
+            <div class="kpi-val">Fade-in 1.8s • Dim 10–100%</div>
+            <div class="kpi-sub">Gắn nối tiếp sau <strong>nguồn OSRAM 24V thường</strong> (không phải mua nguồn DALI đắt tiền!) + cảm biến chạm dimmer 24V cho 6 gầm giường &amp; 4 gầm tủ WC.</div>
+          </div>
+          <div class="kpi-card purple">
+            <div class="kpi-label">Mô Hình 3D 7 Khu Vực (Đủ Ngoại Thất)</div>
+            <div class="kpi-val">Sân Sau • Đường Luồng • 4 Tầng</div>
+            <div class="kpi-sub">Bổ sung chi tiết Sân sau chữ L 4 công năng (Giặt/Rửa <code>-3cm</code> · Bếp phụ 4 ô · Vườn WPC view Ông Bà <code>S1B</code> · Cụm lọc) &amp; Đường luồng Bắc <code>0,9m</code>.</div>
+          </div>
+        </div>
+
+        <!-- Giải thích trực quan về "Lệch màu buổi tối" -->
+        <div class="clash-grid">
+          <div class="clash-card warn">
+            <div style="font-weight:850;font-size:0.86rem;color:#fda4af;">❌ Trước Khi Đổi: Bị "Lệch Màu" Trong Kịch Bản Thư Giãn Tối</div>
+            <div class="swatch-bar">
+              <div style="flex:1;background:#ffcf7a;" title="LED Khe Hắt 3000K"></div>
+              <div style="flex:1;background:#fff8ec;" title="Mini Φ45 / Đảo Bếp / Tranh 4000K"></div>
+            </div>
+            <div style="font-size:0.78rem;color:#cbd5e1;">Buổi tối tắt đèn nền <code>4000K</code>, chỉ bật <strong>LED hắt trần <code>3000K</code> (vàng ấm)</strong> cùng cặp <strong>Mini Φ45 đuôi giường / Đảo bếp / Tranh</strong> đang là <code>4000K</code> (trắng sáng) → trên khe trần vàng mà 2 vệt rọi xuống giường/đảo lại trắng lạnh, chia cắt cảm xúc nghỉ dưỡng!</div>
+          </div>
+          <div class="clash-card good">
+            <div style="font-weight:850;font-size:0.86rem;color:#6ee7b7;">✅ Sau Khi Đổi 17 Bóng Sang 3000K: 2 Thế Giới Sáng Tách Bạch (0₫ Phát Sinh)</div>
+            <div class="swatch-bar">
+              <div style="flex:1.2;background:#ffab40;" title="Gầm giường 2700K"></div>
+              <div style="flex:1.4;background:#ffcf7a;" title="LED Khe Hắt 3000K"></div>
+              <div style="flex:1.4;background:#ffcf7a;" title="Mini Φ45 + Đảo Bếp + Tranh + L3a 3000K"></div>
+            </div>
+            <div style="font-size:0.78rem;color:#cbd5e1;">• <strong>Sinh hoạt / Học bài / Nấu ăn / Dọn nhà:</strong> Bật đèn nền <code>65° 4000K</code> (P.Làm việc <code>5000K</code>) sáng trắng sạch mắt.<br>• <strong>Thư giãn tối / Ăn tối / Xem phim:</strong> Tắt đèn nền <code>4K</code> → toàn bộ LED hắt + Đảo bếp + Tranh + Mini Φ45 + Vườn WPC hòa làm <strong>1 khối <code>3000K</code> chuẩn resort!</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 1: MÔ HÌNH 3D TƯƠNG TÁC 7 KHU VỰC -->
+    <section id="sec-3d">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">PHẦN 1 • MÔ PHỎNG 3D WEBGL TÍCH HỢP DIMMER 24V • THẠCH CAO • SÂN SAU • ĐƯỜNG LUỒNG</span>
+          <h2 class="section-title">Phòng Lab 3D Nâng Cấp (7 Khu Vực): Kéo Thanh Dimmer LED 24V • Test Hiệu Ứng Fade-in 1.8s • Soi Sân Sau &amp; Đường Luồng</h2>
+          <p class="section-desc">Bấm chọn 1 trong 7 khu vực bên dưới (đặc biệt là <strong>Tab 1: Tầng 1 Full</strong> và <strong>Tab 2: Chuyên sâu Sân Sau &amp; Đường Luồng Bắc</strong>), kéo thanh trượt <strong>Dimmer LED 24V (0–100%)</strong> hoặc bấm nút <strong>▶️ Chạy Hiệu Ứng Fade-in / Bật Tuần Tự</strong> để thấy sự khác biệt trực tiếp trong không gian 3D!</p>
+        </div>
+
+        <div class="opple-studio-shell js-qvilla-3d-zen">
+          <div class="studio-top-bar">
+            <div class="zone-tab-group">
+              <button type="button" class="zone-tab-btn active" data-zone-tab="T1_FULL">🛋️ 1. Tầng 1 Full (+ Luồng Bắc + Sân Sau)</button>
+              <button type="button" class="zone-tab-btn" data-zone-tab="EXT_BACKYARD">🌿 2. Chuyên Sâu Sân Sau &amp; Đường Luồng</button>
+              <button type="button" class="zone-tab-btn" data-zone-tab="T2_MASTER">👑 3. Master PA 1C-1 (3K + Gầm Giường)</button>
+              <button type="button" class="zone-tab-btn" data-zone-tab="T3_ALTAR_WORK">🪷 4. T3: Thờ • P.LV 5K/3K • D7A</button>
+              <button type="button" class="zone-tab-btn" data-zone-tab="BED_AB">🛏️ 5. P.Ngủ A–B (Ông Bà · Gầm Giường)</button>
+              <button type="button" class="zone-tab-btn" data-zone-tab="BED_BD">🛌 6. P.Ngủ B–D (Học 4K · Mini 3K)</button>
+              <button type="button" class="zone-tab-btn" data-zone-tab="TUM_WC">🪵 7. Tum Basi &amp; WC 4 Lớp (Gầm Tủ 3K)</button>
+            </div>
+            <div class="studio-quick-bar">
+              <button type="button" class="studio-chip btn-toggle-alt-option">🔄 So sánh phương án</button>
+              <button type="button" class="studio-chip active btn-toggle-drywall">📐 Hiện Khung Thạch Cao &amp; Hộp Nguồn Dimmer 24V</button>
+              <button type="button" class="studio-chip active btn-toggle-fade">✨ Hiệu Ứng Fade-in ZEN (1.8s)</button>
+              <button type="button" class="studio-chip active btn-toggle-cones">🔦 Phễu Tia Sáng</button>
+              <button type="button" class="studio-chip btn-toggle-heatmap">🌡️ Bản Đồ Nhiệt Lux</button>
+              <button type="button" class="studio-chip active btn-toggle-labels">🏷️ Nhãn Chú Thích</button>
+              <button type="button" class="studio-chip btn-toggle-autorotate">🔄 Tự Xoay 360°</button>
+            </div>
+          </div>
+
+          <div class="studio-main-grid">
+            <div class="studio-viewport-col">
+              <div class="studio-zone-banner">
+                <div>
+                  <div class="studio-zone-title">Đang tải mô hình 3D...</div>
+                  <div class="studio-zone-sub">Chuột trái xoay 360° • Chuột phải (hoặc Shift + Kéo) để Pan • Lăn chuột Zoom</div>
+                </div>
+              </div>
+
+              <div class="opple-3d-canvas-wrap">
+                <div class="opple-3d-labels-layer"></div>
+                <div class="studio-hud-bar">
+                  <div class="hud-pill">Độ rọi vùng chính:<strong class="hud-val-lux">—</strong></div>
+                  <div class="hud-pill">Công suất thực:<strong class="hud-val-watt">—</strong></div>
+                  <div class="hud-pill">Dimmer 24V:<strong class="hud-val-dim" style="color:#fde68a;">—</strong></div>
+                  <div class="hud-pill">Chống chói:<strong class="hud-val-ugr">—</strong></div>
+                </div>
+              </div>
+
+              <div class="studio-bottom-toolbar">
+                <div style="font-size:0.74rem;font-weight:800;color:#94a3b8;text-transform:uppercase;">🎥 Góc Quay Camera 3D Chuyên Biệt:</div>
+                <div class="studio-cam-buttons"></div>
+              </div>
+            </div>
+
+            <div class="studio-sidebar-col">
+              <!-- Live 24V Dimmer Control -->
+              <div class="control-box dimmer-box">
+                <div class="control-box-title">
+                  <span>✨ Điều Khiển Dimmer LED 24V (Trực Tiếp 3D)</span>
+                  <span class="slider-dim-label" style="color:#fff;font-size:0.9rem;">75%</span>
+                </div>
+                <div class="slider-row">
+                  <label><span>Cường độ LED khe hắt / Gầm giường / Vườn</span><span class="slider-dim-label">75%</span></label>
+                  <input type="range" class="zen-slider-dim" min="10" max="100" step="5" value="75">
+                </div>
+                <div class="dim-presets">
+                  <button type="button" class="dim-preset-btn" data-dim-preset="15">🌙 15% Ngủ</button>
+                  <button type="button" class="dim-preset-btn" data-dim-preset="25">🎬 25% Phim</button>
+                  <button type="button" class="dim-preset-btn" data-dim-preset="65">☕ 65% Chill</button>
+                  <button type="button" class="dim-preset-btn" data-dim-preset="100">✨ 100% Full</button>
+                </div>
+                <button type="button" class="btn-replay-fade">▶️ Chạy Lại Hiệu Ứng Fade-in / Bật Tuần Tự ZEN</button>
+              </div>
+
+              <!-- Scene Presets -->
+              <div class="control-box">
+                <div class="control-box-title"><span>🎬 Kịch Bản Chiếu Sáng Khu Vực Này</span><span>1 chạm đổi không khí</span></div>
+                <div class="studio-scene-list"></div>
+              </div>
+
+              <!-- Spot Aiming -->
+              <div class="control-box">
+                <div class="control-box-title"><span>🎯 Chỉnh Góc Chóa Spotlight (24° / 36°)</span></div>
+                <div class="slider-row">
+                  <label><span>Góc nghiêng bẻ chóa (Tilt)</span><span class="slider-tilt-label">15°</span></label>
+                  <input type="range" class="opple-slider-tilt" min="0" max="30" step="1" value="15">
+                </div>
+                <div class="slider-row">
+                  <label><span>Xoay hướng tia sáng (Yaw)</span><span class="slider-yaw-label">0°</span></label>
+                  <input type="range" class="opple-slider-yaw" min="-45" max="45" step="5" value="0">
+                </div>
+                <div style="display:flex;gap:6px;margin-top:6px;">
+                  <button type="button" class="studio-chip" data-beam-deg="24">24° Rọi Tranh/Giường</button>
+                  <button type="button" class="studio-chip active" data-beam-deg="36">36° Đảo Bếp/Tủ</button>
+                </div>
+              </div>
+
+              <!-- Individual Circuit Toggles -->
+              <div class="control-box">
+                <div class="control-box-title"><span>⚡ Bật / Tắt Từng Lộ Công Tắc</span><span>Nhấp để thử</span></div>
+                <div class="studio-circuit-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 2: HỆ THỐNG DIMMER LED 24V & SƠ ĐỒ ĐẤU NỐI -->
+    <section id="sec-dimmer">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">PHẦN 2 • KỸ THUẬT DIMMER LED 24V (CHẠY TRÊN NGUỒN OSRAM THƯỜNG — KHÔNG CẦN DALI ĐẮT TIỀN)</span>
+          <h2 class="section-title">2 Sơ Đồ Đấu Nối Dimmer LED 24V Chuẩn ZEN &amp; Bảng Vị Trí Đặt Hộp Dimmer Trên Trần Thạch Cao</h2>
+          <p class="section-desc">Bạn tận dụng <strong>100% 13 bộ nguồn OSRAM 24V thường đã chốt</strong> — chỉ cần chèn thêm bộ Dimmer PWM 24V ở đầu ra <code>DC 24V</code> là có ngay hiệu ứng khởi động/tắt êm <code>Fade-in / Fade-out 1.8s</code> và chỉnh độ sáng <code>10–100%</code> cho toàn bộ LED hắt trần và LED nội thất Đợt 2.</p>
+        </div>
+
+        <div class="diagram-grid">
+          <!-- SVG 1: Trần Thạch Cao Zigbee/PWM Dimmer -->
+          <article class="diagram-card">
+            <div class="diagram-hdr">
+              <h3>Sơ Đồ 1: Dimmer LED 24V Trần Thạch Cao (L4 Khách • L14 Master • L15 Thờ • L2 Hành Lang)</h3>
+              <span class="diagram-pill">Đợt 1 Trần • Kết nối Aqara</span>
+            </div>
+            <div class="diagram-svg-wrap">
+              <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Segoe UI, Arial, sans-serif">
+                <rect width="760" height="270" fill="#ffffff"/>
+                <rect x="10" y="10" width="740" height="250" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="26" y="34" font-size="13" font-weight="800" fill="#0f172a">CHÈN MODULE DIMMER 24V SAU NGUỒN OSRAM THƯỜNG (TẠO HIỆU ỨNG FADE-IN 1.8s + DIM 10→100%)</text>
+
+                <!-- 220V Supply / Aqara Switch -->
+                <rect x="26" y="64" width="138" height="92" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+                <text x="95" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">CÔNG TẮC AQARA H1</text>
+                <text x="95" y="108" text-anchor="middle" font-size="10" fill="#78350f">(hoặc cấp 220V trực tiếp</text>
+                <text x="95" y="122" text-anchor="middle" font-size="10" fill="#78350f">+ tách rơ-le Wireless)</text>
+                <text x="95" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">220V AC (L + N)</text>
+
+                <!-- Arrow 1 -->
+                <line x1="164" y1="110" x2="214" y2="110" stroke="#dc2626" stroke-width="3"/>
+                <polygon points="214,104 226,110 214,116" fill="#dc2626"/>
+
+                <!-- OSRAM 24V PSU -->
+                <rect x="228" y="64" width="144" height="92" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <text x="300" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">NGUỒN OSRAM 24V</text>
+                <text x="300" y="108" text-anchor="middle" font-size="10" fill="#075985">200W / 300W (Đã chốt)</text>
+                <text x="300" y="124" text-anchor="middle" font-size="10" fill="#075985">Giấu khe trần / Lỗ thăm</text>
+                <text x="300" y="142" text-anchor="middle" font-size="10" font-weight="800" fill="#0284c7">OUT: 24V DC (+ / -)</text>
+
+                <!-- Arrow 2 -->
+                <line x1="372" y1="110" x2="416" y2="110" stroke="#f59e0b" stroke-width="3"/>
+                <polygon points="416,104 428,110 416,116" fill="#f59e0b"/>
+
+                <!-- Zigbee PWM Dimmer -->
+                <rect x="430" y="54" width="156" height="112" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2.2"/>
+                <text x="508" y="78" text-anchor="middle" font-size="11.5" font-weight="900" fill="#065f46">MODULE DIMMER 24V</text>
+                <text x="508" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">Zigbee 3.0 / PWM Soft-Start</text>
+                <text x="508" y="112" text-anchor="middle" font-size="9.5" fill="#064e3b">• Fade-in / Fade-out 1.8s</text>
+                <text x="508" y="126" text-anchor="middle" font-size="9.5" fill="#064e3b">• Dim 10–100% theo Scene</text>
+                <text x="508" y="140" text-anchor="middle" font-size="9.5" fill="#064e3b">• Tải 12A–15A (~280–360W)</text>
+                <text x="508" y="156" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">~380k – 580k / bộ</text>
+
+                <!-- Arrow 3 -->
+                <line x1="586" y1="110" x2="626" y2="110" stroke="#059669" stroke-width="3"/>
+                <polygon points="626,104 638,110 626,116" fill="#059669"/>
+
+                <!-- LED COB Strip -->
+                <rect x="640" y="64" width="96" height="92" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+                <text x="688" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">LED COB 24V</text>
+                <text x="688" y="113" text-anchor="middle" font-size="10" fill="#b45309">408 mắt/m</text>
+                <text x="688" y="129" text-anchor="middle" font-size="10" font-weight="800" fill="#d97706">3000K Ấm</text>
+                <text x="688" y="145" text-anchor="middle" font-size="9.5" fill="#78350f">0% lộ chấm!</text>
+
+                <!-- Zigbee Wireless Link -->
+                <path d="M 95 156 L 95 210 L 508 210 L 508 166" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="6,4"/>
+                <rect x="206" y="196" width="208" height="26" rx="13" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+                <text x="310" y="213" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">Sóng Zigbee Hub M3 (Bật tuần tự &amp; Dim)</text>
+
+                <text x="26" y="246" font-size="10.5" font-weight="700" fill="#334155">⚠️ Quy tắc thạch cao: Đặt bộ nguồn OSRAM + Module Dimmer ngay miệng khe hắt hoặc cạnh lỗ thăm ĐH 450×450 để thay thế trong 2 phút!</text>
+              </svg>
+            </div>
+            <div class="diagram-foot">
+              <div>• <strong>Áp dụng cho 4 mạch chính:</strong> <code>L4</code> Phòng Khách (đặt khe hộp <code>+3.53m</code>), <code>L14</code> Master T2 (đặt lỗ thăm ĐH lối Đông <code>1,2m</code>), <code>L15</code> Phòng Thờ T3 (khe hộp <code>+3.15m</code>), và <code>L2</code> Sảnh thang T2/T3 (tùy chọn).</div>
+              <div>• <strong>Chi phí Đợt 1:</strong> Chỉ <code>~1,6 – 2,4 Triệu ₫</code> cho cả 4 mạch chính — tiết kiệm hơn <strong>25–35 Triệu ₫</strong> so với nâng cấp toàn nhà lên hệ DALI!</div>
+            </div>
+          </article>
+
+          <!-- SVG 2: Nội Thất Đợt 2 Cảm Biến Chạm Dimmer 24V -->
+          <article class="diagram-card">
+            <div class="diagram-hdr">
+              <h3>Sơ Đồ 2: Gói Đợt 2 Nội Thất — Cảm Biến Chạm Dimmer 24V (Gầm Giường &amp; Gầm Tủ WC)</h3>
+              <span class="diagram-pill">Đợt 2 • Chuẩn Video 7.6K Huy</span>
+            </div>
+            <div class="diagram-svg-wrap">
+              <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Segoe UI, Arial, sans-serif">
+                <rect width="760" height="270" fill="#ffffff"/>
+                <rect x="10" y="10" width="740" height="250" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="26" y="34" font-size="13" font-weight="800" fill="#0f172a">CHI TIẾT CHI PHÍ THẤP – HIỆU QUẢ CỰC CAO: DÙNG NGUỒN 24V THƯỜNG VẪN DIM MƯỢT 10→100%!</text>
+
+                <!-- Row 1: 6 Phòng Ngủ -->
+                <rect x="26" y="52" width="708" height="86" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="40" y="72" font-size="11.5" font-weight="800" fill="#92400e">A. 06 PHÒNG NGỦ: LED GẦM GIƯỜNG + SAU VÁCH ĐẦU GIƯỜNG (2700K)</text>
+                <rect x="40" y="82" width="130" height="44" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                <text x="105" y="102" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">Nguồn 24V Thường</text>
+                <text x="105" y="117" text-anchor="middle" font-size="9.5" fill="#075985">60W (giấu gầm tab)</text>
+                <line x1="170" y1="104" x2="210" y2="104" stroke="#f59e0b" stroke-width="2.5"/>
+                <rect x="212" y="80" width="230" height="48" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+                <text x="327" y="99" text-anchor="middle" font-size="10.2" font-weight="800" fill="#065f46">Cảm Biến Chạm Dimmer 24V</text>
+                <text x="327" y="114" text-anchor="middle" font-size="9.2" fill="#047857">Chạm bật Fade • Giữ Dim • Tắt đèn xanh!</text>
+                <line x1="442" y1="104" x2="482" y2="104" stroke="#059669" stroke-width="2.5"/>
+                <rect x="484" y="82" width="234" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                <text x="601" y="101" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">LED Gầm Giường + Vách Đầu Giường</text>
+                <text x="601" y="116" text-anchor="middle" font-size="9.2" fill="#78350f">(PN Ông Bà + Master thêm Cảm biến chân giường)</text>
+
+                <!-- Row 2: 4 WC -->
+                <rect x="26" y="152" width="708" height="86" rx="8" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="40" y="172" font-size="11.5" font-weight="800" fill="#0369a1">B. 04 PHÒNG WC: TÁCH RIÊNG LED GƯƠNG 4000K ↔ LED GẦM TỦ LAVABO 3000K ĐI ĐÊM</text>
+                <rect x="40" y="182" width="130" height="44" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                <text x="105" y="202" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">Nguồn 24V IP67</text>
+                <text x="105" y="217" text-anchor="middle" font-size="9.5" fill="#075985">200W (Đã chốt WC)</text>
+                <line x1="170" y1="204" x2="210" y2="204" stroke="#0284c7" stroke-width="2.5"/>
+                <rect x="212" y="180" width="230" height="48" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+                <text x="327" y="199" text-anchor="middle" font-size="10.2" font-weight="800" fill="#5b21b6">Cảm Biến Hiện Diện FP1E / PIR 24V</text>
+                <text x="327" y="214" text-anchor="middle" font-size="9.2" fill="#6d28d9">Trước 22h30: Gương 4K • Sau 22h30: Gầm 3K</text>
+                <line x1="442" y1="204" x2="482" y2="204" stroke="#7c3aed" stroke-width="2.5"/>
+                <rect x="484" y="182" width="234" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                <text x="601" y="201" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Thanh LED Gầm Tủ Lavabo 3000K IP65</text>
+                <text x="601" y="216" text-anchor="middle" font-size="9.2" fill="#78350f">Chỉ ~20–30 Lux hắt sàn • Tắm Spa &amp; Đi đêm 0% chói</text>
+              </svg>
+            </div>
+            <div class="diagram-foot">
+              <div>• <strong>Mẹo thực chiến từ Huy (`@thietkechieusang`):</strong> Công tắc cảm biến chạm dimmer 24V giá chỉ <code>~120k–200k</code>, nhớ <strong>tắt đèn LED báo xanh</strong> (hoặc giấu mép dưới tab) để ban đêm không bị đốm xanh gây khó ngủ.</div>
+              <div>• <strong>Tổng gói Đợt 2 Nội thất</strong> (6 gầm giường + cảm biến Ông Bà + 4 gầm tủ WC + LED vách TV + LED kệ P.LV + rọi cây ban công): chỉ khoảng <code>~5,5 – 7,5 Triệu ₫</code>, nhưng nâng tầm thẩm mỹ ngang biệt thự dùng hệ DALI trăm triệu!</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bảng vị trí thạch cao giấu nguồn & Dimmer -->
+        <div class="table-wrap" style="margin-top:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Vị Trí / Mạch LED 24V</th>
+                <th>Tờ Bản Vẽ Thạch Cao Tương Ứng</th>
+                <th>Vị Trí Đặt Nguồn OSRAM 24V + Module Dimmer (Mở Bảo Trì Được)</th>
+                <th>Hiệu Ứng &amp; Mức Dim Kịch Bản</th>
+                <th>Dự Toán Dimmer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>L4 — Phòng Khách + Khe Rèm Tây + Vách TV</strong></td>
+                <td><code>TC-01</code> · <code>KT-ĐV-01</code> (Hộp <code>+3.53m</code>)</td>
+                <td>Đặt trong khoang khe hắt cạnh cửa gió ĐH Đông P.Khách (rộng tay thò lên thay nóng 100%)</td>
+                <td>Fade-in <code>1.8s</code> · Tiếp khách <code>100%</code> · Thưởng trà <code>65%</code> · Cinema <code>20%</code></td>
+                <td><code>~450k – 580k</code></td>
+              </tr>
+              <tr>
+                <td><strong>L14 — Phòng Ngủ Master PA 1C-1</strong></td>
+                <td><code>TC-02</code> · <code>KT-ĐV-02</code> (Bo dầm <code>+2.92m</code>, hộp <code>+3.08m</code>)</td>
+                <td>Đặt sát <strong>Lỗ thăm ĐH <code>450×450mm</code> giữa Lối đi Đông <code>1,2m</code></strong> (không nhét vào bụng dầm 20cm!)</td>
+                <td>Fade-in <code>1.8s</code> · Nghỉ dưỡng <code>60%</code> · Chuẩn bị ngủ <code>15–20%</code></td>
+                <td><code>~450k – 580k</code></td>
+              </tr>
+              <tr>
+                <td><strong>L15 + W7 — Phòng Thờ PA1+W7 (T3)</strong></td>
+                <td><code>TC-03</code> · <code>KT-ĐV-03</code> (Hộp <code>+3.15m</code>)</td>
+                <td>Đặt trên khe hắt phía Tây hộp trần P.Thờ (dễ rút xuống không cắt trần)</td>
+                <td>Fade-in trang nghiêm · Thường nhật <code>75%</code> · Lễ Tết <code>100%</code></td>
+                <td><code>~450k – 580k</code></td>
+              </tr>
+              <tr>
+                <td><strong>L2 — Khe Hắt Sảnh Thang (T2/T3/Tum)</strong></td>
+                <td><code>TC-02/03/04</code></td>
+                <td>Đặt trên khe hắt sảnh thang (kết hợp cảm biến P1 phân khung giờ trước/sau <code>22h30</code>)</td>
+                <td><code>18h–22h30</code>: <code>100%</code> · <code>22h30–06h</code>: <code>20%</code> dẫn lối</td>
+                <td><code>~450k</code> (tuỳ chọn)</td>
+              </tr>
+              <tr>
+                <td><strong>Đợt 2: 06 Gầm Giường + 04 Gầm Tủ WC + Rọi Cây</strong></td>
+                <td>Đợt 2 Nội Thất (đã có dây chờ <code>24V</code> đầu giường &amp; WC)</td>
+                <td>Giấu gầm tab đầu giường (06 PN) &amp; trong hộp kỹ thuật dưới chậu Lavabo (04 WC)</td>
+                <td>Chạm dimmer 24V (tắt đèn xanh) + Cảm biến bước chân Ông Bà &amp; đi WC 2h sáng!</td>
+                <td><code>~5,5 – 7,5 Tr</code> (trọn bộ Đợt 2)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 3: KẾT HỢP HỒ SƠ TRẦN THẠCH CAO (11 TỜ) + ÁNH SÁNG (6 TỜ) + CHIA LỘ (4 TỜ) -->
+    <section id="sec-drywall">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">PHẦN 3 • ĐỐI CHIẾU TRỰC TIẾP BẢN VẼ THẠCH CAO • BẢN ĐÈN 2D • SƠ ĐỒ CHIA LỘ CÔNG TẮC</span>
+          <h2 class="section-title">Tra Cứu Nhanh 21 Tờ Hồ Sơ Thi Công (Bấm Vào Từng Tờ Để Phóng To 2x Soi Số mm)</h2>
+          <p class="section-desc">Gom trọn bộ <strong>11 tờ Trần Thạch Cao Final</strong> (khung xương, mặt cắt bo dầm <code>20cm</code> Master PA 1C-1, tọa độ bắn laser khoét lỗ <code>Φ75/Φ45</code>), <strong>6 tờ Thiết Kế Ánh Sáng 2D</strong> (đủ cả Đường luồng Bắc <code>L3A</code> &amp; Sân sau <code>L13a/b</code>) và <strong>4 tờ Chia Lộ Công Tắc</strong> ngay trên cùng trang này.</p>
+        </div>
+
+        <div class="filter-row" id="bpFilterRow">
+          <button type="button" class="filter-btn active" data-bp-cat="drywall">📐 11 Tờ Trần Thạch Cao (TC-01 → KT-ĐV-05)</button>
+          <button type="button" class="filter-btn" data-bp-cat="lighting">💡 6 Tờ Ánh Sáng 2D (Gồm Sân Sau &amp; Luồng Bắc)</button>
+          <button type="button" class="filter-btn" data-bp-cat="circuits">⚡ 4 Tờ Sơ Đồ Chia Lộ Công Tắc 4 Tầng</button>
+          <button type="button" class="filter-btn" data-bp-cat="all">📚 Hiện Tất Cả (21 Tờ)</button>
+        </div>
+
+        <div class="sheet-grid" id="bpGrid"></div>
+      </div>
+    </section>
+
+    <!-- PHẦN 4: MA TRẬN 28 KỊCH BẢN CHIẾU SÁNG 4 TẦNG (0% ĐÈN CÂY) -->
+    <section id="sec-scenarios">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">PHẦN 4 • BỘ 28 KỊCH BẢN CHIẾU SÁNG NÂNG CẤP CHO Q-VILLA (0% ĐÈN CÂY • CHUẨN @thietkechieusang)</span>
+          <h2 class="section-title">Bảng Ma Trận Kịch Bản 4 Tầng — Bấm "🧊 Xem 3D" Để Chạy Thử Hiệu Ứng Ngay Trên Mô Hình!</h2>
+          <p class="section-desc">Khớp 100% mã lộ công tắc Q-Villa (<code>T1-01 → TUM-03</code>), đã cập nhật <strong>17 bóng điểm nhấn 3000K</strong>, <strong>tách lộ <code>L3a / L3b</code> Phòng Khách</strong>, <strong>Dimmer LED 24V</strong>, <strong>Sân sau <code>L13a/b</code></strong> và <strong>Đường luồng Bắc <code>L3A</code></strong>.</p>
+        </div>
+
+        <div class="filter-row" id="scFilterRow">
+          <button type="button" class="filter-btn active" data-sc-cat="all">✨ Tất Cả (28 Kịch Bản)</button>
+          <button type="button" class="filter-btn" data-sc-cat="journey">🌅 Hành Trình Tổng (4)</button>
+          <button type="button" class="filter-btn" data-sc-cat="t1">🛋️ T1 • Sân Sau • Đường Luồng (9)</button>
+          <button type="button" class="filter-btn" data-sc-cat="t2">👑 T2 Master PA 1C-1 &amp; Pantry (5)</button>
+          <button type="button" class="filter-btn" data-sc-cat="bed">🛏️ 5 Phòng Ngủ A-B &amp; B-D (4)</button>
+          <button type="button" class="filter-btn" data-sc-cat="t3">🪷 T3 Thờ • P.LV • Đọc Sách (3)</button>
+          <button type="button" class="filter-btn" data-sc-cat="tumwc">🪵 Tum Basi • 4 WC • Cầu Thang (3)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã</th>
+                <th>Tên Kịch Bản &amp; Thời Điểm</th>
+                <th>Lộ Đèn BẬT (Mã Q-Villa) &amp; Mức Dimmer 24V</th>
+                <th>Lộ TẮT / Cảm Xúc Đạt Được</th>
+                <th>Mô Phỏng</th>
+              </tr>
+            </thead>
+            <tbody id="scenarioTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 5: MẪU CHỐT ĐƠN CẬP NHẬT 3000K & CHECKLIST ĐO LUX -->
+    <section id="sec-order">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">PHẦN 5 • MẪU TIN NHẮN CHỐT ĐƠN OSRAM + OPPLE (CẬP NHẬT 17 BÓNG → 3000K) &amp; CHECKLIST ĐO LUX</span>
+          <h2 class="section-title">Chốt Đơn 176 Bộ Đèn (0₫ Chênh Giá) &amp; Quy Trình Nghiệm Thu Đo Lux Trước Khi Kê Nội Thất</h2>
+          <p class="section-desc">Mẫu chốt đơn bên dưới đã tự động cập nhật việc chuyển <strong><code>03</code> Đảo Bếp 36° + <code>12</code> Mini Φ45 đuôi giường + <code>02</code> Rọi Tranh Master</strong> sang <strong><code>3000K</code></strong> (kèm tùy chọn đổi thêm <code>04</code> bóng <code>L3a</code> Phòng Khách sang <code>3000K</code> nếu tách dây kịp).</p>
+        </div>
+
+        <div class="diagram-grid">
+          <div class="control-box">
+            <div class="control-box-title"><span>📋 Mẫu Tin Nhắn Chốt Đơn OSRAM + OPPLE (Bản Đổi 17 Bóng → 3000K)</span></div>
+            <div class="copy-box" id="orderMsgBox">Chào anh, em cập nhật chốt danh sách đèn OSRAM + OPPLE cho công trình Q Villa (giữ nguyên 176 bộ đèn = 135 âm trần + 41 ngoài trời, chỉ đổi màu 17 bóng điểm nhấn sang 3000K để đồng màu LED hắt buổi tối, tổng giá không đổi):
+
+1. Đèn Downlight chống chói 65° lòng đen Φ75mm (mẫu IMG_2943/2944 · nguồn OSRAM EMS 10W LPF · CRI 97):
+- 1a) 10W / 4000K / 65° (Nền T1 [trừ 04 bóng L3a nếu tách] + Nền 6 P.Ngủ CT2 + Pantry + 4 WC Lavabo + Bàn phấn): 62 bộ (đặt 67 bộ)
+  (Ghi chú tùy chọn: Nếu tách lộ L3a 04 bóng nhấn vách TV/Sofa P.Khách thì tách 04 bộ từ mục 1a chuyển sang 10W/3000K hoặc Spot 36° 3000K)
+- 1b) 10W / 5000K / 65° (Phòng làm việc T3): 07 bộ (đặt 08 bộ)
+- 1c) 10W / 3000K / 65° (08 bóng Phòng Thờ êm dịu + 01 Góc đọc sách D7A T3): 09 bộ (đặt 10 bộ)
+
+2. Đèn Spotlight lòng đen Φ75mm &amp; Mini Φ45mm (mẫu IMG_2938 · nguồn OSRAM ELEMENT LPF · CRI 97):
+- 2a) 10W / 4000K / 36° (04 bóng Tủ thay đồ Master T2): 04 bộ (đặt 05 bộ)
+- 2b) 8W / 3000K / 36° [ĐÃ ĐỔI 3000K!] (03 bóng Đảo bếp T1): 03 bộ (đặt 04 bộ)
+- 2c) 8W / 4000K / 36° chống ẩm IP44 (Tắm &amp; Bồn cầu 4 WC): 08 bộ (đặt 09 bộ)
+- 2d-1) 8W / 4000K / 24° (CT1 Đầu giường 6 P.Ngủ): 12 bộ (đặt 13 bộ)
+- 2d-2) 8W / 3000K / 24° [ĐÃ ĐỔI 3000K!] (02 bóng Rọi Tranh / Frame TV Master PA 1C-1): 02 bộ (đặt 02 bộ)
+- 2e) 8W / 5000K / 24° (02 bóng rọi Tủ sách P.Làm việc T3): 02 bộ
+- 2f) Mini Φ45mm / 5W–6W / 3000K / 24° [ĐÃ ĐỔI 3000K!] (CT3 đuôi giường 6 P.Ngủ): 12 bộ (đặt 15 bộ)
+
+3. Đèn OPPLE (Hành lang, Trần nhôm Basi, Ban công, Đường luồng &amp; Sân sau — CK 40%):
+- 3a) OPPLE Rc-U-R75-9W-55°-BK (Φ75 / 4000K — Hành lang T2/T3 &amp; Tum): 14 bộ (đặt 15 bộ)
+- 3b) Downlight âm Trần nhôm Basi OPPLE: 16 bộ 9W/3000K (Hiên T1, Đáy BC Master, Sân trước/BBQ Tum) + 04 bộ 12W/4000K (Mái sân ô tô T1) + 04 bộ 9W/4000K (Giặt phơi Tum) = 24 bộ
+- 3c) Ống bơ nổi bê tông OPPLE US Pro SM R85-9W/3000K (BC Đông T2 &amp; T3): 09 bộ (đặt 10 bộ)
+- 3d) Ngoài trời IP65 (L3A Mặt tiền/Đường luồng Bắc &amp; L13 Sân sau): 02 đèn hắt tường 2 đầu Mặt tiền 3000K + 01 đèn tường Vườn WPC 3000K + 05 đèn tường/xà gồ IP65 10–12W 4000K (02 Đường luồng Bắc + Giặt/Rửa + Xà gồ Bếp phụ + Cụm Lọc) = 08 bộ
+
+4. LED dây 24V (kết hợp thêm 3–4 Module Dimmer 24V PWM/Zigbee sau nguồn OSRAM thường để bật/tắt Fade-in):
+- 108m LED COB 24V 408 mắt/m 10W/m CRI&gt;90 3000K + 20m LED 24V IP68 (gương WC 4000K) + 09 Nguồn OSRAM 24V + 04 Nguồn IP67 WC.</div>
+            <button type="button" class="btn-copy-order" id="btnCopyOrder">📋 Copy Tin Nhắn Chốt Đơn (Đã Đổi 17 Bóng → 3000K)</button>
+          </div>
+
+          <div class="control-box">
+            <div class="control-box-title"><span>📏 Checklist Nghiệm Thu &amp; Đo Lux Buổi Tối TRƯỚC KHI Kê Nội Thất (Chuẩn @thietkechieusang)</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Khu Vực Đo Thực Tế</th>
+                    <th>Định Mức Lux Mục Tiêu</th>
+                    <th>Điểm Bắt Buộc Kiểm Tra Buổi Tối</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Bàn Bếp / Đảo Bếp / Bàn Ăn / Bàn Học / P.LV</strong></td>
+                    <td><code>400 – 600 Lux</code></td>
+                    <td>Đứng quay lưng lại nguồn sáng kiểm tra <strong>0% bóng lưng</strong> ở Bếp chữ L, Bếp phụ Sân sau &amp; Bàn học Tây.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bàn Trà Phòng Khách (Full / Thưởng Trà)</strong></td>
+                    <td><code>500–600</code> / <code>210–350 Lux</code></td>
+                    <td>Test <strong>Fade-in 1.8s</strong> của <code>L4</code> ở <code>20%</code> (Cinema) và <code>65%</code> (Thưởng trà) — đảm bảo không lóa TV và không cần đèn cây.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tranh Master PA 1C-1 / Trúc Chỉ W7 / Tủ Sách</strong></td>
+                    <td><code>500 – 700 Lux</code></td>
+                    <td>Chỉnh góc chóa <code>18°–24°</code> sao cho vệt sáng ôm trọn tranh/tủ mà <strong>không bị cháy sáng mép trên</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>6 Phòng Ngủ (Đuôi Giường Mini Φ45 3K)</strong></td>
+                    <td><code>120 – 165 Lux</code> (Chill)</td>
+                    <td>Nằm ngửa đúng vị trí gối kiểm tra <strong>0% chói mắt</strong>; test đồng màu <code>3000K</code> giữa LED khe trần và Mini <code>Φ45</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hành Lang / Cầu Thang / Đường Luồng Bắc</strong></td>
+                    <td><code>100 – 200 Lux</code></td>
+                    <td>Giữ độ sáng hành lang <strong>thấp hơn phòng chính</strong> (đúng <em>"Hành trình ánh sáng"</em>); test cảm biến P1 chế độ đêm sau <code>22h30</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4 Phòng WC (Gương 380mm + Gầm Tủ 3K)</strong></td>
+                    <td><code>380–420</code> (Ngày) / <code>25 Lux</code> (Đêm)</td>
+                    <td>Đứng sát gương kiểm tra mặt sáng đều không thâm hốc mắt; test chế độ sau <code>22h30</code> chỉ bật gầm tủ <code>3000K</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Q-Villa • Chuyên Trang Kịch Bản Chiếu Sáng 3D + Dimmer LED 24V + Bản Thạch Cao + Sân Sau &amp; Đường Luồng</strong><br>
+      <a href="index.html">Trang Chủ</a> •
+      <a href="ho-so-tran-den-final.html">Hồ Sơ 11+6+4 Tờ Final</a> •
+      <a href="mo-phong-chieu-sang-3d-chot.html">Mô Phỏng 3D Chốt Cũ</a> •
+      <a href="so-do-cong-tac-4-tang.html">Sơ Đồ Công Tắc 4 Tầng</a> •
+      <a href="san-sau-tang1.html">3D Sân Sau Chữ L</a> •
+      <a href="aqara-smarthome.html">Aqara Smarthome</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Dialog -->
+  <dialog class="zoom-dlg" id="bpLightbox">
+    <div class="dlg-hdr">
+      <strong id="dlgTitle" style="font-size:0.9rem;color:#fde68a;">Xem Bản Vẽ</strong>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="studio-chip" id="dlgZoomBtn">🔍 Phóng 2x</button>
+        <a id="dlgRawLink" href="#" target="_blank" class="studio-chip">↗ Mở ảnh gốc</a>
+        <button type="button" class="studio-chip" id="dlgCloseBtn">✕ Đóng</button>
+      </div>
+    </div>
+    <div class="dlg-body">
+      <img id="dlgImg" src="" alt="Bản vẽ kỹ thuật Q-Villa" />
+    </div>
+  </dialog>
+
+  <script src="assets/qvilla-3d-lighting-zen.js"></script>
+  <script src="assets/qvilla-nav.js"></script>
+  <script>
+    (function () {
+      // 1. Blueprint Gallery Data (11 Drywall + 6 Lighting + 4 Circuits)
+      const SHEETS = [
+        { cat: 'drywall', img: 'assets/tran_den_final/drywall_01.jpg', tag: 'Thạch Cao 01/11', name: 'Trang Bìa & Quy Chuẩn Khung Xương / Chống Ẩm', note: 'Đồng bộ Master PA 1C-1 & Pantry/Đọc sách D7A' },
+        { cat: 'drywall', img: 'assets/tran_den_final/drywall_02.jpg', tag: 'Thạch Cao 02/11 · TC-01', name: 'Trần Thạch Cao Tầng 1 (+3.40m Sảnh Phẳng · +3.53m Khách)', note: 'Đặt nguồn OSRAM 24V + Dimmer L4 khe hộp Khách' },
+        { cat: 'drywall', img: 'assets/tran_den_final/drywall_03.jpg', tag: 'Thạch Cao 03/11 · TC-02', name: 'Trần Thạch Cao Tầng 2 (Master PA 1C-1 Bo Dầm 20cm +2.92m)', note: 'Lỗ thăm ĐH 450×450 lối Đông đặt nguồn & Dimmer M14' },
+        { cat: 'drywall', img: 'assets/tran_den_final/drywall_04.jpg', tag: 'Thạch Cao 04/11 · TC-03', name: 'Trần Thạch Cao Tầng 3 (P.Thờ +3.15m · P.LV Phẳng +3.13m)', note: 'Khung thép 50×50 Trục B + khe đặt Dimmer L15' },
+        { cat: 'drywall', img: 'assets/tran_den_final/drywall_05.jpg', tag: 'Thạch Cao 05/11 · TC-04/05', name: 'Trần Tầng Tum (Trong Nhà + Trần Nhôm Basi Ngoài Trời)', note: 'Thanh Basi bản rộng ≥150mm khoét Downlight OPPLE' },
+        { cat: 'drywall', img: 'assets/tran_den_final/drywall_06.jpg', tag: 'Thạch Cao 06/11 · Mặt Cắt', name: 'Mặt Cắt Chi Tiết Khe Hắt, Hộc Rèm & Vòm Barrisol Ø1.2m', note: 'Khoang kỹ thuật giấu nguồn & Module Dimmer 24V' },
+        { cat: 'drywall', img: 'assets/tran_den_final/drywall_07.jpg', tag: 'Thạch Cao 07/11 · KT-ĐV-01', name: 'Bắn Laser Khoét Lỗ Tầng 1 (39 Φ75 + 02 Mini Φ45)', note: 'Sảnh 3 lỗ thẳng tâm · Đảo Bếp bước 250-250mm' },
+        { cat: 'drywall', img: 'assets/tran_den_final/drywall_08.jpg', tag: 'Thạch Cao 08/11 · KT-ĐV-02', name: 'Bắn Laser Khoét Lỗ Tầng 2 (Master PA 1C-1 + Pantry D7A)', note: 'CT1 cách tường Bắc 400mm thoát dầm · Vòm Tây 1.450mm' },
+        { cat: 'drywall', img: 'assets/tran_den_final/drywall_09.jpg', tag: 'Thạch Cao 09/11 · KT-ĐV-03', name: 'Bắn Laser Khoét Lỗ Tầng 3 (P.Thờ 8 Bóng + P.LV + D7A)', note: 'Khớp 100% nội thất tủ sách & Window Seat' },
+        { cat: 'drywall', img: 'assets/tran_den_final/drywall_10.jpg', tag: 'Thạch Cao 10/11 · KT-ĐV-04', name: 'Bắn Laser Khoét Lỗ Tầng Tum & 04 Phòng WC (Gương 380mm)', note: 'Dịch đèn Lavabo cách gương 380mm + lỗ bồn cầu IP44' },
+        { cat: 'drywall', img: 'assets/tran_den_final/drywall_11.jpg', tag: 'Thạch Cao 11/11 · KT-ĐV-05', name: 'Chi Tiết Cặp Mini Φ45 (Bước 150mm) & Vòm Master Tây 1.45m', note: 'Giấu nguồn Mini Φ45 trên khe trần không đụng xương' },
+
+        { cat: 'lighting', img: 'assets/tran_den_final/lighting_01.jpg', tag: 'Ánh Sáng 1/6', name: 'Trang Bìa & 04 Quy Chuẩn Chốt Thi Công (OSRAM + OPPLE)', note: 'Cập nhật đổi 17 bóng điểm nhấn sang 3000K + Dimmer 24V' },
+        { cat: 'lighting', img: 'assets/tran_den_final/lighting_02.jpg', tag: 'Ánh Sáng 2/6', name: 'Mặt Bằng Ánh Sáng Tầng 1 (Đủ Mặt Tiền, Đường Luồng & Sân Sau)', note: 'L3A (4 đèn tường) · L4A/L4B Basi · L13a/b Sân sau 4 công năng' },
+        { cat: 'lighting', img: 'assets/tran_den_final/lighting_03.jpg', tag: 'Ánh Sáng 3/6', name: 'Mặt Bằng Ánh Sáng Tầng 2 (Master PA 1C-1 + PN1/PN2 + D7A)', note: 'Mini Φ45 & Tranh đổi 3000K · 0% chói nằm giường' },
+        { cat: 'lighting', img: 'assets/tran_den_final/lighting_04.jpg', tag: 'Ánh Sáng 4/6', name: 'Mặt Bằng Ánh Sáng Tầng 3 (P.Thờ 3K · P.LV 5K · D7A 3K)', note: 'Bổ sung LED kệ 3000K cho kịch bản làm khuya' },
+        { cat: 'lighting', img: 'assets/tran_den_final/lighting_05.jpg', tag: 'Ánh Sáng 5/6', name: 'Mặt Bằng Ánh Sáng Tầng Tum (Trần Basi BBQ 3K & Phơi 4K)', note: '07 OPPLE trong nhà + 15 Downlight Basi ngoài trời' },
+        { cat: 'lighting', img: 'assets/tran_den_final/lighting_06.jpg', tag: 'Ánh Sáng 6/6', name: 'Bảng Bóc Tách 176 Đèn & Cẩm Nang Chỉnh Góc Chóa', note: 'Vị trí 13 nguồn OSRAM 24V + lưu ý lùi cánh tủ Đợt 2' },
+
+        { cat: 'circuits', img: 'assets/tran_den_final/circuits_01.jpg', tag: 'Chia Lộ 1/4', name: 'Sơ Đồ Chia Lộ Công Tắc Tầng 1 (T1-01 → T1-09)', note: 'Tận dụng nút trống bỏ Ray L5 tại T1-01 để tách L3a / L3b!' },
+        { cat: 'circuits', img: 'assets/tran_den_final/circuits_02.jpg', tag: 'Chia Lộ 2/4', name: 'Sơ Đồ Chia Lộ Công Tắc Tầng 2 (T2-01 → T2-13)', note: 'Master T2-04 (Aq H1-3N) ⇄ T2-05 (Z1 Pro 4N thanh trượt)' },
+        { cat: 'circuits', img: 'assets/tran_den_final/circuits_03.jpg', tag: 'Chia Lộ 3/4', name: 'Sơ Đồ Chia Lộ Công Tắc Tầng 3 (T3-01 → T3-12)', note: 'P.Thờ 4 nút · P.LV 3 nút + Mini Switch T1 gầm bàn' },
+        { cat: 'circuits', img: 'assets/tran_den_final/circuits_04.jpg', tag: 'Chia Lộ 4/4', name: 'Sơ Đồ Chia Lộ Công Tắc Tầng Tum (TUM-01 → TUM-03)', note: 'Tách riêng L4 Sân trước 3K · L5 BBQ 3K · L6 Phơi 4K' }
+      ];
+
+      const bpGrid = document.getElementById('bpGrid');
+      const dlg = document.getElementById('bpLightbox');
+      const dlgImg = document.getElementById('dlgImg');
+      const dlgTitle = document.getElementById('dlgTitle');
+      const dlgRawLink = document.getElementById('dlgRawLink');
+      const dlgZoomBtn = document.getElementById('dlgZoomBtn');
+
+      function renderSheets(cat) {
+        const list = cat === 'all' ? SHEETS : SHEETS.filter(s => s.cat === cat);
+        bpGrid.innerHTML = list.map((s, i) => `
+          <article class="sheet-card" data-sheet-idx="${SHEETS.indexOf(s)}">
+            <img src="${s.img}" alt="${s.name}" loading="lazy" />
+            <div class="sheet-meta">
+              <div class="sheet-tag">${s.tag}</div>
+              <div class="sheet-name">${s.name}</div>
+              <div class="sheet-note">${s.note}</div>
+            </div>
+          </article>
+        `).join('');
+        bpGrid.querySelectorAll('.sheet-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const s = SHEETS[parseInt(card.getAttribute('data-sheet-idx'), 10)];
+            dlgTitle.textContent = `${s.tag} — ${s.name}`;
+            dlgImg.src = s.img;
+            dlgImg.classList.remove('zoomed');
+            dlgRawLink.href = s.img;
+            dlg.showModal();
+          });
+        });
+      }
+
+      document.querySelectorAll('#bpFilterRow [data-bp-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#bpFilterRow .filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderSheets(btn.getAttribute('data-bp-cat'));
+        });
+      });
+      renderSheets('drywall');
+
+      dlgZoomBtn.addEventListener('click', () => dlgImg.classList.toggle('zoomed'));
+      dlgImg.addEventListener('click', () => dlgImg.classList.toggle('zoomed'));
+      document.getElementById('dlgCloseBtn').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+      // 2. Full 28 Scenarios Matrix (0% Floor Lamp, linked directly to 3D Zones!)
+      const SCENARIOS = [
+        // Journey (4)
+        { cat: 'journey', code: 'ALL-01', name: '🌅 Về Nhà Nhẹ Nhàng (Welcome Home · Fade-in Tuần Tự)', on: 't=0s: L3A (Mặt tiền 3K) + L4A (Hiên) → t=0.7s: L4 (LED Khách Dim 75%) + L13b (Vườn 3K) → t=1.4s: L1 (Sảnh) + L3a (4 bóng nhấn 3K) + L12b (Đảo 3K)', off: 'Tắt L3b (8 bóng nền 4K) → Không sốc sáng, mắt thư giãn ngay khi mở khóa D200i', zone: 'T1_FULL', scene: 'welcome_zen', cam: 'iso' },
+        { cat: 'journey', code: 'ALL-02', name: '🌙 Tĩnh Lặng Đêm Khuya (Night Journey · Sau 22h30)', on: 'Tắt tuần tự toàn nhà; giữ Mặt tiền L3A tới 23h30; P1 Cầu thang + FP1E 4 WC chuyển chế độ đêm (chỉ đèn tường & LED gầm tủ 3K <30 Lux)', off: 'Tắt sạch đèn trần 4K → Đi uống nước, đi WC giữa đêm an toàn cho Ông Bà không mất ngủ', zone: 'EXT_BACKYARD', scene: 'ext_night_sec', cam: 'facade' },
+        { cat: 'journey', code: 'ALL-03', name: '🎉 Tưng Bừng / Tiếp Khách Lớn / Lễ Tết (550 Lux)', on: 'Mở rèm vải 100% + Bật full L1 + L3a + L3b + L4 (100%) + L6 + L5A + L6A + L12b + L3A + L4A/4B + L13b', off: 'Sáng rực rỡ toàn tầng, đạt đúng 500–600 Lux chuẩn tiếp khách của Huy', zone: 'T1_FULL', scene: 'party_full', cam: 'iso' },
+        { cat: 'journey', code: 'ALL-04', name: '✈️ Ra Khỏi Nhà & Giả Lập Có Người (Away)', on: 'Tắt 100% đèn 4 tầng & BNL; khi đi du lịch tự bật giả lập L4 (Dim 60%) + L3A Mặt tiền khung 18h30–22h00', off: 'Chống quên tắt điện tuyệt đối & bảo vệ an ninh chủ động', zone: 'T1_FULL', scene: 'cinema', cam: 'living' },
+
+        // T1 + Backyard + Alley (9)
+        { cat: 't1', code: 'T1-01', name: '☕ Thưởng Trà / Tiếp Bạn Thân Tối (0% Đèn Cây)', on: 'L4 (LED hắt Dim 65% + LED sau vách TV) + L3a (04 bóng vách TV/Sofa 3K) + L12b (Đảo 3K) + L13b (Vườn 3K)', off: 'Tắt L3b (4K), L1, L5A, L12a → Không tốn 1cm² diện tích sàn, vẫn cực sâu khối ấm áp!', zone: 'T1_FULL', scene: 'tea_chill', cam: 'living' },
+        { cat: 't1', code: 'T1-02', name: '🎬 Rạp Chiếu Phim Cinema Mode (Dim LED 20%)', on: 'L4 hạ Dimmer 24V xuống 20% + LED sau vách TV (30%) + Đóng kín rèm vải 100%', off: 'Tắt sạch đèn trần L1, L3a/b, L6, L5A, L6A → 0% lóa TV, chống mỏi mắt', zone: 'T1_FULL', scene: 'cinema', cam: 'living' },
+        { cat: 't1', code: 'T1-03', name: '🍽️ Bữa Cơm Gia Đình Ấm Cúng (4 KB Phòng Ăn)', on: 'L6A (Đèn quạt bàn ăn 3000K Dim 70%) + L12b (03 bóng Đảo 36° 3K) + L4 (Dim 55%) + L13b (Vườn 3K)', off: 'Tắt L3b, L5A, L12a → Mâm cơm & đảo bếp thành tâm điểm sáng ấm, đồ ăn tươi ngon CRI 97', zone: 'T1_FULL', scene: 'dining_warm', cam: 'dining' },
+        { cat: 't1', code: 'T1-04', name: '🍷 Đảo Bar Mini Khuya / Pha Trà Trò Chuyện', on: 'Chỉ L12b (03 bóng Đảo Bếp 36° 3K) + L4 (Dim 35%) + L13b (Vườn WPC 3K)', off: 'Tắt toàn bộ L6A, L5A, L3a/b, L12a → Quầy đảo nổi bật cực nghệ buổi tối', zone: 'T1_FULL', scene: 'dining_warm', cam: 'dining' },
+        { cat: 't1', code: 'T1-05', name: '👨‍🍳 Nấu Nướng & Sơ Chế Bếp Chữ L (550 Lux)', on: 'L12a (04 bóng Bếp 65° 4K) + LED đáy tủ L10 (4K) + L12b (03 Đảo 3K) + L5A', off: 'Đạt chuẩn 500–550 Lux mặt đá bếp, 0% bóng lưng khi thái đồ', zone: 'T1_FULL', scene: 'backyard_work', cam: 'dining' },
+        { cat: 't1', code: 'T1-06', name: '🍃 Gió Trời Tiết Kiệm (Quạt L6 + L6A Không ĐH)', on: 'Quạt L6 + L6A quay gió + L4 (Dim 60%) + L12b (3K)', off: 'Tắt L3a/b & L5A → Không bị bóng cánh quạt chớp giật, siêu mát & tiết kiệm', zone: 'T1_FULL', scene: 'dining_warm', cam: 'iso' },
+        { cat: 't1', code: 'T1-07', name: '🌿 Sân Sau Chế Độ Ngắm Vườn WPC Từ P.Ông Bà S1B', on: 'Nút 2 T1-07: L13b (01 đèn tường 3K + 02 rọi gốc cây 24V 3K) ôm trọn lam WPC 2,3m', off: 'Tắt L13a (4K) → Cửa sổ S1B phòng Ông Bà nhìn ra mảng cây sáng ấm xuyên kính, 0% kính đen', zone: 'EXT_BACKYARD', scene: 'ext_view_ongba', cam: 'garden' },
+        { cat: 't1', code: 'T1-08', name: '🔥 Sân Sau Công Năng: Nấu Bếp Phụ 4 Ô & Giặt Rửa -3cm', on: 'Nút 1 T1-07: L13a (Giặt/Rửa -3cm + Đèn xà gồ Bếp phụ 2m + Cụm 2 Bơm/2 Composite 4K IP65)', off: 'Ánh sáng 4000K sắc nét không bóng lưng khi băm chặt/nấu bếp khè & kiểm tra lọc nước', zone: 'EXT_BACKYARD', scene: 'ext_cook_wash', cam: 'kitchen' },
+        { cat: 't1', code: 'T1-09', name: '🚶 Dẫn Lối Đường Luồng Bắc (0,9m) & Đón Xe Sân Trước', on: 'L3A (02 đèn tường Đường luồng Bắc 4K + 02 đèn hắt 2 đầu Mặt tiền 3K) + L4A/4B (Hiên & Mái ô tô Basi)', off: 'Sáng rõ lối đi hông nhà nối ra khu Giặt/HG-1 & sang trọng mặt tiền đón xe về tối', zone: 'EXT_BACKYARD', scene: 'ext_alley_welcome', cam: 'alley' },
+
+        // T2 Master (5)
+        { cat: 't2', code: 'M2-01', name: '🏨 Master Nghỉ Dưỡng Boutique Hotel (Thuần 3000K)', on: 'M14 (Dim 60%) + Tranh PA 1C-1 (02 Spot 3K) + Mini Φ45 đuôi giường (3K) + LED gầm giường 2700K (45%) + Rọi cây Logia 3K', off: 'Tắt CT1/CT2/M17/M18 (4K) → Đồng màu 3000K 100%, hết hẳn lệch màu!', zone: 'T2_MASTER', scene: 'master_resort', cam: 'bed' },
+        { cat: 't2', code: 'M2-02', name: '💎 Master Phối Đồ & Trang Điểm Studio (440 Lux)', on: 'Vòm Mặt Trăng Tây 1.45m (M17) + 06 bóng Thay Đồ L18 (Tủ 36° bẻ 18° + Bàn phấn 380mm) + LED 5 khoang tủ M19', off: 'Tắt sạch Khu Ngủ → Người còn ngủ không bị chói mắt dù người kia đang thay đồ', zone: 'T2_MASTER', scene: 'master_dress', cam: 'dress' },
+        { cat: 't2', code: 'M2-03', name: '📖 Master Đọc Sách Đầu Giường (1 Người Đọc – 1 Người Ngủ)', on: 'LED đầu giường chạm dimmer 24V (25%) + Đèn tab/CT1 rọi đúng góc đọc sách', off: 'Tắt CT2, CT3, M14, Khu Thay Đồ', zone: 'T2_MASTER', scene: 'master_sleep_prep', cam: 'bed' },
+        { cat: 't2', code: 'M2-04', name: '🌙 Master Dẫn Lối Đêm & Đi WC Master (Sau 23h)', on: 'LED gầm giường cảm biến 2700K (15–20%) + WC Master chỉ bật LED gầm tủ Lavabo 3000K', off: 'Tắt 100% đèn trần Master & WC → Không đánh thức giấc ngủ', zone: 'T2_MASTER', scene: 'master_sleep_prep', cam: 'iso' },
+        { cat: 't2', code: 'M2-05', name: '🚰 Đánh Thức Ban Mai + Lấy Nước Pantry RO D7A', on: 'Rèm Master mở 2 nấc (15%→60%) lúc 06h15–06h30 · Ban đêm đi lấy nước bật riêng T2-02 Pantry D7A (1 bóng 65° 4K)', off: 'Giữ hành lang & khu ngủ tối êm', zone: 'T2_MASTER', scene: 'master_pantry_night', cam: 'pantry' },
+
+        // 5 Bedrooms (4)
+        { cat: 'bed', code: 'PN-01', name: '🛋️ 5 Phòng Ngủ: Thư Giãn Tối Đồng Màu 3000K', on: 'LED khe hắt 3K (Dim 65%) + CT3 Mini Φ45 đuôi giường (ĐÃ ĐỔI 3K!) + LED gầm giường 2700K + Đèn ban công/Vườn 3K', off: 'Tắt CT1, CT2 (4K) → 0% chói nằm ngửa, 0% lệch màu', zone: 'BED_AB', scene: 'ab_resort', cam: 'bed' },
+        { cat: 'bed', code: 'PN-02', name: '🦶 PN Ông Bà (T1): Cảm Biến Chân Giường Chống Té Ngã', on: 'Bước chân xuống sàn đêm → Tự bật LED gầm giường 2700K (Dim 25%) hắt sáng lối đi ra WC T1 trong 60s', off: 'Tắt toàn bộ đèn trần → Bảo vệ an toàn tuyệt đối cho Ông Bà', zone: 'BED_AB', scene: 'ab_night_elder', cam: 'foot' },
+        { cat: 'bed', code: 'PN-03', name: '📚 PN Con (PN1/PN3 Trục B–D): Học Bài Chống Cận', on: 'CT2 (05 bóng 65° 4000K CRI 97 phủ bàn học Tây, bỏ Ray) + LED hắt nền 3K (60%) giảm tương phản tối', off: 'Tắt CT1/CT3 → Bảo vệ mắt học tập chuẩn 400–500 Lux', zone: 'BED_BD', scene: 'bd_study', cam: 'desk' },
+        { cat: 'bed', code: 'PN-04', name: '🧹 5 Phòng Ngủ: "Tưng Bừng" / Dọn Phòng 100%', on: 'Bật đủ CT1 + CT2 (4K) + CT3 (3K) + LED hắt 100% (360–395 Lux)', off: 'Sáng sạch mọi ngóc ngách khi thay chăn ga, dọn dẹp', zone: 'BED_BD', scene: 'bd_full', cam: 'iso' },
+
+        // T3 (3)
+        { cat: 't3', code: 'T3-01', name: '🪷 Phòng Thờ Thường Nhật & Lễ Tết (Dimmer L15)', on: 'Ngày thường: W7 Trúc Chỉ 2700K + Đèn lồng L16 + L15 (Dim 75%) · Lễ Tết: bật đủ L14a + L14b (08 bóng 65° 3K)', off: 'Lấy tối tôn sáng bức Trúc Chỉ uy nghi, 0% rọi gắt vào mắt người khấn', zone: 'T3_ALTAR_WORK', scene: 't3_altar_daily', cam: 'altar' },
+        { cat: 't3', code: 'T3-02', name: '🎥 Phòng Làm Việc Đôi: Deep Work 5000K & Họp Online Studio', on: 'Ban ngày: S1+S3+S2 (5000K · 530 Lux) + Rèm E1 chống nắng Tây · Họp Zoom (2 click): S1 + S2 24° + LED kệ sách 3K tạo chiều sâu background', off: 'Tắt S3 khi họp để hậu cảnh tủ sách nổi khối như studio', zone: 'T3_ALTAR_WORK', scene: 't3_zoom_studio', cam: 'study' },
+        { cat: 't3', code: 'T3-03', name: '🌃 Làm Việc Khuya & Đọc Sách D7A (Tắt 5000K Chống Mất Ngủ)', on: 'Sau 20h30: TẮT S1/S3 (5000K!) → Chỉ bật LED kệ 3K (Dim 70%) + Đèn bàn ấm 3K + Window Seat D7A (3000K)', off: 'Loại bỏ hoàn toàn ánh sáng xanh 5000K gây khó ngủ buổi tối', zone: 'T3_ALTAR_WORK', scene: 't3_late_work', cam: 'reading' },
+
+        // Tum + WC + Stairs (3)
+        { cat: 'tumwc', code: 'TUM-01', name: '🍖 Rooftop BBQ Sân Thượng (3K) & Giặt Phơi (4K) Tách Biệt', on: 'BBQ: L4+L5 (11 Downlight Basi 3K + rọi chậu cây) + L2 · Giặt phơi: L6 (04 Basi 4K) + 07 OPPLE Kho Solar', off: 'Không pha trộn ánh trắng giặt phơi vào không gian tiệc ấm cúng', zone: 'TUM_WC', scene: 'tum_bbq', cam: 'basi' },
+        { cat: 'tumwc', code: 'WC-01', name: '🪞 4 Phòng WC: 3 Trạng Thái Chuẩn 4 Lớp (Trang Điểm · Tắm Spa · 2h Sáng)', on: 'Trang điểm: Lavabo 380mm + Gương 4K CRI≥90 · Tắm Spa: Tắt trần, bật LED gầm tủ & hốc 3K (85%) · 2h sáng (FP1E): Chỉ gầm tủ 3K (25%)', off: 'Giải quyết dứt điểm sai lầm 90% phòng tắm theo đúng bài học @thietkechieusang', zone: 'TUM_WC', scene: 'wc_midnight', cam: 'wc' },
+        { cat: 'tumwc', code: 'ST-01', name: '🪜 Hành Trình Cầu Thang & Hành Lang 2 Vai Trò (P1 Sensor)', on: '18h–22h30: Đèn tường thang + LED khe hắt 1+2 (3K, giữ thấp hơn phòng chính 100–150 Lux) · 22h30–06h: Chỉ đèn tường thang dịu', off: 'Đúng nguyên lý "Hành trình ánh sáng": hành lang không được sáng rực làm phòng khách bị tối!', zone: 'TUM_WC', scene: 'tum_laundry', cam: 'kho' }
+      ];
+
+      const scBody = document.getElementById('scenarioTableBody');
+      function renderScenarios(cat) {
+        const list = cat === 'all' ? SCENARIOS : SCENARIOS.filter(s => s.cat === cat);
+        scBody.innerHTML = list.map(s => `
+          <tr>
+            <td><code>${s.code}</code></td>
+            <td><strong>${s.name}</strong></td>
+            <td style="color:#e2e8f0;">${s.on}</td>
+            <td style="color:#94a3b8;">${s.off}</td>
+            <td><button type="button" class="btn-jump-3d" data-jump-zone="${s.zone}" data-jump-scene="${s.scene}" data-jump-cam="${s.cam}">🧊 Xem 3D</button></td>
+          </tr>
+        `).join('');
+        // Re-bind jump buttons dynamically!
+        scBody.querySelectorAll('[data-jump-zone]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const z = btn.getAttribute('data-jump-zone');
+            const sc = btn.getAttribute('data-jump-scene');
+            const cam = btn.getAttribute('data-jump-cam');
+            const zoneBtn = document.querySelector(`.zone-tab-btn[data-zone-tab="${z}"]`);
+            if (zoneBtn) zoneBtn.click();
+            setTimeout(() => {
+              const scBtn = document.querySelector(`.scene-card-btn[data-scene-id="${sc}"]`);
+              if (scBtn) scBtn.click();
+              const camBtn = document.querySelector(`[data-cam-preset="${cam}"]`);
+              if (camBtn) camBtn.click();
+            }, 90);
+            document.getElementById('sec-3d').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+
+      document.querySelectorAll('#scFilterRow [data-sc-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#scFilterRow .filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderScenarios(btn.getAttribute('data-sc-cat'));
+        });
+      });
+      renderScenarios('all');
+
+      // 3. Copy Order Text
+      const btnCopy = document.getElementById('btnCopyOrder');
+      btnCopy.addEventListener('click', () => {
+        const txt = document.getElementById('orderMsgBox').textContent;
+        navigator.clipboard.writeText(txt).then(() => {
+          btnCopy.textContent = '✅ Đã Copy Tin Nhắn Chốt Đơn (17 Bóng Đổi 3000K)!';
+          setTimeout(() => { btnCopy.textContent = '📋 Copy Tin Nhắn Chốt Đơn (Đã Đổi 17 Bóng → 3000K)'; }, 2500);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
