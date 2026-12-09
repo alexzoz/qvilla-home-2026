@@ -79,13 +79,43 @@
       color: #fff; border-color: var(--accent); background: var(--accent-soft);
     }
 
-    /* Hero */
-    .hero { padding: 22px 0 20px; border-bottom: 1px solid var(--border); }
+    /* Compact Collapsible Hero Drawer (Focus directly on 3D Lab!) */
+    .hero { padding: 10px 0 6px; border-bottom: none; }
+    .hero-details {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.13), rgba(16, 185, 129, 0.10));
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .hero-summary {
+      list-style: none;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 9px 14px; cursor: pointer; user-select: none;
+    }
+    .hero-summary::-webkit-details-marker { display: none; }
+    .hero-sum-left {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-size: 0.81rem; color: #e2e8f0;
+    }
+    .hero-sum-left strong { color: #fde68a; }
+    .hero-sum-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .hero-toggle-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+      background: rgba(245, 158, 11, 0.22); border: 1px solid rgba(245, 158, 11, 0.55); color: #fde68a;
+    }
+    .hero-details[open] .hero-toggle-pill .lbl-closed { display: none; }
+    .hero-details:not([open]) .hero-toggle-pill .lbl-open { display: none; }
+    .hero-details-body {
+      padding: 12px 14px 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(7, 11, 18, 0.65);
+    }
+    #sec-3d { padding-top: 10px; }
     .hero-banner {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-      padding: 16px 20px; margin-bottom: 14px; border-radius: 14px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.10));
-      border: 1px solid rgba(245, 158, 11, 0.48);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 15px; margin-bottom: 12px; border-radius: 11px;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
     }
     .hero-banner-txt { flex: 1 1 560px; font-size: 0.88rem; color: #e2e8f0; }
     .hero-banner-txt strong { color: #fde68a; }
@@ -378,74 +408,84 @@
   </header>
 
   <main>
-    <!-- HERO -->
+    <!-- COMPACT COLLAPSIBLE SUMMARY BAR (Mở rộng khi cần — Tập trung thẳng vào Lab 3D bên dưới!) -->
     <section class="hero">
       <div class="container">
-        <div class="hero-banner">
-          <div class="hero-banner-txt">
-            <strong>✅ PHIÊN BẢN TÍCH HỢP CHỐT NÂNG CẤP (ĐỒNG BỘ 100% QUẠT PANASONIC KHÔNG ĐÈN Ø1,50m &amp; KÊNH @thietkechieusang):</strong>
-            Cập nhật mới nhất từ <code>264c10df</code>: đổi <code>02</code> quạt trần Tầng 1 (<code>L6</code> Khách · <code>L6A</code> Bàn ăn) sang <strong>Quạt Panasonic 5 cánh KHÔNG ĐÈN <code>Ø1,50m</code></strong> → giữ nguyên <code>12</code> bóng viền Khách (<code>264–306 lx</code>, không khoét thêm 4 bóng giữa), nâng cấp Bàn ăn <code>L5A</code> lên <strong>khung <code>2×2</code> (<code>+3</code> bóng · <code>307 lx</code> CRI 97 · 0% chớp cánh)</strong> &amp; bổ sung <strong><code>Lộ 7</code> Thông tầng T1 (<code>T1-03</code> · <code>3000K</code> khi dời mái kính lên sát Tum)</strong>; kết hợp <strong>đổi 17 bóng điểm nhấn sang <code>3000K</code> (<code>0₫</code>)</strong>, <strong>0% đèn cây</strong>, <strong>Dimmer LED 24V Fade-in <code>1.8s</code></strong> và <strong>3D đủ Sân sau + Đường luồng Bắc</strong>.
-          </div>
-          <div class="hero-actions">
-            <a href="#sec-3d" class="hero-btn amber">🧊 Test Dimmer &amp; Fade-in 3D ↓</a>
-            <a href="HO_SO_TRAN_THACH_CAO_FINAL_IN_CHO_THO_QVilla.pdf" target="_blank" class="hero-btn emerald">📐 PDF 11 Tờ Thạch Cao</a>
-            <a href="So_Do_Chia_Lo_Cong_Tac_4_Tang_QVilla_Final.pdf" target="_blank" class="hero-btn sky">⚡ PDF 4 Tờ Chia Lộ</a>
-          </div>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">Quạt Panasonic Ø1,5m Không Đèn + Đổi 17 Bóng → 3K</div>
-            <div class="kpi-val">180–181 Đèn • 0% Chớp Cánh</div>
-            <div class="kpi-sub"><code>+3</code> OSRAM <code>65°</code> khung <code>2×2</code> Bàn ăn <code>L5A</code> (<code>307 lx</code> thoát cánh <code>Ø1,5m</code>) + <code>Lộ 7</code> Thông tầng <code>3K</code> (<code>T1-03</code>) · Đổi <code>17</code> bóng điểm nhấn (Đảo/Mini Φ45/Tranh) sang <strong>3000K</strong> (<code>0₫</code>).</div>
-          </div>
-          <div class="kpi-card emerald">
-            <div class="kpi-label">0% Đèn Cây • Gọn 100% Mặt Sàn</div>
-            <div class="kpi-val">Tách L3a (4 Bóng) + LED Vách</div>
-            <div class="kpi-sub">Tận dụng nút trống do bỏ Ray <code>L5</code> tại <code>T1-01</code> để tách <code>L3a</code> (4 bóng vách TV/Sofa <code>3K</code>) + <code>L3b</code> (8 bóng nền <code>4K</code>) + LED âm vách TV Đợt 2.</div>
-          </div>
-          <div class="kpi-card sky">
-            <div class="kpi-label">Gói Dimmer LED 24V Hiệu Ứng ZEN</div>
-            <div class="kpi-val">Fade-in 1.8s • Dim 10–100%</div>
-            <div class="kpi-sub">Gắn nối tiếp sau <strong>nguồn OSRAM 24V thường</strong> (không phải mua nguồn DALI đắt tiền!) + cảm biến chạm dimmer 24V cho 6 gầm giường &amp; 4 gầm tủ WC.</div>
-          </div>
-          <div class="kpi-card purple">
-            <div class="kpi-label">Mô Hình 3D 7 Khu Vực (Đủ Ngoại Thất)</div>
-            <div class="kpi-val">Sân Sau • Đường Luồng • 4 Tầng</div>
-            <div class="kpi-sub">Bổ sung chi tiết Sân sau chữ L 4 công năng (Giặt/Rửa <code>-3cm</code> · Bếp phụ 4 ô · Vườn WPC view Ông Bà <code>S1B</code> · Cụm lọc) &amp; Đường luồng Bắc <code>0,9m</code>.</div>
-          </div>
-        </div>
-
-        <!-- Giải thích trực quan về "Lệch màu buổi tối" -->
-        <div class="clash-grid">
-          <div class="clash-card warn">
-            <div style="font-weight:850;font-size:0.86rem;color:#fda4af;">❌ Trước Khi Đổi: Bị "Lệch Màu" Trong Kịch Bản Thư Giãn Tối</div>
-            <div class="swatch-bar">
-              <div style="flex:1;background:#ffcf7a;" title="LED Khe Hắt 3000K"></div>
-              <div style="flex:1;background:#fff8ec;" title="Mini Φ45 / Đảo Bếp / Tranh 4000K"></div>
+        <details class="hero-details">
+          <summary class="hero-summary">
+            <div class="hero-sum-left">
+              <strong>✅ Tóm Tắt Bản Chốt (180–181 Đèn):</strong>
+              <span>02 Quạt Panasonic <code>Ø1,5m</code> Không Đèn • Bàn ăn <code>2×2</code> (<code>307 lx</code>) • <code>L7</code> Thông tầng • Đổi <code>17</code> bóng → <code>3000K</code> • 0% Đèn cây • Dimmer 24V</span>
             </div>
-            <div style="font-size:0.78rem;color:#cbd5e1;">Buổi tối tắt đèn nền <code>4000K</code>, chỉ bật <strong>LED hắt trần <code>3000K</code> (vàng ấm)</strong> cùng cặp <strong>Mini Φ45 đuôi giường / Đảo bếp / Tranh</strong> đang là <code>4000K</code> (trắng sáng) → trên khe trần vàng mà 2 vệt rọi xuống giường/đảo lại trắng lạnh, chia cắt cảm xúc nghỉ dưỡng!</div>
-          </div>
-          <div class="clash-card good">
-            <div style="font-weight:850;font-size:0.86rem;color:#6ee7b7;">✅ Sau Khi Đổi 17 Bóng Sang 3000K: 2 Thế Giới Sáng Tách Bạch (0₫ Phát Sinh)</div>
-            <div class="swatch-bar">
-              <div style="flex:1.2;background:#ffab40;" title="Gầm giường 2700K"></div>
-              <div style="flex:1.4;background:#ffcf7a;" title="LED Khe Hắt 3000K"></div>
-              <div style="flex:1.4;background:#ffcf7a;" title="Mini Φ45 + Đảo Bếp + Tranh + L3a 3000K"></div>
+            <div class="hero-sum-right">
+              <a href="HO_SO_TRAN_THACH_CAO_FINAL_IN_CHO_THO_QVilla.pdf" target="_blank" class="hero-btn emerald" style="padding:4px 10px;font-size:0.74rem;" onclick="event.stopPropagation()">📐 PDF Thạch Cao</a>
+              <a href="So_Do_Chia_Lo_Cong_Tac_4_Tang_QVilla_Final.pdf" target="_blank" class="hero-btn sky" style="padding:4px 10px;font-size:0.74rem;" onclick="event.stopPropagation()">⚡ PDF Chia Lộ</a>
+              <span class="hero-toggle-pill">
+                <span class="lbl-closed">▼ Mở rộng chi tiết &amp; Giải thích 3000K</span>
+                <span class="lbl-open">▲ Thu gọn</span>
+              </span>
             </div>
-            <div style="font-size:0.78rem;color:#cbd5e1;">• <strong>Sinh hoạt / Học bài / Nấu ăn / Dọn nhà:</strong> Bật đèn nền <code>65° 4000K</code> (P.Làm việc <code>5000K</code>) sáng trắng sạch mắt.<br>• <strong>Thư giãn tối / Ăn tối / Xem phim:</strong> Tắt đèn nền <code>4K</code> → toàn bộ LED hắt + Đảo bếp + Tranh + Mini Φ45 + Vườn WPC hòa làm <strong>1 khối <code>3000K</code> chuẩn resort!</strong></div>
+          </summary>
+          <div class="hero-details-body">
+            <div class="hero-banner">
+              <div class="hero-banner-txt">
+                <strong>✅ PHIÊN BẢN TÍCH HỢP CHỐT NÂNG CẤP (ĐỒNG BỘ 100% QUẠT PANASONIC KHÔNG ĐÈN Ø1,50m &amp; KÊNH @thietkechieusang):</strong>
+                Cập nhật mới nhất từ <code>264c10df</code>: đổi <code>02</code> quạt trần Tầng 1 (<code>L6</code> Khách · <code>L6A</code> Bàn ăn) sang <strong>Quạt Panasonic 5 cánh KHÔNG ĐÈN <code>Ø1,50m</code></strong> → giữ nguyên <code>12</code> bóng viền Khách (<code>264–306 lx</code>, không khoét thêm 4 bóng giữa), nâng cấp Bàn ăn <code>L5A</code> lên <strong>khung <code>2×2</code> (<code>+3</code> bóng · <code>307 lx</code> CRI 97 · 0% chớp cánh)</strong> &amp; bổ sung <strong><code>Lộ 7</code> Thông tầng T1 (<code>T1-03</code> · <code>3000K</code> khi dời mái kính lên sát Tum)</strong>; kết hợp <strong>đổi 17 bóng điểm nhấn sang <code>3000K</code> (<code>0₫</code>)</strong>, <strong>0% đèn cây</strong>, <strong>Dimmer LED 24V Fade-in <code>1.8s</code></strong> và <strong>3D đủ Sân sau + Đường luồng Bắc</strong>.
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">Quạt Panasonic Ø1,5m Không Đèn + Đổi 17 Bóng → 3K</div>
+                <div class="kpi-val">180–181 Đèn • 0% Chớp Cánh</div>
+                <div class="kpi-sub"><code>+3</code> OSRAM <code>65°</code> khung <code>2×2</code> Bàn ăn <code>L5A</code> (<code>307 lx</code> thoát cánh <code>Ø1,5m</code>) + <code>Lộ 7</code> Thông tầng <code>3K</code> (<code>T1-03</code>) · Đổi <code>17</code> bóng điểm nhấn (Đảo/Mini Φ45/Tranh) sang <strong>3000K</strong> (<code>0₫</code>).</div>
+              </div>
+              <div class="kpi-card emerald">
+                <div class="kpi-label">0% Đèn Cây • Gọn 100% Mặt Sàn</div>
+                <div class="kpi-val">Tách L3a (4 Bóng) + LED Vách</div>
+                <div class="kpi-sub">Tận dụng nút trống do bỏ Ray <code>L5</code> tại <code>T1-01</code> để tách <code>L3a</code> (4 bóng vách TV/Sofa <code>3K</code>) + <code>L3b</code> (8 bóng nền <code>4K</code>) + LED âm vách TV Đợt 2.</div>
+              </div>
+              <div class="kpi-card sky">
+                <div class="kpi-label">Gói Dimmer LED 24V Hiệu Ứng ZEN</div>
+                <div class="kpi-val">Fade-in 1.8s • Dim 10–100%</div>
+                <div class="kpi-sub">Gắn nối tiếp sau <strong>nguồn OSRAM 24V thường</strong> (không phải mua nguồn DALI đắt tiền!) + cảm biến chạm dimmer 24V cho 6 gầm giường &amp; 4 gầm tủ WC.</div>
+              </div>
+              <div class="kpi-card purple">
+                <div class="kpi-label">Mô Hình 3D 7 Khu Vực (Đủ Ngoại Thất)</div>
+                <div class="kpi-val">Sân Sau • Đường Luồng • 4 Tầng</div>
+                <div class="kpi-sub">Bổ sung chi tiết Sân sau chữ L 4 công năng (Giặt/Rửa <code>-3cm</code> · Bếp phụ 4 ô · Vườn WPC view Ông Bà <code>S1B</code> · Cụm lọc) &amp; Đường luồng Bắc <code>0,9m</code>.</div>
+              </div>
+            </div>
+
+            <div class="clash-grid">
+              <div class="clash-card warn">
+                <div style="font-weight:850;font-size:0.86rem;color:#fda4af;">❌ Trước Khi Đổi: Bị "Lệch Màu" Trong Kịch Bản Thư Giãn Tối</div>
+                <div class="swatch-bar">
+                  <div style="flex:1;background:#ffcf7a;" title="LED Khe Hắt 3000K"></div>
+                  <div style="flex:1;background:#fff8ec;" title="Mini Φ45 / Đảo Bếp / Tranh 4000K"></div>
+                </div>
+                <div style="font-size:0.78rem;color:#cbd5e1;">Buổi tối tắt đèn nền <code>4000K</code>, chỉ bật <strong>LED hắt trần <code>3000K</code> (vàng ấm)</strong> cùng cặp <strong>Mini Φ45 đuôi giường / Đảo bếp / Tranh</strong> đang là <code>4000K</code> (trắng sáng) → trên khe trần vàng mà 2 vệt rọi xuống giường/đảo lại trắng lạnh, chia cắt cảm xúc nghỉ dưỡng!</div>
+              </div>
+              <div class="clash-card good">
+                <div style="font-weight:850;font-size:0.86rem;color:#6ee7b7;">✅ Sau Khi Đổi 17 Bóng Sang 3000K: 2 Thế Giới Sáng Tách Bạch (0₫ Phát Sinh)</div>
+                <div class="swatch-bar">
+                  <div style="flex:1.2;background:#ffab40;" title="Gầm giường 2700K"></div>
+                  <div style="flex:1.4;background:#ffcf7a;" title="LED Khe Hắt 3000K"></div>
+                  <div style="flex:1.4;background:#ffcf7a;" title="Mini Φ45 + Đảo Bếp + Tranh + L3a 3000K"></div>
+                </div>
+                <div style="font-size:0.78rem;color:#cbd5e1;">• <strong>Sinh hoạt / Học bài / Nấu ăn / Dọn nhà:</strong> Bật đèn nền <code>65° 4000K</code> (P.Làm việc <code>5000K</code>) sáng trắng sạch mắt.<br>• <strong>Thư giãn tối / Ăn tối / Xem phim:</strong> Tắt đèn nền <code>4K</code> → toàn bộ LED hắt + Đảo bếp + Tranh + Mini Φ45 + Vườn WPC hòa làm <strong>1 khối <code>3000K</code> chuẩn resort!</strong></div>
+              </div>
+            </div>
           </div>
-        </div>
+        </details>
       </div>
     </section>
 
     <!-- PHẦN 1: MÔ HÌNH 3D TƯƠNG TÁC 7 KHU VỰC -->
     <section id="sec-3d">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">PHẦN 1 • MÔ PHỎNG 3D WEBGL TÍCH HỢP DIMMER 24V • THẠCH CAO • SÂN SAU • ĐƯỜNG LUỒNG</span>
-          <h2 class="section-title">Phòng Lab 3D Nâng Cấp (7 Khu Vực): Kéo Thanh Dimmer LED 24V • Test Hiệu Ứng Fade-in 1.8s • Soi Sân Sau &amp; Đường Luồng</h2>
-          <p class="section-desc">Bấm chọn 1 trong 7 khu vực bên dưới (đặc biệt là <strong>Tab 1: Tầng 1 Full</strong> và <strong>Tab 2: Chuyên sâu Sân Sau &amp; Đường Luồng Bắc</strong>), kéo thanh trượt <strong>Dimmer LED 24V (0–100%)</strong> hoặc bấm nút <strong>▶️ Chạy Hiệu Ứng Fade-in / Bật Tuần Tự</strong> để thấy sự khác biệt trực tiếp trong không gian 3D!</p>
+        <div class="section-header" style="margin-bottom:10px;">
+          <h2 class="section-title" style="font-size:1.22rem;margin-bottom:2px;">🧊 Phòng Lab 3D Nâng Cấp (7 Khu Vực • Mặc Định Bật 100% Đèn): Dimmer 24V • Fade-in 1.8s • Sân Sau &amp; Đường Luồng</h2>
         </div>
 
         <div class="opple-studio-shell js-qvilla-3d-zen">
