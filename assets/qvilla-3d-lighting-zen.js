@@ -37,12 +37,12 @@
       defaultDim: 100,
       optionLabel: 'So Sánh Chống Chớp Quạt Ø1,5m & Lệch Màu: Chốt Mới (Khung 2×2 + L3a/Đảo 3K) ↔ Bản Cũ (1 Bóng Sát Cánh 101mm + Đảo 4K)',
       cameras: {
-        iso:      { pos: [1.5, 9.8, 12.6], target: [0.2, 0.9, 0.2], name: '🎥 1. Toàn Cảnh T1 + Luồng + Sân Sau' },
-        top:      { pos: [0.2, 16.5, 0.01], target: [0.2, 0, 0.1], name: '🗺️ 2. Mặt Bằng Tổng 100% (Top-Down)' },
+        iso:      { pos: [1.5, 10.2, 12.8], target: [0.5, 0.9, 0.2], name: '🎥 1. Toàn Cảnh T1 + Luồng + Sân Sau' },
+        top:      { pos: [0.5, 17.0, 0.01], target: [0.5, 0, 0.1], name: '🗺️ 2. Mặt Bằng Tổng 100% (Top-Down)' },
         living:   { pos: [-2.6, 1.55, 2.35], target: [-2.6, 1.45, -2.15], name: '🛋️ 3. P.Khách (Quạt Ø1,5m + L3a/L3b)' },
         dining:   { pos: [0.8, 2.05, 3.15], target: [1.15, 1.05, -0.75], name: '🍽️ 4. Bàn Ăn Khung 2×2 · Thông Tầng L7 · Đảo 3K' },
-        backyard: { pos: [8.8, 2.75, 4.95], target: [5.65, 1.15, 0.65], name: '🌿 5. Sân Sau Chữ L & Vườn WPC S1B' },
-        alley:    { pos: [-6.6, 2.25, -4.65], target: [1.8, 1.45, -3.55], name: '🚶 6. Đường Luồng Bắc 0,9m & Mặt Tiền' }
+        backyard: { pos: [1.6, 5.1, 5.4], target: [6.4, 1.05, 0.25], name: '🌿 5. Sân Sau Chữ L 8,1m (Chính Diện CAD)' },
+        alley:    { pos: [-6.4, 2.55, -5.95], target: [1.6, 1.25, -3.55], name: '🚶 6. Đường Luồng Bắc 0,9m & Mặt Tiền' }
       },
       circuits: [
         { id: 'L3A', code: 'Lộ 3A (Mặt Tiền & Luồng Bắc)', name: '02 Đèn hắt tường 2 đầu Mặt tiền Tây (3K IP65) + 02 Đèn tường Đường luồng Bắc 0,9m (4K IP65 +2,2m)', watt: 40, cct: 3000, luxContrib: 45, on: true, dimmable: false, aimable: false },
@@ -114,18 +114,18 @@
       badge: 'CHUYÊN SÂU NGOẠI THẤT T1 • SÂN SAU CHỮ L (8,1×1,86M) • ĐƯỜNG LUỒNG BẮC (0,9M) • MẶT TIỀN',
       title: 'Chi Tiết 3D Sân Sau Chữ L (4 Công Năng + Mái Kính) & Đường Luồng Bắc (0,9m) + Mặt Tiền Hiên Basi',
       subtitle: 'Sân sau Đông 8,10×1,86m: (1) Tháp Giặt+Sấy & HG-1 → (2) Ô Sân Rửa âm -3cm → (3) Bàn Bếp Phụ 4 ô 2,0m (đèn xà gồ 13-2) → (4) Vườn Cây + Lam WPC 2,3m view cửa sổ Ông Bà S1B (L13b 3K) → (5) Hộc 2 Bơm + 2 Composite 1054 + Bể lọc • Đường luồng Bắc 0,9m (2 đèn tường L3A +2,2m) • Hiên & Mái ô tô Basi (L4A/L4B)',
-      dims: { w: 12.6, d: 9.2, h: 3.72 },
+      dims: { w: 15.2, d: 10.6, h: 3.72 },
       defaultTilt: 0,
       defaultBeam: 36,
       defaultDim: 100,
       optionLabel: 'So sánh Cốt Mái Sân Sau: Mái Kính +3.15m (Đáy BC T2 cao hơn 57,5cm) ↔ PA Nâng Mái Bằng Đáy Ban Công +3.725m',
       cameras: {
-        iso:     { pos: [7.6, 6.2, 7.8], target: [1.8, 1.1, 0.2], name: '🎥 1. Toàn Cảnh Sân Sau + Luồng Bắc' },
-        top:     { pos: [1.5, 13.8, 0.01], target: [1.5, 0, 0.0], name: '🗺️ 2. Mặt Bằng Sân Sau & Luồng (Top-Down)' },
-        kitchen: { pos: [5.5, 1.9, 1.65], target: [3.2, 1.0, -1.25], name: '🔥 3. Soi Bếp Phụ 4 Ô, Rửa -3cm & Giặt' },
-        garden:  { pos: [0.4, 1.45, 1.55], target: [3.85, 1.15, 1.65], name: '🌿 4. Góc Nhìn Từ Cửa Sổ Ông Bà S1B Ra Vườn WPC!' },
-        alley:   { pos: [-5.8, 2.0, -3.55], target: [3.5, 1.4, -3.55], name: '🚶 5. Dọc Đường Luồng Bắc 0,9m (Từ Tây → Đông)' },
-        facade:  { pos: [-7.5, 2.5, 4.8], target: [-2.8, 1.5, 0.5], name: '🏛️ 6. Mặt Tiền Tây: Hắt 2 Đầu L3A & Hiên/Ô Tô Basi' }
+        iso:     { pos: [-2.2, 5.2, 4.4], target: [4.2, 1.05, -0.15], name: '🎥 1. Toàn Cảnh 8,1m Sân Sau (Chính Diện CAD)' },
+        top:     { pos: [-0.4, 18.4, 0.01], target: [-0.4, 0, 0.0], name: '🗺️ 2. Mặt Bằng Chuẩn 1:1 (Top-Down)' },
+        kitchen: { pos: [0.35, 2.35, -0.85], target: [5.15, 0.95, -1.95], name: '🔥 3. Cận Cảnh Bếp 4 Ô, Ô Rửa -3cm & Giặt/HG-1' },
+        garden:  { pos: [1.65, 1.52, 1.35], target: [5.25, 1.15, 1.40], name: '🌿 4. Nhìn Từ Cửa Sổ Ông Bà S1B Ra Vườn WPC!' },
+        alley:   { pos: [-6.6, 2.45, -5.85], target: [1.8, 1.15, -3.55], name: '🚶 5. Đường Luồng Bắc 0,9m (Tây → Đông)' },
+        facade:  { pos: [-9.2, 3.05, 4.4], target: [-4.6, 1.55, 0.3], name: '🏛️ 6. Mặt Tiền Tây: Hắt 2 Đầu L3A & Hiên/Ô Tô Basi' }
       },
       circuits: [
         { id: 'EXT_13A_WASH', code: 'L13a-1 (Giặt Sấy & Ô Rửa -3cm · 4K)', name: '01 Đèn tường IP65 12W 4000K (+2,2m tường Đông) ngay tim Ô Sân Rửa âm -3cm & Tháp Giặt Sấy (0–2,2m)', watt: 12, cct: 4000, luxContrib: 145, on: true, dimmable: false, aimable: false },
@@ -691,6 +691,31 @@
       }
     }
 
+    function buildOpenGroundShell(w, d) {
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, d),
+        new THREE.MeshStandardMaterial({ color: 0x162030, roughness: 0.72, metalness: 0.05 })
+      );
+      floor.rotation.x = -Math.PI / 2;
+      rootGroup.add(floor);
+
+      const grid = new THREE.GridHelper(Math.max(w, d), Math.round(Math.max(w, d) * 2), 0x334155, 0x1a2538);
+      grid.position.y = 0.004;
+      rootGroup.add(grid);
+    }
+
+    // One-way cutaway architectural wall (FrontSide only -> automatically invisible when orbiting from behind!)
+    function addOneWayWall(x, y, z, w, h, rotY, colorHex = 0x3b4d63) {
+      const mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, h),
+        new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.75, side: THREE.FrontSide })
+      );
+      mesh.rotation.y = rotY;
+      mesh.position.set(x, y + h / 2, z);
+      rootGroup.add(mesh);
+      return mesh;
+    }
+
     function buildRoomShell(w, d, h) {
       const floor = new THREE.Mesh(
         new THREE.PlaneGeometry(w, d),
@@ -1042,7 +1067,10 @@
     // ==================== ZONE 1: TẦNG 1 FULL (MẶT TIỀN + ĐƯỜNG LUỒNG BẮC + KHÁCH/BẾP + SÂN SAU) ====================
     function buildZoneT1Full() {
       const { w, d, h } = ZONE_CONFIGS.T1_FULL.dims;
-      buildRoomShell(w, d, h);
+      buildOpenGroundShell(w + 1.2, d + 1.2);
+      // Tường rào nhìn xuyên từ bên ngoài (FrontSide) để xoay 360° không bao giờ bị tường chắn đen!
+      addOneWayWall(7.35, 0, 0.30, 8.10, 2.50, -Math.PI / 2, 0x3b4b5e); // Tường Đông Sân sau (nhìn xuyên từ Đông!)
+      addOneWayWall(0.65, 0, -4.32, 13.4, 2.45, 0, 0x334155);           // Tường Bắc Đường luồng (nhìn xuyên từ Bắc!)
 
       // Floor zone tinting: Sân trước (x < -4.8), Đường luồng Bắc (z < -2.95), Sân sau Đông (x > +4.8)
       addBox(-6.35, 0.005, 0.65, 2.85, 0.02, 7.1, 0x293548); // Sân trước ô tô & Hiên
@@ -1060,8 +1088,8 @@
       addPlantPot(0.55, 0.02, -3.75, 1.05, 'L7');
       createWallSconce({ x: -0.25, y: 2.20, z: -3.65, circuitId: 'L7', colorHex: cctToHex(3000), twoWay: true });
       createWallSconce({ x: 1.35, y: 2.20, z: -3.65, circuitId: 'L7', colorHex: cctToHex(3000), twoWay: true });
-      addBox(4.85, 0, -0.35, 0.16, h, 5.20, 0x334155); // Tường Đông Bếp (có cửa lùa D5)
-      addBox(4.85, 0, 2.55, 0.08, 2.25, 1.80, 0x38bdf8, 0.30); // Cửa sổ S1B Phòng Ngủ Ông Bà nhìn ra Vườn WPC!
+      addOneWayWall(4.85, 0, -0.35, 5.20, h, Math.PI / 2, 0x334155); // Tường Đông Bếp 1 chiều (nhìn từ trong ra Sân sau không bị che!)
+      addBox(4.85, 0, 2.55, 0.05, 2.25, 1.80, 0x38bdf8, 0.16); // Cửa sổ S1B Phòng Ngủ Ông Bà nhìn ra Vườn WPC!
       addBox(-4.85, 0, -0.85, 0.08, 2.85, 3.20, 0x38bdf8, 0.25); // Cửa kính Mặt tiền Tây Phòng Khách
       addBox(-4.85, 0, 1.75, 0.12, 2.65, 1.65, 0x78350f, 0.85); // Cửa Chính Gỗ Lim D1
 
@@ -1173,33 +1201,57 @@
         createFixtureLight({ x: xp, y: h - 0.13, z: zp, circuitId: 'L12A', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       });
 
-      // --- F. SÂN SAU CHỮ L ĐÔNG (8,10×1,86m · Mái Kính + 4 Công Năng + Vườn WPC L13b 3K!) ---
-      // Mái kính trong suốt + Xà gồ sắt
-      addBox(6.15, 3.15, 0.30, 2.45, 0.04, 7.65, 0x38bdf8, 0.18);
-      [-3.1, -1.6, -0.1, 1.4, 2.9].forEach((zp) => {
-        addBox(6.15, 3.10, zp, 2.45, 0.06, 0.06, 0x64748b);
+      // --- F. SÂN SAU CHỮ L ĐÔNG (8,10×1,86m · KHỚP 1:1 BẢN CHỐT SÂN SAU!) ---
+      // Mái kính trong suốt + Xà gồ sắt + Dải Lam chớp nhôm chữ Z (+2.50 → +3.15m)
+      addBox(6.10, 3.15, 0.30, 2.45, 0.04, 8.10, 0x38bdf8, 0.16);
+      [-3.5, -2.0, -0.5, 1.0, 2.5, 3.9].forEach((zp) => {
+        addBox(6.10, 3.10, zp, 2.45, 0.06, 0.06, 0x64748b);
       });
-      // 1) Tháp Giặt + Sấy (Bắc) & Ô Sân Rửa âm -3cm
-      addBox(6.65, 0, -2.85, 0.68, 1.65, 0.72, 0xe2e8f0); // Tháp Giặt+Sấy
-      addBox(6.45, 0.01, -1.65, 1.15, 0.02, 1.25, 0x0ea5e9, 0.38); // Ô Sân Rửa âm -3cm
-      // 2) Bàn Bếp Phụ 4 Ô (2,0m) ngay cửa lùa D5
-      addBox(6.72, 0, 0.15, 0.62, 0.82, 2.00, 0x475569);
-      addBox(6.72, 0.82, 0.15, 0.66, 0.04, 2.02, 0xcbd5e1);
-      // 3) Vườn Cây Xanh + Lam Đứng WPC (2,30m) ôm trọn cửa sổ S1B Ông Bà!
-      addBox(7.22, 0, 2.25, 0.08, 2.75, 2.25, 0x92400e); // Vách Lam WPC nâu gỗ
-      addPlantPot(6.78, 0, 1.55, 1.1, 'L13B');
-      addPlantPot(6.78, 0, 2.35, 1.25, 'L13B');
-      addPlantPot(6.78, 0, 3.05, 1.0, 'L13B');
-      // 4) Cụm Chồng Tầng 2 Bơm + 2 Cột Composite + Bể Lọc góc Nam
-      addBox(6.72, 0, 3.85, 0.72, 0.58, 0.85, 0x334155);
-      addBox(6.55, 0.58, 3.72, 0.28, 1.45, 0.28, 0x38bdf8);
-      addBox(6.92, 0.58, 3.72, 0.28, 1.45, 0.28, 0x38bdf8);
+      for (let yz = 2.58; yz <= 3.10; yz += 0.12) {
+        addBox(7.28, yz, 0.30, 0.08, 0.03, 8.10, 0x64748b);
+      }
+      // 1) Góc Bắc (0–0,80m): Tháp Giặt+Sấy & Hố ga HG-1 góc miệng đường luồng
+      addBox(6.95, 0, -3.35, 0.65, 1.85, 0.80, 0xe2e8f0);
+      addBox(5.25, 0.02, -3.50, 0.50, 0.03, 0.50, 0xf59e0b); // HG-1
+      // 2) Ô Sân Rửa âm -3cm (0,85–2,20m) + Rãnh Inox sát tường Đông
+      addBox(6.62, 0.01, -2.22, 1.20, 0.02, 1.35, 0x0ea5e9, 0.42);
+      addBox(7.22, 0.02, -2.22, 0.10, 0.03, 1.35, 0xe2e8f0);
+      // 3) Bàn Bếp Phụ Đủ 4 Ô dài 2,00m (2,25–4,25m: Chậu 55 · Bán CN hạ cốt +75 + Hút mùi · Chặt 50 · Từ 40)
+      addBox(6.98, 0, -1.22, 0.60, 0.83, 0.55, 0x475569); // Chậu đứng 55
+      addBox(6.98, 0, -0.66, 0.60, 0.75, 0.55, 0x334155); // Bán CN hạ cốt +75
+      addBox(6.98, 1.65, -0.66, 0.44, 0.32, 0.56, 0x94a3b8); // Chụp hút mùi
+      addBox(6.98, 1.97, -0.66, 0.18, 1.05, 0.18, 0x94a3b8); // Ống khói xuyên Lam Z
+      addBox(6.98, 0, 0.08, 0.60, 0.83, 0.90, 0x475569);  // Băm chặt 50 + Bếp từ 40
+      addBox(6.98, 0.83, -1.22, 0.64, 0.03, 0.56, 0xe2e8f0);
+      addBox(6.98, 0.75, -0.66, 0.64, 0.03, 0.56, 0x0f172a);
+      addBox(6.98, 0.83, 0.08, 0.64, 0.03, 0.92, 0xe2e8f0);
+      // 4) Vườn Cây Xanh 2,30m (4,30–6,60m): Bồn cây mảnh +38cm + Lam WPC + Vách kính mờ che lọc
+      addBox(7.06, 0, 1.72, 0.45, 0.38, 2.30, 0x64748b); // Bồn cây mảnh +38cm
+      for (let zw = 0.68; zw <= 2.78; zw += 0.22) {
+        addBox(7.28, 0.38, zw, 0.05, 2.12, 0.08, 0xb45309); // Lam đứng WPC
+      }
+      addPlantPot(7.04, 0.38, 0.92, 0.95, 'L13B');
+      addPlantPot(7.04, 0.38, 1.50, 1.15, 'L13B');
+      addPlantPot(7.04, 0.38, 2.08, 1.05, 'L13B');
+      addPlantPot(7.04, 0.38, 2.60, 0.90, 'L13B');
+      addBox(6.88, 0, 2.92, 0.70, 2.10, 0.05, 0x94a3b8, 0.42); // Vách kính mờ 700×2100 che bơm lọc!
+      // 5) Cụm Chồng Tầng 2 Bơm (+58) + 2 Cột Composite 1054 tròn (+2,08) + Bể Lọc 2 Tầng góc Nam (6,65–8,10m)
+      addBox(6.96, 0, 3.30, 0.60, 0.58, 0.72, 0x334155);
+      [3.12, 3.46].forEach((zc) => {
+        const tank = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.13, 0.13, 1.44, 20),
+          new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.35, metalness: 0.2 })
+        );
+        tank.position.set(6.96, 0.58 + 0.72, zc);
+        rootGroup.add(tank);
+      });
+      addBox(6.72, 0, 3.98, 1.05, 1.80, 0.68, 0x64748b); // Bể lọc 2 tầng xoay ngang Trục A!
 
-      // L13a (03 đèn IP65 4K: Giặt/Rửa · Xà gồ Bếp phụ · Cụm Lọc) + L13b (01 đèn tường Vườn WPC 3K)
-      createWallSconce({ x: 7.20, y: 2.20, z: -1.75, circuitId: 'L13A', colorHex: cctToHex(4000) });
-      createFixtureLight({ x: 6.45, y: 3.10, z: 0.15, circuitId: 'L13A', colorHex: cctToHex(4000), watt: 12, beamDeg: 36, fixtureKind: 'surface' });
-      createWallSconce({ x: 7.20, y: 2.20, z: 3.85, circuitId: 'L13A', colorHex: cctToHex(4000) });
-      createWallSconce({ x: 7.12, y: 2.25, z: 2.30, circuitId: 'L13B', colorHex: cctToHex(3000) });
+      // L13a (03 đèn IP65 4K) + L13b (01 đèn tường Vườn WPC 3K)
+      createWallSconce({ x: 7.22, y: 2.20, z: -2.22, circuitId: 'L13A', colorHex: cctToHex(4000) });
+      createFixtureLight({ x: 6.55, y: 3.10, z: -0.55, circuitId: 'L13A', colorHex: cctToHex(4000), watt: 12, beamDeg: 36, fixtureKind: 'surface' });
+      createWallSconce({ x: 7.22, y: 2.20, z: 3.35, circuitId: 'L13A', colorHex: cctToHex(4000) });
+      createWallSconce({ x: 7.20, y: 2.25, z: 1.72, circuitId: 'L13B', colorHex: cctToHex(3000) });
 
       // Heatmaps
       createHeatmapPatch(-2.65, 0.40, -0.78, 1.35, 305, 'L3A_ACC');
@@ -1219,106 +1271,183 @@
       ];
     }
 
-    // ==================== ZONE 2: CHUYÊN SÂU SÂN SAU CHỮ L, ĐƯỜNG LUỒNG BẮC & MẶT TIỀN ====================
+    // ==================== ZONE 2: CHUYÊN SÂU SÂN SAU CHỮ L (8,10×1,86M CHUẨN 1:1), ĐƯỜNG LUỒNG BẮC & MẶT TIỀN ====================
     function buildZoneExtBackyard() {
       const { w, d, h } = ZONE_CONFIGS.EXT_BACKYARD.dims;
-      buildRoomShell(w, d, h);
+      buildOpenGroundShell(w + 1.4, d + 1.4);
+
+      // Ánh sáng fill kiến trúc cân bằng (Tây-Nam → Đông-Bắc) giúp mặt chính diện 5 phân khu + Đường luồng sắc nét 360°
+      const extSun = new THREE.DirectionalLight(0xe0f2fe, 0.52);
+      extSun.position.set(-6, 10, 5);
+      rootGroup.add(extSun);
+      const extBackFill = new THREE.DirectionalLight(0xcbd5e1, 0.24);
+      extBackFill.position.set(6, 7, -6);
+      rootGroup.add(extBackFill);
 
       const roofH = !altOptionActive ? 3.15 : 3.70;
 
-      // Khối nhà chính ở giữa (bên Tây x = -2.8 .. +2.1, z = -2.75 .. +3.6) làm điểm tựa
-      addBox(-0.35, 0, 0.45, 4.90, h, 6.40, 0x1e293b, 0.90);
-      // Cửa sổ S1B Phòng Ngủ Ông Bà mặt Đông nhìn thẳng ra Vườn WPC!
-      addBox(2.12, 0.85, 1.65, 0.08, 1.65, 2.15, 0x38bdf8, 0.40);
-      // Cửa lùa D5 từ Bếp ra Bếp Phụ Sân Sau
-      addBox(2.12, 0, -0.75, 0.08, 2.40, 1.45, 0x38bdf8, 0.35);
-      // Cửa kính Phòng Khách & Cửa Chính D1 mặt Tây
-      addBox(-2.82, 0, -0.65, 0.08, 2.85, 2.65, 0x38bdf8, 0.35);
-      addBox(-2.82, 0, 1.95, 0.12, 2.60, 1.55, 0x78350f, 0.90);
+      // 1. KHỐI NHÀ CHÍNH TẦNG 1 (CUTAWAY 1 CHIỀU THÔNG MINH: NHÌN TỪ NHÀ RA THẤY CHÍNH DIỆN SÂN SAU & LUỒNG BẮC!)
+      // Mặt sàn khối nhà (x = -4.60 .. +3.55, z = -3.15 .. +4.05 -> rộng 8.15m, dài 7.20m)
+      addBox(-0.52, 0.02, 0.45, 8.15, 0.04, 7.20, 0x223044);
+      // Gợi ý nội thất Bếp chính (Bắc-Đông, ngay cửa lùa D5) & Phòng Ngủ Ông Bà (Nam-Đông, ngay cửa sổ S1B)
+      addBox(2.05, 0.06, -1.75, 1.85, 0.84, 0.65, 0x334155); // Bàn đảo / Bếp trong nhà
+      addBox(2.05, 0.90, -1.75, 1.90, 0.03, 0.70, 0xe2e8f0);
+      addBox(1.85, 0.06, 1.48, 1.80, 0.44, 2.00, 0x475569);  // Giường P.Ngủ Ông Bà nhìn thẳng ra Vườn WPC S1B!
+      addBox(1.85, 0.50, 1.48, 1.66, 0.08, 1.86, 0xe2e8f0);
+      addBox(1.22, 0.58, 1.48, 0.36, 0.12, 1.10, 0xf8fafc);  // Gối đầu giường quay sang Đông nhìn ra S1B!
 
-      // --- 1. ĐƯỜNG LUỒNG BẮC (0,90m × 8,8m · z = -3.55) ---
-      addBox(0.35, 0.01, -3.55, 8.60, 0.03, 1.35, 0x293548);
-      addBox(0.35, 0, -4.35, 9.80, 2.65, 0.14, 0x334155); // Tường rào Bắc
-      createWallSconce({ x: -1.75, y: 2.20, z: -2.85, circuitId: 'EXT_ALLEY', colorHex: cctToHex(4000), faceDir: 'north' });
-      createWallSconce({ x: 1.15, y: 2.20, z: -2.85, circuitId: 'EXT_ALLEY', colorHex: cctToHex(4000), faceDir: 'north' });
+      // Tường bao nhà 1 chiều (FrontSide):
+      // - Tường Bắc nhà (z = -3.15): quay mặt sang BẮC (-Z, rotY=PI) → Đứng ở Đường luồng Bắc thấy nguyên tường đặc + 2 đèn L3A; đứng từ Nam-Tây (Cam 1) nhìn XUYÊN thấy trọn Đường luồng 0,9m!
+      addOneWayWall(-0.52, 0, -3.15, 8.15, 3.45, Math.PI, 0x384960);
+      addBox(-0.52, 0.06, -3.15, 8.15, 0.10, 0.14, 0x475569); // Gờ chân tường Bắc định vị mặt bằng
+      // - Tường Nam nhà (z = +4.05): quay mặt vào BẮC (-Z, rotY=PI) → tự ẩn khi nhìn từ Nam!
+      addOneWayWall(-0.52, 0, 4.05, 8.15, 3.45, Math.PI, 0x2b394d);
+      addBox(-0.52, 0.06, 4.05, 8.15, 0.10, 0.14, 0x475569);
 
-      // --- 2. MẶT TIỀN TÂY, HIÊN & MÁI SÂN Ô TÔ TRẦN NHÔM BASI ---
-      addBox(-4.45, 0.01, 0.45, 3.15, 0.03, 7.20, 0x263445);
-      const basiMat = new THREE.MeshStandardMaterial({ color: 0x7c5c43, roughness: 0.45, metalness: 0.32 });
-      for (let zb = -2.6; zb <= 3.6; zb += 0.28) {
-        const s = new THREE.Mesh(new THREE.BoxGeometry(2.95, 0.035, 0.11), basiMat);
-        s.position.set(-4.35, 3.60, zb);
+      // - Tường Đông nhà (Trục 4, x = +3.55) 1 chiều quay sang ĐÔNG (+X, rotY=+PI/2):
+      //   Đứng từ Nhà/Tây (Cam 1, 3, 4) tự ẩn mảng tường đặc chỉ giữ khung kính mảnh D5 & S1B để nhìn CHÍNH DIỆN toàn bộ 8,1m Sân sau!
+      //   Khớp 100% tọa độ CAD so_do_mat_bang_kich_thuoc_san_sau_hoan_chinh.png:
+      addOneWayWall(3.55, 0, -2.88, 0.55, 3.45, Math.PI / 2, 0x384960); // Đoạn góc Bắc cạnh HG-1
+      addOneWayWall(3.55, 0, -0.27, 1.15, 3.45, Math.PI / 2, 0x384960); // Trụ ngăn Bếp (D5) ↔ P.Ông Bà (S1B)
+      addOneWayWall(3.55, 0, 3.30, 1.50, 3.45, Math.PI / 2, 0x384960);  // Tường đặc 750mm cuối PN Ông Bà che khu lọc!
+      addOneWayWall(3.55, 0, 1.42, 2.25, 0.80, Math.PI / 2, 0x384960);  // Bệ tường dưới cửa sổ S1B
+      // Khung cửa lùa kính D5 (1,45–3,20m → z = -2.60 .. -0.85) & Cửa sổ lớn S1B (4,35–6,60m → z = +0.30 .. +2.55)
+      addBox(3.55, 0.06, -2.88, 0.12, 0.10, 0.55, 0x64748b);
+      addBox(3.55, 0.06, -1.72, 0.04, 2.40, 1.75, 0x38bdf8, 0.12); // Kính cửa lùa D5 siêu trong
+      addBox(3.55, 2.46, -1.72, 0.08, 0.05, 1.78, 0x38bdf8, 0.70); // Thanh khung trên D5
+      addBox(3.55, 0.06, -0.27, 0.12, 0.10, 1.15, 0x64748b);
+      addBox(3.55, 0.80, 1.42, 0.04, 1.65, 2.25, 0x38bdf8, 0.12);  // Kính cửa sổ lớn S1B siêu trong
+      addBox(3.55, 0.80, 1.42, 0.08, 0.05, 2.28, 0x38bdf8, 0.72);  // Bậu khung cửa sổ S1B
+      addBox(3.55, 2.45, 1.42, 0.08, 0.05, 2.28, 0x38bdf8, 0.72);  // Thanh khung trên S1B
+      addBox(3.55, 0.06, 3.30, 0.12, 0.10, 1.50, 0x64748b);
+
+      // Tường Mặt Tiền Tây (x = -4.60)
+      addBox(-4.60, 0, -0.75, 0.08, 2.85, 3.20, 0x38bdf8, 0.28); // Cửa kính Phòng Khách
+      addBox(-4.60, 0, 2.15, 0.12, 2.65, 1.65, 0x78350f, 0.90);  // Cửa Chính Gỗ Lim D1
+      addBox(-4.60, 0, -2.75, 0.16, 3.45, 0.80, 0x334155);
+      addBox(-4.60, 0, 1.05, 0.16, 3.45, 0.55, 0x334155);
+
+      // --- 2. ĐƯỜNG LUỒNG BẮC (0,90m × 8,2m · z = -4.05 .. -3.15 · THÔNG THẲNG D200 RA HỐ GA HG-1!) ---
+      addBox(-0.52, 0.01, -3.60, 8.20, 0.03, 0.90, 0x475569); // Nền lát Đường luồng Bắc 0,90m rõ sáng
+      // Tường rào Bắc 1 chiều (FrontSide quay vào Nam +Z, rotY=0 → thấy gọn khi nhìn từ nhà, tự ẩn khi Cam 5 đứng ngoài Bắc!)
+      addOneWayWall(0.45, 0, -4.08, 10.15, 2.50, 0, 0x4b5c72);
+      createWallSconce({ x: -2.45, y: 2.20, z: -3.26, circuitId: 'EXT_ALLEY', colorHex: cctToHex(4000), faceDir: 'north' });
+      createWallSconce({ x: 1.45, y: 2.20, z: -3.26, circuitId: 'EXT_ALLEY', colorHex: cctToHex(4000), faceDir: 'north' });
+
+      // --- 3. MẶT TIỀN TÂY, HIÊN & MÁI SÂN Ô TÔ TRẦN NHÔM BASI ---
+      addBox(-6.05, 0.01, 0.45, 2.85, 0.03, 7.20, 0x263445);
+      const basiMat = new THREE.MeshStandardMaterial({ color: 0x8b6547, roughness: 0.45, metalness: 0.32 });
+      for (let zb = -2.8; zb <= 3.6; zb += 0.28) {
+        const s = new THREE.Mesh(new THREE.BoxGeometry(2.75, 0.035, 0.11), basiMat);
+        s.position.set(-6.0, 3.58, zb);
         rootGroup.add(s);
       }
-      addDrywallFramingSlab(-4.35, 3.60, 0.50, 2.95, 6.20, 0xf59e0b);
-      // L4A Hiên 3K + L4B Mái ô tô 4K
-      [1.35, 2.45].forEach((zp) => {
-        createFixtureLight({ x: -3.55, y: 3.55, z: zp, circuitId: 'EXT_BASI', colorHex: cctToHex(3000), watt: 9, beamDeg: 55, fixtureKind: 'opple' });
+      addDrywallFramingSlab(-6.0, 3.58, 0.40, 2.75, 6.40, 0xf59e0b);
+      [1.45, 2.65].forEach((zp) => {
+        createFixtureLight({ x: -5.25, y: 3.54, z: zp, circuitId: 'EXT_BASI', colorHex: cctToHex(3000), watt: 9, beamDeg: 55, fixtureKind: 'opple' });
       });
-      [[-5.15, -1.65], [-3.85, -1.65], [-5.15, 0.05], [-3.85, 0.05]].forEach(([xp, zp]) => {
-        createFixtureLight({ x: xp, y: 3.55, z: zp, circuitId: 'EXT_BASI', colorHex: cctToHex(4000), watt: 12, beamDeg: 65, fixtureKind: 'opple' });
+      [[-6.75, -1.75], [-5.45, -1.75], [-6.75, 0.05], [-5.45, 0.05]].forEach(([xp, zp]) => {
+        createFixtureLight({ x: xp, y: 3.54, z: zp, circuitId: 'EXT_BASI', colorHex: cctToHex(4000), watt: 12, beamDeg: 65, fixtureKind: 'opple' });
       });
-      createWallSconce({ x: -2.92, y: 2.15, z: -2.15, circuitId: 'EXT_FACADE', colorHex: cctToHex(3000), twoWay: true });
-      createWallSconce({ x: -2.92, y: 2.15, z: 0.85, circuitId: 'EXT_FACADE', colorHex: cctToHex(3000), twoWay: true });
+      createWallSconce({ x: -4.72, y: 2.15, z: -2.45, circuitId: 'EXT_FACADE', colorHex: cctToHex(3000), twoWay: true });
+      createWallSconce({ x: -4.72, y: 2.15, z: 1.05, circuitId: 'EXT_FACADE', colorHex: cctToHex(3000), twoWay: true });
 
-      // --- 3. SÂN SAU CHỮ L ĐÔNG (8,10 × 1,86m · x = +2.15 .. +4.35, z = -3.85 .. +4.25) ---
-      addBox(3.35, 0.01, 0.20, 2.35, 0.03, 8.20, 0x1e2c3c);
-      addBox(4.55, 0, 0.20, 0.16, 3.25, 8.30, 0x334155); // Tường rào Đông
+      // --- 4. SÂN SAU CHỮ L ĐÔNG (DÀI ĐÚNG 8,10m: z = -4.05 .. +4.05 × RỘNG THÔNG THỦY 1,86m: x = +3.62 .. +5.48) ---
+      addBox(4.55, 0.01, 0.00, 1.90, 0.03, 8.10, 0x56657a); // Sàn gạch R11 sáng rõ dốc 1 chiều Nam → Bắc!
+      // Tường rào Đông 1 chiều (FrontSide quay sang Tây -X, rotY=-PI/2 -> Đứng từ Nhà/Cam 1/3/4 thấy nguyên tường ốp sáng làm nền cực đẹp; xoay sang Đông tự ẩn!)
+      addOneWayWall(5.52, 0, 0.00, 8.10, 2.50, -Math.PI / 2, 0x6b7c93);
+      // Tường rào Nam (1 chiều quay vào Bắc -Z -> tự ẩn khi nhìn từ Nam!)
+      addOneWayWall(4.55, 0, 4.06, 1.94, 2.50, Math.PI, 0x4b5c72);
 
-      // Đáy Ban Công Đông Tầng 2 (nhô 1,15m ở cốt +3.725m — minh họa trực quan khoảng hở 57,5cm!)
-      addBox(2.72, 3.72, 0.20, 1.15, 0.16, 6.80, 0x64748b, 0.55, drywallGroup);
-      // Mái kính cường lực 10mm + Xà gồ sắt + Lam chớp chữ Z
-      addBox(3.35, roofH, 0.20, 2.35, 0.04, 8.15, 0x38bdf8, 0.20);
-      [-3.4, -2.0, -0.6, 0.8, 2.2, 3.6].forEach((zp) => {
-        addBox(3.35, roofH - 0.05, zp, 2.35, 0.06, 0.06, 0x94a3b8);
+      // Đáy Ban Công Đông Tầng 2 (nhô 1,15m ở cốt +3.725m — hiển thị trên drywallGroup!)
+      addBox(4.15, 3.72, 0.45, 1.15, 0.16, 7.20, 0x94a3b8, 0.34, drywallGroup);
+      // Mái kính cường lực 10mm (+3.15m) + Xà gồ sắt + Dải Lam chớp nhôm chữ Z (+2.50 → roofH)
+      addBox(4.55, roofH, 0.00, 1.96, 0.03, 8.10, 0x38bdf8, 0.14);
+      [-3.8, -2.4, -1.0, 0.4, 1.8, 3.2, 4.0].forEach((zp) => {
+        addBox(4.55, roofH - 0.05, zp, 1.96, 0.055, 0.055, 0x94a3b8);
       });
-      // Dải Lam chớp nhôm chữ Z thoát gió phía trên tường Đông
-      for (let yz = 2.85; yz <= roofH - 0.05; yz += 0.10) {
-        addBox(4.48, yz, 0.20, 0.10, 0.03, 8.10, 0x64748b);
+      for (let yz = 2.56; yz <= roofH - 0.06; yz += 0.11) {
+        addBox(5.50, yz, 0.00, 0.07, 0.028, 8.10, 0x94a3b8, 0.65);
       }
 
-      // Công năng 1 (0,00–0,80m): Tháp Giặt + Sấy & Hố ga HG-1
-      addBox(4.02, 0, -3.40, 0.72, 1.72, 0.76, 0xf1f5f9);
-      addBox(2.55, 0.02, -3.55, 0.50, 0.03, 0.50, 0x475569); // Hố ga HG-1
-      // Công năng 2 (0,85–2,20m): Ô Sân Rửa âm cos -3cm + Rãnh Inox
-      addBox(3.82, 0.015, -2.35, 1.20, 0.02, 1.35, 0x0ea5e9, 0.42);
-      addBox(4.36, 0.02, -2.35, 0.10, 0.03, 1.35, 0xe2e8f0); // Rãnh Inox
-      // Công năng 3 (2,25–4,25m): Bàn Bếp Phụ 4 Ô dài 2,00m
-      addBox(4.12, 0, -0.55, 0.65, 0.82, 2.00, 0x475569);
-      addBox(4.12, 0.82, -0.55, 0.68, 0.04, 2.04, 0xe2e8f0);
-      addBox(4.12, 1.65, -0.75, 0.42, 0.35, 0.62, 0x94a3b8); // Chụp hút mùi bếp khè
-      // Công năng 4 (4,30–6,60m): Vườn Cây Xanh + Lam Đứng WPC dài 2,30m ôm cửa sổ Ông Bà S1B!
-      addBox(4.42, 0, 1.65, 0.08, 2.65, 2.30, 0x92400e);
-      for (let zw = 0.60; zw <= 2.70; zw += 0.18) {
-        addBox(4.36, 0, zw, 0.05, 2.65, 0.06, 0xb45309);
+      // === 5 PHÂN KHU CHÍNH XÁC 1:1 TỪ BẮC (-4.05, 0,00m) → NAM (+4.05, 8,10m) ===
+      // (1) 0,00 – 0,80m (z = -4.05 .. -3.25): Tháp Giặt + Sấy (650×800×1850) quay mặt Tây & Hố Ga HG-1 (500×500) miệng Đường Luồng!
+      addBox(5.16, 0.04, -3.65, 0.65, 1.85, 0.80, 0xf1f5f9); // Tháp Giặt + Sấy trắng sắc nét
+      addBox(4.82, 0.50, -3.65, 0.03, 0.44, 0.44, 0x0f172a); // Lồng máy giặt dưới (chính diện Tây!)
+      addBox(4.82, 1.32, -3.65, 0.03, 0.44, 0.44, 0x0f172a); // Lồng máy sấy trên (chính diện Tây!)
+      addBox(3.90, 0.04, -3.72, 0.50, 0.025, 0.50, 0xf59e0b); // Hố ga HG-1 (500×500) thẳng tắp miệng Đường Luồng D200!
+
+      // (2) 0,85 – 2,20m (z = -3.20 .. -1.85): Ô Sân Rửa Âm -3cm (1,20 × 1,35m, KHÔNG gờ nổi, lối khô 660mm!) + Rãnh Inox sát tường Đông
+      addBox(4.86, 0.03, -2.52, 1.20, 0.02, 1.35, 0x0284c7, 0.58); // Lòng sàn rửa âm -3cm
+      addBox(5.43, 0.04, -2.52, 0.10, 0.025, 1.35, 0xe2e8f0);      // Rãnh Inox sát tường Đông
+      addBox(5.42, 0.40, -2.80, 0.14, 0.06, 0.06, 0xe2e8f0);       // Vòi thấp 1 (+40cm)
+      addBox(5.42, 0.40, -2.25, 0.14, 0.06, 0.06, 0xe2e8f0);       // Vòi thấp 2 (+40cm)
+
+      // (3) 2,25 – 4,25m (z = -1.80 .. +0.20): Bàn Bếp Phụ ĐỦ 4 Ô dài 2,00m × sâu 0,60m (lối đi 1,26m) ngay cửa lùa D5!
+      addBox(5.18, 0.04, -1.52, 0.60, 0.83, 0.55, 0x475569); // Ô 1: Chậu rửa đứng 55 (+83cm)
+      addBox(5.18, 0.87, -1.52, 0.62, 0.03, 0.55, 0xe2e8f0);
+      addBox(5.22, 0.90, -1.52, 0.34, 0.02, 0.36, 0x94a3b8); // Lòng chậu Inox
+      addBox(5.18, 0.04, -0.97, 0.60, 0.75, 0.55, 0x334155); // Ô 2: Bếp bán CN HẠ CỐT +75cm!
+      addBox(5.18, 0.79, -0.97, 0.62, 0.03, 0.55, 0x0f172a);
+      addBox(5.18, 0.83, -0.97, 0.28, 0.04, 0.28, 0xf97316); // Họng bếp bán CN
+      addBox(5.18, 1.65, -0.97, 0.48, 0.28, 0.56, 0xcbd5e1); // Chụp hút mùi Inox
+      addBox(5.26, 1.93, -0.97, 0.18, 1.10, 0.18, 0x94a3b8); // Ống khói xuyên Lam Z
+      addBox(5.18, 0.04, -0.44, 0.60, 0.83, 0.50, 0x64748b); // Ô 3: Băm chặt 50 (+83cm)
+      addBox(5.18, 0.87, -0.44, 0.62, 0.03, 0.50, 0xe2e8f0);
+      addBox(5.16, 0.90, -0.44, 0.38, 0.04, 0.34, 0xd97706); // Thớt gỗ băm chặt
+      addBox(5.18, 0.04, 0.01, 0.60, 0.83, 0.40, 0x475569);  // Ô 4: Bếp từ đơn 40 (+83cm, cách mép S1B 10cm!)
+      addBox(5.18, 0.87, 0.01, 0.62, 0.03, 0.40, 0x0f172a);
+
+      // (4) 4,30 – 6,60m (z = +0.25 .. +2.55): VƯỜN CÂY XANH + LAM ĐỨNG WPC (2,30m) ÔM TRỌN 100% CỬA SỔ S1B!
+      addBox(5.26, 0.04, 1.40, 0.45, 0.38, 2.30, 0x64748b); // Bồn cây mảnh +38cm × sâu 45cm (lối đi rộng 1,41m!)
+      // Hệ Lam đứng gỗ nhựa WPC ốp sát Tường Đông (x = 5.47) NẰM PHÍA SAU cây xanh — làm nền cực đẹp khi nhìn từ S1B & Cam 1!
+      for (let zw = 0.35; zw <= 2.48; zw += 0.18) {
+        addBox(5.47, 0.42, zw, 0.05, 2.08, 0.075, 0xc2610c);
       }
-      addPlantPot(3.98, 0, 0.90, 1.05, 'EXT_13B_WPC');
-      addPlantPot(3.98, 0, 1.65, 1.25, 'EXT_13B_WPC');
-      addPlantPot(3.98, 0, 2.40, 1.05, 'EXT_13B_WPC');
-      // Công năng 5 (6,65–8,10m): Hộc 2 Bơm + 2 Cột Composite 1054 + Bể lọc 2 tầng góc Trục A
-      addBox(3.95, 0, 3.45, 0.85, 0.58, 1.05, 0x334155);
-      addBox(3.75, 0.58, 3.25, 0.30, 1.48, 0.30, 0x38bdf8);
-      addBox(4.15, 0.58, 3.25, 0.30, 1.48, 0.30, 0x38bdf8);
-      addBox(3.95, 0, 4.02, 0.85, 1.25, 0.42, 0x64748b); // Bể lọc 2 tầng
+      addPlantPot(5.18, 0.42, 0.58, 0.95, 'EXT_13B_WPC');
+      addPlantPot(5.18, 0.42, 1.12, 1.22, 'EXT_13B_WPC');
+      addPlantPot(5.18, 0.42, 1.68, 1.12, 'EXT_13B_WPC');
+      addPlantPot(5.18, 0.42, 2.22, 0.95, 'EXT_13B_WPC');
+      // Vách kính mờ 700×2100 ngăn gọn phía Nam Vườn cây che cụm bơm lọc khỏi tầm nhìn Ông Bà!
+      addBox(5.12, 0.04, 2.58, 0.72, 2.10, 0.045, 0xcbd5e1, 0.46);
+
+      // (5) 6,65 – 8,10m (z = +2.60 .. +4.05): Hộc 2 Bơm (+58) chồng 2 Cột Composite 1054 tròn (+2,08) + Bể Lọc 2 Tầng + Bậc 280!
+      addBox(5.18, 0.04, 2.98, 0.60, 0.58, 0.72, 0x334155); // Hộc 2 bơm (+58cm)
+      [2.80, 3.16].forEach((zc) => {
+        const tank = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.13, 0.13, 1.46, 22),
+          new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.30, metalness: 0.18 })
+        );
+        tank.position.set(5.18, 0.62 + 0.73, zc);
+        rootGroup.add(tank);
+        const valve = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.06, 0.07, 0.12, 14),
+          new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4 })
+        );
+        valve.position.set(5.18, 0.62 + 1.48, zc);
+        rootGroup.add(valve);
+      });
+      addBox(4.95, 0.04, 3.70, 1.05, 1.80, 0.68, 0x64748b); // Bể Lọc 2 Tầng (1,05×0,68×1,80m) ép góc Đông Nam Trục A!
+      addBox(4.28, 0.04, 3.70, 0.28, 0.20, 0.68, 0x475569); // Bậc 280 cạnh bể lọc!
 
       // 04 Đèn Sân Sau (L13a 3 đèn 4K + L13b 1 đèn tường 3K)
-      createWallSconce({ x: 4.42, y: 2.20, z: -2.45, circuitId: 'EXT_13A_WASH', colorHex: cctToHex(4000) });
-      createFixtureLight({ x: 3.75, y: roofH - 0.06, z: -0.55, circuitId: 'EXT_13A_COOK', colorHex: cctToHex(4000), watt: 12, beamDeg: 36, fixtureKind: 'surface' });
-      createWallSconce({ x: 4.42, y: 2.20, z: 3.55, circuitId: 'EXT_13A_FILT', colorHex: cctToHex(4000) });
-      createWallSconce({ x: 4.32, y: 2.25, z: 1.65, circuitId: 'EXT_13B_WPC', colorHex: cctToHex(3000) });
+      createWallSconce({ x: 5.42, y: 2.20, z: -2.52, circuitId: 'EXT_13A_WASH', colorHex: cctToHex(4000) });
+      createFixtureLight({ x: 4.82, y: roofH - 0.06, z: -0.80, circuitId: 'EXT_13A_COOK', colorHex: cctToHex(4000), watt: 12, beamDeg: 36, fixtureKind: 'surface' });
+      createWallSconce({ x: 5.42, y: 2.20, z: 3.15, circuitId: 'EXT_13A_FILT', colorHex: cctToHex(4000) });
+      createWallSconce({ x: 5.38, y: 2.25, z: 1.40, circuitId: 'EXT_13B_WPC', colorHex: cctToHex(3000) });
 
-      createHeatmapPatch(3.85, 0.04, -2.35, 1.05, 290, 'EXT_13A_WASH');
-      createHeatmapPatch(3.85, 0.88, -0.55, 1.05, 420, 'EXT_13A_COOK');
-      createHeatmapPatch(3.75, 0.04, 1.65, 1.15, 115, 'EXT_13B_WPC');
-      createHeatmapPatch(0.0, 0.04, -3.55, 1.65, 195, 'EXT_ALLEY');
+      createHeatmapPatch(4.80, 0.06, -2.52, 1.05, 290, 'EXT_13A_WASH');
+      createHeatmapPatch(4.90, 0.90, -0.80, 1.05, 420, 'EXT_13A_COOK');
+      createHeatmapPatch(4.70, 0.06, 1.40, 1.15, 115, 'EXT_13B_WPC');
+      createHeatmapPatch(-0.5, 0.06, -3.60, 1.65, 195, 'EXT_ALLEY');
 
       labelAnchors = [
-        { pos: new THREE.Vector3(-0.35, 2.55, -3.55), text: 'Đường Luồng Bắc 0,9m (L3A)', cls: 'sky' },
-        { pos: new THREE.Vector3(-4.25, 3.25, 0.45), text: 'Mặt Tiền & Hiên Basi (L4A/4B)', cls: 'amber' },
-        { pos: new THREE.Vector3(3.85, 2.55, -2.45), text: 'L13a-1: Giặt & Rửa -3cm (4K)', cls: 'sky' },
-        { pos: new THREE.Vector3(3.75, roofH - 0.15, -0.55), text: !altOptionActive ? 'L13a-2: Xà Gồ Mái +3.15m' : 'PA Nâng Mái +3.72m Đáy BC', cls: 'rose' },
-        { pos: new THREE.Vector3(3.75, 1.85, 1.65), text: 'L13b: Vườn WPC View S1B (3K)', cls: 'emerald' },
-        { pos: new THREE.Vector3(3.85, 2.15, 3.55), text: 'L13a-4: 2 Bơm + 2 Composite', cls: 'purple' }
+        { pos: new THREE.Vector3(-1.10, 2.55, -3.60), text: 'Đường Luồng Bắc 0,9m (L3A)', cls: 'sky' },
+        { pos: new THREE.Vector3(-5.85, 3.25, 0.45), text: 'Mặt Tiền & Hiên Basi (L4A/4B)', cls: 'amber' },
+        { pos: new THREE.Vector3(4.95, 2.45, -3.15), text: 'Giặt/HG-1 & Ô Rửa -3cm (L13a-1)', cls: 'sky' },
+        { pos: new THREE.Vector3(4.82, roofH + 0.05, -0.95), text: !altOptionActive ? 'Bếp Phụ 4 Ô · Xà Gồ +3.15m (L13a-2)' : 'PA Nâng Mái +3.72m Đáy BC', cls: 'rose' },
+        { pos: new THREE.Vector3(4.85, 2.25, 1.40), text: 'Vườn WPC 2,3m View S1B (L13b 3K)', cls: 'emerald' },
+        { pos: new THREE.Vector3(4.95, 2.35, 3.55), text: '2 Composite 1054 & Bể Lọc (L13a-4)', cls: 'purple' }
       ];
     }
 
