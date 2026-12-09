@@ -513,6 +513,7 @@
     let showLabels = true;
     let showDrywallLayer = true;
     let altOptionActive = false;
+    let currentCamKey = 'iso';
     let autoRotate = false;
     let isSimulationRunning = true;
     let rafId = null;
@@ -705,13 +706,39 @@
     }
 
     // One-way cutaway architectural wall (FrontSide only -> automatically invisible when orbiting from behind!)
-    function addOneWayWall(x, y, z, w, h, rotY, colorHex = 0x3b4d63) {
+    function addOneWayWall(x, y, z, w, h, rotY, colorHex = 0x3b4d63, opacity = 1) {
       const mesh = new THREE.Mesh(
         new THREE.PlaneGeometry(w, h),
-        new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.75, side: THREE.FrontSide })
+        new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.72, side: THREE.FrontSide, transparent: opacity < 1, opacity })
       );
       mesh.rotation.y = rotY;
       mesh.position.set(x, y + h / 2, z);
+      rootGroup.add(mesh);
+      return mesh;
+    }
+
+    // Crisp 3D floor signage matching san-sau-tang1.html for instant 1:1 spatial orientation
+    function addFloorLabel(x, y, z, w, d, title, sub, bgHex = '#0f172a', borderHex = '#38bdf8') {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 148;
+      const g = c.getContext('2d');
+      g.fillStyle = bgHex;
+      g.fillRect(0, 0, 512, 148);
+      g.strokeStyle = borderHex;
+      g.lineWidth = 8;
+      g.strokeRect(4, 4, 504, 140);
+      g.fillStyle = '#ffffff';
+      g.font = 'bold 31px -apple-system, BlinkMacSystemFont, sans-serif';
+      g.textAlign = 'center';
+      g.fillText(title, 256, 62);
+      g.fillStyle = '#fde68a';
+      g.font = 'bold 23px -apple-system, BlinkMacSystemFont, sans-serif';
+      g.fillText(sub || '', 256, 110);
+      const tex = new THREE.CanvasTexture(c);
+      const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.92, side: THREE.DoubleSide });
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat);
+      mesh.rotation.x = -Math.PI / 2;
+      mesh.position.set(x, y, z);
       rootGroup.add(mesh);
       return mesh;
     }
@@ -1225,10 +1252,11 @@
       addBox(6.98, 0.83, -1.22, 0.64, 0.03, 0.56, 0xe2e8f0);
       addBox(6.98, 0.75, -0.66, 0.64, 0.03, 0.56, 0x0f172a);
       addBox(6.98, 0.83, 0.08, 0.64, 0.03, 0.92, 0xe2e8f0);
-      // 4) Vườn Cây Xanh 2,30m (4,30–6,60m): Bồn cây mảnh +38cm + Lam WPC + Vách kính mờ che lọc
+      // 4) Vườn Cây Xanh 2,30m (4,30–6,60m): Bồn cây mảnh +38cm + Lam WPC 1 chiều (không che khi xoay Đông!) + Vách kính mờ
       addBox(7.06, 0, 1.72, 0.45, 0.38, 2.30, 0x64748b); // Bồn cây mảnh +38cm
-      for (let zw = 0.68; zw <= 2.78; zw += 0.22) {
-        addBox(7.28, 0.38, zw, 0.05, 2.12, 0.08, 0xb45309); // Lam đứng WPC
+      addOneWayWall(7.30, 0.38, 1.72, 2.26, 2.12, -Math.PI / 2, 0x1e293b);
+      for (let zw = 0.68; zw <= 2.78; zw += 0.16) {
+        addOneWayWall(7.28, 0.38, zw, 0.08, 2.10, -Math.PI / 2, 0xc2610c); // Lam đứng WPC 1 chiều quay Tây!
       }
       addPlantPot(7.04, 0.38, 0.92, 0.95, 'L13B');
       addPlantPot(7.04, 0.38, 1.50, 1.15, 'L13B');
@@ -1292,9 +1320,11 @@
       // Gợi ý nội thất Bếp chính (Bắc-Đông, ngay cửa lùa D5) & Phòng Ngủ Ông Bà (Nam-Đông, ngay cửa sổ S1B)
       addBox(2.05, 0.06, -1.75, 1.85, 0.84, 0.65, 0x334155); // Bàn đảo / Bếp trong nhà
       addBox(2.05, 0.90, -1.75, 1.90, 0.03, 0.70, 0xe2e8f0);
+      addFloorLabel(1.75, 0.075, -0.78, 2.45, 0.72, 'KHỐI BẾP CHÍNH + ĐẢO', 'Cửa kính lùa D5 → Bếp phụ 4 ô', '#0f172a', '#38bdf8');
       addBox(1.85, 0.06, 1.48, 1.80, 0.44, 2.00, 0x475569);  // Giường P.Ngủ Ông Bà nhìn thẳng ra Vườn WPC S1B!
       addBox(1.85, 0.50, 1.48, 1.66, 0.08, 1.86, 0xe2e8f0);
       addBox(1.22, 0.58, 1.48, 0.36, 0.12, 1.10, 0xf8fafc);  // Gối đầu giường quay sang Đông nhìn ra S1B!
+      addFloorLabel(1.75, 0.075, 3.08, 2.55, 0.74, 'PHÒNG NGỦ ÔNG BÀ', 'Cửa sổ lớn S1B → Vườn WPC 2,3m', '#451a03', '#f59e0b');
 
       // Tường bao nhà 1 chiều (FrontSide):
       // - Tường Bắc nhà (z = -3.15): quay mặt sang BẮC (-Z, rotY=PI) → Đứng ở Đường luồng Bắc thấy nguyên tường đặc + 2 đèn L3A; đứng từ Nam-Tây (Cam 1) nhìn XUYÊN thấy trọn Đường luồng 0,9m!
@@ -1329,6 +1359,10 @@
 
       // --- 2. ĐƯỜNG LUỒNG BẮC (0,90m × 8,2m · z = -4.05 .. -3.15 · THÔNG THẲNG D200 RA HỐ GA HG-1!) ---
       addBox(-0.52, 0.01, -3.60, 8.20, 0.03, 0.90, 0x475569); // Nền lát Đường luồng Bắc 0,90m rõ sáng
+      addFloorLabel(-0.55, 0.05, -3.60, 3.00, 0.68, 'ĐƯỜNG LUỒNG BẮC 0,90M', 'Ống D200 thẳng tắp → HG-1', '#1e3a8a', '#60a5fa');
+      const gkTube = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.28, 16), new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.3 }));
+      gkTube.position.set(-3.30, 0.15, -3.60);
+      rootGroup.add(gkTube);
       // Tường rào Bắc 1 chiều (FrontSide quay vào Nam +Z, rotY=0 → thấy gọn khi nhìn từ nhà, tự ẩn khi Cam 5 đứng ngoài Bắc!)
       addOneWayWall(0.45, 0, -4.08, 10.15, 2.50, 0, 0x4b5c72);
       createWallSconce({ x: -2.45, y: 2.20, z: -3.26, circuitId: 'EXT_ALLEY', colorHex: cctToHex(4000), faceDir: 'north' });
@@ -1400,14 +1434,17 @@
 
       // (4) 4,30 – 6,60m (z = +0.25 .. +2.55): VƯỜN CÂY XANH + LAM ĐỨNG WPC (2,30m) ÔM TRỌN 100% CỬA SỔ S1B!
       addBox(5.26, 0.04, 1.40, 0.45, 0.38, 2.30, 0x64748b); // Bồn cây mảnh +38cm × sâu 45cm (lối đi rộng 1,41m!)
-      // Hệ Lam đứng gỗ nhựa WPC ốp sát Tường Đông (x = 5.47) NẰM PHÍA SAU cây xanh — làm nền cực đẹp khi nhìn từ S1B & Cam 1!
-      for (let zw = 0.35; zw <= 2.48; zw += 0.18) {
-        addBox(5.47, 0.42, zw, 0.05, 2.08, 0.075, 0xc2610c);
+      // Hệ Lam đứng gỗ nhựa WPC 1 chiều (FrontSide quay Tây -X) ốp sát Tường Đông — nền gỗ ấm áp phía sau cây, tự ẩn khi xoay ra Đông!
+      addOneWayWall(5.50, 0.42, 1.40, 2.28, 2.08, -Math.PI / 2, 0x1e293b);
+      for (let zw = 0.34; zw <= 2.48; zw += 0.15) {
+        addOneWayWall(5.48, 0.42, zw, 0.075, 2.06, -Math.PI / 2, 0xc2610c);
       }
       addPlantPot(5.18, 0.42, 0.58, 0.95, 'EXT_13B_WPC');
       addPlantPot(5.18, 0.42, 1.12, 1.22, 'EXT_13B_WPC');
       addPlantPot(5.18, 0.42, 1.68, 1.12, 'EXT_13B_WPC');
       addPlantPot(5.18, 0.42, 2.22, 0.95, 'EXT_13B_WPC');
+      addFloorLabel(4.24, 0.05, -0.80, 1.08, 1.65, 'LỐI ĐI BẾP', '1.260mm · 4 Ô', '#064e3b', '#10b981');
+      addFloorLabel(4.26, 0.05, 1.40, 1.18, 1.75, 'VƯỜN WPC 2,3M', 'Lối đi 1,41m', '#064e3b', '#10b981');
       // Vách kính mờ 700×2100 ngăn gọn phía Nam Vườn cây che cụm bơm lọc khỏi tầm nhìn Ông Bà!
       addBox(5.12, 0.04, 2.58, 0.72, 2.10, 0.045, 0xcbd5e1, 0.46);
 
@@ -1427,8 +1464,11 @@
         valve.position.set(5.18, 0.62 + 1.48, zc);
         rootGroup.add(valve);
       });
-      addBox(4.95, 0.04, 3.70, 1.05, 1.80, 0.68, 0x64748b); // Bể Lọc 2 Tầng (1,05×0,68×1,80m) ép góc Đông Nam Trục A!
-      addBox(4.28, 0.04, 3.70, 0.28, 0.20, 0.68, 0x475569); // Bậc 280 cạnh bể lọc!
+      // Bể Lọc 2 Tầng xoay ngang (1,05×0,68×1,80m) ép góc Đông-Nam Trục A với bậc thăm 280 quay Tây!
+      addBox(4.95, 0.04, 3.70, 1.05, 0.84, 0.68, 0x475569); // Tầng 1 chứa nước sạch (+88cm)
+      addBox(4.56, 0.88, 3.70, 0.28, 0.03, 0.68, 0x0f172a); // Nắp bậc thăm 280
+      addBox(5.10, 0.88, 3.70, 0.77, 0.92, 0.68, 0x64748b); // Tầng 2 lọc 4 lớp (+1,80m)
+      addBox(5.10, 1.80, 3.70, 0.79, 0.03, 0.70, 0xdbeafe); // Nắp Inox 304 mở lật
 
       // 04 Đèn Sân Sau (L13a 3 đèn 4K + L13b 1 đèn tường 3K)
       createWallSconce({ x: 5.42, y: 2.20, z: -2.52, circuitId: 'EXT_13A_WASH', colorHex: cctToHex(4000) });
@@ -1442,12 +1482,12 @@
       createHeatmapPatch(-0.5, 0.06, -3.60, 1.65, 195, 'EXT_ALLEY');
 
       labelAnchors = [
-        { pos: new THREE.Vector3(-1.10, 2.55, -3.60), text: 'Đường Luồng Bắc 0,9m (L3A)', cls: 'sky' },
-        { pos: new THREE.Vector3(-5.85, 3.25, 0.45), text: 'Mặt Tiền & Hiên Basi (L4A/4B)', cls: 'amber' },
-        { pos: new THREE.Vector3(4.95, 2.45, -3.15), text: 'Giặt/HG-1 & Ô Rửa -3cm (L13a-1)', cls: 'sky' },
-        { pos: new THREE.Vector3(4.82, roofH + 0.05, -0.95), text: !altOptionActive ? 'Bếp Phụ 4 Ô · Xà Gồ +3.15m (L13a-2)' : 'PA Nâng Mái +3.72m Đáy BC', cls: 'rose' },
-        { pos: new THREE.Vector3(4.85, 2.25, 1.40), text: 'Vườn WPC 2,3m View S1B (L13b 3K)', cls: 'emerald' },
-        { pos: new THREE.Vector3(4.95, 2.35, 3.55), text: '2 Composite 1054 & Bể Lọc (L13a-4)', cls: 'purple' }
+        { pos: new THREE.Vector3(-1.10, 2.55, -3.60), text: 'Đường Luồng Bắc 0,9m (L3A)', cls: 'sky', cams: ['iso', 'top', 'alley', 'facade'] },
+        { pos: new THREE.Vector3(-5.85, 3.25, 0.45), text: 'Mặt Tiền & Hiên Basi (L4A/4B)', cls: 'amber', cams: ['top', 'facade'] },
+        { pos: new THREE.Vector3(4.95, 2.45, -3.15), text: 'Giặt/HG-1 & Ô Rửa -3cm (L13a-1)', cls: 'sky', cams: ['iso', 'top', 'kitchen', 'alley'] },
+        { pos: new THREE.Vector3(4.82, roofH + 0.05, -0.95), text: !altOptionActive ? 'Bếp Phụ 4 Ô · Xà Gồ +3.15m (L13a-2)' : 'PA Nâng Mái +3.72m Đáy BC', cls: 'rose', cams: ['iso', 'top', 'kitchen'] },
+        { pos: new THREE.Vector3(4.85, 2.25, 1.40), text: 'Vườn WPC 2,3m View S1B (L13b 3K)', cls: 'emerald', cams: ['iso', 'top', 'garden'] },
+        { pos: new THREE.Vector3(4.95, 2.35, 3.55), text: '2 Composite 1054 & Bể Lọc (L13a-4)', cls: 'purple', cams: ['iso', 'top'] }
       ];
     }
 
@@ -1947,9 +1987,10 @@
     function setCameraPreset(presetKey) {
       const cfg = ZONE_CONFIGS[currentZoneId];
       const camPreset = cfg.cameras[presetKey] || cfg.cameras.iso;
+      currentCamKey = cfg.cameras[presetKey] ? presetKey : 'iso';
       syncOrbitFromPos(camPreset.pos, camPreset.target);
       rootEl.querySelectorAll('[data-cam-preset]').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-cam-preset') === presetKey);
+        btn.classList.toggle('active', btn.getAttribute('data-cam-preset') === currentCamKey);
       });
     }
 
@@ -2214,6 +2255,7 @@
       const htmlParts = [];
       const tempV = new THREE.Vector3();
       labelAnchors.forEach(item => {
+        if (Array.isArray(item.cams) && !item.cams.includes(currentCamKey)) return;
         tempV.copy(item.pos).project(camera);
         if (tempV.z > 1) return;
         let x = (tempV.x * 0.5 + 0.5) * rect.width;
