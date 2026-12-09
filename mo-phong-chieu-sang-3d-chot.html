@@ -535,7 +535,7 @@
       </a>
       <nav class="nav-links" aria-label="Điều hướng">
         <a href="index.html">🏠 Trang Chủ</a>
-        <a href="#sec-3d-studio" class="active">🧊 1. Mô Phỏng 3D (7 Khu)</a>
+        <a href="#sec-3d-studio" class="active">🧊 1. Mô Phỏng 3D (4 Tầng Full)</a>
         <a href="#sec-2d-final">📐 2. Bản Vẽ 2D Chốt</a>
         <a href="#sec-switch-circuits">⚡ 3. Chia Lộ Công Tắc</a>
         <a href="#sec-spec-table">📋 4. Bảng 181 Đèn</a>
@@ -612,33 +612,35 @@
     </div>
   </div>
 
-  <!-- SECTION 1: INTERACTIVE 3D LIGHTING STUDIO (FINALIZED 7 ZONES) -->
+  <!-- SECTION 1: INTERACTIVE 3D LIGHTING STUDIO (4 FULL FLOORS + 4 DETAIL ZONES = 8 ZONES) -->
   <section id="sec-3d-studio">
     <div class="container">
       <div class="section-header">
-        <span class="section-eyebrow">1. PHÒNG LAB MÔ PHỎNG CHIẾU SÁNG 3D CHỐT THI CÔNG (THREE.JS WEBGL • 7 KHU VỰC)</span>
-        <h2 class="section-title">Xoay Camera 360° Cutaway 1 Chiều • Tầng 1 Full &amp; Sân Sau Chữ L 1:1 • Bàn Ăn 2×2 • Mini Φ45 • 3 Màu (3K/4K/5K)</h2>
+        <span class="section-eyebrow">1. PHÒNG LAB MÔ PHỎNG CHIẾU SÁNG 3D CHỐT THI CÔNG (THREE.JS WEBGL • 4 TẦNG FULL 100% + 4 SOI CẬN)</span>
+        <h2 class="section-title">Đầy Đủ 100% Mặt Bằng 4 Tầng (Gồm Cầu Thang · Hành Lang · 4 WC · 6 P.Ngủ · Sân Sau 1:1) • Tường Cutaway 360°</h2>
         <p class="section-desc">
-          Chọn từng khu vực bên dưới để trực tiếp trải nghiệm <strong>đúng cấu hình chốt thi công cuối cùng (mặc định bật 100% đèn để soi đủ mọi góc)</strong>: kiểm tra Tầng 1 Full với Mặt tiền/Hiên Basi, Đường luồng Bắc <code>0,9m</code>, Khung Bàn Ăn <code>2×2</code> thoát cánh Panasonic <code>Ø1,5m</code>, Thông tầng <code>L7</code>, <strong>Tab chuyên sâu Sân Sau Chữ L <code>8,1×1,86m</code> chuẩn 1:1 CAD</strong> (tường nhìn xuyên 1 chiều không chắn góc nhìn 360°), Master <code>PA 1C-1</code>, P.Thờ <code>PA1+W7</code> &amp; P.Làm Việc <code>5000K</code>, Trần nhôm Basi Tum &amp; WC <code>380mm</code>!
+          <strong>4 Tab đầu</strong> mô phỏng <strong>trọn vẹn 100% mặt bằng từng tầng theo hệ trục CAD 1:1</strong> (đã bổ sung đầy đủ <strong>Cầu Thang 4 tầng</strong>, <strong>Hành lang OPPLE</strong>, <strong>3 WC Chung 5 bóng 380mm &amp; Giếng trời</strong>, <strong>P.Ngủ Ông Bà &amp; P.Ngủ 1–4 + Ban công Đông</strong>, <strong>Mặt tiền, Luồng Bắc &amp; Sân sau</strong>); <strong>4 Tab sau</strong> dùng để soi cận chuyên sâu (Sân sau 8,1m, nằm ngửa test <code>Mini Φ45</code> 0% chói, test gương WC <code>380mm</code>).
         </p>
       </div>
 
       <div class="opple-studio-shell js-qvilla-3d-final">
         <div class="studio-top-bar">
-          <div class="zone-tab-group" role="tablist" aria-label="Chọn không gian 3D chốt thi công">
-            <button type="button" class="zone-tab-btn active" data-zone-tab="T1">🛋️ 1. Tầng 1 Full: Khách/Ăn 2×2 • L7 • Luồng &amp; Sân Sau</button>
-            <button type="button" class="zone-tab-btn" data-zone-tab="EXT_BACKYARD">🌿 2. Sân Sau Chữ L (8,1m) &amp; Đường Luồng Bắc (0,9m)</button>
-            <button type="button" class="zone-tab-btn" data-zone-tab="T2">🛌 3. Tầng 2: Master PA 1C-1 • Bo Dầm 20cm • Pantry D7A</button>
-            <button type="button" class="zone-tab-btn" data-zone-tab="T3">🪷 4. Tầng 3: P.Thờ PA1+W7 (3K) • P.LV (5K) • D7A</button>
-            <button type="button" class="zone-tab-btn" data-zone-tab="BED_AB">🛏️ 5. P.Ngủ A–B (4000K • 3 CT + Mini Φ45)</button>
-            <button type="button" class="zone-tab-btn" data-zone-tab="BED_BD">🛌 6. P.Ngủ B–D (4000K • Bỏ Ray • Mini Φ45)</button>
-            <button type="button" class="zone-tab-btn" data-zone-tab="TUM_WC">🪵 7. Tum (Trần Basi + OPPLE) &amp; WC (380mm)</button>
+          <div class="zone-tab-group" role="tablist" aria-label="Chọn 4 tầng full hoặc 4 góc soi cận 3D">
+            <button type="button" class="zone-tab-btn active" data-zone-tab="T1">🏢 1. Tầng 1 Full (60 Đèn · Thang · WC-01 · Ông Bà · Sân Sau)</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="T2">🏢 2. Tầng 2 Full (50 Đèn · Master · Thang · WC-T2 · PN1 &amp; PN2)</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="T3">🏢 3. Tầng 3 Full (49 Đèn · P.Thờ 3K · P.LV 5K · Thang · WC-T3 · PN3 &amp; 4)</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="TUM">🏢 4. Tầng Tum Full (22 Đèn · Thang · Kho Solar · Basi BBQ &amp; Phơi)</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="EXT_BACKYARD">🌿 5. Soi Cận: Sân Sau (8,1m) &amp; Luồng (0,9m)</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="BED_AB">🛏️ 6. Soi Cận: P.Ngủ A–B (Mini Φ45)</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="BED_BD">🛌 7. Soi Cận: P.Ngủ B–D (Bỏ Ray)</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="WC_DETAIL">🪞 8. Soi Cận: WC Chuẩn (Gương 380mm)</button>
           </div>
           <div class="studio-quick-bar">
             <button type="button" class="studio-chip btn-toggle-alt-option" style="border-color:rgba(245,158,11,0.55);color:#fde68a;">🔄 So sánh Chốt Final ↔ Bản Cũ</button>
             <button type="button" class="studio-chip" style="border-color:rgba(16,185,129,0.5);color:#6ee7b7;" onclick="openBlueprintModal('assets/tran_den_final/lighting_02.jpg', 'Mặt Bằng Ánh Sáng Chốt Tầng 1 (Sảnh Phẳng 3 Bóng • Bàn Ăn 2×2 & Quạt Panasonic • Thông Tầng L7 • Đảo 36°)')">📐 CAD Đèn T1</button>
             <button type="button" class="studio-chip" style="border-color:rgba(56,189,248,0.5);color:#bae6fd;" onclick="openBlueprintModal('assets/tran_den_final/lighting_03.jpg', 'Mặt Bằng Ánh Sáng Chốt Tầng 2 (Master PA 1C-1 · Bo Dầm +2.920m · Vòm Tây 1450 · Pantry D7A)')">📐 CAD Đèn T2</button>
             <button type="button" class="studio-chip" style="border-color:rgba(168,85,247,0.5);color:#e9d5ff;" onclick="openBlueprintModal('assets/tran_den_final/lighting_04.jpg', 'Mặt Bằng Ánh Sáng Chốt Tầng 3 (P.Thờ PA1+W7 65° 3K • P.LV 5000K • Đọc Sách D7A 3K)')">📐 CAD Đèn T3</button>
+            <button type="button" class="studio-chip" style="border-color:rgba(245,158,11,0.5);color:#fde68a;" onclick="openBlueprintModal('assets/tran_den_final/lighting_05.jpg', 'Mặt Bằng Ánh Sáng Chốt Tầng Tum (07 OPPLE Trong Nhà + 15 Downlight Trần Nhôm Basi)')">📐 CAD Đèn Tum</button>
             <button type="button" class="studio-chip" style="border-color:rgba(244,63,94,0.5);color:#fda4af;" onclick="openBlueprintModal('assets/tran_den_final/lighting_06.jpg', 'Bảng Tổng Hợp 181 Bộ Đèn OSRAM + OPPLE & Cẩm Nang Chỉnh Góc Chóa (Trang 6/6)')">📋 Bảng BOQ 181 Đèn</button>
             <a href="#sec-switch-circuits" class="studio-chip" style="border-color:rgba(250,204,21,0.55);color:#fde047;text-decoration:none;">⚡ Xem 4 Tờ Chia Lộ Công Tắc ↓</a>
           </div>
