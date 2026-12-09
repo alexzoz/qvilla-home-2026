@@ -1,9 +1,9 @@
 /**
  * Q VILLA — PHÒNG LAB CHIẾU SÁNG 3D NÂNG CẤP (ZEN DIMMER 24V • THẠCH CAO • SÂN SAU • ĐƯỜNG LUỒNG)
- * Kết hợp hồ sơ chốt 180–181 đèn OSRAM CRI 97 + OPPLE (conversation 264c10df) & triết lý @thietkechieusang:
+ * Kết hợp hồ sơ chốt 177–178 đèn OSRAM CRI 97 + OPPLE (conversation 264c10df) & triết lý @thietkechieusang:
  *  - Đồng bộ 02 Quạt trần Panasonic 5 cánh KHÔNG ĐÈN (Ø1,50m · L6 Khách & L6A Bàn ăn): giữ 12 bóng viền Khách (264–306 lx),
  *    nâng cấp Bàn ăn L5A lên khung 2×2 (1.400×1.725mm, +3 bóng ròng, 307 lx CRI 97, 0% chớp cánh Ø1,50m!) & bổ sung Lộ 7 Thông tầng (T1-03)
- *  - Đổi 17 bóng điểm nhấn sang 3000K (0₫ chênh giá): 03 Đảo Bếp 36° + 12 Mini Φ45 đuôi giường + 02 Tranh Master 24°
+ *  - Đổi 15 bóng điểm nhấn sang 3000K (0₫ chênh giá): 03 Đảo Bếp 36° + 12 Mini Φ45 đuôi giường (Master PA1 bỏ 02 Spot rọi tranh trần, dùng LED hốc tranh Đợt 2!)
  *  - Tách lộ Phòng Khách L3a (04 bóng nhấn vách TV/Sofa 3K) + L3b (08 bóng nền 4K) — 0% đèn cây chiếm diện tích!
  *  - Gói Dimmer LED 24V (chạy trên 13 nguồn OSRAM 24V thường) với hiệu ứng Fade-in / Fade-out 1.8s & Bật Tuần Tự
  *  - Bổ sung ĐẦY ĐỦ mô hình 3D Sân Sau Chữ L (8,10×1,86m, 4 công năng + Mái kính + Lam Z + Đáy ban công T2)
@@ -15,7 +15,7 @@
 
   const CCT_HEX = {
     2700: 0xffab40, // Vàng siêu ấm: Trúc Chỉ, LED gầm giường cảm biến đêm, vách W7
-    3000: 0xffcf7a, // Vàng ấm nghỉ dưỡng: LED hắt 24V, 17 bóng điểm nhấn (Đảo/Mini45/Tranh), P.Thờ, Vườn WPC, BBQ
+    3000: 0xffcf7a, // Vàng ấm nghỉ dưỡng: LED hắt 24V, 15 bóng điểm nhấn (Đảo/Mini45), P.Thờ, Vườn WPC, BBQ
     3500: 0xffe4b8, // Trung tính ấm: Vòm Barrisol, Quạt đèn chế độ ăn tối
     4000: 0xfff8ec, // Trung tính sạch: Đèn nền 65° toàn nhà, Bếp, Lavabo 380mm, Đường luồng & Sân sau công năng
     5000: 0xe3f2ff  // Trắng tập trung: Duy nhất Phòng Làm Việc Đôi T3 ban ngày
@@ -177,31 +177,30 @@
 
     T2_MASTER: {
       id: 'T2_MASTER',
-      badge: 'TẦNG 2 • MASTER PA 1C-1 (MINI Φ45 & TRANH 3000K • DIMMER 24V • GẦM GIƯỜNG) + PANTRY D7A',
-      title: 'Tầng 2 Master PA 1C-1: Đồng Màu 3000K Nghỉ Dưỡng (Mini Φ45 & Tranh 3K) • Dimmer Hộp +3.08 • LED Gầm Giường • Cây Logia',
-      subtitle: 'Đã nâng cấp theo @thietkechieusang: 02 Mini Φ45 đuôi giường & 02 Spot rọi Tranh vách 2,24m chuyển 3000K hết lệch màu • LED hộp trần M14 Dimmer 24V mượt • LED gầm giường + sau vách đầu giường cảm biến chạm dimmer 24V • Đèn rọi cây xanh Logia 3K xuyên kính • Bo dầm 20cm phẳng +2.92m',
+      badge: 'TẦNG 2 • MASTER PA 1C-1 GỌN (MINI Φ45 3000K • BỎ RỌI TRANH TRẦN • DIMMER 24V) + PANTRY D7A',
+      title: 'Tầng 2 Master PA 1C-1 (PA1 Gọn Sạch): Đồng Màu 3000K Nghỉ Dưỡng (Mini Φ45 3K & LED Hốc Tranh) • Dimmer Hộp +3.08 • LED Gầm Giường',
+      subtitle: 'Đã chuẩn hóa PA1 gọn sạch + nâng cấp @thietkechieusang: Bỏ 02 Spot rọi tranh trần sát hộc rèm (dùng LED hắt hốc tranh Đợt 2) • Hộp Ngủ cân đối thoát Tủ #3 • 02 Mini Φ45 đuôi giường 3000K đồng màu LED hắt • Khu Thay đồ 05 bóng (04 tủ 36° + 01 bàn phấn 65° chính tâm gương 380mm) • LED gầm giường cảm biến chạm 24V • Bo dầm 20cm phẳng +2.92m',
       dims: { w: 7.4, d: 7.8, h: 3.08 },
       defaultTilt: 18,
       defaultBeam: 24,
       defaultDim: 100,
-      optionLabel: 'So sánh Chống Chói & Lệch Màu: Chốt Nâng Cấp (Mini Φ45 & Tranh 3K + Gầm Giường) ↔ Lỗi Cũ (Đèn Giữa Giường 4K)',
+      optionLabel: 'So sánh Chống Chói & Lệch Màu: Chốt Nâng Cấp (Mini Φ45 3K + LED Hốc Tranh + Gầm Giường) ↔ Lỗi Cũ (Đèn Giữa Giường 4K)',
       cameras: {
         iso:    { pos: [5.6, 6.9, 7.6], target: [0.3, 1.0, -0.1], name: '🎥 1. Tổng Thể Master PA 1C-1 + Pantry' },
         top:    { pos: [0.3, 12.8, 0.01], target: [0.3, 0, 0], name: '🗺️ 2. Mặt Bằng CAD PA 1C-1 (Top-Down)' },
-        bed:    { pos: [-0.45, 0.85, -3.05], target: [-0.45, 1.75, -0.55], name: '🛌 3. Nằm Ngửa Test 0% Chói & Tranh 3K' },
+        bed:    { pos: [-0.45, 0.85, -3.05], target: [-0.45, 1.75, -0.55], name: '🛌 3. Nằm Ngửa Test 0% Chói & Vách Tranh LED' },
         dress:  { pos: [1.05, 1.45, -0.35], target: [-0.70, 1.35, 1.05], name: '💎 4. Thay Đồ: Vòm Tây 1.45m & Gương 380' },
         pantry: { pos: [3.2, 1.85, 1.45], target: [2.45, 1.25, -1.65], name: '🚰 5. Pantry RO D7A (+3.000m)' }
       },
       circuits: [
-        { id: 'M14', code: 'Lộ 14 (LED Hắt +3.08 & Rèm — DIMMER 24V)', name: 'LED COB 24V 3000K hắt 4 cạnh hộp ngủ + khe rèm Logia (Fade-in 1.8s, Dim 10–100%, KHÔNG xẻ LED bụng dầm!)', watt: 85, cct: 3000, luxContrib: 55, on: true, dimmable: true, aimable: false },
+        { id: 'M14', code: 'Lộ 14 (LED Hắt +3.08 & Rèm — DIMMER 24V)', name: 'LED COB 24V 3000K hắt 4 cạnh hộp ngủ cân đối 1,74×1,74m + khe rèm Logia (Fade-in 1.8s, Dim 10–100%, KHÔNG xẻ LED bụng dầm!)', watt: 85, cct: 3000, luxContrib: 55, on: true, dimmable: true, aimable: false },
         { id: 'M_BED24V', code: 'LED Gầm & Đầu Giường (Chạm Dimmer 24V)', name: 'Đợt 2 chi phí thấp chuẩn Huy: LED 2700K gầm giường + hắt sau vách đầu giường + cảm biến chạm dimmer 24V (tắt đèn báo xanh)', watt: 24, cct: 2700, luxContrib: 35, on: true, dimmable: true, aimable: false },
         { id: 'M_CT1', code: 'CT1 Đầu Giường (24° 4K · Thoát Dầm 400mm)', name: '02 Spotlight OSRAM 8W 24° 4000K dịch cách tường Bắc 400mm (thoát dầm 200mm), bước 1.500mm — đọc sách/sinh hoạt', watt: 16, cct: 4000, luxContrib: 75, on: true, dimmable: false, aimable: true, defaultTilt: 15, defaultYaw: 180, beam: 24 },
-        { id: 'M_CT2', code: 'CT2 Tủ #3 & Nền (65° 4K)', name: '02 Downlight OSRAM 65° Đen 10W 4000K trước tủ áo âm tường #3 (bật khi dọn phòng / lấy đồ)', watt: 20, cct: 4000, luxContrib: 95, on: true, dimmable: false, aimable: false },
+        { id: 'M_CT2', code: 'CT2 Tủ #3 (65° 4K · Thoát Gờ Hộp Trần)', name: '02 Downlight OSRAM 65° Đen 10W 4000K cách Đông 760mm trước tủ áo âm tường #3 (thoát hoàn toàn gờ hộp trần +3.080m)', watt: 20, cct: 4000, luxContrib: 95, on: true, dimmable: false, aimable: false },
         { id: 'M_CT3', code: 'CT3 Mini Φ45 Đuôi Giường (ĐÃ ĐỔI 3000K!)', name: '02 OSRAM Mini Φ45 (5–6W · 24° · 3000K đồng màu LED hắt!) cách đuôi 200mm, bước 150mm, 0% chói', watt: 12, cct: 3000, luxContrib: 65, on: true, dimmable: false, aimable: false },
-        { id: 'M_TRANH', code: 'Rọi Tranh / Frame TV (ĐÃ ĐỔI 3000K!)', name: '02 Spotlight OSRAM 8W 24° 3000K cách vách 2,24m đúng 300mm — bẻ 18° tôn bức tranh ấm chuẩn Boutique Hotel', watt: 16, cct: 3000, luxContrib: 90, on: true, dimmable: false, aimable: true, defaultTilt: 18, defaultYaw: 0, beam: 24 },
         { id: 'M17', code: 'Lộ 17 (Vòm Barrisol Tây 1.45m)', name: 'Vòm Mặt Trăng Ø1.200mm (3500K · âm +150mm · đồng tâm Đảo kính R80) + 01 OSRAM 65° cửa O1', watt: 70, cct: 3500, luxContrib: 210, on: true, dimmable: true, aimable: false },
-        { id: 'M18', code: 'Lộ 18 (06 Bóng Thay Đồ PA 1C-1 · 4K)', name: '04 Spot 36° bẻ 18° rọi Tủ Áp Tây 2,24m & Tủ #1/#2 + 02 DL 65° Bàn Phấn cách gương 380mm', watt: 60, cct: 4000, luxContrib: 215, on: true, dimmable: false, aimable: true, defaultTilt: 18, defaultYaw: 0, beam: 36 },
-        { id: 'M19', code: 'Lộ 19 (LED Nội Thất & Tủ Cảm Biến)', name: 'LED Bàn Đảo R80 + 05 khoang Tủ Áp Tây + Tủ #1-#3 (cảm biến mở cánh cửa)', watt: 78, cct: 3000, luxContrib: 115, on: true, dimmable: true, aimable: false },
+        { id: 'M18', code: 'Lộ 18 (05 Bóng Thay Đồ PA 1C-1 · 4K)', name: '04 Spot 36° bẻ 18° rọi Tủ Áp Tây 2,24m & Tủ #1/#2 + 01 DL 65° Chính Tâm Bàn Phấn cách gương 380mm (thoát Tủ #1)', watt: 50, cct: 4000, luxContrib: 205, on: true, dimmable: false, aimable: true, defaultTilt: 18, defaultYaw: 0, beam: 36 },
+        { id: 'M19', code: 'Lộ 19 (LED Hốc Tranh PA 1C-1 & Tủ Cảm Biến)', name: 'LED Hắt Hốc Tranh Vách PA 1C-1 3000K (Đợt 2, bỏ đèn trần) + LED Đảo R80 + Tủ Áp Tây + Tủ #1-#3', watt: 78, cct: 3000, luxContrib: 115, on: true, dimmable: true, aimable: false },
         { id: 'M_LOGIA', code: 'Lộ 26 Logia & Cây Xanh Xuyên Kính (3K)', name: '03 Downlight Basi Logia 3000K + Đèn rọi chậu cây 24V 3K tạo view xanh ấm nhìn từ giường', watt: 33, cct: 3000, luxContrib: 40, on: true, dimmable: true, aimable: false },
         { id: 'M_PANTRY', code: 'Pantry RO D7A (+3.0m) & Hành Lang', name: '01 DL 65° 4000K trần phẳng Pantry D7A + OSRAM 65° hành lang T2', watt: 40, cct: 4000, luxContrib: 120, on: true, dimmable: false, aimable: false },
         { id: 'M20', code: 'WC Master (Lavabo 380mm + Gầm Tủ 3K)', name: 'WC2: 01 Lavabo 380mm + 02 IP44 + LED Gương 4K + LED gầm tủ Lavabo 3000K đi đêm', watt: 64, cct: 4000, luxContrib: 195, on: true, dimmable: false, aimable: false }
@@ -209,25 +208,25 @@
       scenes: [
         {
           id: 'master_full',
-          name: '✨ 1. Bật Hết 100% Master PA 1C-1 + Pantry D7A (Đủ 12 Lộ)',
-          desc: 'Mặc định bật toàn bộ Master PA 1C-1 + Pantry D7A + WC Master + Logia để soi đủ toàn bộ đèn & bản vẽ khoét lỗ thạch cao',
-          activeCircuits: ['M14', 'M_BED24V', 'M_CT1', 'M_CT2', 'M_CT3', 'M_TRANH', 'M17', 'M18', 'M19', 'M_LOGIA', 'M_PANTRY', 'M20'],
-          dimLevel: 100, presetTilt: 18, targetLux: 450, ugr: '13.4 (Khớp 100% PA 1C-1)'
+          name: '✨ 1. Bật Hết 100% Master PA 1C-1 + Pantry D7A (Đủ 11 Lộ)',
+          desc: 'Mặc định bật toàn bộ Master PA 1C-1 (PA1 gọn sạch bỏ rọi tranh trần) + Pantry D7A + WC Master + Logia để soi đủ toàn bộ đèn & bản vẽ khoét lỗ thạch cao',
+          activeCircuits: ['M14', 'M_BED24V', 'M_CT1', 'M_CT2', 'M_CT3', 'M17', 'M18', 'M19', 'M_LOGIA', 'M_PANTRY', 'M20'],
+          dimLevel: 100, presetTilt: 18, targetLux: 440, ugr: '13.2 (Khớp 100% PA 1C-1)'
         },
         {
           id: 'master_resort',
           name: '🏨 2. Nghỉ Dưỡng Boutique Hotel (Thuần 3000K · Fade-in ZEN)',
-          desc: 'Đúng bài LK An Hưng P2: M14 (Dim 60%) + Tranh 3K + Mini Φ45 3K + Gầm giường 2700K (45%) + Cây xanh Logia 3K xuyên kính — 0% lệch màu!',
-          activeCircuits: ['M14', 'M_BED24V', 'M_CT3', 'M_TRANH', 'M_LOGIA', 'M19'],
-          staggerGroups: [['M_BED24V', 'M_LOGIA'], ['M14', 'M19'], ['M_TRANH', 'M_CT3']],
-          dimLevel: 60, presetTilt: 18, targetLux: 165, ugr: '10.2 (Đồng màu 3000K Resort)'
+          desc: 'Đúng bài LK An Hưng P2: M14 (Dim 60%) + LED hốc tranh vách 3K (M19) + Mini Φ45 3K + Gầm giường 2700K (45%) + Cây xanh Logia 3K xuyên kính — 0% lệch màu!',
+          activeCircuits: ['M14', 'M_BED24V', 'M_CT3', 'M_LOGIA', 'M19'],
+          staggerGroups: [['M_BED24V', 'M_LOGIA'], ['M14', 'M19'], ['M_CT3']],
+          dimLevel: 60, presetTilt: 18, targetLux: 155, ugr: '10.0 (Đồng màu 3000K Resort)'
         },
         {
           id: 'master_dress',
-          name: '💎 3. Phối Đồ & Trang Điểm Studio (440 Lux · Tách Hẳn Khu Ngủ)',
-          desc: 'Bật riêng Khu Thay Đồ (Vòm Tây 1.45m + 06 bóng L18 + LED tủ M19) — Khu ngủ tối dịu cho người nằm trên giường',
+          name: '💎 3. Phối Đồ & Trang Điểm Studio (435 Lux · Tách Hẳn Khu Ngủ)',
+          desc: 'Bật riêng Khu Thay Đồ (Vòm Tây 1.45m + 05 bóng L18 chuẩn quang học + LED tủ M19) — Khu ngủ tối dịu cho người nằm trên giường',
           activeCircuits: ['M17', 'M18', 'M19', 'M_BED24V'],
-          dimLevel: 85, presetTilt: 18, targetLux: 440, ugr: '13.2 (Chuẩn CRI 97 không sập bóng)'
+          dimLevel: 85, presetTilt: 18, targetLux: 435, ugr: '13.0 (Chuẩn CRI 97 không sập bóng)'
         },
         {
           id: 'master_sleep_prep',
@@ -1538,10 +1537,9 @@
       addBox(mx, h - 0.16, -3.35, 3.44, 0.16, 0.50, 0x475569, 0.52, drywallGroup);
       addDrywallFramingSlab(mx, h - 0.16, 0.55, 3.44, 3.15, 0x38bdf8);
       addDrywallPSUBox(mx + 1.12, h - 0.10, -0.35, 'Lỗ thăm ĐH: Nguồn + Dimmer M14');
-      addFourSidedCoffer(mx, h, -2.18, 2.20, 1.74, 'M14', cctToHex(3000));
+      addFourSidedCoffer(mx, h, -2.18, 1.74, 1.74, 'M14', cctToHex(3000));
       createCoveStrip({ x: mx - 1.58, y: h - 0.14, z: -2.20, w: 0.10, d: 2.35, circuitId: 'M14', colorHex: cctToHex(3000) });
-      addLinearACSlot(mx - 1.42, h - 0.16, -2.25, 0.15, 0.98);
-      addLinearACSlot(mx + 1.42, h - 0.16, -2.25, 0.15, 0.98);
+      addLinearACSlot(mx, h - 0.16, -0.96, 1.10, 0.14);
 
       // CT1 + CT2
       [mx - 0.75, mx + 0.75].forEach((xp) => {
@@ -1567,16 +1565,12 @@
         });
       }
 
-      // Vách Tủ Áp Tây PA 1C-1 (2,24m) & Tranh 3000K!
+      // Vách Tủ Áp Tây PA 1C-1 (2,24m) — PA1: Bỏ 02 Spot trần rọi tranh, dùng LED hắt hốc tranh ấm Đợt 2 (M19)!
       const xCab = mx - 0.60;
       addBox(xCab, 0, -0.58, 2.24, 2.92, 0.55, 0x334155);
       addBox(xCab + 0.05, 1.05, -0.87, 1.22, 1.18, 0.04, 0xd97706);
+      createCoveStrip({ x: xCab + 0.05, y: 1.66, z: -0.88, w: 1.26, d: 0.05, circuitId: 'M19', colorHex: cctToHex(3000) });
       createCoveStrip({ x: xCab, y: 2.35, z: -0.29, w: 2.08, d: 0.05, circuitId: 'M19', colorHex: cctToHex(3000) });
-
-      const artHex = !altOptionActive ? cctToHex(3000) : cctToHex(4000);
-      [xCab - 0.32, xCab + 0.43].forEach((xp) => {
-        createFixtureLight({ x: xp, y: h - 0.16, z: -1.15, circuitId: 'M_TRANH', colorHex: artHex, watt: 8, baseTiltDeg: 18, baseYawDeg: 0, beamDeg: 24, fixtureKind: 'spot' });
-      });
 
       // Khu Thay Đồ PA 1C-1: Vòm Tây 1.45m + Đảo R80 + Tủ #1/#2 + Bàn Phấn 380mm
       const xDome = mx - 0.27;
@@ -1598,9 +1592,7 @@
       [mx - 1.08, mx + 1.08].forEach((xp) => {
         createFixtureLight({ x: xp, y: h - 0.12, z: 1.24, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, baseTiltDeg: 18, baseYawDeg: 0, beamDeg: 36, fixtureKind: 'spot' });
       });
-      [0.02, 0.68].forEach((zp) => {
-        createFixtureLight({ x: mx - 1.32, y: h - 0.12, z: zp, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
-      });
+      createFixtureLight({ x: mx - 1.32, y: h - 0.12, z: 0.35, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
 
       // WC Master + LED Gầm tủ 3K
       const wcH = 2.40;
@@ -1628,7 +1620,7 @@
       labelAnchors = [
         { pos: new THREE.Vector3(mx, 0.35, -1.55), text: 'LED Gầm & Đầu Giường 2700K (Chạm Dimmer 24V)', cls: 'amber' },
         { pos: new THREE.Vector3(mx, 2.85, -1.16), text: !altOptionActive ? 'CT3 Mini Φ45 Đuôi Giường (ĐÃ ĐỔI 3000K!)' : '⚠️ Lỗi Cũ: Đèn Giữa Giường 4K', cls: !altOptionActive ? 'emerald' : 'rose' },
-        { pos: new THREE.Vector3(xCab, 1.95, -0.86), text: 'Tranh PA 1C-1: 02 Spot 24° 3000K (18°)', cls: 'amber' },
+        { pos: new THREE.Vector3(xCab, 1.95, -0.86), text: 'Vách PA 1C-1: LED Hốc Tranh 3K (Bỏ đèn trần)', cls: 'amber' },
         { pos: new THREE.Vector3(mx - 2.35, 1.25, -2.10), text: 'Logia: Rọi Cây 3000K Xuyên Kính', cls: 'emerald' },
         { pos: new THREE.Vector3(mx + 1.12, 2.75, -0.35), text: 'Lỗ Thăm ĐH: Đặt Nguồn + Dimmer M14', cls: 'sky' }
       ];
