@@ -120,8 +120,8 @@
       defaultDim: 100,
       optionLabel: 'So sánh Cốt Mái Sân Sau: Mái Kính +3.15m (Đáy BC T2 cao hơn 57,5cm) ↔ PA Nâng Mái Bằng Đáy Ban Công +3.725m',
       cameras: {
-        iso:     { pos: [-2.2, 5.2, 4.4], target: [4.2, 1.05, -0.15], name: '🎥 1. Toàn Cảnh 8,1m Sân Sau (Chính Diện CAD)' },
-        top:     { pos: [-0.4, 18.4, 0.01], target: [-0.4, 0, 0.0], name: '🗺️ 2. Mặt Bằng Chuẩn 1:1 (Top-Down)' },
+        iso:     { pos: [-2.8, 5.8, 5.8], target: [3.8, 1.0, -0.05], name: '🎥 1. Toàn Cảnh 8,1m Sân Sau (Chính Diện CAD)' },
+        top:     { pos: [-0.95, 18.4, 0.01], target: [-0.95, 0, 0.0], name: '🗺️ 2. Mặt Bằng Chuẩn 1:1 (Top-Down)' },
         kitchen: { pos: [0.35, 2.35, -0.85], target: [5.15, 0.95, -1.95], name: '🔥 3. Cận Cảnh Bếp 4 Ô, Ô Rửa -3cm & Giặt/HG-1' },
         garden:  { pos: [1.65, 1.52, 1.35], target: [5.25, 1.15, 1.40], name: '🌿 4. Nhìn Từ Cửa Sổ Ông Bà S1B Ra Vườn WPC!' },
         alley:   { pos: [-6.6, 2.45, -5.85], target: [1.8, 1.15, -3.55], name: '🚶 5. Đường Luồng Bắc 0,9m (Tây → Đông)' },
@@ -1443,8 +1443,8 @@
       addPlantPot(5.18, 0.42, 1.12, 1.22, 'EXT_13B_WPC');
       addPlantPot(5.18, 0.42, 1.68, 1.12, 'EXT_13B_WPC');
       addPlantPot(5.18, 0.42, 2.22, 0.95, 'EXT_13B_WPC');
-      addFloorLabel(4.24, 0.05, -0.80, 1.08, 1.65, 'LỐI ĐI BẾP', '1.260mm · 4 Ô', '#064e3b', '#10b981');
-      addFloorLabel(4.26, 0.05, 1.40, 1.18, 1.75, 'VƯỜN WPC 2,3M', 'Lối đi 1,41m', '#064e3b', '#10b981');
+      addFloorLabel(4.24, 0.05, -0.80, 1.14, 0.36, 'LỐI ĐI BẾP', '1.260mm · 4 Ô', '#064e3b', '#10b981');
+      addFloorLabel(4.26, 0.05, 1.40, 1.24, 0.38, 'VƯỜN WPC 2,3M', 'Lối đi 1,41m', '#064e3b', '#10b981');
       // Vách kính mờ 700×2100 ngăn gọn phía Nam Vườn cây che cụm bơm lọc khỏi tầm nhìn Ông Bà!
       addBox(5.12, 0.04, 2.58, 0.72, 2.10, 0.045, 0xcbd5e1, 0.46);
 
