@@ -81,8 +81,8 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 0;
-      gap: 14px;
+      padding: 8px 0;
+      gap: 8px;
     }
 
     .brand {
@@ -159,56 +159,57 @@
       color: #fff;
     }
 
-    /* Hero KPI Overview */
+    /* Hero KPI Overview — Compact Sleek Bar */
     .hero {
-      padding: 36px 0 28px;
+      padding: 14px 0 12px;
       border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.1), transparent 45%),
-                  radial-gradient(circle at 15% 80%, rgba(56, 189, 248, 0.08), transparent 45%);
+      background: radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.09), transparent 45%),
+                  radial-gradient(circle at 15% 80%, rgba(56, 189, 248, 0.07), transparent 45%);
     }
 
     .hero-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      margin-bottom: 24px;
+      align-items: center;
+      gap: 8px 16px;
+      margin-bottom: 10px;
     }
 
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 4px 12px;
+      padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
     }
 
     .hero h2 {
-      font-size: 2rem;
+      font-size: 1.32rem;
       font-weight: 800;
       line-height: 1.2;
-      margin-bottom: 8px;
+      margin-bottom: 3px;
     }
 
     .hero p {
       color: var(--text-muted);
-      max-width: 860px;
-      font-size: 0.98rem;
+      max-width: 1040px;
+      font-size: 0.84rem;
+      line-height: 1.42;
     }
 
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      gap: 8px;
     }
 
     @media (max-width: 1024px) {
@@ -226,8 +227,8 @@
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
+      border-radius: 10px;
+      padding: 8px 12px 8px 14px;
       position: relative;
       overflow: hidden;
     }
@@ -247,25 +248,85 @@
     .kpi-card.purple::before { background: var(--purple); }
 
     .kpi-label {
-      font-size: 0.76rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 1px;
     }
 
     .kpi-val {
-      font-size: 1.35rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: #fff;
-      margin-bottom: 6px;
+      margin-bottom: 2px;
+      line-height: 1.2;
     }
 
     .kpi-sub {
-      font-size: 0.84rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
-      line-height: 1.45;
+      line-height: 1.32;
+    }
+
+    /* Responsive 3D & TOTO Catalog Grids */
+    .toto-3d-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .toto-boq-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .toto-boq-table th,
+    .toto-boq-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .toto-boq-table th {
+      background: rgba(15, 23, 42, 0.85);
+      color: #94a3b8;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .toto-boq-table tr.group-row td {
+      background: rgba(56, 189, 248, 0.11);
+      color: #7dd3fc;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .toto-boq-table tr.group-row-jp td {
+      background: rgba(168, 85, 247, 0.14);
+      color: #e9d5ff;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .toto-boq-table tr.total-row td {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-weight: 800;
+      font-size: 0.92rem;
+      border-top: 2px solid rgba(16, 185, 129, 0.45);
+    }
+
+    @media (max-width: 900px) {
+      .toto-3d-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* Section Defaults */
@@ -1492,10 +1553,10 @@
       <nav class="nav-links" aria-label="Điều hướng chính">
         <a href="index.html" class="nav-switch" style="border-color:rgba(245,158,11,0.55);color:#fde68a;">🏠 Trang Chủ &amp; Dự Toán</a>
         <a href="op-lat-chia-gach.html?zone=wc01" class="nav-switch" style="border-color:#14b8a6;color:#5eead4;background:rgba(20,184,166,0.16);">📐 Chia Gạch WC 60×120 (Dọc/Ngang)</a>
-        <a href="#sec-visualizer">1. Mặt Bằng 2D</a>
-        <a href="#sec-costho" style="border-color: var(--accent); color: var(--accent);">2. Cos Thô Ô Cửa</a>
-        <a href="#sec-3d" style="border-color: #34d399; color: #34d399; background: rgba(16, 185, 129, 0.14);">🧊 3. Mô Hình 3D Vật Liệu Thật</a>
-        <a href="#sec-wc02-cabin-boncau" style="border-color: #f59e0b; color: #fde68a; background: rgba(245, 158, 11, 0.18);">🚿 4. Chuẩn Hóa Cabin Kính &amp; Bồn Cầu Đặt Sàn (3D)</a>
+        <a href="#sec-wc02-cabin-boncau" style="border-color: #f59e0b; color: #fde68a; background: rgba(245, 158, 11, 0.22);">🚿 1. 3D Thiết Bị TOTO &amp; Cabin Kính</a>
+        <a href="#sec-visualizer">2. Mặt Bằng 2D</a>
+        <a href="#sec-costho" style="border-color: var(--accent); color: var(--accent);">3. Cos Thô Ô Cửa</a>
+        <a href="#sec-3d" style="border-color: #34d399; color: #34d399; background: rgba(16, 185, 129, 0.14);">🧊 4. Mô Hình 3D WebGL</a>
         <a href="#sec-wc02-elevation" style="border-color: var(--sky); color: var(--sky);">5. Mặt Cắt Đứng Tường WC</a>
         <a href="#sec-cross">6. Cấu Tạo Chi Tiết</a>
         <a href="#sec-tables">7. Bảng Tra Cứu</a>
@@ -1512,67 +1573,300 @@
     </div>
   </header>
 
-  <!-- Hero Overview -->
+  <!-- Hero Overview (Compact) -->
   <div class="hero">
     <div class="container">
       <div class="hero-top">
         <div>
-          <span class="hero-eyebrow">👷 Cẩm Nang Giám Sát Hiện Trường</span>
+          <span class="hero-eyebrow">👷 Cẩm Nang Giám Sát Hiện Trường • Chốt Thiết Bị 100% Full TOTO</span>
           <h2>Toàn Cảnh 04 Nhà Vệ Sinh (Tầng 1, Tầng 2, Tầng 3)</h2>
           <p>
-            Đối chiếu chéo trực tiếp từ <strong>Hồ sơ Kiến trúc (<code>ThiCongKienTruc.pdf</code>)</strong> và
-            <strong>Hồ sơ Kết cấu (<code>ThiCongKetCau.pdf</code>)</strong>. Toàn bộ kích thước trên bản vẽ là
-            <strong>kích thước hoàn thiện</strong> — trang web này bóc tách chi tiết từng bức tường xây gạch đặc,
-            từng thanh lanh tô BTCT, kích thước chừa lỗ cửa thô và 5 xung đột bản vẽ cần lưu ý trước khi xây.
+            Đối chiếu chéo <code>ThiCongKienTruc.pdf</code> &amp; <code>ThiCongKetCau.pdf</code> (kích thước hoàn thiện) • Đã cập nhật <strong>Phối cảnh 3D thiết bị thật 100% Full TOTO (VN + Sen Nhật Nội Địa)</strong> ở ngay đầu trang để 2 vợ chồng cùng xem &amp; chốt.
           </p>
         </div>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card amber">
-          <div class="kpi-label">Số Lượng & Phân Loại</div>
-          <div class="kpi-val">04 Phòng WC (2 Mẫu)</div>
-          <div class="kpi-sub">
-            • <strong>Mẫu WC-01 (3 phòng):</strong> Tầng 1, Tầng 2, Tầng 3 (Trục 2–3, cạnh cầu thang & giếng trời).<br>
-            • <strong>Mẫu WC-02 (1 phòng):</strong> WC Master Tầng 2 (Trục 1–2, chia 3 khoang). <em>(Tầng Tum là Kho)</em>.
-          </div>
+          <div class="kpi-label">04 Phòng WC (2 Mẫu)</div>
+          <div class="kpi-val">3× WC-01 &amp; 1× Master</div>
+          <div class="kpi-sub">WC-01 (T1, T2, T3) • WC-02 Master T2 chia 3 khoang</div>
         </div>
         <div class="kpi-card emerald">
-          <div class="kpi-label">Quy Cách Tường Xây & Cốt Sàn</div>
-          <div class="kpi-val">100% Gạch Đặc M75</div>
-          <div class="kpi-sub">
-            • Xây gạch đất nung đặc M75, vữa XM M50 (<code>KT-1.03</code>, <code>KC-2</code>).<br>
-            • Tường 110 ốp gạch 1 mặt = <code>150mm</code> (<code>15+110+25</code>).<br>
-            • Sàn BTCT hạ âm <code>-50mm</code>, ngâm nước XM tối thiểu 7 ngày đêm.
-          </div>
+          <div class="kpi-label">Chốt TBVS 100% Full TOTO</div>
+          <div class="kpi-val">~89–92tr (sau deal)</div>
+          <div class="kpi-sub">2 Cầu điện <code>MS857DW18</code> + 2 <code>DT8</code> • 5 Chậu âm • 4 Sen Nhật</div>
         </div>
         <div class="kpi-card sky">
-          <div class="kpi-label">Hệ Lanh Tô BTCT M250</div>
-          <div class="kpi-val">07 Mã Lanh Tô WC</div>
-          <div class="kpi-sub">
-            • Cửa đi WC-01: <code>LT-2</code> (T1, T3) & <code>LT-3</code> (T2) tiết diện <code>110×140</code>.<br>
-            • Giếng trời WC-01: <code>LT-1</code>, <code>LT-2</code> & <code>LT-15</code> (<code>2Ø12</code>).<br>
-            • WC-02 Master: <code>LT-11</code> (<code>110×140</code>) & <code>LT-6, LT-7</code> (bản mảnh <code>60×140</code>).
-          </div>
+          <div class="kpi-label">Tường Xây &amp; Lanh Tô</div>
+          <div class="kpi-val">Gạch Đặc M75 • 07 LT</div>
+          <div class="kpi-sub">Tường <code>150mm</code> • Sàn âm <code>-50mm</code> • <code>LT-1..15</code> BTCT M250</div>
         </div>
         <div class="kpi-card purple">
-          <div class="kpi-label">Hệ Cửa & Bậu Đá</div>
-          <div class="kpi-val">Composite & Xingfa</div>
-          <div class="kpi-sub">
-            • Cửa đi WC-01: Gỗ Composite <code>DW1 (740×2400)</code> & <code>DW2 (750×2400)</code>, chừa lỗ thô <code>B+40mm</code>.<br>
-            • Cửa sổ: <code>S1 (1000×600)</code> cốt <code>+1.800</code>; <code>S5 (900×3000)</code>.<br>
-            • Bậu cửa đá Granite đen dày <code>20mm</code>, má cửa ốp gạch.
-          </div>
+          <div class="kpi-label">Cửa &amp; Cabin Kính</div>
+          <div class="kpi-val">Slimdoor 2.2m &amp; DW1/2</div>
+          <div class="kpi-sub">Tắm kính trong • Cầu kính mờ/trà • Composite &amp; Xingfa <code>S1/S5</code></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- SECTION 1: INTERACTIVE FLOOR & ELEMENT VISUALIZER -->
+  <!-- TOP SECTION: CHUẨN HÓA CABIN KÍNH SLIMDOOR, BỒN CẦU 1 KHỐI ĐẶT SÀN & PHỐI CẢNH 3D THIẾT BỊ THẬT FULL TOTO -->
+  <section id="sec-wc02-cabin-boncau" style="padding-top: 26px;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 18px;">
+        <span class="section-eyebrow" style="color: #fde68a;">Phần 1 (Ưu Tiên Xem Đầu Trang) • Chốt 100% Thiết Bị Thật Full TOTO (VN + Sen Nhật Nội Địa) • Phối Cảnh 3D Để 2 Vợ Chồng Cùng Chọn</span>
+        <h2 class="section-title">🚿 Chuẩn Hóa Cabin Kính Slimdoor, Bồn Cầu 1 Khối Đặt Sàn &amp; Phối Cảnh 3D Vật Liệu Thực Tế Các Góc</h2>
+        <p class="section-desc">
+          Đã bỏ hoàn toàn bồn cầu âm tường để chốt <strong>100% Full TOTO</strong>: <strong>02 Bồn cầu điện tử <code>TOTO MS857DW18#XW</code></strong> (Master &amp; T1 Ông Bà) + <strong>02 Bồn cầu cơ <code>MS857DT8#XW</code></strong> (T2 &amp; T3) • <strong>05 Chậu âm bàn oval lòng sâu</strong> (<code>03× LT548</code> cho Master/T1/T3 1 chậu giữa + <code>02× LT546</code> cho T2 2 con gái) + vòi <code>TLG04301V / TLS01301V</code> • <strong>100% Sen nhiệt độ TOTO Nội địa Nhật</strong> (Master: <code>TBW04401J1</code> / bản ghép củ phím bấm zin; 3 phòng phụ: <code>TBV03401J1</code> chống bỏng 40°C).
+        </p>
+      </div>
+
+      <!-- 4 Photorealistic 3D Renders Gallery with REAL LOCKED TOTO Fixtures -->
+      <div class="toto-3d-grid">
+        <!-- Angle 1: WC-02 Master Full 3-Compartment with REAL TOTO Fixtures -->
+        <div class="blueprint-card" style="border-color: rgba(16, 185, 129, 0.55);">
+          <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(6,78,59,0.9), rgba(15,23,42,0.95));">
+            <div style="font-size: 0.86rem; font-weight: 800; color: #6ee7b7;">
+              👑 GÓC 3D SỐ 1: WC-02 MASTER TẦNG 2 — TOÀN CẢNH 3 KHOANG FULL TOTO THẬT (KT-5.03)
+            </div>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/wc02_master_3d_full_toto_thucte.jpg', 'Góc 1: Phối cảnh 3D WC-02 Master phối 100% thiết bị TOTO thật — Chậu âm bàn LT548 + Vòi TLG04301V giữa | Cabin tắm kính trong với Sen cây nhiệt độ Nhật TBW04401J1 | Cabin cầu kính sọc đũa trà với Cầu điện MS857DW18')">🔍 Phóng To</button>
+          </div>
+          <div style="cursor: zoom-in; padding: 10px; background: #070b10;" onclick="openLightbox('assets/wc02_master_3d_full_toto_thucte.jpg', 'Góc 1: Phối cảnh 3D WC-02 Master phối 100% thiết bị TOTO thật — Chậu âm bàn LT548 + Vòi TLG04301V giữa | Cabin tắm kính trong với Sen cây nhiệt độ Nhật TBW04401J1 | Cabin cầu kính sọc đũa trà với Cầu điện MS857DW18')">
+            <img src="assets/wc02_master_3d_full_toto_thucte.jpg" alt="WC-02 Master Toàn cảnh 3 khoang phối thiết bị TOTO thật" style="width:100%; height:340px; object-fit:cover; border-radius:10px; display:block; border:1px solid rgba(16,185,129,0.4);">
+          </div>
+          <div style="padding: 11px 15px; font-size: 0.83rem; color: #e2e8f0; border-top: 1px solid var(--border);">
+            • <strong>Giữa (<code>1.240mm</code>):</strong> 01 chậu âm bàn oval lòng sâu <strong><code>TOTO LT548</code></strong> + vòi chrome <strong><code>TLG04301V</code></strong> trên bàn đá Đen Tia Chớp + tủ nan gỗ óc chó + gương LED <code>3000K</code>.<br>
+            • <strong>Phải (Tắm kính trong 100%):</strong> Sen cây nhiệt độ Nhật <strong><code>TOTO TBW04401J1</code></strong> (bát tròn <code>Ø220</code>, dây nối zin, tim <code>750–800mm</code>) + cửa sổ <code>S5</code> dán mờ <code>1.000mm</code> dưới.<br>
+            • <strong>Trái (Cầu kính sọc đũa trà):</strong> Bồn cầu điện tử <strong><code>TOTO MS857DW18</code></strong> + hốc kệ LED 2 tầng.
+          </div>
+        </div>
+
+        <!-- Angle 2: WC-02 Master Close-up PA3 Toilet Compartment with REAL MS857DW18 -->
+        <div class="blueprint-card" style="border-color: rgba(245, 158, 11, 0.55);">
+          <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(120,53,15,0.9), rgba(15,23,42,0.95));">
+            <div style="font-size: 0.86rem; font-weight: 800; color: #fde68a;">
+              🚽 GÓC 3D SỐ 2: CẬN CẢNH KHOANG CẦU MASTER PA3 — TOTO MS857DW18 (ĐIỆN TỬ C2)
+            </div>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/wc02_master_3d_khoang_cau_ms857dw18_thucte.jpg', 'Góc 2: Cận cảnh Khoang Bồn Cầu Master PA3 với TOTO MS857DW18#XW (nắp điện tử C2 sưởi ấm, rửa nước ấm), ổ cắm chống nước IP44, vòi xịt TVCF201, bệ đá 1.10m + hốc kệ âm 2 tầng LED 3000K & kính sọc đũa trà Slimdoor')">🔍 Phóng To</button>
+          </div>
+          <div style="cursor: zoom-in; padding: 10px; background: #070b10;" onclick="openLightbox('assets/wc02_master_3d_khoang_cau_ms857dw18_thucte.jpg', 'Góc 2: Cận cảnh Khoang Bồn Cầu Master PA3 với TOTO MS857DW18#XW (nắp điện tử C2 sưởi ấm, rửa nước ấm), ổ cắm chống nước IP44, vòi xịt TVCF201, bệ đá 1.10m + hốc kệ âm 2 tầng LED 3000K & kính sọc đũa trà Slimdoor')">
+            <img src="assets/wc02_master_3d_khoang_cau_ms857dw18_thucte.jpg" alt="Cận cảnh Khoang bồn cầu Master TOTO MS857DW18 và hốc kệ LED PA3" style="width:100%; height:340px; object-fit:cover; border-radius:10px; display:block; border:1px solid rgba(245,158,11,0.4);">
+          </div>
+          <div style="padding: 11px 15px; font-size: 0.83rem; color: #e2e8f0; border-top: 1px solid var(--border);">
+            • <strong>Bồn cầu <code>TOTO MS857DW18#XW</code> (<code>709×380×645mm</code>):</strong> Két thấp gọn khoe trọn bệ đá <code>1.10m</code> &amp; hốc LED 2 tầng; nắp điện tử <strong>Washlet C2</strong> sưởi ấm bệ + rửa nước ấm.<br>
+            • <strong>Chi tiết kỹ thuật thực tế:</strong> Ổ cắm nắp đậy chống nước <strong>IP44</strong> + van chia T cạnh chân cầu (qua CB chống giật RCBO) • Vòi xịt chrome <strong><code>TOTO TVCF201</code></strong> • Kính <strong>sọc đũa màu trà</strong> khung Slimdoor đen mờ.
+          </div>
+        </div>
+
+        <!-- Angle 3: WC-01 Floor 2 (2 Daughters — Twin LT546 Basins + MS857DT8 + TBV03401J1) -->
+        <div class="blueprint-card" style="border-color: rgba(168, 85, 247, 0.55);">
+          <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(88,28,135,0.9), rgba(15,23,42,0.95));">
+            <div style="font-size: 0.86rem; font-weight: 800; color: #e9d5ff;">
+              🎀 GÓC 3D SỐ 3: WC-01 TẦNG 2 (2 CON GÁI) — LAVABO ĐÔI 2× LT546 &amp; SEN NHẬT TBV03401J1
+            </div>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/wc01_t2_3d_2chau_lt546_toto_thucte.jpg', 'Góc 3: WC-01 Tầng 2 (2 phòng con gái) — Bàn đá đen 1.400mm lắp 2 chậu âm bàn TOTO LT546 + 2 vòi TLS01301V | Khoang cầu kính mờ Slimdoor + TOTO MS857DT8 | Cabin tắm kính trong với Sen nhiệt độ gắn tường Nhật TOTO TBV03401J1')">🔍 Phóng To</button>
+          </div>
+          <div style="cursor: zoom-in; padding: 10px; background: #070b10;" onclick="openLightbox('assets/wc01_t2_3d_2chau_lt546_toto_thucte.jpg', 'Góc 3: WC-01 Tầng 2 (2 phòng con gái) — Bàn đá đen 1.400mm lắp 2 chậu âm bàn TOTO LT546 + 2 vòi TLS01301V | Khoang cầu kính mờ Slimdoor + TOTO MS857DT8 | Cabin tắm kính trong với Sen nhiệt độ gắn tường Nhật TOTO TBV03401J1')">
+            <img src="assets/wc01_t2_3d_2chau_lt546_toto_thucte.jpg" alt="WC-01 Tầng 2 2 con gái với 2 chậu âm bàn TOTO LT546 và sen Nhật TBV03401J1" style="width:100%; height:340px; object-fit:cover; border-radius:10px; display:block; border:1px solid rgba(168,85,247,0.4);">
+          </div>
+          <div style="padding: 11px 15px; font-size: 0.83rem; color: #e2e8f0; border-top: 1px solid var(--border);">
+            • <strong>Bệ đá <code>1.400mm</code> lắp 02 chậu âm bàn <code>TOTO LT546</code> (<code>550×400</code>) + 02 vòi <code>TLS01301V</code>:</strong> 2 bé đánh răng rửa mặt buổi sáng không phải chờ nhau, gọn an toàn không nứt cầu đá.<br>
+            • <strong>Cabin tắm kính trong:</strong> Lắp sen nhiệt độ Nhật <strong><code>TOTO TBV03401J1</code></strong> (chống bỏng 40°C cho trẻ nhỏ, để trống mảng tường trên để sau thích nâng sen cây ghép thêm cột <code>TBW04004J</code> trong 20 phút).<br>
+            • <strong>Khoang cầu kính mờ Slimdoor:</strong> Bồn cầu 1 khối <strong><code>TOTO MS857DT8</code></strong>.
+          </div>
+        </div>
+
+        <!-- Angle 4: WC-01 Floor 1 (Grandparents) & Floor 3 — Single Centered LT548 + MS857DW18 + TBV03401J1 -->
+        <div class="blueprint-card" style="border-color: rgba(56, 189, 248, 0.55);">
+          <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(12,74,110,0.9), rgba(15,23,42,0.95));">
+            <div style="font-size: 0.86rem; font-weight: 800; color: #7dd3fc;">
+              🌿 GÓC 3D SỐ 4: WC-01 TẦNG 1 (ÔNG BÀ) &amp; TẦNG 3 — 1 CHẬU LT548 GIỮA &amp; CẦU ĐIỆN MS857DW18
+            </div>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/wc01_t1_t3_3d_1chau_lt548_ms857dw18_thucte.jpg', 'Góc 4: WC-01 Tầng 1 (Ông Bà) & Tầng 3 — Bàn đá 1.400mm rút về 1 chậu âm bàn TOTO LT548 đặt giữa siêu thoáng + Vòi TLS01301V | T1 lắp Cầu điện MS857DW18 ấm bệ (T3 lắp MS857DT8) | Sen nhiệt độ Nhật TBV03401J1 chống bỏng 40°C')">🔍 Phóng To</button>
+          </div>
+          <div style="cursor: zoom-in; padding: 10px; background: #070b10;" onclick="openLightbox('assets/wc01_t1_t3_3d_1chau_lt548_ms857dw18_thucte.jpg', 'Góc 4: WC-01 Tầng 1 (Ông Bà) & Tầng 3 — Bàn đá 1.400mm rút về 1 chậu âm bàn TOTO LT548 đặt giữa siêu thoáng + Vòi TLS01301V | T1 lắp Cầu điện MS857DW18 ấm bệ (T3 lắp MS857DT8) | Sen nhiệt độ Nhật TBV03401J1 chống bỏng 40°C')">
+            <img src="assets/wc01_t1_t3_3d_1chau_lt548_ms857dw18_thucte.jpg" alt="WC-01 Tầng 1 Ông Bà và Tầng 3 với 1 chậu TOTO LT548 đặt giữa và cầu điện MS857DW18" style="width:100%; height:340px; object-fit:cover; border-radius:10px; display:block; border:1px solid rgba(56,189,248,0.4);">
+          </div>
+          <div style="padding: 11px 15px; font-size: 0.83rem; color: #e2e8f0; border-top: 1px solid var(--border);">
+            • <strong>Bệ đá <code>1.400mm</code> rút về 01 chậu <code>TOTO LT548</code> đặt giữa:</strong> Mặt đá 2 bên dư tới ~<code>40cm</code>/bên để đồ cực thoáng &amp; sang, tiết kiệm ~<code>4–5tr/phòng</code>.<br>
+            • <strong>Tầng 1 (Ông Bà):</strong> Lắp cầu điện tử <strong><code>TOTO MS857DW18</code></strong> (ấm bệ + rửa ấm mùa đông, bảng nút liền hông dễ bấm) + sen nhiệt độ Nhật <strong><code>TBV03401J1</code></strong> chống bỏng 40°C.<br>
+            • <strong>Tầng 3 (Làm việc/Phụ):</strong> Cùng bố trí 1 chậu <code>LT548</code> + sen <code>TBV03401J1</code>, cầu dùng bản cơ <code>MS857DT8</code>.
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW: WIFE-FRIENDLY FULL TOTO PRODUCT BOARDS + ITEMIZED 2-ORDER SHOPPING TABLE -->
+      <div class="blueprint-card" style="margin-bottom: 22px; border-color: rgba(245, 158, 11, 0.55);">
+        <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(120,53,15,0.92), rgba(15,23,42,0.95));">
+          <div style="font-size: 0.92rem; font-weight: 800; color: #fde68a;">
+            🛒 BẢNG CHỐT 100% THIẾT BỊ VỆ SINH FULL TOTO (ẢNH THỰC TẾ HÃNG + BẢNG GIÁ ĐẶT HÀNG 2 ĐƠN)
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/wc_catalog_chot_full_toto_qvilla.png', 'Bảng Chốt 100% Thiết Bị Vệ Sinh Full TOTO — Đơn 1 TOTO VN (70,36tr) + Đơn 2 Sen Nhiệt Độ Nội Địa Nhật (~23–26tr)')">🔍 Phóng To Bảng Chốt Full TOTO</button>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/wc_catalog_lavabo_am_vs_duong_ban.png', 'Catalog Đối Chiếu Chậu Lavabo Âm Bàn vs Dương Bàn & Mặt Cắt Cao Độ Mặt Đá')">📐 Xem So Sánh Chậu Âm vs Dương</button>
+          </div>
+        </div>
+
+        <div class="toto-3d-grid" style="padding: 14px 14px 4px; margin-bottom: 10px;">
+          <div style="cursor: zoom-in;" onclick="openLightbox('assets/wc_catalog_chot_full_toto_qvilla.png', 'Bảng Chốt 100% Thiết Bị Vệ Sinh Full TOTO — Đơn 1 TOTO VN (70,36tr) + Đơn 2 Sen Nhiệt Độ Nội Địa Nhật (~23–26tr)')">
+            <img src="assets/wc_catalog_chot_full_toto_qvilla.png" alt="Bảng chốt thiết bị vệ sinh 100% Full TOTO cho 4 phòng WC Q Villa" loading="lazy" style="width:100%; height:auto; border-radius:10px; display:block; border:1px solid rgba(245,158,11,0.4);">
+          </div>
+          <div style="cursor: zoom-in;" onclick="openLightbox('assets/wc_catalog_lavabo_am_vs_duong_ban.png', 'Catalog Đối Chiếu Chậu Lavabo Âm Bàn vs Dương Bàn & Mặt Cắt Cao Độ Mặt Đá')">
+            <img src="assets/wc_catalog_lavabo_am_vs_duong_ban.png" alt="Catalog so sánh chậu lavabo âm bàn vs dương bàn và cao độ mặt đá" loading="lazy" style="width:100%; height:auto; border-radius:10px; display:block; border:1px solid rgba(56,189,248,0.35);">
+          </div>
+        </div>
+
+        <div style="padding: 0 14px 14px; overflow-x: auto;">
+          <table class="toto-boq-table">
+            <thead>
+              <tr>
+                <th>Hạng Mục &amp; Mã TOTO Chốt</th>
+                <th>Phòng Lắp Đặt</th>
+                <th style="text-align:center;">SL</th>
+                <th style="text-align:right;">Đơn Giá Tham Khảo</th>
+                <th style="text-align:right;">Thành Tiền</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-row"><td colspan="5">ĐƠN 1 • SỨ &amp; VÒI TOTO VIỆT NAM CHÍNH HÃNG (Tham chiếu trực tiếp noithatnhasang.vn)</td></tr>
+              <tr>
+                <td><a href="https://noithatnhasang.vn/san-pham/bon-cau-1-khoi-toto-ms857dw18xw-nap-dien-tu-c2-tcf23710aaa/" target="_blank" rel="noopener"><strong>Bồn cầu điện tử TOTO MS857DW18#XW</strong></a> <span style="color:#94a3b8;">(Nắp Washlet C2, sưởi + rửa ấm)</span></td>
+                <td>WC-02 Master + WC-01 T1 (Ông Bà)</td>
+                <td style="text-align:center;">2</td>
+                <td style="text-align:right;">13.554.000 đ</td>
+                <td style="text-align:right;font-weight:700;color:#fde68a;">27.108.000 đ</td>
+              </tr>
+              <tr>
+                <td><a href="https://noithatnhasang.vn/san-pham/bon-cau-1-khoi-toto-ms857dt8xw-nap-dong-em-tc600vs/" target="_blank" rel="noopener"><strong>Bồn cầu 1 khối TOTO MS857DT8#XW</strong></a> <span style="color:#94a3b8;">(Thân kín Tornado + nắp êm TC600VS)</span></td>
+                <td>WC-01 T2 + WC-01 T3</td>
+                <td style="text-align:center;">2</td>
+                <td style="text-align:right;">7.506.000 đ</td>
+                <td style="text-align:right;font-weight:700;">15.012.000 đ</td>
+              </tr>
+              <tr>
+                <td><a href="https://noithatnhasang.vn/san-pham/chau-lavabo-am-ban-toto-lt548xw/" target="_blank" rel="noopener"><strong>Chậu âm bàn TOTO LT548#XW</strong></a> <span style="color:#94a3b8;">(600×420×217mm, sâu nhất, kèm giá TL516GV)</span></td>
+                <td>Master + T1 + T3 (1 chậu giữa)</td>
+                <td style="text-align:center;">3</td>
+                <td style="text-align:right;">2.235.600 đ</td>
+                <td style="text-align:right;font-weight:700;">6.706.800 đ</td>
+              </tr>
+              <tr>
+                <td><a href="https://noithatnhasang.vn/san-pham/chau-lavabo-am-ban-toto-lt546xw/" target="_blank" rel="noopener"><strong>Chậu âm bàn TOTO LT546#XW</strong></a> <span style="color:#94a3b8;">(550×400×187mm, gọn đôi, kèm giá TL516GV)</span></td>
+                <td>WC-01 T2 (2 chậu 2 con gái)</td>
+                <td style="text-align:center;">2</td>
+                <td style="text-align:right;">1.922.400 đ</td>
+                <td style="text-align:right;font-weight:700;">3.844.800 đ</td>
+              </tr>
+              <tr>
+                <td><a href="https://noithatnhasang.vn/san-pham/voi-lavabo-nong-lanh-toto-tlg04301v-ga/" target="_blank" rel="noopener"><strong>Vòi lavabo TOTO TLG04301V (GA)</strong></a> + 4× <a href="https://noithatnhasang.vn/san-pham/voi-lavabo-nong-lanh-toto-tls01301v-lb/" target="_blank" rel="noopener"><strong>TLS01301V (LB)</strong></a></td>
+                <td>Master (GA) • T1, T2×2, T3 (LB)</td>
+                <td style="text-align:center;">5</td>
+                <td style="text-align:right;">3,21tr / 2,17tr</td>
+                <td style="text-align:right;font-weight:700;">11.892.000 đ</td>
+              </tr>
+              <tr>
+                <td><a href="https://noithatnhasang.vn/san-pham/ong-xa-chu-p-lavabo-toto-tvlf401-308mm/" target="_blank" rel="noopener"><strong>Ống xả chữ P TOTO TVLF401</strong></a> (×5) + <a href="https://noithatnhasang.vn/san-pham/day-voi-xit-ve-sinh-toto-tvcf201-ma-crom/" target="_blank" rel="noopener"><strong>Vòi xịt Crom TVCF201</strong></a> (×4)</td>
+                <td>Đồng bộ cả 4 phòng WC</td>
+                <td style="text-align:center;">5 + 4</td>
+                <td style="text-align:right;">517k / 803k</td>
+                <td style="text-align:right;font-weight:700;">5.797.000 đ</td>
+              </tr>
+              <tr class="group-row-jp"><td colspan="5">ĐƠN 2 • 100% SEN TẮM NHIỆT ĐỘ TOTO NỘI ĐỊA NHẬT (MADE IN JAPAN — VAN SMA CHỐNG BỎNG 40°C)</td></tr>
+              <tr>
+                <td><strong>Sen cây nhiệt độ Nhật TOTO TBW04401J1</strong> <span style="color:#c4b5fd;">(hoặc bản ghép zin củ phím bấm TMN40 + cột &amp; bát Ø220 TBW04401J1 + tay sen 3 chế độ)</span></td>
+                <td>WC-02 Master (Tầng 2)</td>
+                <td style="text-align:center;">1</td>
+                <td style="text-align:right;">12,5 – 14,5tr</td>
+                <td style="text-align:right;font-weight:700;color:#e9d5ff;">~12,5 – 14,5tr</td>
+              </tr>
+              <tr>
+                <td><strong>Sen tắm nhiệt độ gắn tường Nhật TOTO TBV03401J1</strong> <span style="color:#c4b5fd;">(Chống bỏng 40°C • sau nâng sen cây chỉ ghép thêm cột zin TBW04004J!)</span></td>
+                <td>WC-01 T1 (Ông Bà), T2 (2 bé), T3</td>
+                <td style="text-align:center;">3</td>
+                <td style="text-align:right;">3,5 – 3,8tr</td>
+                <td style="text-align:right;font-weight:700;color:#e9d5ff;">~10,5 – 11,4tr</td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="4">TỔNG TRỌN GÓI 100% FULL TOTO (ĐƠN 1: 70,36TR + ĐƠN 2: ~23–25,9TR) • SAU DEAL CHIẾT KHẤU CÔNG TRÌNH (~4–5%)</td>
+                <td style="text-align:right;">~89 – 92 triệu</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3); font-size: 0.82rem; color: #e2e8f0;">
+            💡 <strong>3 Tùy Chọn Nâng Cấp Riêng Cho WC-02 Master Để 2 Vợ Chồng Cùng Cân Nhắc:</strong>
+            (1) Nâng cầu Master sang <strong><code>MS857DW24</code></strong> (remote rời gắn tường không có bảng nút bên hông + thêm sấy khô, khử mùi &amp; EWATER+): <strong><code>+4,37tr</code></strong> •
+            (2) Nâng vòi rửa Master sang <strong>vòi dây rút 1 lỗ Nhật <code>TOTO TLN32TEFR</code></strong> (kéo xịt tráng lòng chậu/gội đầu nhanh): <strong><code>+2–3tr</code></strong> •
+            (3) Nếu thích sen cây liền khối không dây nối mềm: đổi sang <strong><code>GROHE Tempesta 250 (26670000)</code></strong>: <strong><code>+2–4tr</code></strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- High-Resolution Master Technical Blueprints for Cabin Kính & Floor-Standing Toilet Shaft -->
+      <div class="blueprint-card" style="margin-bottom: 22px; border-color: rgba(56, 189, 248, 0.5);">
+        <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(15,23,42,0.95), rgba(12,74,110,0.9));">
+          <div style="font-size: 0.92rem; font-weight: 800; color: #7dd3fc;">
+            📐 BẢN VẼ KỸ THUẬT CHUẨN HÓA THI CÔNG CABIN KÍNH SLIMDOOR &amp; HỘP KỸ THUẬT BỒN CẦU ĐẶT SÀN (3334×2459px — GỬI ZALO CHO THỢ)
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/wc_chuan_hoa_cabin_kinh_wc02_wc01.png', 'Bản vẽ chuẩn hóa thi công Cabin Kính Slimdoor & Bồn cầu đặt sàn (WC-02 Master & WC-01 T1-T2-T3)')">🔍 Phóng To Bản Vẽ Cabin Kính</button>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/wc02_3_phuong_an_hop_bon_cau_dat_san.png', 'Bản vẽ 3 Phương án thu nhỏ & xây hộp kỹ thuật thẩm mỹ nhất khi lắp Bồn cầu đặt sàn tại WC-02 Master')">📐 Phóng To 3 Phương Án Xây Hộp Bồn Cầu</button>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; padding: 14px; align-items: stretch;">
+          <div style="cursor: zoom-in;" onclick="openLightbox('assets/wc_chuan_hoa_cabin_kinh_wc02_wc01.png', 'Bản vẽ chuẩn hóa thi công Cabin Kính Slimdoor & Bồn cầu đặt sàn (WC-02 Master & WC-01 T1-T2-T3)')">
+            <img src="assets/wc_chuan_hoa_cabin_kinh_wc02_wc01.png" alt="Bản vẽ chuẩn hóa Cabin kính WC-02 và WC-01" loading="lazy" style="width:100%; height:100%; object-fit:contain; border-radius:10px; display:block; background:#070b10; border:1px solid var(--border);">
+          </div>
+          <div style="cursor: zoom-in;" onclick="openLightbox('assets/wc02_3_phuong_an_hop_bon_cau_dat_san.png', 'Bản vẽ 3 Phương án thu nhỏ & xây hộp kỹ thuật thẩm mỹ nhất khi lắp Bồn cầu đặt sàn tại WC-02 Master')">
+            <img src="assets/wc02_3_phuong_an_hop_bon_cau_dat_san.png" alt="3 Phương án thu nhỏ và xây hộp kỹ thuật thẩm mỹ nhất khi lắp bồn cầu đặt sàn" loading="lazy" style="width:100%; height:100%; object-fit:contain; border-radius:10px; display:block; background:#070b10; border:1px solid var(--border);">
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Specification Cards for 3 Contractor Teams -->
+      <div class="elev-guide-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="elev-guide-card" style="border-left-color: #38bdf8;">
+          <h4 style="color: #7dd3fc;">
+            <span>1. Giao Đội Nhôm Kính (Cabin Slimdoor)</span>
+            <span class="pill pill-sky">Inox 304 Đen Mờ</span>
+          </h4>
+          <p>
+            • <strong>Cabin Tắm cả 4 WC:</strong> Dùng <strong>100% Kính TRONG SUỐT</strong> <code>10mm/12.38ly</code> giữ thoáng sang; cao chuẩn <code>2.200mm</code> (hở trần <code>200mm</code> thoát hơi).<br>
+            • <strong>Riêng Khoang Cầu:</strong> Master dùng <strong>Kính sọc đũa màu trà</strong> (mặt phẳng vào trong); WC-01 dùng <strong>Kính mờ axit</strong> • Khóa chốt âm đen mờ tinh tế (bỏ chấm đỏ/xanh công cộng).<br>
+            • <strong>Cửa sổ S5 Master:</strong> Dán phim trắng sữa kín <code>1.000mm</code> phần dưới chống nhìn xuyên.
+          </p>
+        </div>
+
+        <div class="elev-guide-card" style="border-left-color: #f59e0b;">
+          <h4 style="color: #fde68a;">
+            <span>2. Giao Đội Xây Ốp Lát, Đá &amp; Tủ</span>
+            <span class="pill pill-amber">Cắt CNC Âm Bàn</span>
+          </h4>
+          <p>
+            • <strong>Bàn đá Lavabo Đen Tia Chớp:</strong> Ốp gạch xong mới đo; mang <strong>chậu thật <code>LT548</code> &amp; <code>LT546</code> + giấy dưỡng</strong> ra xưởng <strong>cắt CNC</strong>, mài bóng mép cắt, bắt đủ ngàm đỡ <code>TL516GV</code> (cao mặt đá <code>820–830mm</code>, ưu tiên sâu <code>530–550mm</code> cho <code>LT548</code>).<br>
+            • <strong>Hộp Bồn Cầu Master (PA 3):</strong> Xây trụ góc trái <code>18×18cm</code> che ống <code>Ø32</code> + bệ đá cao <code>1.10m</code> sâu <code>18cm</code> + hốc kệ âm 2 tầng LED <code>3000K</code>.
+          </p>
+        </div>
+
+        <div class="elev-guide-card" style="border-left-color: #10b981;">
+          <h4 style="color: #6ee7b7;">
+            <span>3. Giao Đội Điện Nước (Chuẩn Full TOTO)</span>
+            <span class="pill pill-emerald">Tâm 305 • Sen 150</span>
+          </h4>
+          <p>
+            • <strong>Bồn cầu <code>MS857</code>:</strong> Tâm ống <code>Ø110</code> cách mặt tường/bệ hoàn thiện đúng <strong><code>305mm</code></strong>. Riêng <strong>Master &amp; T1</strong> đi sẵn <strong>ổ cắm IP44 + CB chống giật RCBO</strong> cạnh bồn cầu (tim cầu cách vách bảng nút ≥<code>420mm</code>).<br>
+            • <strong>Sen Nhật 4 phòng:</strong> Chờ ống <strong>Nóng Trái – Lạnh Phải <code>150mm</code>, cao <code>750–800mm</code></strong>, để trống tường trên <code>1.350–1.700mm</code> • Lắp <strong>bơm tăng áp biến tần + lọc tổng</strong> trên Tum để van nhiệt SMA bền 15 năm!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE FLOOR & ELEMENT VISUALIZER -->
   <section id="sec-visualizer">
     <div class="container">
       <div class="section-header">
-        <span class="section-eyebrow">Phần 1 • Mô Hình Bóc Tách Tương Tác</span>
+        <span class="section-eyebrow">Phần 2 • Mô Hình Bóc Tách Tương Tác</span>
         <h2 class="section-title">Khám Phá Từng Bức Tường, Lanh Tô & Cửa Của Từng Nhà Vệ Sinh</h2>
         <p class="section-desc">
           Chọn phòng vệ sinh ở thanh tab bên dưới, sau đó <strong>nhấp trực tiếp vào từng bức tường, lanh tô hoặc cửa trên sơ đồ mặt bằng</strong>
@@ -2111,7 +2405,7 @@
               </div>
             </summary>
             <div class="elev-guide-body">
-              • <strong>Bồn cầu đặt sàn <code>TOTO MS885DT8</code>:</strong> Tâm thoát <code>305mm</code>, mũi cầu cách vách kính <code>~625–660mm</code>.<br>
+              • <strong>Bồn cầu đặt sàn <code>TOTO MS857DW18#XW</code>:</strong> Tâm thoát <code>305mm</code>, mũi cầu cách vách kính <code>~620–650mm</code>.<br>
               • <strong>Bệ đá <code>1.10m</code> + Hốc LED 2 tầng:</strong> Trụ góc trái <code>18cm</code> bọc ống cấp <code>PPR Ø32</code>; phần <code>75cm</code> bên phải làm hốc âm trang trí đèn LED <code>3000K</code>.
               <div class="elev-guide-actions">
                 <button class="cam-btn" onclick="set3DCamera('toilet', document.querySelector('[data-cam=toilet]'))">🚽 Xem Góc Bồn Cầu</button>
@@ -2142,145 +2436,7 @@
     </div>
   </section>
 
-  <!-- NEW DEDICATED SECTION: CHUẨN HÓA CABIN KÍNH SLIMDOOR & BỒN CẦU ĐẶT SÀN + BỘ PHỐI CẢNH 3D VẬT LIỆU THỰC TẾ CÁC GÓC -->
-  <section id="sec-wc02-cabin-boncau" class="deferred-heavy-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-eyebrow" style="color: #fde68a;">Phần Chuyên Biệt • Đã Bỏ Phương Án Bồn Cầu Âm Tường • Chuẩn Hóa Cabin Kính &amp; Vật Liệu Thật</span>
-        <h2 class="section-title">🚿 Chuẩn Hóa Cabin Kính Slimdoor, Bồn Cầu 1 Khối Đặt Sàn &amp; Phối Cảnh 3D Vật Liệu Thực Tế Các Góc</h2>
-        <p class="section-desc">
-          Theo đúng yêu cầu của gia chủ, toàn bộ phương án <em>bồn cầu âm tường</em> đã được <strong>loại bỏ hoàn toàn</strong> để thống nhất 100% sử dụng <strong>Bồn Cầu 1 Khối Đặt Sàn (<code>TOTO MS885DT8 / MS889DRT8</code> cho WC-02 Master &amp; <code>Inax AC-902VN</code> cho WC-01)</strong> kết hợp <strong>Phương Án 3 (Bệ đá <code>1.10m</code> + Hốc kệ âm đèn LED 3000K + Trụ góc <code>18cm</code> che ống <code>Ø32</code>)</strong>.
-          Dưới đây là <strong>Bản vẽ chuẩn hóa Cabin Kính</strong> và <strong>Bộ 04 Phối cảnh 3D Render Vật Liệu Thực Tế</strong> ở từng góc nhìn để bạn dễ hình dung nhất và giao trực tiếp cho thợ thi công.
-        </p>
-      </div>
-
-      <!-- 4 Photorealistic 3D Renders Gallery with Real Materials -->
-      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 24px;">
-        <!-- Angle 1: WC-02 Master Full 3-Compartment & 2 Symmetrical Glass Cabins -->
-        <div class="blueprint-card" style="border-color: rgba(16, 185, 129, 0.45);">
-          <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(6,78,59,0.85), rgba(15,23,42,0.95));">
-            <div style="font-size: 0.88rem; font-weight: 800; color: #6ee7b7;">
-              🌟 GÓC 3D SỐ 1: TỔNG THỂ 3 KHOANG &amp; 2 VÁCH CABIN KÍNH ĐỐI XỨNG (WC-02 MASTER • KT-5.03)
-            </div>
-            <button type="button" class="btn-cad" onclick="openLightbox('assets/wc02_master_3khoang_chuan_kt503_3d.jpg', 'Góc 1: Phối cảnh 3D Vật liệu thật Tổng thể 3 Khoang WC-02 Master (Bàn đá Lavabo Marble đen ở giữa + 2 Vách tường gạch 600mm nối 2 Cabin kính Slimdoor hai bên)')">🔍 Phóng To 8K</button>
-          </div>
-          <div style="cursor: zoom-in; padding: 12px; background: #070b10;" onclick="openLightbox('assets/wc02_master_3khoang_chuan_kt503_3d.jpg', 'Góc 1: Phối cảnh 3D Vật liệu thật Tổng thể 3 Khoang WC-02 Master (Bàn đá Lavabo Marble đen ở giữa + 2 Vách tường gạch 600mm nối 2 Cabin kính Slimdoor hai bên)')">
-            <img src="assets/wc02_master_3khoang_chuan_kt503_3d.jpg" alt="Góc 1: Tổng thể 3 khoang và 2 cabin kính WC-02 Master" loading="lazy" style="width:100%; height:340px; object-fit:cover; border-radius:10px; display:block; border:1px solid rgba(16,185,129,0.35);">
-          </div>
-          <div style="padding: 12px 16px; font-size: 0.84rem; color: #e2e8f0; border-top: 1px solid var(--border);">
-            • <strong>Nhìn từ lối vào <code>O2 (1080mm)</code>:</strong> Chính giữa là bàn đá <strong>Marble đen tia chớp</strong> + tủ gỗ nhựa cánh lam dọc + gương LED <code>3000K</code>. Hai bên bàn đá là <strong>2 vách tường gạch xây sâu <code>600mm</code></strong> nối liền với <strong>2 bộ Cabin kính Slimdoor đen mờ</strong> mở vào Khoang Bồn Cầu (trái) và Khoang Tắm Đứng (phải).
-          </div>
-        </div>
-
-        <!-- Angle 2: WC-02 Master 3/4 Close-up of 600mm Wall + Slimdoor Shower Cabin -->
-        <div class="blueprint-card" style="border-color: rgba(56, 189, 248, 0.45);">
-          <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(12,74,110,0.85), rgba(15,23,42,0.95));">
-            <div style="font-size: 0.88rem; font-weight: 800; color: #7dd3fc;">
-              🚿 GÓC 3D SỐ 2: CẬN CẢNH VÁCH TƯỜNG 600mm NỐI CABIN KÍNH TẮM SLIMDOOR 2.20m (MẶT ĐỨNG 4-4)
-            </div>
-            <button type="button" class="btn-cad" onclick="openLightbox('assets/wc02_cabin_tam_dung_goc_cheo_3d.jpg', 'Góc 2: Cận cảnh 3/4 khớp nối giữa Vách tường gạch sâu 600mm (ốp gạch 600x1200 kịch trần) và Cabin kính tắm đứng Slimdoor cao 2.200mm (hở đỉnh 200mm thoát hơi)')">🔍 Phóng To 8K</button>
-          </div>
-          <div style="cursor: zoom-in; padding: 12px; background: #070b10;" onclick="openLightbox('assets/wc02_cabin_tam_dung_goc_cheo_3d.jpg', 'Góc 2: Cận cảnh 3/4 khớp nối giữa Vách tường gạch sâu 600mm (ốp gạch 600x1200 kịch trần) và Cabin kính tắm đứng Slimdoor cao 2.200mm (hở đỉnh 200mm thoát hơi)')">
-            <img src="assets/wc02_cabin_tam_dung_goc_cheo_3d.jpg" alt="Góc 2: Cận cảnh vách tường 600mm nối Cabin kính tắm đứng Slimdoor WC-02" loading="lazy" style="width:100%; height:340px; object-fit:cover; border-radius:10px; display:block; border:1px solid rgba(56,189,248,0.35);">
-          </div>
-          <div style="padding: 12px 16px; font-size: 0.84rem; color: #e2e8f0; border-top: 1px solid var(--border);">
-            • <strong>Chi tiết chuẩn hóa <code>Mặt đứng 4-4 (KT-5.04)</code>:</strong> Mũi tường gạch sâu <code>600mm</code> ốp gạch phẳng, bắt nẹp khung <strong>Inox 304 Slimdoor đen mờ</strong> giữ tấm kính cố định (<code>270–350mm</code>) + cánh cửa kính (<code>600mm</code>). Đỉnh kính cao <strong><code>2.200mm</code></strong> có thanh giằng chống rung, hở trần <code>200mm</code> thoát hơi nước (không cần đổ lanh tô mảnh <code>60×140</code>).
-          </div>
-        </div>
-
-        <!-- Angle 3: WC-02 Master Floor-Standing 1-Piece Toilet + PA 3 Recessed LED Niche -->
-        <div class="blueprint-card" style="border-color: rgba(245, 158, 11, 0.45);">
-          <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(120,53,15,0.85), rgba(15,23,42,0.95));">
-            <div style="font-size: 0.88rem; font-weight: 800; color: #fde68a;">
-              🚽 GÓC 3D SỐ 3: KHOANG BỒN CẦU 1 KHỐI ĐẶT SÀN TOTO &amp; HỐC KỆ ĐÁ ÂM ĐÈN LED (PHƯƠNG ÁN 3)
-            </div>
-            <button type="button" class="btn-cad" onclick="openLightbox('assets/wc02_pa3_3d_thucte.jpg', 'Góc 3: Phối cảnh 3D thực tế Khoang Bồn cầu 1 khối TOTO đặt sàn + Bệ đá 1.10m + Trụ trái 18cm che ống Ø32 + Hốc kệ đá âm 2 tầng có đèn LED 3000K')">🔍 Phóng To 8K</button>
-          </div>
-          <div style="cursor: zoom-in; padding: 12px; background: #070b10;" onclick="openLightbox('assets/wc02_pa3_3d_thucte.jpg', 'Góc 3: Phối cảnh 3D thực tế Khoang Bồn cầu 1 khối TOTO đặt sàn + Bệ đá 1.10m + Trụ trái 18cm che ống Ø32 + Hốc kệ đá âm 2 tầng có đèn LED 3000K')">
-            <img src="assets/wc02_pa3_3d_thucte.jpg" alt="Góc 3: Khoang bồn cầu 1 khối đặt sàn TOTO và hốc kệ đá âm đèn LED PA 3" loading="lazy" style="width:100%; height:340px; object-fit:cover; border-radius:10px; display:block; border:1px solid rgba(245,158,11,0.35);">
-          </div>
-          <div style="padding: 12px 16px; font-size: 0.84rem; color: #e2e8f0; border-top: 1px solid var(--border);">
-            • <strong>Thẩm mỹ sang trọng &amp; Bền bỉ tuyệt đối:</strong> Bồn cầu 1 khối <strong><code>TOTO MS885DT8 / MS889DRT8</code></strong> đặt sàn (tâm thoát <code>305mm</code>). Phía sau là <strong>Bệ đá <code>1.10m</code> (sâu <code>18cm</code>)</strong> + trụ đứng góc trái rộng <code>18cm</code> che gọn ống <code>Ø32</code> + <strong>Hốc kệ đá âm 2 tầng hắt LED <code>3000K</code></strong>.
-          </div>
-        </div>
-
-        <!-- Angle 4: WC-01 Typical Bathroom (Floors 1, 2, 3) Full 3D Interior -->
-        <div class="blueprint-card" style="border-color: rgba(168, 85, 247, 0.45);">
-          <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(88,28,135,0.85), rgba(15,23,42,0.95));">
-            <div style="font-size: 0.88rem; font-weight: 800; color: #e9d5ff;">
-              🛁 GÓC 3D SỐ 4: CABIN KÍNH TẮM ĐỨNG (1130×1400) &amp; BỒN CẦU ĐẶT SÀN TẠI WC-01 (TẦNG 1, 2, 3)
-            </div>
-            <button type="button" class="btn-cad" onclick="openLightbox('assets/wc01_cabin_kinh_tong_the_3d.jpg', 'Góc 4: Phối cảnh 3D Vật liệu thật WC-01 Điển hình (Tầng 1, 2, 3) với Cabin kính tắm đứng 1130x1400mm (Vách cố định 700 + Cửa 700), Bàn đá Lavabo và Bồn cầu 1 khối đặt sàn')">🔍 Phóng To 8K</button>
-          </div>
-          <div style="cursor: zoom-in; padding: 12px; background: #070b10;" onclick="openLightbox('assets/wc01_cabin_kinh_tong_the_3d.jpg', 'Góc 4: Phối cảnh 3D Vật liệu thật WC-01 Điển hình (Tầng 1, 2, 3) với Cabin kính tắm đứng 1130x1400mm (Vách cố định 700 + Cửa 700), Bàn đá Lavabo và Bồn cầu 1 khối đặt sàn')">
-            <img src="assets/wc01_cabin_kinh_tong_the_3d.jpg" alt="Góc 4: Phối cảnh 3D Cabin kính tắm đứng và nội thất WC-01 Điển hình" loading="lazy" style="width:100%; height:340px; object-fit:cover; border-radius:10px; display:block; border:1px solid rgba(168,85,247,0.35);">
-          </div>
-          <div style="padding: 12px 16px; font-size: 0.84rem; color: #e2e8f0; border-top: 1px solid var(--border);">
-            • <strong>Chuẩn hóa Cabin Kính WC-01 (<code>KT-5.01, KT-5.02</code>):</strong> Buồng tắm rộng <code>1.130mm</code> × sâu <code>1.400mm</code> (sàn hạ cốt <code>-20mm</code> + gờ đá đen). Vách kính dài <code>1.400mm</code> chia đôi: <strong>Vách cố định <code>700mm</code></strong> (sau cánh cửa đi <code>DW1/DW2</code>, có cục hít chặn cửa) + <strong>Cửa mở Slimdoor <code>700mm</code></strong> cao <code>2.150–2.200mm</code>.
-          </div>
-        </div>
-      </div>
-
-      <!-- High-Resolution Master Technical Blueprints for Cabin Kính & Floor-Standing Toilet Shaft -->
-      <div class="blueprint-card" style="margin-bottom: 22px; border-color: rgba(56, 189, 248, 0.5);">
-        <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(15,23,42,0.95), rgba(12,74,110,0.9));">
-          <div style="font-size: 0.92rem; font-weight: 800; color: #7dd3fc;">
-            📐 BẢN VẼ KỸ THUẬT CHUẨN HÓA THI CÔNG CABIN KÍNH SLIMDOOR &amp; HỘP KỸ THUẬT BỒN CẦU ĐẶT SÀN (3334×2459px — GỬI ZALO CHO THỢ)
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-cad" onclick="openLightbox('assets/wc_chuan_hoa_cabin_kinh_wc02_wc01.png', 'Bản vẽ chuẩn hóa thi công Cabin Kính Slimdoor & Bồn cầu đặt sàn (WC-02 Master & WC-01 T1-T2-T3)')">🔍 Phóng To Bản Vẽ Cabin Kính</button>
-            <button type="button" class="btn-cad" onclick="openLightbox('assets/wc02_3_phuong_an_hop_bon_cau_dat_san.png', 'Bản vẽ 3 Phương án thu nhỏ & xây hộp kỹ thuật thẩm mỹ nhất khi lắp Bồn cầu đặt sàn tại WC-02 Master')">📐 Phóng To 3 Phương Án Xây Hộp Bồn Cầu</button>
-          </div>
-        </div>
-        <div style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; padding: 14px; align-items: stretch;">
-          <div style="cursor: zoom-in;" onclick="openLightbox('assets/wc_chuan_hoa_cabin_kinh_wc02_wc01.png', 'Bản vẽ chuẩn hóa thi công Cabin Kính Slimdoor & Bồn cầu đặt sàn (WC-02 Master & WC-01 T1-T2-T3)')">
-            <img src="assets/wc_chuan_hoa_cabin_kinh_wc02_wc01.png" alt="Bản vẽ chuẩn hóa Cabin kính WC-02 và WC-01" loading="lazy" style="width:100%; height:100%; object-fit:contain; border-radius:10px; display:block; background:#070b10; border:1px solid var(--border);">
-          </div>
-          <div style="cursor: zoom-in;" onclick="openLightbox('assets/wc02_3_phuong_an_hop_bon_cau_dat_san.png', 'Bản vẽ 3 Phương án thu nhỏ & xây hộp kỹ thuật thẩm mỹ nhất khi lắp Bồn cầu đặt sàn tại WC-02 Master')">
-            <img src="assets/wc02_3_phuong_an_hop_bon_cau_dat_san.png" alt="3 Phương án thu nhỏ và xây hộp kỹ thuật thẩm mỹ nhất khi lắp bồn cầu đặt sàn" loading="lazy" style="width:100%; height:100%; object-fit:contain; border-radius:10px; display:block; background:#070b10; border:1px solid var(--border);">
-          </div>
-        </div>
-      </div>
-
-      <!-- Summary Specification Cards for 3 Contractor Teams -->
-      <div class="elev-guide-grid" style="grid-template-columns: repeat(3, 1fr);">
-        <div class="elev-guide-card" style="border-left-color: #38bdf8;">
-          <h4 style="color: #7dd3fc;">
-            <span>1. Giao Đội Nhôm Kính (Cabin Slimdoor)</span>
-            <span class="pill pill-sky">Inox 304 Đen Mờ</span>
-          </h4>
-          <p>
-            • <strong>Tại WC-02 Master (2 bộ vách ngăn):</strong> Sau khi ốp gạch vào 2 vách tường sâu <code>600mm</code>, đo thực tế khoảng thông thủy còn lại (<code>~870–950mm</code>) để sản xuất <strong>Tấm vách kính cố định (<code>~270–350mm</code>) + Cánh cửa mở <code>600mm</code></strong>.<br>
-            • <strong>Tại WC-01 T1, T2, T3 (3 bộ):</strong> Tổng dài <code>1.400mm</code> = <strong>Vách cố định <code>700mm</code> + Cửa mở <code>700mm</code></strong>.<br>
-            • <strong>Chiều cao chuẩn hóa:</strong> Cao <strong><code>2.200mm</code></strong> (hở trần <code>200mm</code> thoát hơi), khung bao mảnh &amp; thanh giằng đỉnh Inox 304 mạ PVD Đen Mờ, kính cường lực <code>10mm</code> (hoặc <code>12.38ly</code>), gioăng từ chắn nước 100%.
-          </p>
-        </div>
-
-        <div class="elev-guide-card" style="border-left-color: #f59e0b;">
-          <h4 style="color: #fde68a;">
-            <span>2. Giao Đội Thợ Xây &amp; Ốp Lát (PA 3)</span>
-            <span class="pill pill-amber">Hộp Đá &amp; Vách 600mm</span>
-          </h4>
-          <p>
-            • <strong>Tại Khoang Bồn cầu WC-02:</strong> Thu gờ bê tông/gạch chân hộp từ <code>20cm</code> về <strong><code>15cm</code> thô</strong> (ốp gạch/đá hoàn thiện dày <strong><code>18cm</code></strong>). Chỉ xây <strong>trụ đứng <code>18×18cm</code></strong> sát góc cột Trục 2 lên trần để che ống <code>Ø32</code>; phần bên phải dài <code>~75cm</code> xây bệ đá cao <code>1.10m</code> + <strong>hốc kệ âm 2 tầng</strong>.<br>
-            • <strong>Tại 2 Vách ngăn WC-02:</strong> Chỉ xây 2 bức tường gạch đặc sâu đúng <strong><code>600mm</code></strong> (bằng mặt bàn đá Lavabo) cao lên <code>+2.500m</code>; <strong>KHÔNG cần đổ 2 thanh lanh tô mảnh <code>LT-6, LT-7 (60×140)</code></strong> nếu dùng Cabin Slimdoor <code>2.20m</code> có thanh giằng đỉnh!
-          </p>
-        </div>
-
-        <div class="elev-guide-card" style="border-left-color: #10b981;">
-          <h4 style="color: #6ee7b7;">
-            <span>3. Giao Đội Điện Nước (Bồn Cầu Đặt Sàn)</span>
-            <span class="pill pill-emerald">Tâm Thoát 305mm</span>
-          </h4>
-          <p>
-            • <strong>Ống cấp đứng <code>CN2 - PPR Ø32</code> (WC-02):</strong> Đi sát nách cột Trục 2 – Trục A (nằm gọn trong trụ góc <code>18×18cm</code>).<br>
-            • <strong>Tâm lỗ thoát phân <code>uPVC Ø110</code>:</strong> Đặt dưới sàn BTCT cách mặt tường/mặt bệ hoàn thiện đúng <strong><code>305 mm</code></strong> (tức cách mặt gạch thô của bệ khoảng <code>330mm</code>) để lắp khít bồn cầu 1 khối <strong><code>TOTO MS885DT8 / MS889DRT8</code></strong> và <strong><code>Inax AC-902VN</code></strong>.<br>
-            • <strong>Dây chờ đèn LED <code>3000K</code>:</strong> Để sẵn nguồn <code>12V/24V</code> tại hốc kệ âm tường bồn cầu và sau gương Lavabo.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- (Section #sec-wc02-cabin-boncau đã được chuyển lên ngay đầu trang dưới Header theo yêu cầu gia chủ) -->
 
   <!-- NEW SECTION: MẶT CẮT ĐỨNG TƯỜNG XÂY NHÀ WC MASTER TẦNG 2 (WC-02) -->
   <section id="sec-wc02-elevation">
@@ -4097,7 +4253,7 @@
             sub: "Góc Trục 2 – Trục A của WC-02 Master • Đã bỏ PA Bồn cầu âm tường",
             wall: "• <strong>Kích thước xây thô thực tế:</strong> Rộng <code>980mm</code> × Sâu <code>1520mm</code> (hoàn thiện sau ốp gạch đạt <code>~930 × 1470mm</code>).<br>• <strong>Hộp kỹ thuật &amp; Bệ đá PA 3 (Đẹp &amp; Gọn nhất):</strong> Thu gờ hộp từ <code>20cm</code> về <code>15cm</code> thô (hoàn thiện <code>18cm</code>). Chỉ xây <strong>trụ đứng <code>18×18cm</code></strong> sát góc cột Trục 2 lên trần để bọc 1 sợi ống cấp <code>PPR Ø32</code>; phần bên phải rộng <code>~75cm</code> xây <strong>Bệ đá cao <code>1.10m</code> + Hốc kệ đá âm 2 tầng có đèn LED 3000K</strong>.",
             lintel: "• Phía cửa kính khoang bồn cầu: Khuyến nghị dùng hệ <strong>Cabin Kính Slimdoor cao <code>2.200mm</code> có thanh giằng đỉnh Inox 304 đen mờ</strong> (hở trần <code>200mm</code> thoát hơi, bỏ lanh tô mảnh <code>LT-7 60×140</code>).",
-            door: "• <strong>Bồn cầu 1 khối đặt sàn:</strong> Lắp <strong><code>TOTO MS885DT8 / MS889DRT8</code></strong> (dài <code>680–700mm</code>), đặt tâm lỗ thoát phân <code>uPVC Ø110</code> dưới sàn cách mặt bệ hoàn thiện đúng <strong><code>305mm</code></strong>. Khoảng trống trước mũi cầu đạt <code>~625–660mm</code>, mở cửa kính <code>600mm</code> hoàn toàn thoải mái!",
+            door: "• <strong>Bồn cầu 1 khối đặt sàn:</strong> Lắp <strong><code>TOTO MS857DW18#XW</code> (Master &amp; T1) / <code>MS857DT8#XW</code> (T2 &amp; T3)</strong> (dài <code>709mm</code>), đặt tâm lỗ thoát phân <code>uPVC Ø110</code> dưới sàn cách mặt bệ hoàn thiện đúng <strong><code>305mm</code></strong>. Khoảng trống trước mũi cầu đạt <code>~620–650mm</code>, mở cửa kính <code>580–600mm</code> hoàn toàn thoải mái!",
             note: "Ống thoát phân <code>Ø110</code> đi hoàn toàn dưới sàn BTCT (như truyền thống), cổ ống đổ vữa không co ngót SikaGrout 214-11 đảm bảo chống thấm 100% vĩnh viễn!",
             cadImg: "assets/wc02_pa3_3d_thucte.jpg",
             cadTitle: "Phối cảnh 3D Thực Tế PA 3: Bồn cầu 1 khối đặt sàn TOTO + Bệ đá 1.10m + Hốc kệ âm đèn LED 3000K"
