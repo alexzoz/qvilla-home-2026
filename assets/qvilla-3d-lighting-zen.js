@@ -199,11 +199,11 @@
         { id: 'M_CT2', code: 'CT2 Tủ #3 & Nền (65° 4K)', name: '02 Downlight OSRAM 65° Đen 10W 4000K trước tủ áo âm tường #3 (bật khi dọn phòng / lấy đồ)', watt: 20, cct: 4000, luxContrib: 95, on: true, dimmable: false, aimable: false },
         { id: 'M_CT3', code: 'CT3 Mini Φ45 Đuôi Giường (ĐÃ ĐỔI 3000K!)', name: '02 OSRAM Mini Φ45 (5–6W · 24° · 3000K đồng màu LED hắt!) cách đuôi 200mm, bước 150mm, 0% chói', watt: 12, cct: 3000, luxContrib: 65, on: true, dimmable: false, aimable: false },
         { id: 'M_TRANH', code: 'Rọi Tranh / Frame TV (ĐÃ ĐỔI 3000K!)', name: '02 Spotlight OSRAM 8W 24° 3000K cách vách 2,24m đúng 300mm — bẻ 18° tôn bức tranh ấm chuẩn Boutique Hotel', watt: 16, cct: 3000, luxContrib: 90, on: true, dimmable: false, aimable: true, defaultTilt: 18, defaultYaw: 0, beam: 24 },
-        { id: 'M17', code: 'Lộ 17 (Vòm Barrisol Tây 1.45m)', name: 'Vòm Mặt Trăng Ø1.200mm (3500K · âm +150mm · đồng tâm Đảo kính R80) + 01 OPPLE cửa O1', watt: 69, cct: 3500, luxContrib: 210, on: true, dimmable: true, aimable: false },
+        { id: 'M17', code: 'Lộ 17 (Vòm Barrisol Tây 1.45m)', name: 'Vòm Mặt Trăng Ø1.200mm (3500K · âm +150mm · đồng tâm Đảo kính R80) + 01 OSRAM 65° cửa O1', watt: 70, cct: 3500, luxContrib: 210, on: true, dimmable: true, aimable: false },
         { id: 'M18', code: 'Lộ 18 (06 Bóng Thay Đồ PA 1C-1 · 4K)', name: '04 Spot 36° bẻ 18° rọi Tủ Áp Tây 2,24m & Tủ #1/#2 + 02 DL 65° Bàn Phấn cách gương 380mm', watt: 60, cct: 4000, luxContrib: 215, on: true, dimmable: false, aimable: true, defaultTilt: 18, defaultYaw: 0, beam: 36 },
         { id: 'M19', code: 'Lộ 19 (LED Nội Thất & Tủ Cảm Biến)', name: 'LED Bàn Đảo R80 + 05 khoang Tủ Áp Tây + Tủ #1-#3 (cảm biến mở cánh cửa)', watt: 78, cct: 3000, luxContrib: 115, on: true, dimmable: true, aimable: false },
         { id: 'M_LOGIA', code: 'Lộ 26 Logia & Cây Xanh Xuyên Kính (3K)', name: '03 Downlight Basi Logia 3000K + Đèn rọi chậu cây 24V 3K tạo view xanh ấm nhìn từ giường', watt: 33, cct: 3000, luxContrib: 40, on: true, dimmable: true, aimable: false },
-        { id: 'M_PANTRY', code: 'Pantry RO D7A (+3.0m) & Hành Lang', name: '01 DL 65° 4000K trần phẳng Pantry D7A + OPPLE hành lang T2', watt: 37, cct: 4000, luxContrib: 120, on: true, dimmable: false, aimable: false },
+        { id: 'M_PANTRY', code: 'Pantry RO D7A (+3.0m) & Hành Lang', name: '01 DL 65° 4000K trần phẳng Pantry D7A + OSRAM 65° hành lang T2', watt: 40, cct: 4000, luxContrib: 120, on: true, dimmable: false, aimable: false },
         { id: 'M20', code: 'WC Master (Lavabo 380mm + Gầm Tủ 3K)', name: 'WC2: 01 Lavabo 380mm + 02 IP44 + LED Gương 4K + LED gầm tủ Lavabo 3000K đi đêm', watt: 64, cct: 4000, luxContrib: 195, on: true, dimmable: false, aimable: false }
       ],
       scenes: [
@@ -271,7 +271,7 @@
         { id: 'S3', code: 'Lộ S3 (Nền P.LV & Sofa — 5000K)', name: '04 Downlight OSRAM 65° 10W 5000K trần phẳng +3.130m', watt: 40, cct: 5000, luxContrib: 215, on: true, dimmable: false, aimable: false },
         { id: 'S2', code: 'Lộ S2 (02 Spot Tủ Sách 24° 5K)', name: '02 Spotlight OSRAM 8W 24° 5000K bẻ 24° rọi mặt tủ sách Nam (background Họp Online)', watt: 16, cct: 5000, luxContrib: 115, on: true, dimmable: false, aimable: true, defaultTilt: 24, defaultYaw: 0, beam: 24 },
         { id: 'S2_LED3K', code: 'LED Kệ Sách & Đèn Bàn Khuya (3000K Dim)', name: 'Nâng cấp theo Huy: LED kệ tủ sách 3000K + Đèn bàn làm việc 3000K để làm khuya sau 20h30 không mất ngủ!', watt: 24, cct: 3000, luxContrib: 125, on: true, dimmable: true, aimable: false },
-        { id: 'D7A_READ', code: 'Window Seat D7A (3K) & Hành Lang', name: '01 Downlight 65° 3000K trần phẳng D7A + OPPLE hành lang T3', watt: 37, cct: 3000, luxContrib: 155, on: true, dimmable: false, aimable: false }
+        { id: 'D7A_READ', code: 'Window Seat D7A (3K) & Hành Lang', name: '01 Downlight 65° 3000K trần phẳng D7A + OSRAM 65° hành lang T3', watt: 40, cct: 3000, luxContrib: 155, on: true, dimmable: false, aimable: false }
       ],
       scenes: [
         {
@@ -1584,7 +1584,7 @@
       addBox(xDome, 0.74, 0.72, 1.05, 0.10, 0.50, 0x38bdf8, 0.42);
       createCoveStrip({ x: xDome, y: 0.76, z: 0.72, w: 0.88, d: 0.34, circuitId: 'M19', colorHex: cctToHex(3000) });
       addBarrisolMoonDome(xDome, h - 0.01, 0.72, 0.60, 'M17', cctToHex(3500));
-      createFixtureLight({ x: mx + 1.38, y: h - 0.16, z: 0.12, circuitId: 'M17', colorHex: cctToHex(4000), watt: 9, beamDeg: 55, fixtureKind: 'opple' });
+      createFixtureLight({ x: mx + 1.38, y: h - 0.16, z: 0.12, circuitId: 'M17', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
 
       addBox(mx - 1.12, 0, 1.78, 1.16, 2.90, 0.58, 0x78350f, 0.88);
       addBox(mx + 1.12, 0, 1.78, 1.16, 2.90, 0.58, 0x78350f, 0.88);
@@ -1618,7 +1618,7 @@
       addDrywallFramingSlab(px, 3.00, pz, 1.85, 1.70, 0x10b981);
       createFixtureLight({ x: px, y: 3.00, z: pz, circuitId: 'M_PANTRY', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       [0.05, 1.25].forEach((zp) => {
-        createFixtureLight({ x: 2.35, y: h - 0.13, z: zp, circuitId: 'M_PANTRY', colorHex: cctToHex(4000), watt: 9, beamDeg: 55, fixtureKind: 'opple' });
+        createFixtureLight({ x: 2.35, y: h - 0.13, z: zp, circuitId: 'M_PANTRY', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       });
 
       createHeatmapPatch(mx, 0.48, -1.16, 0.78, 130, 'M_CT3');
@@ -1707,7 +1707,7 @@
       addDrywallFramingSlab(rx, 3.00, rz, 1.85, 1.75, 0xa855f7);
       createFixtureLight({ x: rx, y: 3.00, z: rz, circuitId: 'D7A_READ', colorHex: cctToHex(3000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       [0.35, 1.85].forEach((zp) => {
-        createFixtureLight({ x: 2.65, y: h - 0.12, z: zp, circuitId: 'D7A_READ', colorHex: cctToHex(4000), watt: 9, beamDeg: 55, fixtureKind: 'opple' });
+        createFixtureLight({ x: 2.65, y: h - 0.12, z: zp, circuitId: 'D7A_READ', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       });
 
       createHeatmapPatch(0.75, 1.29, -2.15, 0.95, 310, 'W16_W7');
