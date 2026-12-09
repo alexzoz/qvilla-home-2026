@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mô Phỏng Chiếu Sáng 3D Chốt Thi Công • OSRAM CRI 97 + OPPLE (176 Đèn · 135 Âm Trần + 41 Ngoài Trời) — Q Villa</title>
+  <title>Mô Phỏng Chiếu Sáng 3D Chốt Thi Công • OSRAM CRI 97 + OPPLE (181 Đèn · 138 Âm Trần + 43 Ngoài Trời) — Q Villa</title>
   <script src="assets/three.min.js"></script>
   <style>
     :root {
@@ -103,19 +103,50 @@
       color: #fff; border-color: var(--emerald); background: var(--emerald-soft);
     }
 
-    /* Hero */
-    .hero { padding: 22px 0 18px; border-bottom: 1px solid var(--border); }
+    /* Compact Collapsible Hero Drawer (Focus directly on 3D Lab!) */
+    .hero { padding: 10px 0 6px; border-bottom: none; }
+    .hero-details {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.09), rgba(245, 158, 11, 0.10));
+      border: 1px solid rgba(16, 185, 129, 0.44);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .hero-summary {
+      list-style: none;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 9px 14px; cursor: pointer; user-select: none;
+    }
+    .hero-summary::-webkit-details-marker { display: none; }
+    .hero-sum-left {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-size: 0.81rem; color: #e2e8f0;
+    }
+    .hero-sum-left strong { color: #6ee7b7; }
+    .hero-sum-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .hero-toggle-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+      background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(16, 185, 129, 0.55); color: #6ee7b7;
+    }
+    .hero-details[open] .hero-toggle-pill .lbl-closed { display: none; }
+    .hero-details:not([open]) .hero-toggle-pill .lbl-open { display: none; }
+    .hero-details-body {
+      padding: 12px 14px 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(7, 11, 18, 0.65);
+    }
+    #sec-3d-studio { padding-top: 10px; }
     .hero-banner {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 15px 18px;
-      margin-bottom: 14px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.10), rgba(245, 158, 11, 0.12));
-      border: 1px solid rgba(16, 185, 129, 0.48);
+      gap: 12px;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      border-radius: 11px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
     }
     .hero-banner-txt { flex: 1 1 540px; font-size: 0.87rem; color: #e2e8f0; }
     .hero-banner-txt strong { color: #6ee7b7; }
@@ -498,16 +529,16 @@
       <a href="index.html" class="brand" title="Về Trang Chủ Tổng Hợp Dự Toán Q Villa">
         <span class="brand-badge">3D CHỐT THI CÔNG</span>
         <div class="brand-title">
-          <h1>Mô Phỏng Chiếu Sáng 3D Chốt Thi Công • OSRAM CRI 97 + OPPLE (176 Đèn)</h1>
-          <p>Đồng bộ 100% Hồ Sơ Final: 135 Thạch Cao + 24 Trần Nhôm Basi + 09 Ống Bơ Bê Tông + 08 Tường/Sân Sau IP65 • Bỏ Ray 48V • 4000K 6 P.Ngủ</p>
+          <h1>Mô Phỏng Chiếu Sáng 3D Chốt Thi Công • OSRAM CRI 97 + OPPLE (181 Đèn)</h1>
+          <p>Đồng bộ 100% Hồ Sơ Final: 138 Thạch Cao + 24 Trần Nhôm Basi + 09 Ống Bơ Bê Tông + 10 Tường/Thông Tầng/Sân Sau IP65 • 02 Quạt Panasonic Ø1,5m</p>
         </div>
       </a>
       <nav class="nav-links" aria-label="Điều hướng">
         <a href="index.html">🏠 Trang Chủ</a>
-        <a href="#sec-3d-studio" class="active">🧊 1. Mô Phỏng 3D (6 Khu)</a>
+        <a href="#sec-3d-studio" class="active">🧊 1. Mô Phỏng 3D (7 Khu)</a>
         <a href="#sec-2d-final">📐 2. Bản Vẽ 2D Chốt</a>
         <a href="#sec-switch-circuits">⚡ 3. Chia Lộ Công Tắc</a>
-        <a href="#sec-spec-table">📋 4. Bảng 176 Đèn</a>
+        <a href="#sec-spec-table">📋 4. Bảng 181 Đèn</a>
         <a href="ho-so-tran-den-final.html">📄 Hồ Sơ In Giao Thợ</a>
       </nav>
     </div>
@@ -515,76 +546,93 @@
 
   <div class="hero">
     <div class="container">
-      <div class="hero-banner">
-        <div class="hero-banner-txt">
-          <strong>✅ BẢN MÔ PHỎNG 3D CHỐT THI CÔNG CHÍNH THỨC (ĐỒNG BỘ 100% HỒ SƠ KỸ THUẬT CAD):</strong>
-          Đã áp dụng trọn bộ cấu hình chốt: mẫu đèn thực tế <code>IMG_2943/44</code> (<code>65°</code> lòng đen <code>Φ75</code>) &amp; <code>IMG_2938</code> (<code>24°/36°</code> <code>Φ75</code>),
-          <strong>bỏ 100% Ray nam châm 48V</strong>, <strong>Tiền Sảnh T1 trần phẳng +3.400m (bỏ LED, 3 bóng thẳng tâm)</strong>,
-          <strong>Đảo Bếp <code>36°</code></strong>, <strong>6 P.Ngủ đồng bộ <code>4000K</code> (3 CT + Mini <code>Φ45</code> đuôi giường)</strong>,
-          <strong>P.Thờ <code>PA1+W7</code> tường Đông <code>08</code> bóng <code>65° 3000K</code></strong>, <strong>P.Làm Việc Đôi duy nhất <code>5000K</code></strong>,
-          <strong>Pantry RO &amp; Đọc Sách <code>D7A</code></strong>, <strong>Lavabo dịch gương <code>380mm</code></strong>, <strong>Bàn Ăn <code>2×2</code> thoát Quạt Panasonic không đèn <code>Ø1,5m</code></strong>, và trọn bộ <strong>43 đèn ngoài trời</strong> (<code>24</code> Basi + <code>09</code> Ống bơ bê tông + <code>10</code> IP65 gồm <code>02</code> Thông tầng <code>L7</code> mái đẩy lên Tum).
-        </div>
-        <div class="hero-actions">
-          <a href="ho-so-tran-den-final.html" class="hero-btn emerald">📐 Hồ Sơ Bản Vẽ 11+6+4 Tờ →</a>
-          <a href="So_Do_Chia_Lo_Cong_Tac_4_Tang_QVilla_Final.pdf" target="_blank" class="hero-btn" style="background:rgba(168,85,247,0.22);border:1px solid rgba(168,85,247,0.55);color:#e9d5ff;">⚡ PDF Chia Lộ Công Tắc (4 Tờ)</a>
-          <a href="Thiet_Ke_Anh_Sang_2D_BeamAngle_QVilla_OSRAM_OPPLE.pdf" target="_blank" class="hero-btn amber">⬇️ PDF Ánh Sáng 6 Tờ</a>
-          <a href="HO_SO_TRAN_THACH_CAO_FINAL_IN_CHO_THO_QVilla.pdf" target="_blank" class="hero-btn sky">⬇️ PDF Thạch Cao 11 Tờ</a>
-        </div>
-      </div>
+      <details class="hero-details">
+        <summary class="hero-summary">
+          <div class="hero-sum-left">
+            <strong>✅ CHỐT THI CÔNG • 181 Đèn (138 Thạch Cao + 43 Ngoài Trời):</strong>
+            <span>02 Quạt Panasonic Ø1,5m • Bàn Ăn 2×2 • Thông Tầng L7 • Sân Sau 8,1m 1:1 • Master PA 1C-1 • P.Thờ 3K / P.LV 5K</span>
+          </div>
+          <div class="hero-sum-right">
+            <a href="ho-so-tran-den-final.html" class="hero-btn emerald" style="padding:4px 10px;font-size:0.74rem;" onclick="event.stopPropagation()">📐 Hồ Sơ 11+6+4 Tờ</a>
+            <a href="So_Do_Chia_Lo_Cong_Tac_4_Tang_QVilla_Final.pdf" target="_blank" class="hero-btn" style="padding:4px 10px;font-size:0.74rem;background:rgba(168,85,247,0.22);border:1px solid rgba(168,85,247,0.55);color:#e9d5ff;" onclick="event.stopPropagation()">⚡ PDF Công Tắc</a>
+            <a href="Thiet_Ke_Anh_Sang_2D_BeamAngle_QVilla_OSRAM_OPPLE.pdf" target="_blank" class="hero-btn amber" style="padding:4px 10px;font-size:0.74rem;" onclick="event.stopPropagation()">⬇️ PDF Ánh Sáng</a>
+            <span class="hero-toggle-pill"><span class="lbl-closed">▼ Mở rộng tổng quan &amp; màu CCT</span><span class="lbl-open">▲ Thu gọn</span></span>
+          </div>
+        </summary>
+        <div class="hero-details-body">
+          <div class="hero-banner">
+            <div class="hero-banner-txt">
+              <strong>✅ BẢN MÔ PHỎNG 3D CHỐT THI CÔNG CHÍNH THỨC (ĐỒNG BỘ 100% HỒ SƠ KỸ THUẬT CAD):</strong>
+              Đã áp dụng trọn bộ cấu hình chốt: mẫu đèn thực tế <code>IMG_2943/44</code> (<code>65°</code> lòng đen <code>Φ75</code>) &amp; <code>IMG_2938</code> (<code>24°/36°</code> <code>Φ75</code>),
+              <strong>bỏ 100% Ray nam châm 48V</strong>, <strong>Tiền Sảnh T1 trần phẳng +3.400m (bỏ LED, 3 bóng thẳng tâm)</strong>,
+              <strong>Đảo Bếp <code>36°</code></strong>, <strong>6 P.Ngủ đồng bộ <code>4000K</code> (3 CT + Mini <code>Φ45</code> đuôi giường)</strong>,
+              <strong>P.Thờ <code>PA1+W7</code> tường Đông <code>08</code> bóng <code>65° 3000K</code></strong>, <strong>P.Làm Việc Đôi duy nhất <code>5000K</code></strong>,
+              <strong>Pantry RO &amp; Đọc Sách <code>D7A</code></strong>, <strong>Lavabo dịch gương <code>380mm</code></strong>, <strong>Bàn Ăn <code>2×2</code> thoát Quạt Panasonic không đèn <code>Ø1,5m</code></strong>, và trọn bộ <strong>43 đèn ngoài trời</strong> (<code>24</code> Basi + <code>09</code> Ống bơ bê tông + <code>10</code> IP65 gồm <code>02</code> Thông tầng <code>L7</code> mái đẩy lên Tum).
+            </div>
+            <div class="hero-actions">
+              <a href="ho-so-tran-den-final.html" class="hero-btn emerald">📐 Hồ Sơ Bản Vẽ 11+6+4 Tờ →</a>
+              <a href="So_Do_Chia_Lo_Cong_Tac_4_Tang_QVilla_Final.pdf" target="_blank" class="hero-btn" style="background:rgba(168,85,247,0.22);border:1px solid rgba(168,85,247,0.55);color:#e9d5ff;">⚡ PDF Chia Lộ Công Tắc (4 Tờ)</a>
+              <a href="Thiet_Ke_Anh_Sang_2D_BeamAngle_QVilla_OSRAM_OPPLE.pdf" target="_blank" class="hero-btn amber">⬇️ PDF Ánh Sáng 6 Tờ</a>
+              <a href="HO_SO_TRAN_THACH_CAO_FINAL_IN_CHO_THO_QVilla.pdf" target="_blank" class="hero-btn sky">⬇️ PDF Thạch Cao 11 Tờ</a>
+            </div>
+          </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card emerald">
-          <div class="kpi-label">Tổng Khối Lượng &amp; Mũi Khoét Toàn Nhà</div>
-          <div class="kpi-val" style="color:#6ee7b7;">181 Đèn • 138 Trong Nhà + 43 Ngoài Trời</div>
-          <div class="kpi-sub"><code>112</code> OSRAM <code>Φ75</code> + <code>12</code> Mini <code>Φ45</code> + <code>14</code> OPPLE HL/Tum + <code>24</code> Âm Trần nhôm Basi + <code>09</code> Ống bơ bê tông + <code>10</code> Tường/Thông tầng/Sân sau <code>IP65</code></div>
-        </div>
-        <div class="kpi-card sky">
-          <div class="kpi-label">Phân Tầng Nhiệt Độ Màu Chuẩn</div>
-          <div class="kpi-val" style="color:#bae6fd;">4000K Nhà • 5000K LV • 3000K Thờ</div>
-          <div class="kpi-sub"><strong>Toàn bộ khu ở &amp; 6 P.Ngủ (3 CT): <code>4000K</code></strong> • <strong>Duy nhất P.Làm Việc Đôi T3: <code>5000K</code></strong> • P.Thờ (<code>65°</code>), Đọc Sách <code>D7A</code> &amp; LED hắt <code>24V</code>: <code>3000K</code></div>
-        </div>
-        <div class="kpi-card pink">
-          <div class="kpi-label">Chống Chói Tuyệt Đối (UGR &lt; 16)</div>
-          <div class="kpi-val" style="color:#fbcfe8;">12 Mini Φ45 + Chóa Đen Sâu</div>
-          <div class="kpi-sub">Cặp <code>Mini Φ45</code> đặt cách mép đuôi giường <code>200mm</code> (bước <code>150mm</code>, chiếu thẳng <code>0°</code>) → nằm ngửa <strong>0% chói mắt</strong>; bỏ hẳn cụm đèn giữa giường cũ</div>
-        </div>
-        <div class="kpi-card purple">
-          <div class="kpi-label">Bỏ 100% Ray 48V • LED 24V (13 Nguồn)</div>
-          <div class="kpi-val" style="color:#e9d5ff;">108m LED Khô + 20m IP68 WC</div>
-          <div class="kpi-sub">Đã bỏ LED dây Tiền Sảnh (<code>-6,6m</code>, <code>13</code> nguồn OSRAM dư tải <code>&gt;50%</code>) • 02 Quạt Panasonic không đèn T1 (<code>L6/L6A</code>) • Vòm <code>Ø1.2m</code> Master • Tum Basi</div>
-        </div>
-      </div>
+          <div class="kpi-grid">
+            <div class="kpi-card emerald">
+              <div class="kpi-label">Tổng Khối Lượng &amp; Mũi Khoét Toàn Nhà</div>
+              <div class="kpi-val" style="color:#6ee7b7;">181 Đèn • 138 Trong Nhà + 43 Ngoài Trời</div>
+              <div class="kpi-sub"><code>112</code> OSRAM <code>Φ75</code> + <code>12</code> Mini <code>Φ45</code> + <code>14</code> OPPLE HL/Tum + <code>24</code> Âm Trần nhôm Basi + <code>09</code> Ống bơ bê tông + <code>10</code> Tường/Thông tầng/Sân sau <code>IP65</code></div>
+            </div>
+            <div class="kpi-card sky">
+              <div class="kpi-label">Phân Tầng Nhiệt Độ Màu Chuẩn</div>
+              <div class="kpi-val" style="color:#bae6fd;">4000K Nhà • 5000K LV • 3000K Thờ</div>
+              <div class="kpi-sub"><strong>Toàn bộ khu ở &amp; 6 P.Ngủ (3 CT): <code>4000K</code></strong> • <strong>Duy nhất P.Làm Việc Đôi T3: <code>5000K</code></strong> • P.Thờ (<code>65°</code>), Đọc Sách <code>D7A</code> &amp; LED hắt <code>24V</code>: <code>3000K</code></div>
+            </div>
+            <div class="kpi-card pink">
+              <div class="kpi-label">Chống Chói Tuyệt Đối (UGR &lt; 16)</div>
+              <div class="kpi-val" style="color:#fbcfe8;">12 Mini Φ45 + Chóa Đen Sâu</div>
+              <div class="kpi-sub">Cặp <code>Mini Φ45</code> đặt cách mép đuôi giường <code>200mm</code> (bước <code>150mm</code>, chiếu thẳng <code>0°</code>) → nằm ngửa <strong>0% chói mắt</strong>; bỏ hẳn cụm đèn giữa giường cũ</div>
+            </div>
+            <div class="kpi-card purple">
+              <div class="kpi-label">Bỏ 100% Ray 48V • LED 24V (13 Nguồn)</div>
+              <div class="kpi-val" style="color:#e9d5ff;">108m LED Khô + 20m IP68 WC</div>
+              <div class="kpi-sub">Đã bỏ LED dây Tiền Sảnh (<code>-6,6m</code>, <code>13</code> nguồn OSRAM dư tải <code>&gt;50%</code>) • 02 Quạt Panasonic không đèn T1 (<code>L6/L6A</code>) • Vòm <code>Ø1.2m</code> Master • Tum Basi</div>
+            </div>
+          </div>
 
-      <div class="cct-strip" aria-label="Chú thích màu ánh sáng trong không gian 3D">
-        <strong style="color:#fff;margin-right:4px;">🎨 Quy ước màu ánh sáng thực trong 3D:</strong>
-        <span class="cct-pill"><span class="cct-swatch" style="background:#ffb24c;box-shadow:0 0 8px #ffb24c;"></span>2700K — Tranh Trúc Chỉ &amp; LED Viền Vách W7 P.Thờ</span>
-        <span class="cct-pill"><span class="cct-swatch" style="background:#ffd082;box-shadow:0 0 8px #ffd082;"></span>3000K — P.Thờ 65°, Đọc Sách D7A, LED Hắt 24V &amp; BBQ Tum</span>
-        <span class="cct-pill"><span class="cct-swatch" style="background:#fff7e8;box-shadow:0 0 8px #fff7e8;"></span>4000K — Toàn Bộ Nhà Ở, Đảo Bếp 36°, 6 P.Ngủ (3 CT) &amp; 4 WC</span>
-        <span class="cct-pill"><span class="cct-swatch" style="background:#cfe6ff;box-shadow:0 0 8px #93c5fd;"></span>5000K — Duy Nhất Phòng Làm Việc Đôi Tầng 3</span>
-      </div>
+          <div class="cct-strip" aria-label="Chú thích màu ánh sáng trong không gian 3D">
+            <strong style="color:#fff;margin-right:4px;">🎨 Quy ước màu ánh sáng thực trong 3D:</strong>
+            <span class="cct-pill"><span class="cct-swatch" style="background:#ffb24c;box-shadow:0 0 8px #ffb24c;"></span>2700K — Tranh Trúc Chỉ &amp; LED Viền Vách W7 P.Thờ</span>
+            <span class="cct-pill"><span class="cct-swatch" style="background:#ffd082;box-shadow:0 0 8px #ffd082;"></span>3000K — P.Thờ 65°, Đọc Sách D7A, Thông Tầng L7, Vườn WPC L13b, LED Hắt 24V &amp; BBQ Tum</span>
+            <span class="cct-pill"><span class="cct-swatch" style="background:#fff7e8;box-shadow:0 0 8px #fff7e8;"></span>4000K — Toàn Bộ Nhà Ở, Đảo Bếp 36°, 6 P.Ngủ (3 CT), Sân Sau L13a &amp; 4 WC</span>
+            <span class="cct-pill"><span class="cct-swatch" style="background:#cfe6ff;box-shadow:0 0 8px #93c5fd;"></span>5000K — Duy Nhất Phòng Làm Việc Đôi Tầng 3</span>
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 
-  <!-- SECTION 1: INTERACTIVE 3D LIGHTING STUDIO (FINALIZED 6 ZONES) -->
+  <!-- SECTION 1: INTERACTIVE 3D LIGHTING STUDIO (FINALIZED 7 ZONES) -->
   <section id="sec-3d-studio">
     <div class="container">
       <div class="section-header">
-        <span class="section-eyebrow">1. PHÒNG LAB MÔ PHỎNG CHIẾU SÁNG 3D CHỐT THI CÔNG (THREE.JS WEBGL • 6 KHU VỰC)</span>
-        <h2 class="section-title">Xoay Camera 360° • Kiểm Chứng Chống Chói Mini Φ45 • Phân Tầng 3 Màu (3K / 4K / 5K) • Bật/Tắt Lộ Aqara H1</h2>
+        <span class="section-eyebrow">1. PHÒNG LAB MÔ PHỎNG CHIẾU SÁNG 3D CHỐT THI CÔNG (THREE.JS WEBGL • 7 KHU VỰC)</span>
+        <h2 class="section-title">Xoay Camera 360° Cutaway 1 Chiều • Tầng 1 Full &amp; Sân Sau Chữ L 1:1 • Bàn Ăn 2×2 • Mini Φ45 • 3 Màu (3K/4K/5K)</h2>
         <p class="section-desc">
-          Chọn từng khu vực bên dưới để trực tiếp trải nghiệm <strong>đúng cấu hình chốt thi công cuối cùng</strong>: kiểm tra Tiền Sảnh T1 trần phẳng 3 bóng thẳng tâm, Đảo Bếp <code>36°</code>, nằm ngửa trên giường nhìn lên cặp <code>Mini Φ45</code> đuôi giường, đứng trước Ban Gia Tiên <code>PA1 + Vách W7 Trúc Chỉ</code> tường Đông (cạnh P.Làm Việc <code>5000K</code> và Window Seat <code>D7A</code>), cũng như Trần nhôm Basi Tầng Tum &amp; khoảng cách gương WC <code>380mm</code>!
+          Chọn từng khu vực bên dưới để trực tiếp trải nghiệm <strong>đúng cấu hình chốt thi công cuối cùng (mặc định bật 100% đèn để soi đủ mọi góc)</strong>: kiểm tra Tầng 1 Full với Mặt tiền/Hiên Basi, Đường luồng Bắc <code>0,9m</code>, Khung Bàn Ăn <code>2×2</code> thoát cánh Panasonic <code>Ø1,5m</code>, Thông tầng <code>L7</code>, <strong>Tab chuyên sâu Sân Sau Chữ L <code>8,1×1,86m</code> chuẩn 1:1 CAD</strong> (tường nhìn xuyên 1 chiều không chắn góc nhìn 360°), Master <code>PA 1C-1</code>, P.Thờ <code>PA1+W7</code> &amp; P.Làm Việc <code>5000K</code>, Trần nhôm Basi Tum &amp; WC <code>380mm</code>!
         </p>
       </div>
 
       <div class="opple-studio-shell js-qvilla-3d-final">
         <div class="studio-top-bar">
           <div class="zone-tab-group" role="tablist" aria-label="Chọn không gian 3D chốt thi công">
-            <button type="button" class="zone-tab-btn active" data-zone-tab="T1">🛋️ Tầng 1: Sảnh Phẳng • Ăn 2×2 &amp; Quạt Panasonic • L7</button>
-            <button type="button" class="zone-tab-btn" data-zone-tab="T2">🛌 Tầng 2: Master PA 1C-1 • Bo Dầm 20cm • Pantry D7A</button>
-            <button type="button" class="zone-tab-btn" data-zone-tab="T3">🪷 Tầng 3: P.Thờ PA1+W7 (3K) • P.LV (5K) • D7A</button>
-            <button type="button" class="zone-tab-btn" data-zone-tab="BED_AB">🛏️ P.Ngủ A–B (4000K • 3 CT + Mini Φ45)</button>
-            <button type="button" class="zone-tab-btn" data-zone-tab="BED_BD">🛌 P.Ngủ B–D (4000K • Bỏ Ray • Mini Φ45)</button>
-            <button type="button" class="zone-tab-btn" data-zone-tab="TUM_WC">🪵 Tum (Trần Basi + OPPLE) &amp; WC (380mm)</button>
+            <button type="button" class="zone-tab-btn active" data-zone-tab="T1">🛋️ 1. Tầng 1 Full: Khách/Ăn 2×2 • L7 • Luồng &amp; Sân Sau</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="EXT_BACKYARD">🌿 2. Sân Sau Chữ L (8,1m) &amp; Đường Luồng Bắc (0,9m)</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="T2">🛌 3. Tầng 2: Master PA 1C-1 • Bo Dầm 20cm • Pantry D7A</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="T3">🪷 4. Tầng 3: P.Thờ PA1+W7 (3K) • P.LV (5K) • D7A</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="BED_AB">🛏️ 5. P.Ngủ A–B (4000K • 3 CT + Mini Φ45)</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="BED_BD">🛌 6. P.Ngủ B–D (4000K • Bỏ Ray • Mini Φ45)</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="TUM_WC">🪵 7. Tum (Trần Basi + OPPLE) &amp; WC (380mm)</button>
           </div>
           <div class="studio-quick-bar">
             <button type="button" class="studio-chip btn-toggle-alt-option" style="border-color:rgba(245,158,11,0.55);color:#fde68a;">🔄 So sánh Chốt Final ↔ Bản Cũ</button>
@@ -815,11 +863,11 @@
     </div>
   </section>
 
-  <!-- SECTION 4: FINALIZED 176-FIXTURE CONSTRUCTION & AIMING SPEC TABLE -->
+  <!-- SECTION 4: FINALIZED 181-FIXTURE CONSTRUCTION & AIMING SPEC TABLE -->
   <section id="sec-spec-table" class="heavy-section-deferred">
     <div class="container">
       <div class="section-header">
-        <span class="section-eyebrow">4. BẢNG TRA CỨU CHỐT THI CÔNG 176 BỘ ĐÈN • KHOÉT LỖ • MÀU CCT &amp; CHỈNH GÓC CHÓA</span>
+        <span class="section-eyebrow">4. BẢNG TRA CỨU CHỐT THI CÔNG 181 BỘ ĐÈN • KHOÉT LỖ • MÀU CCT &amp; CHỈNH GÓC CHÓA</span>
         <h2 class="section-title">Bảng Tổng Hợp Giao Thợ Thạch Cao (Khoét Lỗ Φ75 / Φ45) • Thợ Điện (Đi Lộ Aqara) &amp; Nghiệm Thu Buổi Tối</h2>
         <p class="section-desc">
           Dữ liệu khớp chính xác 100% với bộ PDF 11 trang Thạch Cao, 6 trang Ánh Sáng, 4 trang Chia Lộ Công Tắc và trang chốt đơn <a href="ho-so-tran-den-final.html">ho-so-tran-den-final.html</a>.
@@ -828,7 +876,7 @@
 
       <div tabindex="0" role="region" aria-labelledby="final-spec-caption" class="table-wrapper">
         <table class="aiming-table">
-          <caption id="final-spec-caption">Bảng chốt thi công chi tiết 176 bộ đèn OSRAM CRI 97 + OPPLE theo từng khu vực (4 tầng — Q Villa)</caption>
+          <caption id="final-spec-caption">Bảng chốt thi công chi tiết 181 bộ đèn OSRAM CRI 97 + OPPLE theo từng khu vực (4 tầng — Q Villa)</caption>
           <thead>
             <tr>
               <th>Phòng / Khu Vực</th>
