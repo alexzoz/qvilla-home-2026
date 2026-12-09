@@ -1,6 +1,8 @@
 /**
  * Q VILLA — PHÒNG LAB CHIẾU SÁNG 3D NÂNG CẤP (ZEN DIMMER 24V • THẠCH CAO • SÂN SAU • ĐƯỜNG LUỒNG)
- * Kết hợp hồ sơ chốt 176 đèn OSRAM CRI 97 + OPPLE (conversation 264c10df) & triết lý @thietkechieusang:
+ * Kết hợp hồ sơ chốt 180–181 đèn OSRAM CRI 97 + OPPLE (conversation 264c10df) & triết lý @thietkechieusang:
+ *  - Đồng bộ 02 Quạt trần Panasonic 5 cánh KHÔNG ĐÈN (Ø1,50m · L6 Khách & L6A Bàn ăn): giữ 12 bóng viền Khách (264–306 lx),
+ *    nâng cấp Bàn ăn L5A lên khung 2×2 (1.400×1.725mm, +3 bóng ròng, 307 lx CRI 97, 0% chớp cánh Ø1,50m!) & bổ sung Lộ 7 Thông tầng (T1-03)
  *  - Đổi 17 bóng điểm nhấn sang 3000K (0₫ chênh giá): 03 Đảo Bếp 36° + 12 Mini Φ45 đuôi giường + 02 Tranh Master 24°
  *  - Tách lộ Phòng Khách L3a (04 bóng nhấn vách TV/Sofa 3K) + L3b (08 bóng nền 4K) — 0% đèn cây chiếm diện tích!
  *  - Gói Dimmer LED 24V (chạy trên 13 nguồn OSRAM 24V thường) với hiệu ứng Fade-in / Fade-out 1.8s & Bật Tuần Tự
@@ -27,18 +29,18 @@
     T1_FULL: {
       id: 'T1_FULL',
       badge: 'TẦNG 1 FULL • MẶT TIỀN • ĐƯỜNG LUỒNG BẮC • KHÁCH/BẾP • SÂN SAU CHỮ L',
-      title: 'Tầng 1 Toàn Cảnh: Mặt Tiền & Đường Luồng (L3A) • Khách Tách L3a/L3b + Dimmer L4 (0% Đèn Cây) • Đảo 3K • Sân Sau 4 Công Năng',
-      subtitle: 'Tích hợp 100% từ Sân trước Tây (L4B Mái ô tô · L4A Hiên · L3A Mặt tiền & Đường luồng Bắc 0,9m) qua Tiền sảnh phẳng 3 bóng → P.Khách tách L3a (4 bóng 3K) / L3b (8 bóng 4K) + Dimmer L4 → Bàn ăn L6A & Đảo Bếp 36° 3000K → Sân sau 8,1×1,86m (L13a 4K & Vườn WPC L13b 3K)',
+      title: 'Tầng 1 Toàn Cảnh: 02 Quạt Panasonic Ø1,5m Không Đèn • Bàn Ăn Khung 2×2 (307 lx) • Lộ 7 Thông Tầng • Đường Luồng & Sân Sau',
+      subtitle: 'Cập nhật 264c10df: 02 Quạt Panasonic Ø1,50m KHÔNG ĐÈN (L6 Khách · L6A Bàn ăn) → Giữ 12 bóng viền Khách (tách L3a 3K / L3b 4K · 0% đèn cây) · Nâng Bàn ăn L5A lên khung 2×2 thoát cánh Ø1,5m (+3 bóng · 307 Lux CRI 97 · 0% chớp) · Thêm Lộ 7 Thông tầng (T1-03 · 3K) · Đảo Bếp 3K · Sân sau & Đường luồng Bắc',
       dims: { w: 15.6, d: 8.8, h: 3.53 },
       defaultTilt: 15,
       defaultBeam: 36,
       defaultDim: 75,
-      optionLabel: 'Chế độ So Sánh P.Khách & Đảo: Nâng Cấp (Tách L3a 3K + Đảo 3K + Dim L4) ↔ Bản Cũ (Gộp L3 4K + Đảo 4K)',
+      optionLabel: 'So Sánh Chống Chớp Quạt Ø1,5m & Lệch Màu: Chốt Mới (Khung 2×2 + L3a/Đảo 3K) ↔ Bản Cũ (1 Bóng Sát Cánh 101mm + Đảo 4K)',
       cameras: {
         iso:      { pos: [1.5, 9.8, 12.6], target: [0.2, 0.9, 0.2], name: '🎥 1. Toàn Cảnh T1 + Luồng + Sân Sau' },
         top:      { pos: [0.2, 16.5, 0.01], target: [0.2, 0, 0.1], name: '🗺️ 2. Mặt Bằng Tổng 100% (Top-Down)' },
-        living:   { pos: [-2.6, 1.55, 2.35], target: [-2.6, 1.45, -2.15], name: '🛋️ 3. P.Khách (L3a/L3b · 0% Đèn Cây)' },
-        dining:   { pos: [1.2, 1.75, 2.85], target: [2.45, 1.05, -0.35], name: '🍽️ 4. Bàn Ăn L6A & Đảo Bếp 36° 3000K' },
+        living:   { pos: [-2.6, 1.55, 2.35], target: [-2.6, 1.45, -2.15], name: '🛋️ 3. P.Khách (Quạt Ø1,5m + L3a/L3b)' },
+        dining:   { pos: [0.8, 2.05, 3.15], target: [1.15, 1.05, -0.75], name: '🍽️ 4. Bàn Ăn Khung 2×2 · Thông Tầng L7 · Đảo 3K' },
         backyard: { pos: [8.8, 2.75, 4.95], target: [5.65, 1.15, 0.65], name: '🌿 5. Sân Sau Chữ L & Vườn WPC S1B' },
         alley:    { pos: [-6.6, 2.25, -4.65], target: [1.8, 1.45, -3.55], name: '🚶 6. Đường Luồng Bắc 0,9m & Mặt Tiền' }
       },
@@ -47,11 +49,12 @@
         { id: 'L4AB', code: 'Lộ 4A + 4B (Hiên & Mái Ô Tô Basi)', name: 'Trần nhôm Basi: 02 Downlight Hiên 3K (L4A) + 04 Downlight Mái sân ô tô 12W 4K (L4B)', watt: 66, cct: 3000, luxContrib: 65, on: true, dimmable: false, aimable: false },
         { id: 'L1', code: 'Lộ 1 (Tiền Sảnh Phẳng +3.4m)', name: '03 Downlight OSRAM 65° Đen (10W · 4000K) thẳng tâm dọc — bỏ LED dây Sảnh', watt: 30, cct: 4000, luxContrib: 85, on: true, dimmable: false, aimable: false },
         { id: 'L4', code: 'Lộ 4 (LED Khe Hắt Khách — DIMMER 24V)', name: 'LED COB 24V 3000K Hắt hộp +3.53m & Khe rèm Tây + LED âm vách TV Đợt 2 (Fade-in 1.8s, Dim 10–100%!)', watt: 72, cct: 3000, luxContrib: 65, on: true, dimmable: true, aimable: false },
-        { id: 'L3A_ACC', code: 'Lộ 3a (MỚI — 04 Bóng Nhấn Vách TV/Sofa)', name: 'Tách từ nút trống bỏ Ray L5 (T1-01): 04 bóng sát vách TV & Sofa chuyển 3000K (36°/65°) — thay thế hoàn toàn đèn cây!', watt: 40, cct: 3000, luxContrib: 115, on: true, dimmable: false, aimable: true, defaultTilt: 15, defaultYaw: 0, beam: 36 },
-        { id: 'L3B_BASE', code: 'Lộ 3b (08 Bóng Nền P.Khách 65° 4K)', name: '08 Downlight OSRAM 65° Đen (10W · 4000K) khung ngoài 2 khe gió — chỉ bật khi Tiếp khách lớn / Dọn nhà', watt: 80, cct: 4000, luxContrib: 195, on: true, dimmable: false, aimable: false },
-        { id: 'L6', code: 'Lộ 6 (Quạt Trần Đèn P.Khách)', name: 'Quạt 5 cánh gỗ kèm đèn đổi 3 màu + dim tách riêng (cấy ty M10/M12, 0% bóng cánh khi tắt L3b)', watt: 48, cct: 3500, luxContrib: 120, on: true, dimmable: true, aimable: false },
-        { id: 'L5A', code: 'Lộ 5A (P.Ăn & Hành Lang 65° 4K)', name: '06 Downlight OSRAM 65° Đen (10W · 4000K): 04 bóng dọc Đông + 02 hành lang WC1/Thang', watt: 60, cct: 4000, luxContrib: 155, on: true, dimmable: false, aimable: false },
-        { id: 'L6A', code: 'Lộ 6A (Quạt Trần Đèn Bàn Ăn)', name: 'Quạt 5 cánh gỗ tâm Bàn ăn 8 ghế — chuyển đèn 3000K Dim 70% tạo sân khấu mâm cơm chuẩn Huy!', watt: 48, cct: 3000, luxContrib: 165, on: true, dimmable: true, aimable: false },
+        { id: 'L3A_ACC', code: 'Lộ 3a (MỚI — 04 Bóng Nhấn Vách TV/Sofa)', name: 'Tách từ nút trống bỏ Ray L5 (T1-01): 04 bóng sát vách TV & Sofa chuyển 3000K — thay thế hoàn toàn đèn cây!', watt: 40, cct: 3000, luxContrib: 115, on: true, dimmable: false, aimable: true, defaultTilt: 15, defaultYaw: 0, beam: 36 },
+        { id: 'L3B_BASE', code: 'Lộ 3b (08 Bóng Nền P.Khách 65° 4K)', name: '08 Downlight OSRAM 65° Đen (10W · 4000K) cách mũi cánh quạt Ø1,5m tận 1,20m (0% chớp, đủ 264–306 lx không cần thêm 4 bóng giữa)', watt: 80, cct: 4000, luxContrib: 195, on: true, dimmable: false, aimable: false },
+        { id: 'L6', code: 'Lộ 6 (Quạt Panasonic Ø1,5m KHÔNG ĐÈN — Khách)', name: 'Quạt trần 5 cánh Panasonic không đèn (cấy ty M10/M12 · công tắc L6 ngắt nguồn quạt · 0 Lux · 0% chớp cánh!)', watt: 37, cct: 0, luxContrib: 0, on: true, dimmable: false, aimable: false, isFanOnly: true },
+        { id: 'L5A', code: 'Lộ 5A (Khung 2×2 Bàn Ăn + Dãy Đông · +3 Bóng!)', name: '04 bóng khung 2×2 (1.400×1.725mm) thoát mũi cánh Panasonic 360–370mm (307 Lux CRI 97 · 0% chớp!) + 04 dãy Đông + 01 hành lang', watt: 90, cct: 4000, luxContrib: 307, on: true, dimmable: false, aimable: false },
+        { id: 'L6A', code: 'Lộ 6A (Quạt Panasonic Ø1,5m KHÔNG ĐÈN — Bàn Ăn)', name: 'Quạt trần 5 cánh Panasonic Ø1,50m không đèn chính tâm Bàn ăn — xoay êm giữa khung đèn 2×2, 0% chớp cánh!', watt: 37, cct: 0, luxContrib: 0, on: true, dimmable: false, aimable: false, isFanOnly: true },
+        { id: 'L7', code: 'Lộ 7 (MỚI — Thông Tầng T1 · Đế T1-03 · 3000K)', name: 'Mái kính dời sát sàn Tum (~11m): 02 Đèn hắt tường 2 đầu IP65 12W 3000K (+2,2m) hắt giếng trời (134 lx · xóa hố đen sau bàn ăn!)', watt: 24, cct: 3000, luxContrib: 85, on: true, dimmable: false, aimable: false },
         { id: 'L12B', code: 'Lộ 12b (Đảo Bếp 36° — ĐÃ ĐỔI 3000K!)', name: '03 Spotlight OSRAM Đen (8W · 36° · Đổi 3000K hết lệch màu!) bước 250-250mm — quầy bar mini cực sang', watt: 24, cct: 3000, luxContrib: 155, on: true, dimmable: false, aimable: true, defaultTilt: 0, defaultYaw: 0, beam: 36 },
         { id: 'L12A', code: 'Lộ 12a + L10 (Bếp Chữ L 4K)', name: '04 Downlight OSRAM 65° (10W · 4K) + LED đáy tủ bếp L10 (4K) đạt 550 Lux sơ chế', watt: 65, cct: 4000, luxContrib: 240, on: true, dimmable: false, aimable: false },
         { id: 'L13A', code: 'Lộ 13a (Sân Sau Công Năng 4K IP65)', name: '03 đèn IP65 4000K (T1-07 Nút 1): Giặt/Rửa -3cm + Xà gồ Bếp phụ 4 ô + Cụm Lọc Composite góc Nam', watt: 36, cct: 4000, luxContrib: 110, on: true, dimmable: false, aimable: false },
@@ -61,47 +64,47 @@
         {
           id: 'welcome_zen',
           name: '🌅 1. Về Nhà Nhẹ Nhàng (Fade-in Tuần Tự ZEN • 0% Chói)',
-          desc: 'Bật lệch nhịp 3 bước chuẩn "Hành trình ánh sáng": Mặt tiền/Hiên → LED Khách Dim 75% → Tiền sảnh + L3a (3K) + Đảo Bếp (3K) + Vườn WPC (3K). Tắt L3b 4K!',
-          activeCircuits: ['L3A', 'L4AB', 'L1', 'L4', 'L3A_ACC', 'L12B', 'L13B'],
-          staggerGroups: [['L3A', 'L4AB'], ['L4', 'L13B'], ['L1', 'L3A_ACC', 'L12B']],
-          dimLevel: 75, presetTilt: 15, targetLux: 245, ugr: '10.6 (Fade-in 1.8s · 0% chói)'
+          desc: 'Bật lệch nhịp 3 bước chuẩn "Hành trình ánh sáng": Mặt tiền/Hiên → LED Khách Dim 75% + Thông tầng L7 (3K) + Vườn WPC (3K) → Tiền sảnh + L3a (3K) + Đảo Bếp (3K)!',
+          activeCircuits: ['L3A', 'L4AB', 'L1', 'L4', 'L3A_ACC', 'L7', 'L12B', 'L13B', 'L6'],
+          staggerGroups: [['L3A', 'L4AB'], ['L4', 'L7', 'L13B'], ['L1', 'L3A_ACC', 'L12B', 'L6']],
+          dimLevel: 75, presetTilt: 15, targetLux: 255, ugr: '10.6 (Fade-in 1.8s · 0% chói)'
         },
         {
           id: 'tea_chill',
           name: '☕ 2. Thưởng Trà & Tiếp Bạn Thân Tối (Thuần 3000K · 0% Đèn Cây)',
-          desc: 'Không cần đèn cây! Kết hợp L4 (Dim 65%) + LED vách TV + L3a (04 bóng nhấn vách 3K) + L12b Đảo Bếp 3K + Vườn cây L13b 3K cực sâu khối',
-          activeCircuits: ['L3A', 'L4', 'L3A_ACC', 'L12B', 'L13B'],
-          staggerGroups: [['L4', 'L13B'], ['L3A_ACC', 'L12B', 'L3A']],
-          dimLevel: 65, presetTilt: 18, targetLux: 215, ugr: '10.2 (Đồng màu 3000K tuyệt đối)'
+          desc: 'Không đèn cây & Quạt L6 quay gió không đèn! L4 (Dim 65%) + LED vách TV + L3a (4 bóng 3K) + L7 Thông tầng 3K + Đảo Bếp 3K + Vườn WPC 3K',
+          activeCircuits: ['L3A', 'L4', 'L3A_ACC', 'L6', 'L7', 'L12B', 'L13B'],
+          staggerGroups: [['L4', 'L7', 'L13B'], ['L3A_ACC', 'L12B', 'L3A', 'L6']],
+          dimLevel: 65, presetTilt: 18, targetLux: 225, ugr: '10.2 (Đồng màu 3000K · 0% chớp cánh)'
         },
         {
           id: 'dining_warm',
-          name: '🍽️ 3. Bữa Cơm Gia Đình Ấm Cúng (Chuẩn 4 KB Phòng Ăn)',
-          desc: 'Dìm vùng xung quanh để mâm cơm tỏa sáng: Quạt Bàn Ăn L6A (3K Dim 70%) + Đảo Bếp L12b (3K) + LED hắt L4 (50%) + Vườn WPC L13b',
-          activeCircuits: ['L4', 'L6A', 'L12B', 'L13B'],
-          staggerGroups: [['L4', 'L13B'], ['L6A', 'L12B']],
-          dimLevel: 55, presetTilt: 0, targetLux: 310, ugr: '11.4 (Món ăn lên màu CRI 97)'
+          name: '🍽️ 3. Bữa Cơm Gia Đình Chuẩn CRI 97 (Khung 2×2 L5A + Quạt Panasonic Ø1,5m)',
+          desc: 'Bấm Camera 4! Bỏ đèn quạt CRI 80 — bật khung 2×2 Bàn ăn L5A (307 Lux CRI 97 · 0% chớp cánh Ø1,5m!) + Đảo Bếp 3K + Thông tầng L7 (3K) + LED L4 (55%) + Quạt L6A quay mát',
+          activeCircuits: ['L4', 'L5A', 'L6A', 'L7', 'L12B', 'L13B'],
+          staggerGroups: [['L4', 'L7', 'L13B'], ['L5A', 'L12B', 'L6A']],
+          dimLevel: 55, presetTilt: 0, targetLux: 325, ugr: '11.6 (307 lx CRI 97 · 0% chớp quạt)'
         },
         {
           id: 'cinema',
-          name: '🎬 4. Xem Phim Cinema Mode (Dim LED L4 xuống 20%!)',
-          desc: 'Tắt 100% đèn trần, hạ Dimmer LED 24V L4 & LED sau vách TV xuống đúng 20% — 0% lóa màn TV, cực dịu mắt',
-          activeCircuits: ['L4'],
+          name: '🎬 4. Xem Phim Cinema Mode (Dim LED L4 xuống 20% + Quạt Gió L6)',
+          desc: 'Tắt 100% đèn trần, hạ Dimmer LED 24V L4 & LED sau vách TV xuống 20%, giữ Quạt Panasonic L6 quay gió êm không đèn!',
+          activeCircuits: ['L4', 'L6'],
           dimLevel: 20, presetTilt: 0, targetLux: 32, ugr: '< 9.5 (Rạp phim tại gia)'
         },
         {
           id: 'backyard_work',
           name: '🌿 5. Công Năng Sân Sau (L13a) • Bếp (L12a) & Đường Luồng (L3A)',
-          desc: 'Bật 4000K sắc nét tại Bếp L12a + Sân sau L13a (Giặt/Rửa -3cm, Bếp phụ xà gồ, Cụm Lọc) + Đường luồng Bắc L3A + Vườn L13b',
-          activeCircuits: ['L3A', 'L12A', 'L12B', 'L13A', 'L13B', 'L5A'],
+          desc: 'Bật 4000K sắc nét tại Bếp L12a + Khung 2×2 L5A + Sân sau L13a (Giặt/Rửa -3cm, Bếp phụ xà gồ, Cụm Lọc) + Đường luồng Bắc L3A + L7/L13b',
+          activeCircuits: ['L3A', 'L12A', 'L12B', 'L13A', 'L13B', 'L5A', 'L7'],
           dimLevel: 85, presetTilt: 0, targetLux: 520, ugr: '13.4 (0% bóng lưng bếp phụ)'
         },
         {
           id: 'party_full',
-          name: '🎉 6. "Tưng Bừng" / Tiếp Khách Lớn 100% (550 Lux)',
-          desc: 'Bật toàn bộ 13 lộ Tầng 1 từ Mặt tiền, Đường luồng, Khách, Ăn, Bếp đến Sân sau — sáng rực rỡ tiếp tiệc đông người',
-          activeCircuits: ['L3A', 'L4AB', 'L1', 'L4', 'L3A_ACC', 'L3B_BASE', 'L6', 'L5A', 'L6A', 'L12B', 'L12A', 'L13A', 'L13B'],
-          dimLevel: 100, presetTilt: 12, targetLux: 550, ugr: '13.8 (Đủ 500–600 Lux chuẩn Huy)'
+          name: '🎉 6. "Tưng Bừng" / Tiếp Khách Lớn 100% (425–550 Lux)',
+          desc: 'Bật toàn bộ 14 lộ Tầng 1 gồm cả Khung 2×2 Bàn ăn (+3 bóng), Lộ 7 Thông tầng, 02 Quạt Panasonic Ø1,5m không đèn, Mặt tiền, Luồng & Sân sau',
+          activeCircuits: ['L3A', 'L4AB', 'L1', 'L4', 'L3A_ACC', 'L3B_BASE', 'L6', 'L5A', 'L6A', 'L7', 'L12B', 'L12A', 'L13A', 'L13B'],
+          dimLevel: 100, presetTilt: 12, targetLux: 520, ugr: '13.6 (0% chớp cánh Ø1,50m)'
         }
       ]
     },
@@ -840,27 +843,29 @@
       coveStrips.push({ mesh, mat, glowMesh, glowMat, light, circuitId, colorHex, baseIntensity: 0.55, baseGlowOpacity: 0.22 });
     }
 
-    function createCeilingFanWithLight(opts) {
-      const { x, y, z, circuitId, colorHex = 0xffe4b8 } = opts;
+    // Panasonic 5-blade Ø1.50m NO-LIGHT Ceiling Fan (F-60TDN / F-60XDN / F-60UFN — R = 750mm!)
+    function createPanasonicNoLightFan(opts) {
+      const { x, y, z, circuitId } = opts;
       const fanGroup = new THREE.Group();
       fanGroup.position.set(x, y, z);
 
-      const metalMat = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.55, roughness: 0.3 });
-      const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.06, 0.06, 20), metalMat);
+      const hubMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.55, roughness: 0.3 });
+      const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.06, 0.06, 20), hubMat);
       canopy.position.y = -0.03;
       fanGroup.add(canopy);
-      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.32, 16), metalMat);
-      rod.position.y = -0.19;
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.34, 16), hubMat);
+      rod.position.y = -0.20;
       fanGroup.add(rod);
-      const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.16, 0.09, 28), new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4, roughness: 0.4 }));
-      motor.position.y = -0.36;
+      const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.13, 0.08, 28), hubMat);
+      motor.position.y = -0.38;
       fanGroup.add(motor);
 
       const rotorGroup = new THREE.Group();
-      rotorGroup.position.y = -0.36;
-      const bladeGeo = new THREE.BoxGeometry(0.54, 0.014, 0.13);
-      bladeGeo.translate(0.34, 0, 0);
-      const bladeMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.5 });
+      rotorGroup.position.y = -0.38;
+      // Exact Ø1.50m span (R = 0.75m: blade len 0.62m starting at r=0.13m -> tip at 0.75m!)
+      const bladeGeo = new THREE.BoxGeometry(0.62, 0.014, 0.13);
+      bladeGeo.translate(0.44, 0, 0);
+      const bladeMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.35, roughness: 0.45 });
       for (let i = 0; i < 5; i++) {
         const blade = new THREE.Mesh(bladeGeo, bladeMat);
         blade.rotation.y = (i * Math.PI * 2) / 5;
@@ -870,15 +875,20 @@
       fanGroup.add(rotorGroup);
       fanRotors.push({ rotorGroup, circuitId });
 
-      const dome = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.12, 0.06, 24), new THREE.MeshBasicMaterial({ color: colorHex }));
-      dome.position.y = -0.42;
-      fanGroup.add(dome);
+      // Sleek matte bottom cap (NO integrated LED light!)
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.03, 24), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 }));
+      cap.position.y = -0.43;
+      fanGroup.add(cap);
       rootGroup.add(fanGroup);
 
-      return createFixtureLight({
-        x, y: y - 0.44, z, circuitId, colorHex, watt: 24,
-        baseTiltDeg: 0, baseYawDeg: 0, beamDeg: 65, fixtureKind: 'fan', cutoutMm: 75
-      });
+      // Subtle Ø1.50m blade sweep clearance ring on drywallGroup to verify 0% strobe flicker!
+      const sweepRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.735, 0.765, 48),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.38, side: THREE.DoubleSide })
+      );
+      sweepRing.rotation.x = Math.PI / 2;
+      sweepRing.position.set(x, y - 0.38, z);
+      drywallGroup.add(sweepRing);
     }
 
     function createAltarLantern(opts) {
@@ -1039,8 +1049,17 @@
       addBox(0.0, 0.005, -3.65, 10.6, 0.02, 1.35, 0x263242); // Đường luồng Bắc 0,90m
       addBox(6.25, 0.005, 0.30, 2.65, 0.02, 7.9, 0x1f2d3d);  // Sân sau chữ L (8,10 × 1,86m)
 
-      // Tường bao Bắc nhà (z = -2.95) & Tường Đông tách nhà với Sân sau (x = +4.85)
-      addBox(0.0, 0, -2.95, 9.70, h, 0.16, 0x334155); // Tường hông Bắc (ngoài mặt Bắc là Đường Luồng 0,9m!)
+      // Tường bao Bắc nhà (z = -2.95 — chừa ô cửa lùa kính D2 rộng 1,80m ngay sau Bàn Ăn x = +0.55 thông ra Ô Thông Tầng!)
+      addBox(-2.60, 0, -2.95, 4.50, h, 0.16, 0x334155); // Tường Bắc P.Khách
+      addBox(0.55, 0, -2.95, 1.80, 2.75, 0.06, 0x38bdf8, 0.30); // Cửa kính lùa D2 sau Bàn Ăn
+      addBox(0.55, 2.75, -2.95, 1.80, h - 2.75, 0.22, 0x475569); // Dầm biên trên cửa D2
+      addBox(3.15, 0, -2.95, 3.40, h, 0.16, 0x334155); // Tường Bắc Bếp
+      // Ô Thông Tầng T1 (1,80 × 1,65m · Mái kính dời sát sàn Tum ~11m · 02 Đèn hắt tường 2 đầu Lộ 7 IP65 3000K +2,2m!)
+      addBox(-0.38, 0, -3.65, 0.14, h, 1.45, 0x334155); // Má tường Tây giếng trời
+      addBox(1.48, 0, -3.65, 0.14, h, 1.45, 0x334155); // Má tường Đông giếng trời
+      addPlantPot(0.55, 0.02, -3.75, 1.05, 'L7');
+      createWallSconce({ x: -0.25, y: 2.20, z: -3.65, circuitId: 'L7', colorHex: cctToHex(3000), twoWay: true });
+      createWallSconce({ x: 1.35, y: 2.20, z: -3.65, circuitId: 'L7', colorHex: cctToHex(3000), twoWay: true });
       addBox(4.85, 0, -0.35, 0.16, h, 5.20, 0x334155); // Tường Đông Bếp (có cửa lùa D5)
       addBox(4.85, 0, 2.55, 0.08, 2.25, 1.80, 0x38bdf8, 0.30); // Cửa sổ S1B Phòng Ngủ Ông Bà nhìn ra Vườn WPC!
       addBox(-4.85, 0, -0.85, 0.08, 2.85, 3.20, 0x38bdf8, 0.25); // Cửa kính Mặt tiền Tây Phòng Khách
@@ -1109,17 +1128,33 @@
         createFixtureLight({ x: xp, y: h - 0.13, z: zp, circuitId: 'L3B_BASE', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       });
 
-      createCeilingFanWithLight({ x: -2.65, y: h, z: -0.75, circuitId: 'L6', colorHex: cctToHex(3500) });
+      createPanasonicNoLightFan({ x: -2.65, y: h, z: -0.75, circuitId: 'L6' });
 
-      // --- E. PHÒNG ĂN (L5A + L6A) & BẾP + ĐẢO BẾP 36° 3000K (L12a / L12b) ---
+      // --- E. PHÒNG ĂN (KHUNG 2×2 L5A THOÁT CÁNH PANASONIC Ø1,50m · QUẠT L6A KHÔNG ĐÈN) & BẾP + ĐẢO 36° 3000K ---
       addBox(0.55, 0, -0.65, 1.95, 0.76, 0.96, 0x92400e); // Bàn ăn 8 ghế
-      createCeilingFanWithLight({ x: 0.55, y: h - 0.13, z: -0.65, circuitId: 'L6A', colorHex: cctToHex(3000) });
+      createPanasonicNoLightFan({ x: 0.55, y: h - 0.13, z: -0.65, circuitId: 'L6A' });
+
+      if (!altOptionActive) {
+        // CHỐT MỚI (264c10df): Khung 4 bóng 2×2 đối xứng 1.400×1.725mm quanh tâm quạt L6A (thoát mũi cánh Ø1,5m tới 360–370mm → 0% chớp!)
+        [[-0.15, -1.51], [1.25, -1.51], [-0.15, 0.21], [1.25, 0.21]].forEach(([xp, zp]) => {
+          createFixtureLight({ x: xp, y: h - 0.13, z: zp, circuitId: 'L5A', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+        });
+      } else {
+        // SO SÁNH LỖI CŨ: 01 bóng đơn Nam sát mũi cánh Panasonic 101mm → chớp cánh Strobe & thiếu sáng đầu Tây!
+        createFixtureLight({ x: 0.55, y: h - 0.13, z: 0.20, circuitId: 'L5A', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+        const strobeWarn = new THREE.Mesh(
+          new THREE.RingGeometry(0.18, 0.34, 24),
+          new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.72, side: THREE.DoubleSide })
+        );
+        strobeWarn.rotation.x = Math.PI / 2;
+        strobeWarn.position.set(0.55, h - 0.42, 0.20);
+        rootGroup.add(strobeWarn);
+      }
+      // Dãy Đông Bàn Ăn + Hành lang WC1/Thang (L5A)
       [-2.10, -1.05, 0.05, 1.15].forEach((zp) => {
         createFixtureLight({ x: 1.72, y: h - 0.13, z: zp, circuitId: 'L5A', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       });
-      [-0.65, 0.65].forEach((xp) => {
-        createFixtureLight({ x: xp, y: h - 0.13, z: 1.75, circuitId: 'L5A', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
-      });
+      createFixtureLight({ x: -0.65, y: h - 0.13, z: 1.75, circuitId: 'L5A', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
 
       // Đảo Bếp & Bếp Chữ L
       addBox(2.45, 0, 0.35, 0.78, 0.88, 1.52, 0x64748b);
@@ -1167,19 +1202,20 @@
       createWallSconce({ x: 7.12, y: 2.25, z: 2.30, circuitId: 'L13B', colorHex: cctToHex(3000) });
 
       // Heatmaps
-      createHeatmapPatch(-2.65, 0.40, -0.78, 1.35, 340, 'L3A_ACC');
-      createHeatmapPatch(0.55, 0.78, -0.65, 1.10, 360, 'L6A');
+      createHeatmapPatch(-2.65, 0.40, -0.78, 1.35, 305, 'L3A_ACC');
+      createHeatmapPatch(0.55, 0.78, -0.65, 1.15, !altOptionActive ? 310 : 165, 'L5A');
+      createHeatmapPatch(0.55, 0.04, -3.65, 0.85, 134, 'L7');
       createHeatmapPatch(2.45, 0.93, 0.35, 0.85, 480, 'L12B');
       createHeatmapPatch(6.55, 0.86, 0.15, 1.05, 380, 'L13A');
       createHeatmapPatch(6.65, 0.03, 2.30, 1.05, 115, 'L13B');
 
       labelAnchors = [
         { pos: new THREE.Vector3(-6.1, 2.85, -0.8), text: 'Hiên & Sân Ô Tô Basi (L4A/4B)', cls: 'sky' },
-        { pos: new THREE.Vector3(0.1, 2.55, -3.55), text: 'Đường Luồng Bắc 0,9m (L3A)', cls: 'emerald' },
-        { pos: new THREE.Vector3(-2.65, 2.85, -1.1), text: !altOptionActive ? 'Khách: L3a 3K + Dim L4 (0% Đèn Cây)' : 'Cũ: Gộp 12 Bóng L3 4K', cls: 'amber' },
+        { pos: new THREE.Vector3(-2.65, 2.85, -1.1), text: 'Khách: Quạt Ø1,5m + L3a 3K + Dim L4', cls: 'amber' },
+        { pos: new THREE.Vector3(0.55, 2.75, -0.65), text: !altOptionActive ? 'Bàn Ăn: Khung 2×2 (307 lx · 0% Chớp)' : '⚠️ Lỗi Cũ: 1 Bóng Sát Cánh 101mm!', cls: !altOptionActive ? 'emerald' : 'rose' },
+        { pos: new THREE.Vector3(0.55, 2.55, -3.65), text: 'Thông Tầng L7 (3K · Mái Lên Tum)', cls: 'purple' },
         { pos: new THREE.Vector3(2.45, 1.85, 0.45), text: !altOptionActive ? 'Đảo Bếp 36° (Đổi 3000K!)' : 'Cũ: Đảo Bếp 4000K', cls: 'rose' },
-        { pos: new THREE.Vector3(6.65, 2.65, 0.15), text: 'Sân Sau Mái Kính (L13a 4K)', cls: 'sky' },
-        { pos: new THREE.Vector3(6.65, 1.85, 2.35), text: 'Vườn WPC View Ông Bà (L13b 3K)', cls: 'emerald' }
+        { pos: new THREE.Vector3(6.65, 2.35, 1.65), text: 'Sân Sau Mái Kính & Vườn WPC 3K', cls: 'emerald' }
       ];
     }
 
@@ -2008,7 +2044,7 @@
       const circuitContainer = rootEl.querySelector('.studio-circuit-list');
       if (circuitContainer) {
         circuitContainer.innerHTML = cfg.circuits.map(c => {
-          const cctTag = c.cct === 5000 ? '5000K ❄️' : (c.cct <= 3000 ? `${c.cct}K 🟠` : `${c.cct}K ⚪`);
+          const cctTag = c.isFanOnly ? '🌀 Quạt Panasonic Ø1,5m (Không đèn)' : (c.cct === 5000 ? '5000K ❄️' : (c.cct <= 3000 ? `${c.cct}K 🟠` : `${c.cct}K ⚪`));
           const dimBadge = c.dimmable ? `<span style="color:#fbbf24;font-weight:800;"> • ✨ Dim ${masterDimPct}%</span>` : '';
           return `
             <button type="button" class="circuit-switch-btn ${c.on ? 'on' : 'off'}" data-circuit-id="${c.id}">
