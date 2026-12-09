@@ -46,7 +46,7 @@
       },
       circuits: [
         { id: 'L3A', code: 'Lộ 3A (Mặt Tiền & Luồng Bắc)', name: '02 Đèn hắt tường 2 đầu Mặt tiền Tây (3K IP65) + 02 Đèn tường Đường luồng Bắc 0,9m (4K IP65 +2,2m)', watt: 40, cct: 3000, luxContrib: 45, on: true, dimmable: false, aimable: false },
-        { id: 'L4AB', code: 'Lộ 4A + 4B (Hiên & Mái Ô Tô Basi)', name: 'Trần nhôm Basi: 02 Downlight Hiên 3K (L4A) + 04 Downlight Mái sân ô tô 12W 4K (L4B)', watt: 66, cct: 3000, luxContrib: 65, on: true, dimmable: false, aimable: false },
+        { id: 'L4AB', code: 'Lộ 4A + 4B (Hiên & Mái Ô Tô Basi)', name: 'Trần nhôm Basi (0% ống bơ): 02 OPPLE Rc-U-R75-9W-55°-BK 3K (Hiên L4A) + 04 OPPLE Rc-U-R75-9W-55°-BK 4K (Mái sân ô tô L4B)', watt: 54, cct: 3000, luxContrib: 65, on: true, dimmable: false, aimable: false },
         { id: 'L1', code: 'Lộ 1 (Tiền Sảnh Phẳng +3.4m)', name: '03 Downlight OSRAM 65° Đen (10W · 4000K) thẳng tâm dọc — bỏ LED dây Sảnh', watt: 30, cct: 4000, luxContrib: 85, on: true, dimmable: false, aimable: false },
         { id: 'L4', code: 'Lộ 4 (LED Khe Hắt Khách — DIMMER 24V)', name: 'LED COB 24V 3000K Hắt hộp +3.53m & Khe rèm Tây + LED âm vách TV Đợt 2 (Fade-in 1.8s, Dim 10–100%!)', watt: 72, cct: 3000, luxContrib: 65, on: true, dimmable: true, aimable: false },
         { id: 'L3A_ACC', code: 'Lộ 3a (MỚI — 04 Bóng Nhấn Vách TV/Sofa)', name: 'Tách từ nút trống bỏ Ray L5 (T1-01): 04 bóng sát vách TV & Sofa chuyển 3000K — thay thế hoàn toàn đèn cây!', watt: 40, cct: 3000, luxContrib: 115, on: true, dimmable: false, aimable: true, defaultTilt: 15, defaultYaw: 0, beam: 36 },
@@ -134,7 +134,7 @@
         { id: 'EXT_13B_WPC', code: 'L13b (Vườn Cây + Lam WPC View S1B · 3K)', name: 'Nút riêng T1-07: 01 Đèn tường hắt xuống 3K + 02 Đèn rọi gốc cây 24V 3K (Dimmer) tạo view nghỉ dưỡng xuyên kính cho P.Ông Bà!', watt: 18, cct: 3000, luxContrib: 95, on: true, dimmable: true, aimable: false },
         { id: 'EXT_ALLEY', code: 'L3A-Bắc (Đường Luồng Bắc 0,9m · 4K)', name: '02 Đèn treo tường IP65 10–12W 4000K gắn cao +2,20m dọc hông Bắc P.Khách & Bếp nối ra cửa Giặt/HG-1', watt: 24, cct: 4000, luxContrib: 120, on: true, dimmable: false, aimable: false },
         { id: 'EXT_FACADE', code: 'L3A-Tây (Mặt Tiền Hắt 2 Đầu · 3K)', name: '02 Đèn hắt tường 2 đầu lên/xuống 10W 3000K IP65 hai bên cửa kính Phòng Khách tạo điểm nhấn biệt thự', watt: 20, cct: 3000, luxContrib: 65, on: true, dimmable: false, aimable: false },
-        { id: 'EXT_BASI', code: 'L4A + L4B (Hiên 3K & Mái Ô Tô 4K Basi)', name: 'Trần nhôm Basi ngoài trời: 02 Downlight OPPLE 9W 3000K Hiên trước + 04 Downlight 12W 4000K Mái sân ô tô', watt: 66, cct: 3000, luxContrib: 165, on: true, dimmable: false, aimable: false }
+        { id: 'EXT_BASI', code: 'L4A + L4B (Hiên 3K & Mái Ô Tô 4K Basi)', name: 'Trần nhôm Basi khoét âm Φ75 (0% ống bơ): 02 OPPLE Rc-U 9W 55° lòng đen 3K Hiên + 04 OPPLE Rc-U 9W 55° lòng đen 4K Mái sân ô tô', watt: 54, cct: 3000, luxContrib: 165, on: true, dimmable: false, aimable: false }
       ],
       scenes: [
         {
@@ -447,8 +447,8 @@
       },
       circuits: [
         { id: 'TUM_IN', code: 'OPPLE Trong Nhà Tum (07 Bóng + LED L2)', name: '07 OPPLE Rc-U 9W 55° 4000K (Hành lang 4 + Kho Solar 3) + LED khe hắt L2 Dimmer 3K', watt: 98, cct: 4000, luxContrib: 165, on: true, dimmable: false, aimable: false },
-        { id: 'TUM_BBQ', code: 'Trần Basi BBQ & Sân Trước (11 Bộ 3K)', name: '11 Downlight âm Trần nhôm Basi OPPLE 9W 3000K (03 Sân trước + 08 Lam BBQ/Yoga) + Rọi chậu cây 3K', watt: 108, cct: 3000, luxContrib: 195, on: true, dimmable: false, aimable: false },
-        { id: 'TUM_DRY', code: 'Sân Giặt Phơi Tum Basi (04 Bộ 4K)', name: '04 Downlight âm Trần Basi OPPLE 9W 4000K rõ nét màu vải', watt: 36, cct: 4000, luxContrib: 185, on: true, dimmable: false, aimable: false },
+        { id: 'TUM_BBQ', code: 'Trần Basi BBQ & Sân Trước (11 Bộ 3K)', name: '11 Downlight âm Trần nhôm Basi OPPLE Rc-U-R75-9W-55°-BK 3000K (Φ75 lòng đen, 0% ống bơ) + Rọi chậu cây 3K', watt: 108, cct: 3000, luxContrib: 195, on: true, dimmable: false, aimable: false },
+        { id: 'TUM_DRY', code: 'Sân Giặt Phơi Tum Basi (04 Bộ 4K)', name: '04 Downlight âm Trần Basi OPPLE Rc-U-R75-9W-55°-BK 4000K (Φ75 lòng đen) rõ nét màu vải', watt: 36, cct: 4000, luxContrib: 185, on: true, dimmable: false, aimable: false },
         { id: 'WC_LAV', code: 'WC Lớp 1+2: Lavabo 380mm & Sảnh (4K)', name: '03 Downlight OSRAM 65° 10W 4000K (02 bóng dịch gương 380mm chống sập bóng hốc mắt)', watt: 30, cct: 4000, luxContrib: 245, on: true, dimmable: false, aimable: false },
         { id: 'WC_WET', code: 'WC Tắm & Bồn Cầu IP44 (02 Bóng 4K)', name: '02 Spotlight OSRAM 8W 36° 4000K chống ẩm IP44 (Cabin tắm + Buồng bồn cầu)', watt: 16, cct: 4000, luxContrib: 145, on: true, dimmable: false, aimable: false },
         { id: 'WC_MIRROR', code: 'WC Lớp 3: LED 2 Bên/Viền Gương (4K CRI≥90)', name: 'LED IP68 4000K CRI≥90 chiếu thẳng đều khuôn mặt khi trang điểm/cạo râu', watt: 24, cct: 4000, luxContrib: 75, on: true, dimmable: false, aimable: false },
@@ -1132,7 +1132,7 @@
         createFixtureLight({ x: -5.45, y: h - 0.08, z: zp, circuitId: 'L4AB', colorHex: cctToHex(3000), watt: 9, beamDeg: 55, fixtureKind: 'opple' });
       });
       [[-6.85, -1.65], [-5.65, -1.65], [-6.85, 0.15], [-5.65, 0.15]].forEach(([xp, zp]) => {
-        createFixtureLight({ x: xp, y: h - 0.08, z: zp, circuitId: 'L4AB', colorHex: cctToHex(4000), watt: 12, beamDeg: 65, fixtureKind: 'opple' });
+        createFixtureLight({ x: xp, y: h - 0.08, z: zp, circuitId: 'L4AB', colorHex: cctToHex(4000), watt: 9, beamDeg: 55, fixtureKind: 'opple' });
       });
       // L3A-Tây: 02 Đèn hắt tường 2 đầu 3000K IP65 hai bên cửa kính Mặt tiền
       createWallSconce({ x: -4.96, y: 2.15, z: -2.55, circuitId: 'L3A', colorHex: cctToHex(3000), twoWay: true });
@@ -1381,7 +1381,7 @@
         createFixtureLight({ x: -5.25, y: 3.54, z: zp, circuitId: 'EXT_BASI', colorHex: cctToHex(3000), watt: 9, beamDeg: 55, fixtureKind: 'opple' });
       });
       [[-6.75, -1.75], [-5.45, -1.75], [-6.75, 0.05], [-5.45, 0.05]].forEach(([xp, zp]) => {
-        createFixtureLight({ x: xp, y: 3.54, z: zp, circuitId: 'EXT_BASI', colorHex: cctToHex(4000), watt: 12, beamDeg: 65, fixtureKind: 'opple' });
+        createFixtureLight({ x: xp, y: 3.54, z: zp, circuitId: 'EXT_BASI', colorHex: cctToHex(4000), watt: 9, beamDeg: 55, fixtureKind: 'opple' });
       });
       createWallSconce({ x: -4.72, y: 2.15, z: -2.45, circuitId: 'EXT_FACADE', colorHex: cctToHex(3000), twoWay: true });
       createWallSconce({ x: -4.72, y: 2.15, z: 1.05, circuitId: 'EXT_FACADE', colorHex: cctToHex(3000), twoWay: true });
