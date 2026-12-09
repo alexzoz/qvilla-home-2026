@@ -34,7 +34,7 @@
       dims: { w: 15.6, d: 8.8, h: 3.53 },
       defaultTilt: 15,
       defaultBeam: 36,
-      defaultDim: 75,
+      defaultDim: 100,
       optionLabel: 'So Sánh Chống Chớp Quạt Ø1,5m & Lệch Màu: Chốt Mới (Khung 2×2 + L3a/Đảo 3K) ↔ Bản Cũ (1 Bóng Sát Cánh 101mm + Đảo 4K)',
       cameras: {
         iso:      { pos: [1.5, 9.8, 12.6], target: [0.2, 0.9, 0.2], name: '🎥 1. Toàn Cảnh T1 + Luồng + Sân Sau' },
@@ -62,8 +62,15 @@
       ],
       scenes: [
         {
+          id: 'party_full',
+          name: '✨ 1. Bật Hết 100% Đèn Tầng 1 (Toàn Cảnh • 425–550 Lux)',
+          desc: 'Mặc định bật đủ toàn bộ 14 lộ Tầng 1: Khung 2×2 Bàn ăn (+3 bóng), Lộ 7 Thông tầng, 02 Quạt Panasonic Ø1,5m, Mặt tiền, Đường luồng & Sân sau',
+          activeCircuits: ['L3A', 'L4AB', 'L1', 'L4', 'L3A_ACC', 'L3B_BASE', 'L6', 'L5A', 'L6A', 'L7', 'L12B', 'L12A', 'L13A', 'L13B'],
+          dimLevel: 100, presetTilt: 12, targetLux: 520, ugr: '13.6 (0% chớp cánh Ø1,50m)'
+        },
+        {
           id: 'welcome_zen',
-          name: '🌅 1. Về Nhà Nhẹ Nhàng (Fade-in Tuần Tự ZEN • 0% Chói)',
+          name: '🌅 2. Về Nhà Nhẹ Nhàng (Fade-in Tuần Tự ZEN • 0% Chói)',
           desc: 'Bật lệch nhịp 3 bước chuẩn "Hành trình ánh sáng": Mặt tiền/Hiên → LED Khách Dim 75% + Thông tầng L7 (3K) + Vườn WPC (3K) → Tiền sảnh + L3a (3K) + Đảo Bếp (3K)!',
           activeCircuits: ['L3A', 'L4AB', 'L1', 'L4', 'L3A_ACC', 'L7', 'L12B', 'L13B', 'L6'],
           staggerGroups: [['L3A', 'L4AB'], ['L4', 'L7', 'L13B'], ['L1', 'L3A_ACC', 'L12B', 'L6']],
@@ -71,7 +78,7 @@
         },
         {
           id: 'tea_chill',
-          name: '☕ 2. Thưởng Trà & Tiếp Bạn Thân Tối (Thuần 3000K · 0% Đèn Cây)',
+          name: '☕ 3. Thưởng Trà & Tiếp Bạn Thân Tối (Thuần 3000K · 0% Đèn Cây)',
           desc: 'Không đèn cây & Quạt L6 quay gió không đèn! L4 (Dim 65%) + LED vách TV + L3a (4 bóng 3K) + L7 Thông tầng 3K + Đảo Bếp 3K + Vườn WPC 3K',
           activeCircuits: ['L3A', 'L4', 'L3A_ACC', 'L6', 'L7', 'L12B', 'L13B'],
           staggerGroups: [['L4', 'L7', 'L13B'], ['L3A_ACC', 'L12B', 'L3A', 'L6']],
@@ -79,7 +86,7 @@
         },
         {
           id: 'dining_warm',
-          name: '🍽️ 3. Bữa Cơm Gia Đình Chuẩn CRI 97 (Khung 2×2 L5A + Quạt Panasonic Ø1,5m)',
+          name: '🍽️ 4. Bữa Cơm Gia Đình Chuẩn CRI 97 (Khung 2×2 L5A + Quạt Panasonic Ø1,5m)',
           desc: 'Bấm Camera 4! Bỏ đèn quạt CRI 80 — bật khung 2×2 Bàn ăn L5A (307 Lux CRI 97 · 0% chớp cánh Ø1,5m!) + Đảo Bếp 3K + Thông tầng L7 (3K) + LED L4 (55%) + Quạt L6A quay mát',
           activeCircuits: ['L4', 'L5A', 'L6A', 'L7', 'L12B', 'L13B'],
           staggerGroups: [['L4', 'L7', 'L13B'], ['L5A', 'L12B', 'L6A']],
@@ -87,24 +94,17 @@
         },
         {
           id: 'cinema',
-          name: '🎬 4. Xem Phim Cinema Mode (Dim LED L4 xuống 20% + Quạt Gió L6)',
+          name: '🎬 5. Xem Phim Cinema Mode (Dim LED L4 xuống 20% + Quạt Gió L6)',
           desc: 'Tắt 100% đèn trần, hạ Dimmer LED 24V L4 & LED sau vách TV xuống 20%, giữ Quạt Panasonic L6 quay gió êm không đèn!',
           activeCircuits: ['L4', 'L6'],
           dimLevel: 20, presetTilt: 0, targetLux: 32, ugr: '< 9.5 (Rạp phim tại gia)'
         },
         {
           id: 'backyard_work',
-          name: '🌿 5. Công Năng Sân Sau (L13a) • Bếp (L12a) & Đường Luồng (L3A)',
+          name: '🌿 6. Công Năng Sân Sau (L13a) • Bếp (L12a) & Đường Luồng (L3A)',
           desc: 'Bật 4000K sắc nét tại Bếp L12a + Khung 2×2 L5A + Sân sau L13a (Giặt/Rửa -3cm, Bếp phụ xà gồ, Cụm Lọc) + Đường luồng Bắc L3A + L7/L13b',
           activeCircuits: ['L3A', 'L12A', 'L12B', 'L13A', 'L13B', 'L5A', 'L7'],
           dimLevel: 85, presetTilt: 0, targetLux: 520, ugr: '13.4 (0% bóng lưng bếp phụ)'
-        },
-        {
-          id: 'party_full',
-          name: '🎉 6. "Tưng Bừng" / Tiếp Khách Lớn 100% (425–550 Lux)',
-          desc: 'Bật toàn bộ 14 lộ Tầng 1 gồm cả Khung 2×2 Bàn ăn (+3 bóng), Lộ 7 Thông tầng, 02 Quạt Panasonic Ø1,5m không đèn, Mặt tiền, Luồng & Sân sau',
-          activeCircuits: ['L3A', 'L4AB', 'L1', 'L4', 'L3A_ACC', 'L3B_BASE', 'L6', 'L5A', 'L6A', 'L7', 'L12B', 'L12A', 'L13A', 'L13B'],
-          dimLevel: 100, presetTilt: 12, targetLux: 520, ugr: '13.6 (0% chớp cánh Ø1,50m)'
         }
       ]
     },
@@ -117,7 +117,7 @@
       dims: { w: 12.6, d: 9.2, h: 3.72 },
       defaultTilt: 0,
       defaultBeam: 36,
-      defaultDim: 80,
+      defaultDim: 100,
       optionLabel: 'So sánh Cốt Mái Sân Sau: Mái Kính +3.15m (Đáy BC T2 cao hơn 57,5cm) ↔ PA Nâng Mái Bằng Đáy Ban Công +3.725m',
       cameras: {
         iso:     { pos: [7.6, 6.2, 7.8], target: [1.8, 1.1, 0.2], name: '🎥 1. Toàn Cảnh Sân Sau + Luồng Bắc' },
@@ -139,10 +139,10 @@
       scenes: [
         {
           id: 'ext_all',
-          name: '✨ 1. Toàn Cảnh Ngoại Thất T1 (Sân Sau • Đường Luồng • Mặt Tiền)',
-          desc: 'Bật toàn bộ 08 đèn tường/xà gồ IP65 (L13a/b + L3A) + 06 đèn Trần nhôm Basi (L4A/L4B) để soi đủ mọi góc camera!',
+          name: '✨ 1. Bật Hết 100% Ngoại Thất T1 (Sân Sau • Đường Luồng • Mặt Tiền)',
+          desc: 'Mặc định bật đủ toàn bộ 08 đèn tường/xà gồ IP65 (L13a/b + L3A) + 06 đèn Trần nhôm Basi (L4A/L4B) để soi đủ mọi góc camera!',
           activeCircuits: ['EXT_13A_WASH', 'EXT_13A_COOK', 'EXT_13A_FILT', 'EXT_13B_WPC', 'EXT_ALLEY', 'EXT_FACADE', 'EXT_BASI'],
-          dimLevel: 90, presetTilt: 0, targetLux: 390, ugr: '13.2 (Khớp 100% CAD chốt)'
+          dimLevel: 100, presetTilt: 0, targetLux: 390, ugr: '13.2 (Khớp 100% CAD chốt)'
         },
         {
           id: 'ext_view_ongba',
@@ -183,7 +183,7 @@
       dims: { w: 7.4, d: 7.8, h: 3.08 },
       defaultTilt: 18,
       defaultBeam: 24,
-      defaultDim: 65,
+      defaultDim: 100,
       optionLabel: 'So sánh Chống Chói & Lệch Màu: Chốt Nâng Cấp (Mini Φ45 & Tranh 3K + Gầm Giường) ↔ Lỗi Cũ (Đèn Giữa Giường 4K)',
       cameras: {
         iso:    { pos: [5.6, 6.9, 7.6], target: [0.3, 1.0, -0.1], name: '🎥 1. Tổng Thể Master PA 1C-1 + Pantry' },
@@ -208,8 +208,15 @@
       ],
       scenes: [
         {
+          id: 'master_full',
+          name: '✨ 1. Bật Hết 100% Master PA 1C-1 + Pantry D7A (Đủ 12 Lộ)',
+          desc: 'Mặc định bật toàn bộ Master PA 1C-1 + Pantry D7A + WC Master + Logia để soi đủ toàn bộ đèn & bản vẽ khoét lỗ thạch cao',
+          activeCircuits: ['M14', 'M_BED24V', 'M_CT1', 'M_CT2', 'M_CT3', 'M_TRANH', 'M17', 'M18', 'M19', 'M_LOGIA', 'M_PANTRY', 'M20'],
+          dimLevel: 100, presetTilt: 18, targetLux: 450, ugr: '13.4 (Khớp 100% PA 1C-1)'
+        },
+        {
           id: 'master_resort',
-          name: '🏨 1. Nghỉ Dưỡng Boutique Hotel (Thuần 3000K · Fade-in ZEN)',
+          name: '🏨 2. Nghỉ Dưỡng Boutique Hotel (Thuần 3000K · Fade-in ZEN)',
           desc: 'Đúng bài LK An Hưng P2: M14 (Dim 60%) + Tranh 3K + Mini Φ45 3K + Gầm giường 2700K (45%) + Cây xanh Logia 3K xuyên kính — 0% lệch màu!',
           activeCircuits: ['M14', 'M_BED24V', 'M_CT3', 'M_TRANH', 'M_LOGIA', 'M19'],
           staggerGroups: [['M_BED24V', 'M_LOGIA'], ['M14', 'M19'], ['M_TRANH', 'M_CT3']],
@@ -217,31 +224,24 @@
         },
         {
           id: 'master_dress',
-          name: '💎 2. Phối Đồ & Trang Điểm Studio (440 Lux · Tách Hẳn Khu Ngủ)',
+          name: '💎 3. Phối Đồ & Trang Điểm Studio (440 Lux · Tách Hẳn Khu Ngủ)',
           desc: 'Bật riêng Khu Thay Đồ (Vòm Tây 1.45m + 06 bóng L18 + LED tủ M19) — Khu ngủ tối dịu cho người nằm trên giường',
           activeCircuits: ['M17', 'M18', 'M19', 'M_BED24V'],
           dimLevel: 85, presetTilt: 18, targetLux: 440, ugr: '13.2 (Chuẩn CRI 97 không sập bóng)'
         },
         {
           id: 'master_sleep_prep',
-          name: '🌙 3. Chuẩn Bị Ngủ & Dẫn Lối Đêm (Dim 20% — Không Tỉnh Giấc)',
+          name: '🌙 4. Chuẩn Bị Ngủ & Dẫn Lối Đêm (Dim 20% — Không Tỉnh Giấc)',
           desc: 'Tắt 100% đèn trần, hạ LED M14 xuống 20% + LED gầm giường 2700K cảm biến chân giường — bước xuống sàn là sàn sáng dịu',
           activeCircuits: ['M14', 'M_BED24V'],
           dimLevel: 20, presetTilt: 18, targetLux: 28, ugr: '< 9.5 (Tiết Melatonin ngủ sâu)'
         },
         {
           id: 'master_pantry_night',
-          name: '🚰 4. Ra Lấy Nước Pantry D7A & Đi WC Đêm',
+          name: '🚰 5. Ra Lấy Nước Pantry D7A & Đi WC Đêm',
           desc: 'Giữ khu ngủ chỉ có LED gầm giường 15%, bật riêng Pantry RO D7A + WC Master LED gầm tủ 3K',
           activeCircuits: ['M_BED24V', 'M_PANTRY', 'M20'],
           dimLevel: 25, presetTilt: 18, targetLux: 110, ugr: '10.8 (An toàn ban đêm)'
-        },
-        {
-          id: 'master_full',
-          name: '✨ 5. "Tưng Bừng" / Dọn Phòng 100% (Đủ 12 Lộ)',
-          desc: 'Bật toàn bộ Master PA 1C-1 + Pantry D7A + WC Master + Logia để đối chiếu bản vẽ khoét lỗ thạch cao',
-          activeCircuits: ['M14', 'M_BED24V', 'M_CT1', 'M_CT2', 'M_CT3', 'M_TRANH', 'M17', 'M18', 'M19', 'M_LOGIA', 'M_PANTRY', 'M20'],
-          dimLevel: 100, presetTilt: 18, targetLux: 450, ugr: '13.4 (Khớp 100% PA 1C-1)'
         }
       ]
     },
@@ -254,7 +254,7 @@
       dims: { w: 7.8, d: 8.2, h: 3.15 },
       defaultTilt: 24,
       defaultBeam: 24,
-      defaultDim: 75,
+      defaultDim: 100,
       optionLabel: 'Cửa Lùa 4 Cánh Trục B: Đóng Kính Mờ (Tách 3000K Thờ ↔ 5000K Làm Việc) ↔ Mở Thông Tầng 3',
       cameras: {
         iso:     { pos: [5.2, 7.6, 8.8], target: [0.0, 1.0, 0.1], name: '🎥 1. Toàn Cảnh 3 Tầng Màu Tầng 3' },
@@ -275,39 +275,39 @@
       ],
       scenes: [
         {
+          id: 't3_all',
+          name: '✨ 1. Bật Hết 100% Đèn Tầng 3 (Đủ 3 Màu: P.Thờ 3K · P.LV 5K · D7A 3K)',
+          desc: 'Mặc định bật đủ 08 bóng Phòng Thờ 3K (L14a+L14b) + W7 + P.Làm Việc 5K + LED kệ 3K + Đọc Sách D7A 3K',
+          activeCircuits: ['W14A', 'W14B', 'W16_W7', 'S1', 'S3', 'S2', 'S2_LED3K', 'D7A_READ'],
+          dimLevel: 100, presetTilt: 24, targetLux: 530, ugr: '13.8 (Khớp 100% CAD T3)'
+        },
+        {
           id: 't3_altar_daily',
-          name: '🪷 1. Phòng Thờ Thường Nhật — "Tâm Điểm Trúc Chỉ" (Dim 75%)',
+          name: '🪷 2. Phòng Thờ Thường Nhật — "Tâm Điểm Trúc Chỉ" (Dim 75%)',
           desc: 'Tắt 8 bóng trần (hoặc chỉ giữ L14a), để Trúc Chỉ 2700K + Đèn lồng + Khe hắt Dimmer L15 tạo sự tĩnh tại uy nghi',
           activeCircuits: ['W16_W7', 'W14A'],
           dimLevel: 75, presetTilt: 24, targetLux: 215, ugr: '10.8 (Lấy tối tôn Trúc Chỉ)'
         },
         {
           id: 't3_study_day',
-          name: '⚡ 2. Deep Work Ban Ngày / Chiều (5000K · 530 Lux)',
+          name: '⚡ 3. Deep Work Ban Ngày / Chiều (5000K · 530 Lux)',
           desc: 'Bật S1 + S3 + S2 (5000K) + LED kệ — ánh sáng tỉnh táo tối đa, kết hợp rèm cuốn E1 tự hạ chống nắng Tây',
           activeCircuits: ['S1', 'S3', 'S2', 'S2_LED3K'],
           dimLevel: 85, presetTilt: 24, targetLux: 530, ugr: '13.8 (Chuẩn 400–600 Lux)'
         },
         {
           id: 't3_zoom_studio',
-          name: '🎥 3. Họp Online / Video Call Studio (2 Click Mini Switch T1)',
+          name: '🎥 4. Họp Online / Video Call Studio (2 Click Mini Switch T1)',
           desc: 'Bật sáng bàn mặt trước S1 + nổi khối hậu cảnh Tủ sách sau lưng (S2 24° + LED kệ 3000K) như studio chuyên nghiệp',
           activeCircuits: ['S1', 'S2', 'S2_LED3K'],
           dimLevel: 90, presetTilt: 24, targetLux: 410, ugr: '12.6 (Background có chiều sâu)'
         },
         {
           id: 't3_late_work',
-          name: '🌃 4. Làm Việc Khuya & Đọc Sách D7A (Tắt 5000K — Chống Mất Ngủ!)',
+          name: '🌃 5. Làm Việc Khuya & Đọc Sách D7A (Tắt 5000K — Chống Mất Ngủ!)',
           desc: 'Tắt hết đèn trần 5000K sau 20h30! Chỉ bật LED kệ 3K + Đèn bàn ấm 3K + Window Seat D7A 3K + giữ Trúc Chỉ ấm',
           activeCircuits: ['S2_LED3K', 'D7A_READ', 'W16_W7'],
           dimLevel: 70, presetTilt: 24, targetLux: 225, ugr: '10.6 (Không ức chế Melatonin)'
-        },
-        {
-          id: 't3_all',
-          name: '🙏 5. Cúng Giỗ Lễ Tết & Đối Chiếu Đủ 3 Màu Tầng 3',
-          desc: 'Bật đủ 08 bóng Phòng Thờ 3K (L14a+L14b) + W7 + P.Làm Việc 5K + Đọc Sách D7A 3K',
-          activeCircuits: ['W14A', 'W14B', 'W16_W7', 'S1', 'S3', 'S2', 'S2_LED3K', 'D7A_READ'],
-          dimLevel: 100, presetTilt: 24, targetLux: 530, ugr: '13.8 (Khớp 100% CAD T3)'
         }
       ]
     },
@@ -320,7 +320,7 @@
       dims: { w: 4.8, d: 4.9, h: 3.13 },
       defaultTilt: 15,
       defaultBeam: 24,
-      defaultDim: 65,
+      defaultDim: 100,
       optionLabel: 'So sánh Chống Chói: Nâng Cấp (Mini Φ45 3K Đuôi Giường + Gầm Giường 24V) ↔ Lỗi Cũ (3 Đèn Giữa Giường 4K Chói)',
       cameras: {
         iso:  { pos: [-3.9, 5.2, -5.6], target: [-0.1, 1.0, 0.0], name: '🎥 1. Phối Cảnh P.Ngủ A–B' },
@@ -339,8 +339,15 @@
       ],
       scenes: [
         {
+          id: 'ab_full',
+          name: '✨ 1. Bật Hết 100% P.Ngủ A–B (Đủ 3 CT + LED Hắt + Gầm Giường · 360 Lux)',
+          desc: 'Mặc định bật đủ CT1 Đầu giường + CT2 Nền 4K + CT3 Mini Φ45 3K + LED hắt + Gầm giường + Ban công/Vườn',
+          activeCircuits: ['AB_COVE', 'AB_BED24V', 'AB_CT1', 'AB_CT2', 'AB_CT3', 'AB_BALC'],
+          dimLevel: 100, presetTilt: 15, targetLux: 360, ugr: '12.9 (Khớp 100% 3 CT)'
+        },
+        {
           id: 'ab_resort',
-          name: '🛋️ 1. Nghỉ Dưỡng Tối Đồng Màu 3000K (Mini Φ45 3K + LED + Vườn 3K)',
+          name: '🛋️ 2. Nghỉ Dưỡng Tối Đồng Màu 3000K (Mini Φ45 3K + LED + Vườn 3K)',
           desc: 'Tắt CT1/CT2 4K — chỉ bật LED hắt (65%) + Mini Φ45 3000K + Gầm giường 2700K + Vườn cây ngoài kính 3000K — 100% đồng màu resort!',
           activeCircuits: ['AB_COVE', 'AB_BED24V', 'AB_CT3', 'AB_BALC'],
           staggerGroups: [['AB_BED24V', 'AB_BALC'], ['AB_COVE', 'AB_CT3']],
@@ -348,24 +355,17 @@
         },
         {
           id: 'ab_night_elder',
-          name: '🦶 2. Đêm Khuya Cho Ông Bà (Bước Chân Xuống Sàn Tự Sáng Gầm Giường)',
+          name: '🦶 3. Đêm Khuya Cho Ông Bà (Bước Chân Xuống Sàn Tự Sáng Gầm Giường)',
           desc: 'Bấm Camera 4! Tắt 100% đèn trần, chỉ LED gầm giường 2700K (Dim 25%) tự bật khi thõng chân xuống sàn đi WC',
           activeCircuits: ['AB_BED24V'],
           dimLevel: 25, presetTilt: 15, targetLux: 22, ugr: '< 9.0 (Chống té ngã tuyệt đối)'
         },
         {
           id: 'ab_read',
-          name: '📖 3. Đọc Sách Đầu Giường (CT1 24° + LED Hắt 50%)',
+          name: '📖 4. Đọc Sách Đầu Giường (CT1 24° + LED Hắt 50%)',
           desc: 'Bật CT1 rửa vách đầu giường + LED hắt 3000K dịu mắt',
           activeCircuits: ['AB_COVE', 'AB_CT1'],
           dimLevel: 50, presetTilt: 15, targetLux: 130, ugr: '11.4 (Sáng trang sách)'
-        },
-        {
-          id: 'ab_full',
-          name: '🧹 4. "Tưng Bừng" / Dọn Phòng 100% (360 Lux)',
-          desc: 'Bật đủ 3 công tắc (CT1 + CT2 4K + CT3 3K) + LED hắt + Gầm giường',
-          activeCircuits: ['AB_COVE', 'AB_BED24V', 'AB_CT1', 'AB_CT2', 'AB_CT3', 'AB_BALC'],
-          dimLevel: 100, presetTilt: 15, targetLux: 360, ugr: '12.9 (Khớp 100% 3 CT)'
         }
       ]
     },
@@ -378,7 +378,7 @@
       dims: { w: 5.8, d: 3.9, h: 3.13 },
       defaultTilt: 15,
       defaultBeam: 24,
-      defaultDim: 65,
+      defaultDim: 100,
       optionLabel: 'So sánh: Nâng Cấp (Bỏ Ray · Mini Φ45 3K + Gầm Giường) ↔ Lỗi Cũ (Ray Lộ 12 + Đèn Giữa Giường Chói)',
       cameras: {
         iso:  { pos: [-4.2, 4.9, 5.2], target: [0.0, 1.0, 0.0], name: '🎥 1. Phối Cảnh P.Ngủ B–D' },
@@ -397,15 +397,22 @@
       ],
       scenes: [
         {
+          id: 'bd_full',
+          name: '✨ 1. Bật Hết 100% P.Ngủ B–D (Đủ 3 CT + LED Trần + Gầm Giường · 395 Lux)',
+          desc: 'Mặc định bật đủ cả 3 công tắc (CT1 + CT2 Bàn học Tây 4K + CT3 Mini Φ45 3K) + LED hắt + Gầm giường + Ban công',
+          activeCircuits: ['BD_COVE', 'BD_BED24V', 'BD_CT1', 'BD_CT2', 'BD_CT3', 'BD_BALC'],
+          dimLevel: 100, presetTilt: 15, targetLux: 395, ugr: '13.0 (Khớp CAD Final)'
+        },
+        {
           id: 'bd_study',
-          name: '📚 1. Học Bài Chống Cận Bàn Tây (CT2 4K + LED Nền 60%)',
+          name: '📚 2. Học Bài Chống Cận Bàn Tây (CT2 4K + LED Nền 60%)',
           desc: 'Bấm Camera 4! Bật CT2 (05 bóng 4000K CRI 97) + LED hắt nền 3K giảm chênh tương phản bảo vệ mắt trẻ nhỏ',
           activeCircuits: ['BD_COVE', 'BD_CT2'],
           dimLevel: 60, presetTilt: 15, targetLux: 360, ugr: '12.8 (Chuẩn học tập)'
         },
         {
           id: 'bd_chill',
-          name: '🛋️ 2. Thư Giãn Trước Giờ Ngủ (Mini Φ45 3K + LED 3K + Gầm Giường)',
+          name: '🛋️ 3. Thư Giãn Trước Giờ Ngủ (Mini Φ45 3K + LED 3K + Gầm Giường)',
           desc: 'Thuần màu ấm 3000K/2700K êm dịu, nằm trên giường 0% chói mắt',
           activeCircuits: ['BD_COVE', 'BD_BED24V', 'BD_CT3', 'BD_BALC'],
           staggerGroups: [['BD_BED24V', 'BD_BALC'], ['BD_COVE', 'BD_CT3']],
@@ -413,17 +420,10 @@
         },
         {
           id: 'bd_sleep',
-          name: '🌙 3. Ngủ Đêm (Chỉ Gầm Giường 2700K Dim 20%)',
+          name: '🌙 4. Ngủ Đêm (Chỉ Gầm Giường 2700K Dim 20%)',
           desc: 'Tắt sạch đèn trần, giữ ánh sáng gầm giường siêu dịu cho bé không sợ tối mà vẫn ngủ sâu',
           activeCircuits: ['BD_BED24V'],
           dimLevel: 20, presetTilt: 15, targetLux: 20, ugr: '< 9.0 (Êm tuyệt đối)'
-        },
-        {
-          id: 'bd_full',
-          name: '🧹 4. "Tưng Bừng" / Dọn Phòng 100% (395 Lux)',
-          desc: 'Bật đủ cả 3 công tắc + LED trần + Gầm giường',
-          activeCircuits: ['BD_COVE', 'BD_BED24V', 'BD_CT1', 'BD_CT2', 'BD_CT3', 'BD_BALC'],
-          dimLevel: 100, presetTilt: 15, targetLux: 395, ugr: '13.0 (Khớp CAD Final)'
         }
       ]
     },
@@ -436,7 +436,7 @@
       dims: { w: 11.2, d: 6.4, h: 3.13 },
       defaultTilt: 0,
       defaultBeam: 36,
-      defaultDim: 75,
+      defaultDim: 100,
       optionLabel: 'So sánh Lavabo WC: Chốt Final (Dịch Gương 380mm + Gầm Tủ 3K) ↔ Lỗi Cũ (Đèn Sau Lưng Đổ Bóng Mắt!)',
       cameras: {
         iso:  { pos: [0.4, 7.2, 9.8], target: [0.0, 1.0, 0.0], name: '🎥 1. Tổng Thể Tum Basi & WC 4 Lớp' },
@@ -456,39 +456,39 @@
       ],
       scenes: [
         {
+          id: 'tum_all',
+          name: '✨ 1. Bật Hết 100% Tầng Tum & WC 4 Lớp (Đối Chiếu CAD)',
+          desc: 'Mặc định bật đủ toàn bộ 7 lộ: Trong nhà Tum + BBQ Basi 3K + Giặt phơi 4K + WC Lavabo 380mm + Gương 4K + Gầm tủ 3K',
+          activeCircuits: ['TUM_IN', 'TUM_BBQ', 'TUM_DRY', 'WC_LAV', 'WC_WET', 'WC_MIRROR', 'WC_NIGHT3K'],
+          dimLevel: 100, presetTilt: 0, targetLux: 420, ugr: '13.4 (Khớp 100% Final)'
+        },
+        {
           id: 'tum_bbq',
-          name: '🍖 1. Tiệc Rooftop BBQ 3000K & WC Tắm Chill Spa',
+          name: '🍖 2. Tiệc Rooftop BBQ 3000K & WC Tắm Chill Spa',
           desc: 'Sân thượng thuần 3000K (L4+L5 Basi + chậu cây); bên WC tắt đèn trần, chỉ bật LED Gầm Tủ & Hốc Tắm 3000K cực thư giãn!',
           activeCircuits: ['TUM_BBQ', 'WC_NIGHT3K'],
           dimLevel: 85, presetTilt: 0, targetLux: 210, ugr: '10.6 (Rooftop & Home Spa)'
         },
         {
           id: 'wc_makeup',
-          name: '🪞 2. WC Trang Điểm & Cạo Râu Chuẩn Da (380mm + Gương 4K)',
+          name: '🪞 3. WC Trang Điểm & Cạo Râu Chuẩn Da (380mm + Gương 4K)',
           desc: 'Bấm Camera 4! Bật Lavabo 380mm + Tắm/BC IP44 + LED Gương 4000K CRI≥90 + Gầm tủ 3K — sáng đều 0% sập bóng',
           activeCircuits: ['WC_LAV', 'WC_WET', 'WC_MIRROR', 'WC_NIGHT3K'],
           dimLevel: 70, presetTilt: 0, targetLux: 410, ugr: '12.8 (Chuẩn 4 lớp @thietkechieusang)'
         },
         {
           id: 'wc_midnight',
-          name: '🌌 3. Đi WC Lúc 2h Sáng (FP1E Chỉ Bật LED Gầm Tủ 3000K · 25%)',
+          name: '🌌 4. Đi WC Lúc 2h Sáng (FP1E Chỉ Bật LED Gầm Tủ 3000K · 25%)',
           desc: 'Bấm Camera 4! Không đánh thức não bằng ánh trắng 4000K — chỉ dải LED gầm tủ 3000K hắt nhẹ xuống sàn gạch!',
           activeCircuits: ['WC_NIGHT3K'],
           dimLevel: 25, presetTilt: 0, targetLux: 24, ugr: '< 9.0 (1 đèn 2 vai trò)'
         },
         {
           id: 'tum_laundry',
-          name: '🧺 4. Giặt Phơi & Kỹ Thuật Solar Buổi Tối (4000K)',
+          name: '🧺 5. Giặt Phơi & Kỹ Thuật Solar Buổi Tối (4000K)',
           desc: 'Bật riêng khu Giặt phơi 4K (L6) + Hành lang & Kho Solar (07 OPPLE 4K)',
           activeCircuits: ['TUM_IN', 'TUM_DRY'],
           dimLevel: 80, presetTilt: 0, targetLux: 245, ugr: '13.4 (Tách bạch công năng)'
-        },
-        {
-          id: 'tum_all',
-          name: '✨ 5. Bật 100% Tầng Tum & WC (Đối Chiếu CAD)',
-          desc: 'Bật toàn bộ 7 lộ Tầng Tum & WC 4 lớp',
-          activeCircuits: ['TUM_IN', 'TUM_BBQ', 'TUM_DRY', 'WC_LAV', 'WC_WET', 'WC_MIRROR', 'WC_NIGHT3K'],
-          dimLevel: 100, presetTilt: 0, targetLux: 420, ugr: '13.4 (Khớp 100% Final)'
         }
       ]
     }
@@ -502,11 +502,11 @@
     if (!canvasWrap) return null;
 
     let currentZoneId = 'T1_FULL';
-    let currentSceneId = 'welcome_zen';
+    let currentSceneId = 'party_full';
     let masterTiltDeg = 15;
     let masterYawDeg = 0;
     let masterBeamDeg = 36;
-    let masterDimPct = 75;
+    let masterDimPct = 100;
     let fadeEnabled = true;
     let showCones = true;
     let showHeatmap = false;
@@ -1805,6 +1805,13 @@
         ? initialSceneId
         : cfg.scenes[0].id;
       applyScenePreset(targetScene, true, false);
+      // Immediately illuminate default all-ON scene on tab switch without waiting for slow ramp
+      if (!initialSceneId) {
+        cfg.circuits.forEach(c => {
+          circuitAnim[c.id] = c.on ? (c.dimmable ? masterDimPct / 100 : 1) : 0;
+        });
+        updateVisualMaterialsFromAnim();
+      }
       setCameraPreset('iso');
     }
 
