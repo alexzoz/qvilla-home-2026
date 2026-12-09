@@ -295,7 +295,7 @@
     let masterBeamDeg = 36;
     let showCones = true;
     let showHeatmap = true;
-    let showLabels = true;
+    let showLabels = false;
     let altOptionActive = false;
     let autoRotate = false;
     let isSimulationRunning = true;
@@ -2376,6 +2376,7 @@
 
     const btnToggleLabels = rootEl.querySelector('.btn-toggle-labels');
     if (btnToggleLabels) {
+      btnToggleLabels.classList.toggle('active', showLabels);
       btnToggleLabels.addEventListener('click', () => {
         showLabels = !showLabels;
         btnToggleLabels.classList.toggle('active', showLabels);
