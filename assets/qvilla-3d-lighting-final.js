@@ -1,13 +1,13 @@
 /**
  * Q VILLA — MÔ PHỎNG CHIẾU SÁNG 3D CHỐT THI CÔNG (FINAL CONSTRUCTION EDITION · 4 TẦNG FULL + 4 SOI CẬN = 8 ZONES)
  * Hệ đèn chốt: Mix OSRAM Lòng Đen CRI 97 (IMG_2943/44 & IMG_2938) + OPPLE Rc-U 9W + Basi / Ống bơ / Tường IP65
- * Tổng khối lượng: 178 bộ đèn (135 âm trần thạch cao + 43 ngoài trời: 24 Basi + 09 Ống bơ bê tông + 10 IP65) + Chiếu sáng Cầu thang 4 tầng
+ * Tổng khối lượng: 185 bộ đèn (139 âm trần thạch cao + 03 hắt tường chiếu nghỉ cầu thang + 43 ngoài trời: 24 Basi + 09 Ống bơ bê tông + 10 IP65)
  * Quy chuẩn chốt:
  *  - Tầng 1 Full (100% mặt bằng): Mặt tiền & Hiên Basi · Đường luồng 0,9m · Tiền Sảnh phẳng 3 bóng · Khách 12 bóng + Quạt Panasonic L6
- *    Bàn Ăn 2×2 + Quạt L6A · Thông tầng L7 · Bếp & Đảo 36° · Cầu Thang T1 · WC-01 (5 bóng 380mm) & Giếng Trời · P.Ngủ Ông Bà 3 CT · Sân Sau 1:1
- *  - Tầng 2 Full (100% mặt bằng): Logia Basi · Master PA 1C-1 chuẩn KT-2.08 (Vách 1,69m từ mỏ tường Trục B, lối 1,15m, Bo dầm +2.92m, Vòm chính tâm 1.72m, WC Master) · Pantry D7A · Hành Lang & Cầu Thang T2 · WC Chung T2 · P.Ngủ 1 (B-D) & P.Ngủ 2 (A-B) + BC Đông
- *  - Tầng 3 Full (100% mặt bằng): Logia 02 · P.Thờ PA1+W7 (08 bóng 65° 3K) · P.Làm Việc Đôi (5000K) · Đọc sách D7A · Hành Lang & Cầu Thang T3 · WC Chung T3 · P.Ngủ 3 & P.Ngủ 4 + BC Đông
- *  - Tầng Tum Full (100% mặt bằng): Sân Trước Basi 3K · Cầu Thang Lên Tum · Hành Lang (04 OPPLE) & Kho Solar (03 OPPLE) · Sân BBQ/Yoga Basi 3K + Mái Kính Thông Tầng · Sân Phơi Basi 4K
+ *    Bàn Ăn 2×2 + Quạt L6A · Thông tầng L7 · Bếp & Đảo 36° · Cầu Thang T1 · WC-01 (5 bóng 380mm) & Giếng Trời · P.Ngủ Ông Bà 3 CT (+ bàn phấn ĐB) · Sân Sau 1:1
+ *  - Tầng 2 Full (100% mặt bằng): Logia Basi · Master PA 1C-1 chuẩn KT-2.08 (Vách 1,69m từ mỏ tường Trục B, lối 1,15m, Bo dầm +2.92m, Vòm chính tâm 1.72m, WC Master 04 bóng chuẩn) · Pantry D7A · Hành Lang & Cầu Thang T1 (+1.9m) · WC Chung T2 · P.Ngủ 1 (B-D) & P.Ngủ 2 (A-B + L9 góc ĐB) + BC Đông
+ *  - Tầng 3 Full (100% mặt bằng): Logia 02 · P.Thờ PA1+W7 (08 bóng 65° 3K) · P.Làm Việc Đôi (5000K) · Đọc sách D7A · Hành Lang & Cầu Thang T2 (+1.9m) · WC Chung T3 · P.Ngủ 3 & P.Ngủ 4 (+ L9 bàn phấn ĐB) + BC Đông
+ *  - Tầng Tum Full (100% mặt bằng): Sân Trước Basi 3K · Cầu Thang T3 (+1.9m · Đỉnh mái Polycarbonate) · Hành Lang (04 OPPLE) & Kho Solar (03 OPPLE) · Sân BBQ/Yoga Basi 3K + Mái Kính Thông Tầng · Sân Phơi Basi 4K
  */
 (function () {
   'use strict';
@@ -28,7 +28,7 @@
   const ZONE_CONFIGS = {
     T1: {
       id: 'T1',
-      badge: 'TẦNG 1 FULL 100% • 60 ĐÈN + CẦU THANG + WC-01 + P.NGỦ ÔNG BÀ + 02 QUẠT PANASONIC + L7 + SÂN SAU',
+      badge: 'TẦNG 1 FULL 100% • 61 ĐÈN + CẦU THANG + WC-01 + P.NGỦ ÔNG BÀ (+ BÀN PHẤN ĐB) + 02 QUẠT PANASONIC + L7 + SÂN SAU',
       title: 'Tầng 1 Full 100% (Toàn Mặt Bằng): Khách/Ăn 2×2 • Cầu Thang • WC-01 (380mm) • P.Ngủ Ông Bà • L7 • Luồng & Sân Sau 1:1',
       subtitle: 'Đủ 100% không gian Tầng 1 theo CAD 1:1: Mặt tiền & Hiên Basi · Đường luồng 0,9m · Tiền Sảnh phẳng 3 bóng · Khách 12 bóng + Quạt Ø1,5m · Bàn Ăn 2×2 + Quạt Ø1,5m · Thông tầng L7 · Bếp & Đảo 36° · Cầu Thang T1 · WC-01 (5 bóng 380mm) & Giếng Trời · P.Ngủ Ông Bà 3 CT (Mini Φ45) view Vườn WPC S1B · Sân sau 8,1m',
       dims: { w: 16.4, d: 9.8, h: 3.53 },
@@ -58,14 +58,14 @@
         { id: 'L7', code: 'Lộ 7 (Thông Tầng T1 · T1-03)', name: '02 Đèn Hắt Tường 2 Đầu IP65 12W 3000K Đối Xứng Đông–Tây (+2,2m · 134 lx · Mái Kính Lên Tum)', watt: 24, cct: 3000, luxContrib: 134, on: true, aimable: false },
         { id: 'L12_DAO', code: 'Lộ 12 [4d] (Đảo Bếp 36° 4K)', name: '03 Spotlight OSRAM Lòng Đen (8W · 4000K · Góc 36° Rộng Êm · Bước 250-250mm)', watt: 24, cct: 4000, luxContrib: 165, on: true, aimable: true, defaultTilt: 0, defaultYaw: 0, beam: 36 },
         { id: 'L12_BEP', code: 'Lộ 12+10 (Bếp Chữ L 4K)', name: '04 Downlight OSRAM 65° Đen (10W · 4000K) + LED Dây 24V Đáy Tủ Bếp L10 (4000K)', watt: 65, cct: 4000, luxContrib: 260, on: true, aimable: false, beamFixed: 65 },
-        { id: 'STAIR_T1', code: 'Cầu Thang T1 (Đế T1-02 · 3000K)', name: 'Đèn Hắt Chiếu Nghỉ 2 Đầu 3000K (+1,6m) + Dải LED Dẫn Bậc / Tay Vịn 3000K (Đảo Chiều Lên T2)', watt: 24, cct: 3000, luxContrib: 110, on: true, aimable: false },
+        { id: 'STAIR_T1', code: 'Cầu Thang T1→T2 (T1-02 ⇄ T2-01 · 3000K)', name: '01 Đèn Hắt Tường 2 Đầu Chiếu Nghỉ 3000K (+1,9m · 8–12W) + Đầu Chờ Cảm Biến Hiện Diện CB', watt: 12, cct: 3000, luxContrib: 110, on: true, aimable: false },
         { id: 'WC1', code: 'WC-01 Tầng 1 (T1-05 · 05 Bóng + LED)', name: '02 Lavabo 65° Dịch Gương 380mm + 01 Sảnh + 01 Tắm 36° IP44 + 01 Bồn Cầu 36° IP44 + LED Gương IP68', watt: 68, cct: 4000, luxContrib: 380, on: true, aimable: false, beamFixed: 65 },
-        { id: 'OB_BED', code: 'P.Ngủ Ông Bà (T1-08/09 · 3 CT + LED)', name: 'Đồng Bộ 4000K: CT1 (02 Đầu Giường 24°) + CT2 (04 Nền 65°) + CT3 (02 Mini Φ45 Đuôi Giường) + LED L15 3K', watt: 118, cct: 4000, luxContrib: 350, on: true, aimable: true, defaultTilt: 15, defaultYaw: 0, beam: 24 },
+        { id: 'OB_BED', code: 'P.Ngủ Ông Bà (T1-08/09 · 3 CT + Bàn Phấn ĐB)', name: 'Đồng Bộ 4000K: CT1 (02 Đầu Giường 24°) + CT2 (05 Nền 65° gồm 01 Bàn Phấn ĐB) + CT3 (02 Mini Φ45 Đuôi Giường) + LED L15 3K', watt: 128, cct: 4000, luxContrib: 365, on: true, aimable: true, defaultTilt: 15, defaultYaw: 0, beam: 24 },
         { id: 'L13A', code: 'Lộ 13a (Sân Sau Công Năng 4K IP65)', name: '03 Đèn IP65 4000K (T1-07 Nút 1): Giặt/Ô Rửa -3cm + Xà Gồ Bếp Phụ 4 Ô + Cụm Lọc Composite Góc Nam', watt: 36, cct: 4000, luxContrib: 110, on: true, aimable: false, beamFixed: 36 },
         { id: 'L13B', code: 'Lộ 13b (Sân Sau Vườn WPC 3K)', name: '01 Đèn Tường IP65 Hắt Xuống 3000K (T1-07 Nút 2) Rọi Vườn Cây & Lam WPC 2,3m View S1B Ông Bà', watt: 12, cct: 3000, luxContrib: 45, on: true, aimable: false }
       ],
       scenes: [
-        { id: 'cad_all', name: '✨ 1. Bật 100% Đèn Toàn Tầng 1 (60 Đèn + Cầu Thang • Khớp 100% CAD)', desc: 'Mặc định bật đủ toàn bộ 16 lộ Tầng 1: Mặt tiền, Luồng, Khách/Ăn 2×2, Quạt Panasonic, L7, Bếp, Cầu Thang T1, WC-01, P.Ngủ Ông Bà & Sân sau', activeCircuits: ['L3A', 'L4AB', 'L1', 'L4', 'L3', 'L6', 'L5A', 'L6A', 'L7', 'L12_DAO', 'L12_BEP', 'STAIR_T1', 'WC1', 'OB_BED', 'L13A', 'L13B'], presetTilt: 0, targetLux: 520, ugr: '13.6 (0% chớp cánh Ø1,50m)' },
+        { id: 'cad_all', name: '✨ 1. Bật 100% Đèn Toàn Tầng 1 (61 Đèn + Cầu Thang • Khớp 100% CAD)', desc: 'Mặc định bật đủ toàn bộ 16 lộ Tầng 1: Mặt tiền, Luồng, Khách/Ăn 2×2, Quạt Panasonic, L7, Bếp, Cầu Thang T1, WC-01, P.Ngủ Ông Bà (+ bàn phấn ĐB) & Sân sau', activeCircuits: ['L3A', 'L4AB', 'L1', 'L4', 'L3', 'L6', 'L5A', 'L6A', 'L7', 'L12_DAO', 'L12_BEP', 'STAIR_T1', 'WC1', 'OB_BED', 'L13A', 'L13B'], presetTilt: 0, targetLux: 520, ugr: '13.6 (0% chớp cánh Ø1,50m)' },
         { id: 'guest', name: '🛋️ 2. Đón Khách Buổi Tối (Khách · Ăn 2×2 · Cầu Thang · Thông Tầng L7)', desc: 'Bật Mặt tiền/Hiên + Sảnh + Khách 12 bóng + Bàn Ăn 2×2 + Thông tầng L7 + Đảo Bếp 36° + Cầu Thang T1 + Vườn WPC (tắt PN Ông Bà để nghỉ)', activeCircuits: ['L3A', 'L4AB', 'L1', 'L4', 'L3', 'L6', 'L5A', 'L6A', 'L7', 'L12_DAO', 'STAIR_T1', 'L13B'], presetTilt: 0, targetLux: 425, ugr: '13.4 (Sang trọng & ấm áp)' },
         { id: 'stair_wc_check', name: '🪜 3. Soi Chiếu Sáng Cầu Thang T1 • WC-01 (380mm) & P.Ngủ Ông Bà', desc: 'Bấm Camera 5 hoặc 6! Tập trung kiểm tra ánh sáng Cầu Thang 3000K, WC-01 5 bóng 380mm, P.Ngủ Ông Bà 3 CT & View Vườn WPC qua cửa sổ S1B', activeCircuits: ['STAIR_T1', 'WC1', 'OB_BED', 'L13B', 'L5A'], presetTilt: 15, targetLux: 380, ugr: '12.9 (0% chói trên giường)' },
         { id: 'cook', name: '🍳 4. Nấu Ăn & Bữa Cơm Gia Đình (307–550 Lux CRI 97)', desc: 'Bấm Camera 4! Bật Bàn Ăn khung 2×2 (307 lx CRI 97) + Quạt L6A + Đảo Bếp 36° + Bếp chữ L + Thông tầng L7 + Cầu Thang dẫn lối', activeCircuits: ['L5A', 'L6A', 'L7', 'L12_DAO', 'L12_BEP', 'STAIR_T1', 'L13B'], presetTilt: 0, targetLux: 480, ugr: '13.8 (Đồ ăn chuẩn màu)' },
@@ -111,7 +111,7 @@
 
     T2: {
       id: 'T2',
-      badge: 'TẦNG 2 FULL 100% • 47 ĐÈN • MASTER PA 1C-1 (GỌN) • CẦU THANG • HÀNH LANG • WC CHUNG T2 • PN1 & PN2',
+      badge: 'TẦNG 2 FULL 100% • 50 ĐÈN • MASTER PA 1C-1 · WC-02 04 BÓNG • THANG T1 • WC CHUNG • PN1 & PN2 (+ L9 ĐB)',
       title: 'Tầng 2 Full 100% (Toàn Mặt Bằng): Master PA 1C-1 & Logia • Pantry D7A • Cầu Thang • Hành Lang • WC-T2 • P.Ngủ 1 & 2',
       subtitle: 'Đủ 100% mặt bằng Tầng 2 chuẩn 1:1 ThiCongKienTruc.pdf (KT-2.08): Master PA 1C-1 (Vách Tủ 1,69m từ mỏ tường gạch Trục B 600×250 · Hốc Tây 600mm đặt Bàn phấn O2 · Lối đi Đông 1,15m · Bo dầm +2.92m · Vòm Ø1.2m chính tâm Tây 1,72m/Nam 1,50m · 05 bóng Thay đồ & Logia Basi) • Pantry RO D7A (+3.0m) • Hành lang 03 OSRAM 65° + LED L2 & Cầu Thang T2 • WC Chung T2 (5 bóng 380mm) & Giếng Trời • P.Ngủ 1 & P.Ngủ 2 + 03 Ống bơ Ban công Đông',
       dims: { w: 14.8, d: 8.6, h: 3.08 },
@@ -134,16 +134,16 @@
         { id: 'M17', code: 'Master — Vòm Tâm 1.72m (L17)', name: 'Vòm Tròn Barrisol Ø1.200mm (60W · 3500K · Chính Tâm Tây 1.720 · Nam 1.500 đồng trục WC-02 & Đảo R80) + 01 OSRAM 65° 10W Cửa O1', watt: 70, cct: 3500, luxContrib: 210, on: true, aimable: false },
         { id: 'M18', code: 'Master — 05 Bóng Thay Đồ PA 1C-1', name: '02 Spot 36° Vách Tủ 1,69m (Tây 940/2140 · cách tủ 250) + 02 Spot 36° Tủ #1/#2 (bẻ 18°) + 01 DL 65° Bàn Phấn Hốc Tây 600 Cách Gương 380mm', watt: 50, cct: 4000, luxContrib: 205, on: true, aimable: true, defaultTilt: 18, defaultYaw: 0, beam: 36 },
         { id: 'M19', code: 'Master — LED Nội Thất, Hốc Tranh & Tủ (L19)', name: 'LED Hắt Hốc Tranh Vách Tủ 1,69m (Đợt 2, bỏ đèn trần) + LED Bàn Đảo Kính R80 Tâm Phòng + Tủ #1-#3', watt: 78, cct: 3000, luxContrib: 115, on: true, aimable: false },
-        { id: 'M_WC_LOGIA', code: 'Master — WC Master & Logia Basi', name: 'WC Master: 01 Lavabo 380mm + 02 Tắm/BC 36° IP44 + LED Gương • Logia 01 Basi: 03 OPPLE Rc-U-R75-9W-55°-BK 3K (Φ75 lòng đen)', watt: 64, cct: 4000, luxContrib: 210, on: true, aimable: false, beamFixed: 65 },
+        { id: 'M_WC_LOGIA', code: 'Master — WC Master (04 Bóng) & Logia Basi', name: 'WC Master (04 bóng chuẩn): 01 Cửa vào 360mm + 01 Lavabo 380mm + 02 Tắm/BC 36° IP44 + LED Gương • Logia Basi: 03 OPPLE Rc-U 9W 3K', watt: 74, cct: 4000, luxContrib: 245, on: true, aimable: false, beamFixed: 65 },
         { id: 'M_PANTRY', code: 'Pantry RO D7A (T2-02 · +3.00m)', name: '01 Downlight OSRAM 65° Đen (10W · 4000K) Trần Phẳng Pantry RO & Robot (Tận Dụng Đế L27 Cũ)', watt: 10, cct: 4000, luxContrib: 140, on: true, aimable: false, beamFixed: 65 },
-        { id: 'HL_STAIR_T2', code: 'Hành Lang T2 & Cầu Thang (T2-01)', name: '03 OSRAM Downlight 65° 10W Lòng Đen 4000K Hành Lang (L1) + LED Khe Hắt HL L2 (3K) + Đèn Chiếu Nghỉ & LED Cầu Thang T2 (3K)', watt: 78, cct: 4000, luxContrib: 195, on: true, aimable: false, beamFixed: 65 },
+        { id: 'HL_STAIR_T2', code: 'Hành Lang T2 & Hắt Tường Thang T1 (+1.9m)', name: '03 OSRAM Downlight 65° 10W Lòng Đen 4000K Hành Lang (L1) + LED Khe Hắt HL L2 (3K) + 01 Đèn Hắt Tường Chiếu Nghỉ T1 (+1.9m · CB)', watt: 78, cct: 4000, luxContrib: 195, on: true, aimable: false, beamFixed: 65 },
         { id: 'WC2_CHUNG', code: 'WC Chung T2 (T2-03 · 05 Bóng 380mm)', name: '02 Lavabo 65° Dịch Gương 380mm + 01 Sảnh + 01 Tắm 36° IP44 + 01 Bồn Cầu 36° IP44 + LED Gương IP68', watt: 68, cct: 4000, luxContrib: 380, on: true, aimable: false, beamFixed: 65 },
         { id: 'PN1_ALL', code: 'Phòng Ngủ 1 — Trục B–D (T2-08/09)', name: '3 CT Đồng Bộ 4000K (Bỏ Ray L12): CT1 (02 Đầu Giường) + CT2 (05 Nền/Bàn Học) + CT3 (02 Mini Φ45) + LED L13 3K', watt: 128, cct: 4000, luxContrib: 390, on: true, aimable: false, beamFixed: 65 },
-        { id: 'PN2_ALL', code: 'Phòng Ngủ 2 — Trục A–B (T2-11/12)', name: '3 CT Đồng Bộ 4000K: CT1 (02 Đầu Giường) + CT2 (04 Vòng Nền) + CT3 (02 Mini Φ45 Đuôi Giường) + LED L8 3K', watt: 118, cct: 4000, luxContrib: 350, on: true, aimable: false, beamFixed: 65 },
+        { id: 'PN2_ALL', code: 'Phòng Ngủ 2 — Trục A–B (+ L9 Góc ĐB · T2-11..13)', name: '3 CT + L9 4000K: CT1 (02 Đầu Giường) + CT2 (04 Vòng Nền) + L9 (01 Bàn Phấn/Học ĐB T2-13) + CT3 (02 Mini Φ45) + LED L6 3K', watt: 128, cct: 4000, luxContrib: 365, on: true, aimable: false, beamFixed: 65 },
         { id: 'BC_DONG_T2', code: 'Ban Công Đông T2 (03 Ống Bơ 3K)', name: '03 Ống Bơ Nổi OPPLE US Pro SM 9W 3000K Lắp Trần Bê Tông: 01 Ban Công PN1 + 02 Ban Công PN2', watt: 27, cct: 3000, luxContrib: 45, on: true, aimable: false, beamFixed: 36 }
       ],
       scenes: [
-        { id: 'master_full', name: '✨ 1. Bật 100% Đèn Toàn Tầng 2 (47 Đèn + Cầu Thang • Khớp 100% CAD)', desc: 'Mặc định bật đủ toàn bộ 12 lộ Tầng 2: Master PA 1C-1 (gọn sạch bỏ rọi tranh trần), Pantry D7A, Hành lang, Cầu Thang T2, WC Chung T2, Phòng Ngủ 1, Phòng Ngủ 2 & Ban công Đông', activeCircuits: ['M14', 'M_SLEEP', 'M17', 'M18', 'M19', 'M_WC_LOGIA', 'M_PANTRY', 'HL_STAIR_T2', 'WC2_CHUNG', 'PN1_ALL', 'PN2_ALL', 'BC_DONG_T2'], presetTilt: 18, targetLux: 430, ugr: '13.2 (0% chói 3 phòng ngủ)' },
+        { id: 'master_full', name: '✨ 1. Bật 100% Đèn Toàn Tầng 2 (50 Đèn gồm Thang T1 & WC-02 4 Bóng • Khớp CAD)', desc: 'Mặc định bật đủ toàn bộ 12 lộ Tầng 2: Master PA 1C-1 (WC Master 04 bóng chuẩn), Pantry D7A, Hành lang, Hắt tường Thang T1 (+1.9m), WC Chung T2, PN1, PN2 (+ L9 góc ĐB) & Ban công Đông', activeCircuits: ['M14', 'M_SLEEP', 'M17', 'M18', 'M19', 'M_WC_LOGIA', 'M_PANTRY', 'HL_STAIR_T2', 'WC2_CHUNG', 'PN1_ALL', 'PN2_ALL', 'BC_DONG_T2'], presetTilt: 18, targetLux: 430, ugr: '13.2 (0% chói 3 phòng ngủ)' },
         { id: 't2_stair_wc', name: '🪜 2. Soi Cầu Thang T2 • Hành Lang • WC Chung T2 & Pantry D7A', desc: 'Bấm Camera 4 hoặc 5! Kiểm tra sáng đều Hành lang 03 OSRAM 65° + LED L2, Cầu Thang T2 3000K, WC Chung 5 bóng (380mm) & Pantry RO D7A', activeCircuits: ['HL_STAIR_T2', 'WC2_CHUNG', 'M_PANTRY'], presetTilt: 18, targetLux: 380, ugr: '13.0 (An toàn giao thông T2)' },
         { id: 'master_dress', name: '💎 3. Riêng Phòng Master PA 1C-1 (Vách 1,69m · Lối 1,15m · Vòm Tâm 1,72m)', desc: 'Bấm Camera 3! Bật trọn bộ Master chuẩn KT-2.08 (Vòm Ø1.2m chính tâm, 05 bóng Thay đồ chuẩn quang học, Bàn phấn hốc Tây 600mm, LED hốc tranh vách, WC Master & Logia) — tắt PN1/PN2', activeCircuits: ['M14', 'M_SLEEP', 'M17', 'M18', 'M19', 'M_WC_LOGIA'], presetTilt: 18, targetLux: 435, ugr: '13.2 (Boutique Hotel)' },
         { id: 't2_kids_study', name: '📚 4. Phòng Ngủ 1 & Phòng Ngủ 2 Học Bài / Sinh Hoạt (4000K CRI 97)', desc: 'Bấm Camera 6 hoặc 7! Bật PN1 (05 DL 65° bỏ Ray) + PN2 (3 CT + Mini Φ45) + Hành lang/Thang + WC Chung T2 + Ban công Đông', activeCircuits: ['HL_STAIR_T2', 'WC2_CHUNG', 'PN1_ALL', 'PN2_ALL', 'BC_DONG_T2'], presetTilt: 18, targetLux: 390, ugr: '13.0 (Chống cận chuẩn 4K)' },
@@ -153,7 +153,7 @@
 
     T3: {
       id: 'T3',
-      badge: 'TẦNG 3 FULL 100% • 49 ĐÈN • P.THỜ 3K • P.LV 5K • CẦU THANG • WC-T3 • PN3 & PN4',
+      badge: 'TẦNG 3 FULL 100% • 51 ĐÈN • P.THỜ 3K • P.LV 5K • THANG T2 • WC-T3 • PN3 & PN4 (+ L9 BÀN PHẤN ĐB)',
       title: 'Tầng 3 Full 100% (3 Màu 3K/4K/5K): P.Thờ PA1+W7 • P.LV 5000K • Đọc Sách D7A • Cầu Thang • WC-T3 • P.Ngủ 3 & 4',
       subtitle: 'Đủ 100% mặt bằng Tầng 3 theo CAD 1:1: Logia 02 Tây (03 Ống bơ 3K) • P.Thờ PA1+W7 tường Đông (08 bóng 65° 3K + Trúc Chỉ 2700K + Đèn lồng) • P.Làm Việc Đôi duy nhất 5000K • Góc Đọc Sách D7A (3K) • Hành lang 03 OSRAM 65° & Cầu Thang T3 lên Tum • WC Chung T3 (5 bóng 380mm) & Giếng Trời • P.Ngủ 3 & P.Ngủ 4 (4K) + BC Đông',
       dims: { w: 14.8, d: 8.6, h: 3.15 },
@@ -179,14 +179,14 @@
         { id: 'S3', code: 'P.LV Đôi — Nền & Sofa S3 (5000K)', name: '04 Downlight OSRAM 65° Đen (10W · 5000K) Trần Phẳng +3.130m', watt: 40, cct: 5000, luxContrib: 215, on: true, aimable: false, beamFixed: 65 },
         { id: 'S2', code: 'P.LV Đôi — Tủ Sách S2 (5000K 24°)', name: '02 Spotlight OSRAM Đen (8W · 5000K · 24°) Bẻ 24° Quét Tủ Sách Nam + LED Kệ 3K', watt: 28, cct: 5000, luxContrib: 145, on: true, aimable: true, defaultTilt: 24, defaultYaw: 0, beam: 24 },
         { id: 'D7A_READ', code: 'Góc Đọc Sách D7A (T3-02 · 3000K)', name: '01 Downlight OSRAM 65° Đen (10W · 3000K) Trần Phẳng Window Seat +3.000m', watt: 10, cct: 3000, luxContrib: 155, on: true, aimable: false, beamFixed: 65 },
-        { id: 'HL_STAIR_T3', code: 'Hành Lang T3 & Cầu Thang Lên Tum', name: '03 OSRAM Downlight 65° 10W Lòng Đen 4000K Hành Lang (L1) + LED Khe Hắt L2 (3K) + Đèn Chiếu Nghỉ & LED Cầu Thang T3', watt: 78, cct: 4000, luxContrib: 195, on: true, aimable: false, beamFixed: 65 },
+        { id: 'HL_STAIR_T3', code: 'Hành Lang T3 & Hắt Tường Thang T2 (+1.9m)', name: '03 OSRAM Downlight 65° 10W Lòng Đen 4000K Hành Lang (L1) + LED Khe Hắt L2 (3K) + 01 Đèn Hắt Tường Chiếu Nghỉ T2 (+1.9m · CB)', watt: 78, cct: 4000, luxContrib: 195, on: true, aimable: false, beamFixed: 65 },
         { id: 'WC3_CHUNG', code: 'WC Chung T3 (T3-03 · 05 Bóng 380mm)', name: '02 Lavabo 65° Dịch Gương 380mm + 01 Sảnh + 01 Tắm 36° IP44 + 01 Bồn Cầu 36° IP44 + LED Gương IP68', watt: 68, cct: 4000, luxContrib: 380, on: true, aimable: false, beamFixed: 65 },
         { id: 'PN3_ALL', code: 'Phòng Ngủ 3 — Trục B–D (4000K)', name: '3 CT Đồng Bộ 4000K: CT1 (02 Đầu Giường) + CT2 (05 Nền/Bàn Học) + CT3 (02 Mini Φ45) + LED 3K', watt: 128, cct: 4000, luxContrib: 390, on: true, aimable: false, beamFixed: 65 },
-        { id: 'PN4_ALL', code: 'Phòng Ngủ 4 — Trục A–B (4000K)', name: '3 CT Đồng Bộ 4000K: CT1 (02 Đầu Giường) + CT2 (04 Vòng Nền) + CT3 (02 Mini Φ45) + LED 3K', watt: 118, cct: 4000, luxContrib: 350, on: true, aimable: false, beamFixed: 65 },
+        { id: 'PN4_ALL', code: 'Phòng Ngủ 4 — Trục A–B (+ L9 Bàn Phấn ĐB)', name: '3 CT + L9 4000K: CT1 (02 Đầu Giường) + CT2 (04 Vòng Nền) + L9 (01 Bàn Phấn ĐB T3-12) + CT3 (02 Mini Φ45) + LED L6 3K', watt: 128, cct: 4000, luxContrib: 365, on: true, aimable: false, beamFixed: 65 },
         { id: 'BC_DONG_T3', code: 'Ban Công Đông T3 (03 Ống Bơ 3K)', name: '03 Ống Bơ Nổi OPPLE US Pro SM 9W 3000K Trần Bê Tông: 01 Ban Công PN3 + 02 Ban Công PN4', watt: 27, cct: 3000, luxContrib: 45, on: true, aimable: false, beamFixed: 36 }
       ],
       scenes: [
-        { id: 't3_all_3cct', name: '🌈 1. Bật 100% Đèn Toàn Tầng 3 (49 Đèn + Cầu Thang • 3K · 4K · 5K)', desc: 'Mặc định bật đủ toàn bộ 13 lộ Tầng 3: P.Thờ 3K + Logia, P.Làm Việc 5K, Đọc Sách D7A 3K, Hành lang & Cầu Thang T3, WC-T3, P.Ngủ 3 & 4 (4K)', activeCircuits: ['W14A', 'W14B', 'W16_W7', 'LOGIA_T3', 'S1', 'S3', 'S2', 'D7A_READ', 'HL_STAIR_T3', 'WC3_CHUNG', 'PN3_ALL', 'PN4_ALL', 'BC_DONG_T3'], presetTilt: 24, targetLux: 530, ugr: '13.8 (Chuẩn 3 tầng màu)' },
+        { id: 't3_all_3cct', name: '🌈 1. Bật 100% Đèn Toàn Tầng 3 (51 Đèn gồm Thang T2 & PN4 L9 • 3K·4K·5K)', desc: 'Mặc định bật đủ toàn bộ 13 lộ Tầng 3: P.Thờ 3K + Logia, P.Làm Việc 5K, Đọc Sách D7A 3K, Hành lang & Hắt tường Thang T2 (+1.9m), WC-T3, PN3 & PN4 (+ bàn phấn ĐB L9)', activeCircuits: ['W14A', 'W14B', 'W16_W7', 'LOGIA_T3', 'S1', 'S3', 'S2', 'D7A_READ', 'HL_STAIR_T3', 'WC3_CHUNG', 'PN3_ALL', 'PN4_ALL', 'BC_DONG_T3'], presetTilt: 24, targetLux: 530, ugr: '13.8 (Chuẩn 3 tầng màu)' },
         { id: 't3_altar_fest', name: '🙏 2. Phòng Thờ Cúng Giỗ Trang Nghiêm (08 Bóng 65° 3K + Trúc Chỉ W7)', desc: 'Bấm Camera 3! Bật đủ L14a + L14b + Vách W7 Trúc Chỉ 2700K + Đèn lồng L16 + Logia 02 + Hành lang/Thang', activeCircuits: ['W14A', 'W14B', 'W16_W7', 'LOGIA_T3', 'HL_STAIR_T3'], presetTilt: 24, targetLux: 345, ugr: '12.6 (Êm dịu không loá)' },
         { id: 't3_study_focus', name: '💻 3. Làm Việc Đôi Tập Trung Cao Độ (Duy Nhất 5000K · 530 Lux)', desc: 'Bấm Camera 4! Bật S1 + S3 + S2 (5000K sắc nét) + Hành lang/Thang + WC-T3', activeCircuits: ['S1', 'S3', 'S2', 'HL_STAIR_T3', 'WC3_CHUNG'], presetTilt: 24, targetLux: 530, ugr: '14.0 (Chóa đen UGR < 16)' },
         { id: 't3_stair_wc', name: '🪜 4. Soi Cầu Thang T3 • Hành Lang • WC-T3 (380mm) & Đọc Sách D7A', desc: 'Bấm Camera 5! Kiểm tra sáng Cầu Thang T3 lên Tum, Hành Lang OSRAM 65°, WC-T3 5 bóng (380mm) & Góc Đọc Sách D7A (3K)', activeCircuits: ['HL_STAIR_T3', 'WC3_CHUNG', 'D7A_READ', 'W16_W7'], presetTilt: 24, targetLux: 380, ugr: '12.8 (Êm dịu giao thông T3)' },
@@ -214,7 +214,7 @@
       circuits: [
         { id: 'AB_COVE', code: 'LED Hắt 24V (3000K)', name: 'LED Dây COB 24V 3000K Hắt 4 Cạnh Hộp Trần & Khe Rèm Đông D4 (Bật Chill Buổi Tối)', watt: 76, cct: 3000, luxContrib: 50, on: true, aimable: false },
         { id: 'AB_CT1', code: 'CT1 Đầu Giường (24° 4K)', name: '02 Spotlight OSRAM Đen (IMG_2938 · 8W · 4000K · 24°) Rửa Vách Đầu Giường Nam (Bẻ 15°)', watt: 16, cct: 4000, luxContrib: 75, on: true, aimable: true, defaultTilt: 15, defaultYaw: 0, beam: 24 },
-        { id: 'AB_CT2', code: 'CT2 Vòng Nền (65° 4K)', name: '04 Downlight OSRAM 65° Đen (IMG_2943 · 10W · 4000K) Khung 1740×1345mm Sáng Đều Phòng', watt: 40, cct: 4000, luxContrib: 195, on: true, aimable: false, beamFixed: 65 },
+        { id: 'AB_CT2', code: 'CT2 Vòng Nền + Bàn Phấn ĐB (65° 4K)', name: '05 Downlight OSRAM 65° Đen (IMG_2943 · 10W · 4000K): Khung 1740×1345mm (04) + 01 Bàn Phấn/Học góc ĐB cách tường Bắc 300mm (L9/L14)', watt: 50, cct: 4000, luxContrib: 215, on: true, aimable: false, beamFixed: 65 },
         { id: 'AB_CT3', code: 'CT3 Mini Φ45 Đuôi Giường (4K)', name: '02 OSRAM Mini Φ45 Đen (6W · 4000K · 24°) Cách Mép Đuôi 200mm, Bước 150mm (0% Chói · Nguồn Giấu Khe Trần)', watt: 12, cct: 4000, luxContrib: 70, on: true, aimable: false, beamFixed: 24 },
         { id: 'AB_BALC', code: 'Ban Công / Sân Đông (IP54)', name: '02 Ống Bơ Nổi OPPLE IP54 3000K Ngoài Ban Công Đông (PN2/4) Hoặc Sân Sau (Ông Bà T1)', watt: 20, cct: 3000, luxContrib: 35, on: true, aimable: false, beamFixed: 36 }
       ],
@@ -260,7 +260,7 @@
 
     TUM: {
       id: 'TUM',
-      badge: 'TẦNG TUM FULL 100% • 22 ĐÈN • CẦU THANG LÊN TUM • 07 OPPLE + 15 BASI + MÁI THÔNG TẦNG',
+      badge: 'TẦNG TUM FULL 100% • 23 ĐÈN • HẮT TƯỜNG THANG T3 (MÁI POLYCARBONATE) • 07 OPPLE + 15 BASI',
       title: 'Tầng Tum Full 100% (Toàn Mặt Bằng): Sân Trước Basi 3K • Cầu Thang • Hành Lang & Kho Solar (07 OPPLE) • BBQ 3K • Sân Phơi 4K',
       subtitle: 'Đủ 100% mặt bằng Tầng Tum theo CAD 1:1: Sân Thượng Trước (03 Basi 3K) • Cầu Thang đi lên từ T3 & Hành lang (04 OPPLE 4K + LED L2) • Kho & Kỹ thuật Solar + Giếng Trời (03 OPPLE 4K) • Sân BBQ/Yoga (08 Basi 3K + Mái kính Thông tầng đẩy lên Tum!) • Sân Giặt Phơi Đông-Nam (04 Basi 4K + 2 bồn nước)',
       dims: { w: 12.6, d: 8.6, h: 3.05 },
@@ -276,14 +276,14 @@
         dry:        { pos: [5.2, 2.45, 5.95], target: [3.65, 1.25, 0.95], name: '🧺 5. Sân Giặt Phơi 4K & Sân Thượng Trước 3K' }
       },
       circuits: [
-        { id: 'TUM_STAIR', code: 'Cầu Thang Lên Tum (T3 Đảo Chiều)', name: 'Đèn Đầu Thang & LED Tay Vịn 3000K Dẫn Lối Từ Tầng 3 Lên Sảnh Thang Tầng Tum (TUM-01)', watt: 18, cct: 3000, luxContrib: 105, on: true, aimable: false },
+        { id: 'TUM_STAIR', code: 'Cầu Thang T3→Tum (+1.9m · Mái Poly)', name: '01 Đèn Hắt Tường 2 Đầu Chiếu Nghỉ T3 3000K (+1.9m · CB · 2C ⇄ T3-01B) • Đỉnh ô thang dùng Mái Polycarbonate lấy sáng', watt: 12, cct: 3000, luxContrib: 105, on: true, aimable: false },
         { id: 'TUM_HL', code: 'Hành Lang Tum (L1+L2 · 04 OPPLE)', name: '04 Downlight OPPLE Rc-U 9W 55° Lòng Đen 4000K Hành Lang Thang + LED Khe Hắt L2 (3000K)', watt: 66, cct: 4000, luxContrib: 165, on: true, aimable: false, beamFixed: 55 },
         { id: 'TUM_KHO', code: 'Kho & Kỹ Thuật Solar (L3 · 03 OPPLE)', name: '03 Downlight OPPLE Rc-U 9W 55° 4000K Trong Phòng Kho & Biến Tần Solar (Cạnh Giếng Trời · TUM-03)', watt: 27, cct: 4000, luxContrib: 185, on: true, aimable: false, beamFixed: 55 },
         { id: 'TUM_BBQ', code: 'Trần Basi Sân Trước & BBQ (11 Bộ 3K)', name: '11 Downlight Âm Trần Nhôm Basi OPPLE Rc-U-R75-9W-55°-BK 3000K (Φ75 lòng đen, 0% ống bơ): 03 Sân Trước (L4) + 08 BBQ (L5)', watt: 99, cct: 3000, luxContrib: 210, on: true, aimable: false, beamFixed: 55 },
         { id: 'TUM_DRY', code: 'Trần Basi Sân Giặt Phơi (04 Bộ 4K)', name: '04 Downlight Âm Trần Nhôm Basi OPPLE Rc-U-R75-9W-55°-BK 4000K (Φ75 lòng đen) Lưới 2×2 Sân Giặt Phơi Đông-Nam (L6)', watt: 36, cct: 4000, luxContrib: 235, on: true, aimable: false, beamFixed: 55 }
       ],
       scenes: [
-        { id: 'tum_all', name: '✨ 1. Bật 100% Đèn Toàn Tầng Tum (22 Đèn + Cầu Thang • Khớp 100% CAD)', desc: 'Mặc định bật đủ toàn bộ 05 lộ Tầng Tum: Cầu thang lên Tum, Hành lang 04 OPPLE, Kho Solar 03 OPPLE, Trần Basi Sân trước/BBQ (11 bóng 3K) & Giặt phơi (04 bóng 4K)', activeCircuits: ['TUM_STAIR', 'TUM_HL', 'TUM_KHO', 'TUM_BBQ', 'TUM_DRY'], presetTilt: 0, targetLux: 260, ugr: '13.2 (Đồng bộ 22 OPPLE Rc-U Φ75)' },
+        { id: 'tum_all', name: '✨ 1. Bật 100% Đèn Toàn Tầng Tum (23 Đèn gồm Thang T3 • Mái Polycarbonate)', desc: 'Mặc định bật đủ toàn bộ 05 lộ Tầng Tum: 01 Hắt tường Cầu thang T3 (+1.9m · Mái Polycarbonate), Hành lang 04 OPPLE, Kho Solar 03 OPPLE, Trần Basi Sân trước/BBQ (11 bóng 3K) & Giặt phơi (04 bóng 4K)', activeCircuits: ['TUM_STAIR', 'TUM_HL', 'TUM_KHO', 'TUM_BBQ', 'TUM_DRY'], presetTilt: 0, targetLux: 260, ugr: '13.2 (Đồng bộ 22 OPPLE Rc-U Φ75 + T3)' },
         { id: 'tum_bbq', name: '🍖 2. Tiệc BBQ / Yoga Sân Thượng Buổi Tối (Trần Basi 3000K)', desc: 'Bấm Camera 4! Bật 11 bóng Basi 3000K (Sân trước + Lam BBQ/Yoga) + Hành lang & Cầu thang lên Tum — Ấm cúng như rooftop lounge', activeCircuits: ['TUM_STAIR', 'TUM_HL', 'TUM_BBQ'], presetTilt: 0, targetLux: 210, ugr: '12.2 (Ấm cúng ngoài trời)' },
         { id: 'tum_laundry', name: '🧺 3. Giặt Phơi & Kiểm Tra Kho Solar (4000K Sắc Nét)', desc: 'Bấm Camera 3 hoặc 5! Bật 04 bóng Basi 4000K Sân Phơi + 03 OPPLE Kho Solar + Hành lang & Cầu thang', activeCircuits: ['TUM_STAIR', 'TUM_HL', 'TUM_KHO', 'TUM_DRY'], presetTilt: 0, targetLux: 245, ugr: '13.6 (Sáng rõ màu vải & đồng hồ)' },
         { id: 'tum_night', name: '🌙 4. An Ninh & Dẫn Lối Cầu Thang Đêm (Cầu Thang + Hành Lang)', desc: 'Chỉ giữ Cầu thang lên Tum + Hành lang thang OPPLE/LED L2 để lên kiểm tra sân thượng ban đêm', activeCircuits: ['TUM_STAIR', 'TUM_HL'], presetTilt: 0, targetLux: 110, ugr: '11.4 (Gọn & tiết kiệm)' }
@@ -1019,11 +1019,11 @@
         addBox(cx, 0.04, zSouth - 0.06, wTotal - 0.1, 0.95, 0.04, 0x38bdf8, 0.34);
         addBox(xWest + 0.06, 0.04, (zNorth + zSouth) / 2, 0.04, 0.95, dTotal - 0.1, 0x38bdf8, 0.34);
         addBox(cx, 0.99, zSouth - 0.06, wTotal - 0.08, 0.05, 0.07, 0x92400e);
-        // Đèn đầu cầu thang (T3 đảo chiều) & LED tay vịn 3000K
-        createWallSconce({ x: cx, y: 2.15, z: zSouth - 0.12, circuitId, colorHex: cctToHex(3000), twoWay: true, faceDir: 'north' });
-        createCoveStrip({ x: xWest + 0.10, y: 0.92, z: (zNorth + zSouth) / 2, w: 0.04, d: dTotal - 0.3, circuitId, colorHex: cctToHex(3000), intensity: 0.24 });
+        // Mái Polycarbonate lấy sáng trên đỉnh giếng thang Tum (không lắp đèn trần) + Đèn hắt tường chiếu nghỉ T3 (+1.9m)
+        addBox(cx, h - 0.02, (zNorth + zSouth) / 2, wTotal, 0.05, dTotal, 0xbae6fd, 0.28);
+        createWallSconce({ x: cx, y: 2.05, z: zSouth - 0.12, circuitId, colorHex: cctToHex(3000), twoWay: true, faceDir: 'north' });
         createHeatmapPatch(cx, 0.08, (zNorth + zSouth) / 2, 1.15, 135, circuitId);
-        addFloorLabel(cx, 0.09, zNorth + 0.45, 1.95, 0.50, title, 'Lên từ T3 • Đèn T3 3K', '#451a03', '#f59e0b');
+        addFloorLabel(cx, 0.09, zNorth + 0.45, 2.05, 0.50, title, 'Mái Polycarbonate · T3 3K', '#451a03', '#f59e0b');
         return;
       }
 
@@ -1136,14 +1136,15 @@
       addBox(cx + 0.32, 0.58, zSouth - 0.50, 0.56, 0.13, 0.36, 0xf8fafc);
       addBox(cx - 0.08, 0.59, zSouth - 1.82, 1.68, 0.04, 0.44, 0xd97706);
       addBox(xWest + 0.95, 0.04, zNorth + 0.34, 1.55, 2.80, 0.56, 0x78350f, 0.88); // Tủ áo Bắc
+      addBox(xEast - 0.52, 0.68, zNorth + 0.28, 0.72, 0.08, 0.50, 0x451a03);      // Bàn phấn / học góc ĐB
       addBox(xEast - 0.02, 0.65, cz, 0.05, 1.95, 2.20, 0x38bdf8, 0.18); // Cửa sổ S1B / Cửa lùa D4 Đông
 
-      // Hộp trần + LED 24V 3000K + 3 CT đồng bộ 4000K (CT1 2×24° + CT2 4×65° + CT3 2×Mini Φ45 đuôi giường 150mm!)
+      // Hộp trần + LED 24V 3000K + 3 CT đồng bộ 4000K (CT1 2×24° + CT2 4×65° + 01 Bàn phấn ĐB 65° + CT3 2×Mini Φ45 đuôi giường 150mm!)
       addFourSidedCoffer(cx - 0.05, h, cz + 0.10, 1.95, 2.55, circuitId, cctToHex(3000));
       [cx - 0.85, cx + 0.72].forEach((xp) => {
         createFixtureLight({ x: xp, y: h - 0.10, z: zSouth - 0.42, circuitId, colorHex: cctToHex(4000), watt: 8, baseTiltDeg: 15, baseYawDeg: 0, beamDeg: 24, fixtureKind: 'spot' });
       });
-      [[cx - 0.85, zNorth + 0.95], [cx + 0.72, zNorth + 0.95], [cx - 0.85, cz + 0.15], [cx + 0.72, cz + 0.15]].forEach(([xp, zp]) => {
+      [[cx - 0.85, zNorth + 0.95], [cx + 0.72, zNorth + 0.95], [cx - 0.85, cz + 0.15], [cx + 0.72, cz + 0.15], [xEast - 0.50, zNorth + 0.30]].forEach(([xp, zp]) => {
         createFixtureLight({ x: xp, y: h - 0.10, z: zp, circuitId, colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       });
       [cx - 0.155, cx - 0.005].forEach((xp) => {
@@ -1725,6 +1726,7 @@
       addBox(mx - 1.18, 0.04, 3.25, 0.78, 0.56, 1.38, 0xe2e8f0); // Bồn tắm nằm
       addBox(mx, 0.04, 3.72, 1.28, 0.82, 0.50, 0x475569);        // Lavabo đôi
       createCoveStrip({ x: mx, y: 1.55, z: 3.96, w: 1.20, d: 0.05, circuitId: 'M_WC_LOGIA', colorHex: cctToHex(4000) });
+      createFixtureLight({ x: mx, y: wcH, z: 3.05, circuitId: 'M_WC_LOGIA', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' }); // Bóng thứ 4 cửa vào WC Master (360mm)
       createFixtureLight({ x: mx, y: wcH, z: 3.58, circuitId: 'M_WC_LOGIA', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       createFixtureLight({ x: mx - 1.15, y: wcH, z: 3.30, circuitId: 'M_WC_LOGIA', colorHex: cctToHex(4000), watt: 8, beamDeg: 36, fixtureKind: 'spot' });
       createFixtureLight({ x: mx + 1.15, y: wcH, z: 3.45, circuitId: 'M_WC_LOGIA', colorHex: cctToHex(4000), watt: 8, beamDeg: 36, fixtureKind: 'spot' });
@@ -1964,8 +1966,8 @@
         });
       });
 
-      // CT2: 04 Downlight 65° 10W 4000K (khung 1740×1345mm)
-      [[-1.12, -1.10], [0.62, -1.10], [-1.12, 0.25], [0.62, 0.25]].forEach(([xp, zp]) => {
+      // CT2: 05 Downlight 65° 10W 4000K (khung 1740×1345mm + 01 bàn phấn/học góc ĐB cách tường Bắc 300mm!)
+      [[-1.12, -1.10], [0.62, -1.10], [-1.12, 0.25], [0.62, 0.25], [0.88, -1.92]].forEach(([xp, zp]) => {
         createFixtureLight({
           x: xp, y: h - 0.10, z: zp,
           circuitId: 'AB_CT2', colorHex: cctToHex(4000), watt: 10,
@@ -2004,7 +2006,7 @@
       labelAnchors = [
         { pos: new THREE.Vector3(-0.25, 1.10, 2.05), text: 'CT1 Đầu Giường: 2 Spot 24° (4K)', cls: 'sky' },
         { pos: new THREE.Vector3(-0.25, 2.85, -0.05), text: !altOptionActive ? 'CT3 Mini Φ45 Đuôi Giường (150mm · 0% Chói)' : '⚠️ Cũ: 3 Đèn Giữa Giường Chói Mắt', cls: !altOptionActive ? 'rose' : 'amber' },
-        { pos: new THREE.Vector3(-0.25, 2.35, -1.25), text: 'CT2 Vòng Nền: 4 DL 65° (4K)', cls: 'emerald' },
+        { pos: new THREE.Vector3(-0.25, 2.35, -1.25), text: 'CT2 Vòng Nền + Bàn ĐB: 5 DL 65° (4K)', cls: 'emerald' },
         { pos: new THREE.Vector3(-1.25, 3.05, 0.45), text: 'LED Hắt 24V (3K) — Giấu Nguồn Mini Φ45', cls: 'amber' }
       ];
     }

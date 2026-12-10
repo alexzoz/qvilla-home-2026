@@ -1,6 +1,6 @@
 /**
  * Q VILLA — PHÒNG LAB CHIẾU SÁNG 3D NÂNG CẤP (ZEN DIMMER 24V • THẠCH CAO • SÂN SAU • ĐƯỜNG LUỒNG)
- * Kết hợp hồ sơ chốt 177–178 đèn OSRAM CRI 97 + OPPLE (conversation 264c10df) & triết lý @thietkechieusang:
+ * Kết hợp hồ sơ chốt 185 đèn OSRAM CRI 97 + OPPLE (139 âm trần + 03 hắt tường cầu thang + 43 ngoài trời · conversation 264c10df) & triết lý @thietkechieusang:
  *  - Đồng bộ 02 Quạt trần Panasonic 5 cánh KHÔNG ĐÈN (Ø1,50m · L6 Khách & L6A Bàn ăn): giữ 12 bóng viền Khách (264–306 lx),
  *    nâng cấp Bàn ăn L5A lên khung 2×2 (1.400×1.725mm, +3 bóng ròng, 307 lx CRI 97, 0% chớp cánh Ø1,50m!) & bổ sung Lộ 7 Thông tầng (T1-03)
  *  - Đổi 15 bóng điểm nhấn sang 3000K (0₫ chênh giá): 03 Đảo Bếp 36° + 12 Mini Φ45 đuôi giường (Master PA1 bỏ 02 Spot rọi tranh trần, dùng LED hốc tranh Đợt 2!)
@@ -203,7 +203,7 @@
         { id: 'M19', code: 'Lộ 19 (LED Hốc Tranh Vách 1,69m & Tủ Cảm Biến)', name: 'LED Hắt Hốc Tranh Vách Tủ 1,69m 3000K (Đợt 2, bỏ đèn trần) + LED Đảo R80 Tâm Phòng + Tủ #1-#3', watt: 78, cct: 3000, luxContrib: 115, on: true, dimmable: true, aimable: false },
         { id: 'M_LOGIA', code: 'Lộ 26 Logia & Cây Xanh Xuyên Kính (3K)', name: '03 Downlight Basi Logia 3000K + Đèn rọi chậu cây 24V 3K tạo view xanh ấm nhìn từ giường', watt: 33, cct: 3000, luxContrib: 40, on: true, dimmable: true, aimable: false },
         { id: 'M_PANTRY', code: 'Pantry RO D7A (+3.0m) & Hành Lang', name: '01 DL 65° 4000K trần phẳng Pantry D7A + OSRAM 65° hành lang T2', watt: 40, cct: 4000, luxContrib: 120, on: true, dimmable: false, aimable: false },
-        { id: 'M20', code: 'WC Master (Lavabo 380mm + Gầm Tủ 3K)', name: 'WC2: 01 Lavabo 380mm + 02 IP44 + LED Gương 4K + LED gầm tủ Lavabo 3000K đi đêm', watt: 64, cct: 4000, luxContrib: 195, on: true, dimmable: false, aimable: false }
+        { id: 'M20', code: 'WC Master (04 Bóng Chuẩn + Gầm Tủ 3K)', name: 'WC2: 01 Cửa vào 360mm + 01 Lavabo 380mm + 02 Tắm/BC IP44 + LED Gương 4K + LED gầm tủ Lavabo 3000K đi đêm', watt: 74, cct: 4000, luxContrib: 235, on: true, dimmable: false, aimable: false }
       ],
       scenes: [
         {
@@ -332,7 +332,7 @@
         { id: 'AB_COVE', code: 'LED Hắt 24V (3000K — Dimmer)', name: 'LED COB 24V 3000K hắt 4 cạnh hộp trần & khe rèm Đông D4', watt: 76, cct: 3000, luxContrib: 55, on: true, dimmable: true, aimable: false },
         { id: 'AB_BED24V', code: 'LED Gầm Giường Cảm Biến (2700K 24V)', name: 'Chi phí ~350k/giường: Cảm biến bước chân xuống sàn (Ông Bà T1) + chạm dimmer 24V đầu giường', watt: 18, cct: 2700, luxContrib: 30, on: true, dimmable: true, aimable: false },
         { id: 'AB_CT1', code: 'CT1 Đầu Giường (24° 4K)', name: '02 Spotlight OSRAM 8W 24° 4000K rửa vách đầu giường Nam (bẻ 15°)', watt: 16, cct: 4000, luxContrib: 75, on: true, dimmable: false, aimable: true, defaultTilt: 15, defaultYaw: 0, beam: 24 },
-        { id: 'AB_CT2', code: 'CT2 Vòng Nền (65° 4K)', name: '04 Downlight OSRAM 65° 10W 4000K sáng đều khi dọn phòng / sinh hoạt', watt: 40, cct: 4000, luxContrib: 195, on: true, dimmable: false, aimable: false },
+        { id: 'AB_CT2', code: 'CT2 Vòng Nền + Bàn ĐB (65° 4K)', name: '05 Downlight OSRAM 65° 10W 4000K (04 khung chính + 01 bàn phấn/học góc ĐB cách tường Bắc 300mm)', watt: 50, cct: 4000, luxContrib: 215, on: true, dimmable: false, aimable: false },
         { id: 'AB_CT3', code: 'CT3 Mini Φ45 Đuôi Giường (ĐÃ ĐỔI 3000K!)', name: '02 OSRAM Mini Φ45 (5–6W · 24° · 3000K đồng màu LED hắt!) bước 150mm, 0% chói', watt: 12, cct: 3000, luxContrib: 65, on: true, dimmable: false, aimable: false },
         { id: 'AB_BALC', code: 'Ban Công / Vườn Cây S1B (3000K)', name: 'Đèn Ban công Đông 3K (PN2/4) hoặc Vườn cây WPC L13b 3K nhìn xuyên cửa sổ Ông Bà T1!', watt: 20, cct: 3000, luxContrib: 40, on: true, dimmable: true, aimable: false }
       ],
@@ -1600,6 +1600,7 @@
       addBox(mx, 0, 3.28, 1.28, 0.82, 0.52, 0x475569);
       createCoveStrip({ x: mx, y: 1.55, z: 3.53, w: 1.20, d: 0.05, circuitId: 'M20', colorHex: cctToHex(4000) });
       createCoveStrip({ x: mx, y: 0.25, z: 3.04, w: 1.18, d: 0.06, circuitId: 'M_BED24V', colorHex: cctToHex(3000), intensity: 0.24 });
+      createFixtureLight({ x: mx, y: wcH, z: 2.66, circuitId: 'M20', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' }); // Bóng thứ 4 cửa vào WC Master (360mm)
       createFixtureLight({ x: mx, y: wcH, z: 3.17, circuitId: 'M20', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       createFixtureLight({ x: mx - 1.18, y: wcH, z: 3.05, circuitId: 'M20', colorHex: cctToHex(4000), watt: 8, beamDeg: 36, fixtureKind: 'spot' });
       createFixtureLight({ x: mx + 1.15, y: wcH, z: 3.18, circuitId: 'M20', colorHex: cctToHex(4000), watt: 8, beamDeg: 36, fixtureKind: 'spot' });
@@ -1750,7 +1751,7 @@
       [-1.12, 0.62].forEach((xp) => {
         createFixtureLight({ x: xp, y: h - 0.10, z: 1.92, circuitId: 'AB_CT1', colorHex: cctToHex(4000), watt: 8, baseTiltDeg: 15, baseYawDeg: 0, beamDeg: 24, fixtureKind: 'spot' });
       });
-      [[-1.12, -1.10], [0.62, -1.10], [-1.12, 0.25], [0.62, 0.25]].forEach(([xp, zp]) => {
+      [[-1.12, -1.10], [0.62, -1.10], [-1.12, 0.25], [0.62, 0.25], [0.88, -1.92]].forEach(([xp, zp]) => {
         createFixtureLight({ x: xp, y: h - 0.10, z: zp, circuitId: 'AB_CT2', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       });
 
