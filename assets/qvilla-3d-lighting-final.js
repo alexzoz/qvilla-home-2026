@@ -5,7 +5,7 @@
  * Quy chuẩn chốt:
  *  - Tầng 1 Full (100% mặt bằng): Mặt tiền & Hiên Basi · Đường luồng 0,9m · Tiền Sảnh phẳng 3 bóng · Khách 12 bóng + Quạt Panasonic L6
  *    Bàn Ăn 2×2 + Quạt L6A · Thông tầng L7 · Bếp & Đảo 36° · Cầu Thang T1 · WC-01 (5 bóng 380mm) & Giếng Trời · P.Ngủ Ông Bà 3 CT · Sân Sau 1:1
- *  - Tầng 2 Full (100% mặt bằng): Logia Basi · Master PA 1C-1 (Bo dầm +2.92m, Vòm Tây 1.45m, WC Master) · Pantry D7A · Hành Lang & Cầu Thang T2 · WC Chung T2 · P.Ngủ 1 (B-D) & P.Ngủ 2 (A-B) + BC Đông
+ *  - Tầng 2 Full (100% mặt bằng): Logia Basi · Master PA 1C-1 chuẩn KT-2.08 (Vách 1,69m từ mỏ tường Trục B, lối 1,15m, Bo dầm +2.92m, Vòm chính tâm 1.72m, WC Master) · Pantry D7A · Hành Lang & Cầu Thang T2 · WC Chung T2 · P.Ngủ 1 (B-D) & P.Ngủ 2 (A-B) + BC Đông
  *  - Tầng 3 Full (100% mặt bằng): Logia 02 · P.Thờ PA1+W7 (08 bóng 65° 3K) · P.Làm Việc Đôi (5000K) · Đọc sách D7A · Hành Lang & Cầu Thang T3 · WC Chung T3 · P.Ngủ 3 & P.Ngủ 4 + BC Đông
  *  - Tầng Tum Full (100% mặt bằng): Sân Trước Basi 3K · Cầu Thang Lên Tum · Hành Lang (04 OPPLE) & Kho Solar (03 OPPLE) · Sân BBQ/Yoga Basi 3K + Mái Kính Thông Tầng · Sân Phơi Basi 4K
  */
@@ -113,27 +113,27 @@
       id: 'T2',
       badge: 'TẦNG 2 FULL 100% • 47 ĐÈN • MASTER PA 1C-1 (GỌN) • CẦU THANG • HÀNH LANG • WC CHUNG T2 • PN1 & PN2',
       title: 'Tầng 2 Full 100% (Toàn Mặt Bằng): Master PA 1C-1 & Logia • Pantry D7A • Cầu Thang • Hành Lang • WC-T2 • P.Ngủ 1 & 2',
-      subtitle: 'Đủ 100% mặt bằng Tầng 2 theo CAD 1:1: Master PA 1C-1 gọn sạch (Bo dầm 20cm phẳng +2.92m, CT1 400mm, bỏ rọi tranh trần dùng LED hốc tranh, Hộp Ngủ cân đối thoát Tủ #3, Vòm Tây 1.45m, 05 bóng Thay đồ & Logia Basi) • Pantry RO D7A (+3.0m) • Hành lang 03 OSRAM 65° + LED L2 & Cầu Thang T2 • WC Chung T2 (5 bóng 380mm) & Giếng Trời • P.Ngủ 1 & P.Ngủ 2 + 03 Ống bơ Ban công Đông',
+      subtitle: 'Đủ 100% mặt bằng Tầng 2 chuẩn 1:1 ThiCongKienTruc.pdf (KT-2.08): Master PA 1C-1 (Vách Tủ 1,69m từ mỏ tường gạch Trục B 600×250 · Hốc Tây 600mm đặt Bàn phấn O2 · Lối đi Đông 1,15m · Bo dầm +2.92m · Vòm Ø1.2m chính tâm Tây 1,72m/Nam 1,50m · 05 bóng Thay đồ & Logia Basi) • Pantry RO D7A (+3.0m) • Hành lang 03 OSRAM 65° + LED L2 & Cầu Thang T2 • WC Chung T2 (5 bóng 380mm) & Giếng Trời • P.Ngủ 1 & P.Ngủ 2 + 03 Ống bơ Ban công Đông',
       dims: { w: 14.8, d: 8.6, h: 3.08 },
       defaultTilt: 18,
       defaultBeam: 24,
-      targetLuxLabel: '430 Lux (Master Vòm Tây 1.45m) | 380 Lux (WC-T2 & Pantry) | 350–390 Lux (PN1 & PN2 4K)',
+      targetLuxLabel: '430 Lux (Master Vòm Tâm 1.72m) | 380 Lux (WC-T2 & Pantry) | 350–390 Lux (PN1 & PN2 4K)',
       optionLabel: 'Kiểm chứng chống chói Master: Chốt Final (Mini Φ45 Đuôi Giường 0° — 0% Chói) ↔ Lỗi Lắp Đèn Giữa Giường (Chói Mắt!)',
       cameras: {
         iso:      { pos: [-1.0, 10.6, 13.4], target: [0.0, 0.9, 0.1], name: '🎥 1. Toàn Cảnh 100% Tầng 2' },
         top:      { pos: [0.0, 17.8, 0.01], target: [0.0, 0, 0.0], name: '🗺️ 2. Mặt Bằng CAD Tầng 2 (Top-Down)' },
-        master:   { pos: [-3.9, 2.55, 4.95], target: [-4.2, 1.35, -1.25], name: '💎 3. Master PA 1C-1 (Ngủ · Vòm Tây 1.45m)' },
+        master:   { pos: [-3.9, 2.55, 4.95], target: [-4.2, 1.35, -1.25], name: '💎 3. Master PA 1C-1 (Vách 1,69m · Vòm Tâm 1,72m)' },
         stair_wc: { pos: [-0.8, 3.65, 7.25], target: [0.25, 1.25, 1.85], name: '🪜 4. Cầu Thang T2 • Hành Lang • WC-T2 (380mm)' },
         pantry:   { pos: [-0.4, 2.35, 1.85], target: [-0.4, 1.25, -2.15], name: '🚰 5. Pantry RO D7A & Sảnh Hành Lang' },
         pn1:      { pos: [1.65, 2.65, -5.85], target: [3.65, 1.15, -2.15], name: '🛌 6. P.Ngủ 1 (B–D · Bỏ Ray · BC Đông)' },
         pn2:      { pos: [1.85, 2.55, 6.25], target: [4.45, 1.15, 2.15], name: '🛏️ 7. P.Ngủ 2 (A–B · Mini Φ45 · BC Đông)' }
       },
       circuits: [
-        { id: 'M14', code: 'Master — LED Hắt Hộp +3.08 (L14)', name: 'LED Dây COB 24V 3000K Hắt Hộp Ngủ +3.08m cân đối 1,74×1,74m (Vành bo dầm Bắc 500mm phẳng +2.92m, KHÔNG LED bụng dầm) + Rèm', watt: 85, cct: 3000, luxContrib: 48, on: true, aimable: false },
-        { id: 'M_SLEEP', code: 'Master — Khu Ngủ 3 CT (4000K)', name: 'CT1 (02 Đầu Giường 24° cách Bắc 400mm thoát dầm) + CT2 (02 DL 65° Tủ #3 thoát gờ hộp trần) + CT3 (02 Mini Φ45 Đuôi Giường 0% Chói)', watt: 48, cct: 4000, luxContrib: 185, on: true, aimable: true, defaultTilt: 15, defaultYaw: 180, beam: 24 },
-        { id: 'M17', code: 'Master — Vòm Tây 1.45m (L17)', name: 'Vòm Tròn Barrisol Ø1.200mm (60W · 3500K · Đồng Tâm Đảo R80) + 01 OSRAM 65° 10W Cửa O1', watt: 70, cct: 3500, luxContrib: 210, on: true, aimable: false },
-        { id: 'M18', code: 'Master — 05 Bóng Thay Đồ PA 1C-1', name: '02 Spot 36° Tủ Áp Tây 2,24m + 02 Spot 36° Tủ #1/#2 (bẻ 18°) + 01 DL 65° Chính Tâm Bàn Phấn Cách Gương 380mm (Thoát Tủ #1)', watt: 50, cct: 4000, luxContrib: 205, on: true, aimable: true, defaultTilt: 18, defaultYaw: 0, beam: 36 },
-        { id: 'M19', code: 'Master — LED Nội Thất, Hốc Tranh & Tủ (L19)', name: 'LED Hắt Hốc Tranh Vách PA 1C-1 (Đợt 2, bỏ đèn trần) + LED Bàn Đảo Kính R80 + Tủ Áp Tây 2,24m + Tủ #1-#3', watt: 78, cct: 3000, luxContrib: 115, on: true, aimable: false },
+        { id: 'M14', code: 'Master — LED Hắt Hộp +3.08 (L14)', name: 'LED Dây COB 24V 3000K Hắt Hộp Ngủ +3.08m cân đối 2,30×2,00m (Vành bo dầm Bắc 550mm phẳng +2.92m, KHÔNG LED bụng dầm) + Rèm', watt: 85, cct: 3000, luxContrib: 48, on: true, aimable: false },
+        { id: 'M_SLEEP', code: 'Master — Khu Ngủ 3 CT (4000K)', name: 'CT1 (02 Đầu Giường 24° cách Bắc 400mm thoát dầm) + CT2 (02 DL 65° Tủ #3 cách Đông 800mm) + CT3 (02 Mini Φ45 Đuôi Giường 0% Chói)', watt: 48, cct: 4000, luxContrib: 185, on: true, aimable: true, defaultTilt: 15, defaultYaw: 180, beam: 24 },
+        { id: 'M17', code: 'Master — Vòm Tâm 1.72m (L17)', name: 'Vòm Tròn Barrisol Ø1.200mm (60W · 3500K · Chính Tâm Tây 1.720 · Nam 1.500 đồng trục WC-02 & Đảo R80) + 01 OSRAM 65° 10W Cửa O1', watt: 70, cct: 3500, luxContrib: 210, on: true, aimable: false },
+        { id: 'M18', code: 'Master — 05 Bóng Thay Đồ PA 1C-1', name: '02 Spot 36° Vách Tủ 1,69m (Tây 940/2140 · cách tủ 250) + 02 Spot 36° Tủ #1/#2 (bẻ 18°) + 01 DL 65° Bàn Phấn Hốc Tây 600 Cách Gương 380mm', watt: 50, cct: 4000, luxContrib: 205, on: true, aimable: true, defaultTilt: 18, defaultYaw: 0, beam: 36 },
+        { id: 'M19', code: 'Master — LED Nội Thất, Hốc Tranh & Tủ (L19)', name: 'LED Hắt Hốc Tranh Vách Tủ 1,69m (Đợt 2, bỏ đèn trần) + LED Bàn Đảo Kính R80 Tâm Phòng + Tủ #1-#3', watt: 78, cct: 3000, luxContrib: 115, on: true, aimable: false },
         { id: 'M_WC_LOGIA', code: 'Master — WC Master & Logia Basi', name: 'WC Master: 01 Lavabo 380mm + 02 Tắm/BC 36° IP44 + LED Gương • Logia 01 Basi: 03 OPPLE Rc-U-R75-9W-55°-BK 3K (Φ75 lòng đen)', watt: 64, cct: 4000, luxContrib: 210, on: true, aimable: false, beamFixed: 65 },
         { id: 'M_PANTRY', code: 'Pantry RO D7A (T2-02 · +3.00m)', name: '01 Downlight OSRAM 65° Đen (10W · 4000K) Trần Phẳng Pantry RO & Robot (Tận Dụng Đế L27 Cũ)', watt: 10, cct: 4000, luxContrib: 140, on: true, aimable: false, beamFixed: 65 },
         { id: 'HL_STAIR_T2', code: 'Hành Lang T2 & Cầu Thang (T2-01)', name: '03 OSRAM Downlight 65° 10W Lòng Đen 4000K Hành Lang (L1) + LED Khe Hắt HL L2 (3K) + Đèn Chiếu Nghỉ & LED Cầu Thang T2 (3K)', watt: 78, cct: 4000, luxContrib: 195, on: true, aimable: false, beamFixed: 65 },
@@ -145,7 +145,7 @@
       scenes: [
         { id: 'master_full', name: '✨ 1. Bật 100% Đèn Toàn Tầng 2 (47 Đèn + Cầu Thang • Khớp 100% CAD)', desc: 'Mặc định bật đủ toàn bộ 12 lộ Tầng 2: Master PA 1C-1 (gọn sạch bỏ rọi tranh trần), Pantry D7A, Hành lang, Cầu Thang T2, WC Chung T2, Phòng Ngủ 1, Phòng Ngủ 2 & Ban công Đông', activeCircuits: ['M14', 'M_SLEEP', 'M17', 'M18', 'M19', 'M_WC_LOGIA', 'M_PANTRY', 'HL_STAIR_T2', 'WC2_CHUNG', 'PN1_ALL', 'PN2_ALL', 'BC_DONG_T2'], presetTilt: 18, targetLux: 430, ugr: '13.2 (0% chói 3 phòng ngủ)' },
         { id: 't2_stair_wc', name: '🪜 2. Soi Cầu Thang T2 • Hành Lang • WC Chung T2 & Pantry D7A', desc: 'Bấm Camera 4 hoặc 5! Kiểm tra sáng đều Hành lang 03 OSRAM 65° + LED L2, Cầu Thang T2 3000K, WC Chung 5 bóng (380mm) & Pantry RO D7A', activeCircuits: ['HL_STAIR_T2', 'WC2_CHUNG', 'M_PANTRY'], presetTilt: 18, targetLux: 380, ugr: '13.0 (An toàn giao thông T2)' },
-        { id: 'master_dress', name: '💎 3. Riêng Phòng Master PA 1C-1 (Ngủ Gọn · LED Hốc Tranh · Vòm Tây 1.45m)', desc: 'Bấm Camera 3! Bật trọn bộ Master (Vòm Ø1.2m, 05 bóng Thay đồ chuẩn quang học, LED hốc tranh vách, WC Master & Logia) — tắt PN1/PN2', activeCircuits: ['M14', 'M_SLEEP', 'M17', 'M18', 'M19', 'M_WC_LOGIA'], presetTilt: 18, targetLux: 435, ugr: '13.2 (Boutique Hotel)' },
+        { id: 'master_dress', name: '💎 3. Riêng Phòng Master PA 1C-1 (Vách 1,69m · Lối 1,15m · Vòm Tâm 1,72m)', desc: 'Bấm Camera 3! Bật trọn bộ Master chuẩn KT-2.08 (Vòm Ø1.2m chính tâm, 05 bóng Thay đồ chuẩn quang học, Bàn phấn hốc Tây 600mm, LED hốc tranh vách, WC Master & Logia) — tắt PN1/PN2', activeCircuits: ['M14', 'M_SLEEP', 'M17', 'M18', 'M19', 'M_WC_LOGIA'], presetTilt: 18, targetLux: 435, ugr: '13.2 (Boutique Hotel)' },
         { id: 't2_kids_study', name: '📚 4. Phòng Ngủ 1 & Phòng Ngủ 2 Học Bài / Sinh Hoạt (4000K CRI 97)', desc: 'Bấm Camera 6 hoặc 7! Bật PN1 (05 DL 65° bỏ Ray) + PN2 (3 CT + Mini Φ45) + Hành lang/Thang + WC Chung T2 + Ban công Đông', activeCircuits: ['HL_STAIR_T2', 'WC2_CHUNG', 'PN1_ALL', 'PN2_ALL', 'BC_DONG_T2'], presetTilt: 18, targetLux: 390, ugr: '13.0 (Chống cận chuẩn 4K)' },
         { id: 't2_night', name: '🌙 5. Đi Đêm Tầng 2 (Chỉ LED Hắt Master + Hành Lang/Cầu Thang + Pantry)', desc: 'Tắt hết đèn ngủ chính, chỉ giữ LED hắt 3000K Master + Hành Lang/Cầu Thang + Pantry RO lấy nước đêm êm mắt', activeCircuits: ['M14', 'M19', 'M_PANTRY', 'HL_STAIR_T2'], presetTilt: 18, targetLux: 95, ugr: '< 10.8 (Không chói đêm)' }
       ]
@@ -1655,18 +1655,18 @@
       addBox(-2.72, 0.04, -2.20, 0.56, 2.90, 1.95, 0x78350f, 0.86);
       createCoveStrip({ x: -3.02, y: 2.35, z: -2.20, w: 0.05, d: 1.80, circuitId: 'M19', colorHex: cctToHex(3000) });
 
-      // Vành bo trơn dầm Bắc 20cm phẳng +2.920m (không LED bụng dầm) + Hộp trần cân đối 1,74×1,74m +3.080m (M14)
-      addBox(mx, h - 0.16, -3.78, 3.44, 0.16, 0.50, 0x475569, 0.48);
-      addFourSidedCoffer(mx, h, -2.58, 1.74, 1.74, 'M14', cctToHex(3000));
+      // Vành bo trơn dầm Bắc 20cm phẳng +2.920m (không LED bụng dầm) + Hộp trần cân đối 2,30×2,00m +3.080m (M14)
+      addBox(mx, h - 0.16, -3.78, 3.44, 0.16, 0.55, 0x475569, 0.48);
+      addFourSidedCoffer(mx, h, -2.58, 2.30, 2.00, 'M14', cctToHex(3000));
       createCoveStrip({ x: -5.84, y: h - 0.14, z: -2.58, w: 0.10, d: 2.35, circuitId: 'M14', colorHex: cctToHex(3000) });
-      addLinearACSlot(mx, h - 0.16, -1.32, 1.10, 0.14);
+      addLinearACSlot(mx, h - 0.16, -1.32, 1.10, 0.15);
 
-      // CT1 (thoát dầm 400mm), CT2 (Tủ #3), CT3 (Mini Φ45 đuôi giường 150mm) -> M_SLEEP
+      // CT1 (thoát dầm 400mm), CT2 (Tủ #3 cách Đông 800mm), CT3 (Mini Φ45 đuôi giường 150mm) -> M_SLEEP
       [mx - 0.75, mx + 0.75].forEach((xp) => {
         createFixtureLight({ x: xp, y: h - 0.16, z: -3.56, circuitId: 'M_SLEEP', colorHex: cctToHex(4000), watt: 8, baseTiltDeg: 15, baseYawDeg: 180, beamDeg: 24, fixtureKind: 'spot' });
       });
       [-2.70, -1.70].forEach((zp) => {
-        createFixtureLight({ x: mx + 1.10, y: h - 0.10, z: zp, circuitId: 'M_SLEEP', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+        createFixtureLight({ x: -3.22, y: h - 0.10, z: zp, circuitId: 'M_SLEEP', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       });
       const glareMat = new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.0, depthWrite: false });
       glareWarningMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.85, 0.12, 28), glareMat);
@@ -1683,34 +1683,35 @@
         });
       }
 
-      // Vách Tủ Áp Tây PA 1C-1 (2,24m × 0,55m) — PA1: Bỏ 02 Spot trần rọi tranh, dùng LED hắt hốc tranh ấm Đợt 2 (M19)!
-      const xCab = mx - 0.62;
-      addBox(xCab, 0.04, -0.82, 2.24, 2.90, 0.55, 0x334155);
-      addBox(xCab + 0.05, 1.05, -1.11, 1.22, 1.18, 0.04, 0xd97706);
-      createCoveStrip({ x: xCab + 0.05, y: 1.66, z: -1.12, w: 1.26, d: 0.05, circuitId: 'M19', colorHex: cctToHex(3000) });
-      createCoveStrip({ x: xCab, y: 2.35, z: -0.53, w: 2.08, d: 0.05, circuitId: 'M19', colorHex: cctToHex(3000) });
+      // PA 1C-1 CHUẨN 1:1 KT-2.08: Mỏ tường gạch Trục B (600×250mm) + Vách Tủ 1,69m×0,55m từ đầu mỏ tường + Lối đi Đông 1,15m!
+      addBox(-5.63, 0.04, -0.97, 0.60, h, 0.25, 0x475569); // Mỏ tường gạch 600×250mm Trục B
+      const xCab = -4.485; // x = -5.33 .. -3.64 (1.69m), chừa lối Đông -3.64 .. -2.49 = 1.15m!
+      addBox(xCab, 0.04, -0.82, 1.69, 2.90, 0.55, 0x334155);
+      addBox(xCab, 1.05, -1.11, 1.18, 1.15, 0.04, 0xd97706);
+      createCoveStrip({ x: xCab, y: 1.66, z: -1.12, w: 1.22, d: 0.05, circuitId: 'M19', colorHex: cctToHex(3000) });
+      createCoveStrip({ x: xCab, y: 2.35, z: -0.53, w: 1.54, d: 0.05, circuitId: 'M19', colorHex: cctToHex(3000) });
 
-      // Khu Thay Đồ PA 1C-1: Vòm Ø1.2m Tây 1.45m (xDome = -4.55) đồng tâm Đảo kính R80 + Tủ #1/#2 + Bàn phấn 380mm
-      const xDome = -4.55;
+      // Khu Thay Đồ PA 1C-1 KT-2.08: Vòm Ø1.2m CHÍNH TÂM PHÒNG (xDome = mx = -4.21 · Tây 1.720 · Nam 1.500) đồng trục Đảo R80 & WC-02!
+      const xDome = mx;
       addBox(xDome, 0.04, 0.58, 1.05, 0.74, 0.50, 0x0f172a);
       addBox(xDome, 0.78, 0.58, 1.05, 0.10, 0.50, 0x38bdf8, 0.42);
       createCoveStrip({ x: xDome, y: 0.80, z: 0.58, w: 0.88, d: 0.34, circuitId: 'M19', colorHex: cctToHex(3000) });
       addBarrisolMoonDome(xDome, h - 0.01, 0.58, 0.60, 'M17', cctToHex(3500));
-      createFixtureLight({ x: -2.85, y: h - 0.16, z: 0.02, circuitId: 'M17', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+      createFixtureLight({ x: -3.08, y: h - 0.16, z: 0.12, circuitId: 'M17', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
 
       addBox(mx - 1.12, 0.04, 1.76, 1.16, 2.86, 0.56, 0x78350f, 0.88);
       addBox(mx + 1.12, 0.04, 1.76, 1.16, 2.86, 0.56, 0x78350f, 0.88);
-      addBox(-5.68, 0.68, 0.28, 0.50, 0.10, 1.30, 0x451a03); // Bàn phấn Tây
+      addBox(-5.68, 0.68, 0.36, 0.50, 0.10, 1.95, 0x451a03); // Bàn phấn Hốc Tây 600mm dọc Cửa sổ O2 (500×1950)
       createCoveStrip({ x: mx - 1.12, y: 2.35, z: 1.46, w: 1.00, d: 0.05, circuitId: 'M19', colorHex: cctToHex(3000) });
       createCoveStrip({ x: mx + 1.12, y: 2.35, z: 1.46, w: 1.00, d: 0.05, circuitId: 'M19', colorHex: cctToHex(3000) });
 
-      [mx - 1.02, mx - 0.12].forEach((xp) => {
-        createFixtureLight({ x: xp, y: h - 0.16, z: -0.22, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, baseTiltDeg: 18, baseYawDeg: 180, beamDeg: 36, fixtureKind: 'spot' });
+      [-4.99, -3.79].forEach((xp) => {
+        createFixtureLight({ x: xp, y: h - 0.16, z: -0.29, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, baseTiltDeg: 18, baseYawDeg: 180, beamDeg: 36, fixtureKind: 'spot' });
       });
-      [mx - 1.08, mx + 1.08].forEach((xp) => {
-        createFixtureLight({ x: xp, y: h - 0.12, z: 1.20, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, baseTiltDeg: 18, baseYawDeg: 0, beamDeg: 36, fixtureKind: 'spot' });
+      [mx - 1.13, mx + 1.13].forEach((xp) => {
+        createFixtureLight({ x: xp, y: h - 0.12, z: 1.18, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, baseTiltDeg: 18, baseYawDeg: 0, beamDeg: 36, fixtureKind: 'spot' });
       });
-      createFixtureLight({ x: -5.62, y: h - 0.12, z: 0.28, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+      createFixtureLight({ x: -5.55, y: h - 0.12, z: 0.58, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
 
       // WC Master Nam (z = +2.45 .. +4.10, wcH = 2.40m)
       const wcH = 2.40;
@@ -1768,7 +1769,7 @@
 
       labelAnchors = [
         { pos: new THREE.Vector3(mx, 2.85, -3.55), text: 'Master: Bo Dầm +2.92m · CT1 400mm · Mini Φ45', cls: 'sky', cams: ['iso', 'top', 'master'] },
-        { pos: new THREE.Vector3(xDome, 2.75, 0.58), text: 'Vòm Tây 1.45m (Đảo R80) & Vách 2,24m', cls: 'amber', cams: ['iso', 'top', 'master'] },
+        { pos: new THREE.Vector3(xDome, 2.75, 0.58), text: 'Vòm Tâm 1.72m (Đảo R80) · Vách 1,69m · Lối 1,15m', cls: 'amber', cams: ['iso', 'top', 'master'] },
         { pos: new THREE.Vector3(px, 2.65, pz), text: 'Pantry RO D7A (+3.0m · 65° 4K)', cls: 'emerald', cams: ['iso', 'top', 'pantry', 'stair_wc'] },
         { pos: new THREE.Vector3(-1.22, 2.65, 2.85), text: 'Cầu Thang T2 & Hành Lang (03 OSRAM 65° + LED L2)', cls: 'amber', cams: ['iso', 'top', 'stair_wc'] },
         { pos: new THREE.Vector3(1.15, 2.35, 2.15), text: 'WC Chung T2: 05 Bóng (Lavabo 380mm + Bồn Cầu)', cls: 'sky', cams: ['iso', 'top', 'stair_wc'] },
