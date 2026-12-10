@@ -680,6 +680,22 @@
       <div class="sheets-grid" id="masterPa2Grid"></div>
     </section>
 
+    <!-- SECTION 2-D: STANDALONE MASTER T2 PA 3 (XHOME COFFERED CEILING — NO BARRISOL DOME) -->
+    <section id="sec-master-pa3" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag emerald">PHẦN II-D • PHƯƠNG ÁN RIÊNG PA 3 — TRẦN GIẬT CẤP NGUYÊN BẢN XHOME (BỎ VÒM BARRISOL · 2 TỜ A3)</span>
+          <h2>🏛️ Hồ Sơ Riêng Phòng Master Tầng 2: PA 3 Giật Cấp XHOME (Bỏ Vòm · 06 Đèn 2×3 · Giữ Bóng Lối WC)</h2>
+          <p>Bám sát 100% hộp giật cấp <code>KT-4.02</code> (<code>2.570×1.340mm</code> · <code>+3.080m</code> + LED khe <code>L17</code>) &amp; <strong><code>06</code> dấu cộng đèn <code>L18</code> lưới <code>2×3</code> chuẩn <code>0mm</code> XHOME <code>KT-4.07</code></strong> (giữ đủ bóng dọc lối vào <code>WC-02</code>, bỏ 2 bóng lẻ Bàn phấn &amp; Cửa <code>O1</code>, thay bằng Gương LED <code>4000K</code> lộ <code>L19</code>!). Dùng chung 100% cả Vách <code>PA 1C-1</code> &amp; <code>PA 2</code>, <strong>tiết kiệm ~8–12 triệu ₫ làm Vòm</strong> &amp; <code>-01</code> đèn <code>Φ75</code> (có vẽ sẵn tùy chọn Vòm thu gọn <code>Ø800mm</code> lọt lòng hộp). <a href="mo-phong-chieu-sang-3d-chot.html" style="color:#6ee7b7;font-weight:700;">Mở 3D Tab 10 xem live Bỏ Vòm ↔ Vòm Ø800 →</a></p>
+        </div>
+        <a href="Phuong_An_Rieng_Master_T2_Giat_Cap_XHOME_Bo_Vom_QVilla.pdf" target="_blank" class="btn btn-emerald">
+          ⬇️ Tải PDF Master PA 3 (2 Tờ A3)
+        </a>
+      </div>
+
+      <div class="sheets-grid" id="masterPa3Grid"></div>
+    </section>
+
     <!-- SECTION 3: 168-FIXTURE BOQ, OPPLE ADVICE & ZALO ORDER COPY -->
     <section id="sec-boq" class="sec">
       <div class="sec-head">
@@ -1169,7 +1185,26 @@ Anh lên báo giá chốt chi tiết và gửi giúp em 01 bóng mẫu Φ75 + 01
       }
     ];
 
-    const ALL_ITEMS = [...DRYWALL_SHEETS, ...LIGHTING_SHEETS, ...CIRCUIT_SHEETS, ...MASTER_PA2_SHEETS];
+    const MASTER_PA3_SHEETS = [
+      {
+        code: "MASTER PA 3 • 1/2",
+        cls: "light",
+        img: "assets/tran_den_final/master_pa3_coffer_01_lighting.jpg",
+        title: "Master T2 PA 3: Giật Cấp XHOME Bỏ Vòm (06 Đèn 2×3) & So Sánh 3 PA",
+        desc: "Hộp giật cấp 2.570×1.340mm (+3.080m) + 8m LED khe L17 (3K) + đúng 06 bóng 65° lưới 2×3 chuẩn XHOME KT-4.07 (giữ đủ bóng dọc lối vào WC-02, bỏ 2 bóng lẻ thừa, dùng Gương LED 4K L19). Tiết kiệm ~8–12 Tr Vòm & -01 đèn Φ75!",
+        pill: "Tiết kiệm ~8–12 Tr"
+      },
+      {
+        code: "KT-ĐV-M3 • 2/2",
+        cls: "dv",
+        img: "assets/tran_den_final/master_pa3_coffer_02_cutout.jpg",
+        title: "Master T2 PA 3: Định Vị Hộp Giật Cấp XHOME & Bắn Laser 06 Lỗ 2×3",
+        desc: "06 lỗ Thay Đồ khớp 0mm với dấu cộng XHOME KT-4.07 (525 — 1.135 — 1.135 — 644 × 1.040mm), hộp giật cấp hở Vách PA 1C-1 76mm / PA 2 176mm (16/16 lỗ dùng chung cả 2 PA vách!) + vẽ sẵn tùy chọn Vòm thu gọn Ø800mm lọt lòng hộp!",
+        pill: "Khớp 0mm KT-4.07"
+      }
+    ];
+
+    const ALL_ITEMS = [...DRYWALL_SHEETS, ...LIGHTING_SHEETS, ...CIRCUIT_SHEETS, ...MASTER_PA2_SHEETS, ...MASTER_PA3_SHEETS];
     let currentIdx = 0;
 
     function renderGrid(containerId, items, offset) {
@@ -1200,6 +1235,7 @@ Anh lên báo giá chốt chi tiết và gửi giúp em 01 bóng mẫu Φ75 + 01
     renderGrid("lightingGrid", LIGHTING_SHEETS, DRYWALL_SHEETS.length);
     renderGrid("circuitsGrid", CIRCUIT_SHEETS, DRYWALL_SHEETS.length + LIGHTING_SHEETS.length);
     renderGrid("masterPa2Grid", MASTER_PA2_SHEETS, DRYWALL_SHEETS.length + LIGHTING_SHEETS.length + CIRCUIT_SHEETS.length);
+    renderGrid("masterPa3Grid", MASTER_PA3_SHEETS, DRYWALL_SHEETS.length + LIGHTING_SHEETS.length + CIRCUIT_SHEETS.length + MASTER_PA2_SHEETS.length);
 
     // Filter tabs for Drywall 11 sheets
     document.querySelectorAll("#drywallFilters .pill-btn").forEach((btn) => {

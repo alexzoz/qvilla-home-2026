@@ -351,6 +351,40 @@
         { id: 'mc_sleep_3ct', name: '🛏️ 4. Bật Đủ 3 Công Tắc Khu Ngủ (CT1 Đầu Giường · CT2 Tủ #3 · CT3 Mini Φ45)', desc: 'Kiểm tra hệ 6 bóng khu Ngủ giữ nguyên 100% tọa độ so với PA 1C-1, hoàn toàn không thay đổi mũi khoét phía Bắc Trục B', activeCircuits: ['MC_L14', 'MC_SLEEP', 'MC_L19'], presetTilt: 15, targetLux: 255, ugr: '12.4 (0% chói mắt trên giường)' },
         { id: 'mc_wc_logia', name: '🛁 5. Soi Riêng WC-02 Master (04 Bóng Chuẩn) & Logia Tây Basi 3K', desc: 'Xác nhận WC Master đủ 04 bóng chuẩn kỹ thuật & Logia Tây 03 đèn âm Basi giữ nguyên 100% không thay đổi', activeCircuits: ['MC_WC_LOGIA', 'MC_L17'], presetTilt: 18, targetLux: 380, ugr: '12.9 (Chuẩn KT-5.03)' }
       ]
+    },
+
+    MASTER_COFFER: {
+      id: 'MASTER_COFFER',
+      badge: 'PHƯƠNG ÁN RIÊNG MASTER T2 • PA 3: TRẦN GIẬT CẤP XHOME (BỎ VÒM BARRISOL · 06 ĐÈN LƯỚI 2×3)',
+      title: 'Phương Án Riêng Master T2 — PA 3: Trần Giật Cấp Nguyên Bản XHOME (Bỏ Vòm · 06 Đèn 2×3 · Giữ Bóng Lối WC)',
+      subtitle: 'Khớp 100% hộp giật cấp XHOME KT-4.02 (2.570×1.340mm · +3.080m) + khe LED 4 cạnh L17 (3K) & 06 bóng L18 lưới 2×3 chuẩn 0mm KT-4.07 (giữ đủ bóng dọc lối vào WC · bỏ 2 bóng lẻ Bàn phấn & Cửa O1 · thay bằng Gương LED 4K!) • Tiết kiệm ~8–12 Tr làm Vòm & -01 đèn Φ75 • Bấm 🔄 So Sánh để bật thử Vòm thu gọn Ø800mm lọt lòng hộp!',
+      dims: { w: 5.6, d: 8.2, h: 3.08 },
+      defaultTilt: 15,
+      defaultBeam: 65,
+      targetLuxLabel: '385 Lux (Giật Cấp 6 Bóng 65° + LED L17) | 340 Lux (Bàn Phấn Gương LED 4K) | 380 Lux (WC Master)',
+      optionLabel: 'Đang xem PA 3 (Giật Cấp XHOME · BỎ Vòm Barrisol) ↔ Bấm bật thử PA B (Giật Cấp XHOME + Vòm Thu Gọn Ø800 Lọt Lòng!)',
+      cameras: {
+        iso:     { pos: [4.6, 5.2, 6.2], target: [0.1, 1.0, 0.45], name: '🎥 1. Toàn Cảnh Master PA 3 (Giật Cấp XHOME)' },
+        top:     { pos: [0.15, 11.4, 0.55], target: [0.15, 0.0, 0.54], name: '🗺️ 2. Mặt Bằng CAD (Hộp 2570×1340 · Lưới 2×3)' },
+        wic_n:   { pos: [-0.06, 1.55, 2.55], target: [-0.06, 1.75, 0.65], name: '✨ 3. Nhìn Lên Trần Giật Cấp XHOME (0 Vòm ↔ Vòm Ø800)' },
+        wc_axis: { pos: [-0.06, 1.52, -0.05], target: [-0.06, 1.35, 2.95], name: '🚪 4. Dọc Trục Lối Vào WC-02 (Giữ Đủ Bóng Nam-Giữa!)' },
+        west_o2: { pos: [0.65, 1.48, 1.35], target: [-1.62, 1.22, 1.30], name: '🪞 5. Bàn Phấn Hốc Tây & Gương LED 4000K (Không Bóng Lẻ)' },
+        bed_s:   { pos: [0.63, 1.48, -2.55], target: [0.05, 1.35, 1.25], name: '🛌 6. Từ Giường Nhìn Sang Hộp Giật Cấp Thay Đồ' }
+      },
+      circuits: [
+        { id: 'COF_L14', code: 'L14 — LED Hắt Hộp Ngủ +3.08 & Rèm (3K)', name: 'LED Dây COB 24V 3000K Hắt 4 Cạnh Hộp Ngủ 2,61×2,28m (ôm 02 cửa gió thật SAG/RAG 150×1000 · Bo dầm Bắc phẳng +2.92m) + Rèm Tây', watt: 85, cct: 3000, luxContrib: 48, on: true, aimable: false },
+        { id: 'COF_SLEEP', code: 'CT1/2/3 — Khu Ngủ Bắc 06 Bóng (Giữ Nguyên)', name: 'GIỮ NGUYÊN 100%: CT1 (02 Đầu giường 24° 400mm) + CT2 (02 Tủ #3 né RAG 273mm) + CT3 (02 Mini Φ45 đuôi giường 0% chói)', watt: 48, cct: 4000, luxContrib: 185, on: true, aimable: true, defaultTilt: 15, defaultYaw: 180, beam: 24 },
+        { id: 'COF_L17', code: 'L17 — LED Hắt 4 Cạnh Hộp XHOME 2570×1340 (3K)', name: 'LED Dây COB 24V 3000K (~8,0m · 80W) hắt ẩn 4 cạnh khe hộp giật cấp +3.080m nguyên bản XHOME (thay Vòm Barrisol · tiết kiệm ~8–12 Tr!)', watt: 80, cct: 3000, luxContrib: 95, on: true, aimable: false },
+        { id: 'COF_L18', code: 'L18 — 06 Bóng 65° Lưới 2×3 XHOME (Giữ Lối WC!)', name: '06 Downlight OSRAM 65° 10W 4000K lòng đen đặt 0mm chuẩn dấu cộng XHOME KT-4.07 (1.135×1.040mm · gồm đủ bóng dọc lối WC · bỏ 2 bóng lẻ thừa!)', watt: 60, cct: 4000, luxContrib: 280, on: true, aimable: false, beamFixed: 65 },
+        { id: 'COF_L19', code: 'L19 — Gương LED Bàn Phấn 4K + Hốc Tranh & Tủ', name: 'Gương LED Trang Điểm 4000K CRI ≥ 90 hốc Tây O2 (thay bóng trần đỉnh đầu chống đổ bóng mắt!) + LED Hốc Tranh Vách + Đảo R80 + Tủ #1–#3', watt: 82, cct: 4000, luxContrib: 135, on: true, aimable: false },
+        { id: 'COF_WC_LOGIA', code: 'WC Master (04 Bóng Chuẩn) & Logia Basi (03)', name: 'GIỮ NGUYÊN 100%: WC-02 Master 04 bóng chuẩn (Cửa 360 + Lavabo 380 + Tắm + BC) & Logia Tây 03 đèn âm Basi OPPLE 9W 3K', watt: 74, cct: 4000, luxContrib: 245, on: true, aimable: false, beamFixed: 65 }
+      ],
+      scenes: [
+        { id: 'cof_full', name: '✨ 1. Bật 100% Đèn Master PA 3 (19 Bóng · Giật Cấp XHOME Bỏ Vòm)', desc: 'Bấm Camera 3 & nút 🔄 So Sánh để xem trực quan sự khác biệt giữa PA 3 (Giật cấp XHOME bỏ Vòm) ↔ PA B (Giật cấp + Vòm thu gọn Ø800mm lọt lòng không chạm đèn)!', activeCircuits: ['COF_L14', 'COF_SLEEP', 'COF_L17', 'COF_L18', 'COF_L19', 'COF_WC_LOGIA'], presetTilt: 15, targetLux: 395, ugr: '12.8 (Chuẩn XHOME 100% · 0 bóng lẻ)' },
+        { id: 'cof_dress', name: '💎 2. Thử Đồ & Trang Điểm (Hộp L17 + 06 Bóng 2×3 L18 + Gương LED 4K)', desc: 'Bấm Camera 4 hoặc 5! Ánh sáng phủ mịn 385 Lux khắp Đảo kính R80, lối vào WC-02 & mặt Bàn phấn Tây không đổ bóng hốc mắt', activeCircuits: ['COF_L17', 'COF_L18', 'COF_L19'], presetTilt: 15, targetLux: 385, ugr: '12.6 (Đều sáng tuyệt đối · CRI 97)' },
+        { id: 'cof_chill', name: '🌙 3. Chill Buổi Tối (Chỉ Khe Hắt Hộp Ngủ L14 + Hộp Thay Đồ L17 3000K)', desc: 'Lợi thế cực hay của trần giật cấp XHOME: tắt hết 6 bóng L18, chỉ bật 2 khe hắt 3000K L14 + L17 cực kỳ sang & êm mắt!', activeCircuits: ['COF_L14', 'COF_L17', 'COF_L19'], presetTilt: 15, targetLux: 105, ugr: '< 10.5 (Resort 3000K đồng bộ 2 hộp)' },
+        { id: 'cof_wc_logia', name: '🛁 4. Soi Riêng Lối Vào WC-02 & Logia Tây Basi 3K', desc: 'Kiểm chứng bóng Nam-Giữa (1790, 4706) nối tiếp mượt mà với 04 bóng bên trong WC Master', activeCircuits: ['COF_L17', 'COF_L18', 'COF_WC_LOGIA'], presetTilt: 15, targetLux: 375, ugr: '12.9 (Chuẩn KT-4.07 & KT-5.03)' }
+      ]
     }
   };
 
@@ -2485,6 +2519,144 @@
       ];
     }
 
+    // ==================== ZONE 10: MASTER T2 PA 3 — XHOME ORIGINAL COFFERED CEILING (NO DOME ↔ OPTIONAL Ø800 DOME) ====================
+    function buildZoneMasterCoffer() {
+      const { w, d, h } = ZONE_CONFIGS.MASTER_COFFER.dims;
+      buildOpenGroundShell(w + 2.8, d + 2.4);
+
+      const fillDir = new THREE.DirectionalLight(0xe0f2fe, 0.28);
+      fillDir.position.set(4.5, 10, 6.5);
+      rootGroup.add(fillDir);
+
+      // Origin (0, 0) = (CAD X=1850, CAD Y=2890 Axis B North face); 1 unit = 1 m
+      addBox(0.835, 0.008, -1.61, 3.91, 0.025, 3.22, 0x263445);
+      addBox(0.00, 0.008, 1.475, 3.44, 0.025, 2.95, 0x1e293b);
+      addBox(0.00, 0.006, 3.725, 3.44, 0.025, 1.55, 0x243447);
+
+      // Perimeter walls 1:1 KT-2.08
+      addOneWayWall(0.835, 0, -3.215, 3.91, h, 0, 0x2b3a4f);
+      addOneWayWall(2.79, 0, -1.61, 3.22, h, -Math.PI / 2, 0x334155);
+      addOneWayWall(2.255, 0, 0.00, 1.07, h, Math.PI, 0x334155);
+      addOneWayWall(1.72, 0, 2.25, 4.50, h, -Math.PI / 2, 0x334155);
+      addOneWayWall(-1.72, 0, 2.25, 4.50, h, Math.PI / 2, 0x2f3e52, 0.65);
+      addOneWayWall(0.00, 0, 4.50, 3.44, h, Math.PI, 0x2b3a4f);
+      addBox(1.72, 0.04, 1.06, 0.08, 2.38, 0.90, 0x78350f, 0.62);
+      addBox(-1.72, 0.85, 1.32, 0.05, 1.65, 1.45, 0x38bdf8, 0.25);
+
+      // Logia 01 West + Grid B brick stub 600x250mm
+      addBox(-1.72, 0.01, -1.61, 1.20, 0.03, 3.22, 0x334155);
+      addBox(-2.30, 0.04, -1.61, 0.05, 1.08, 3.22, 0x38bdf8, 0.30);
+      addBox(-1.12, 0.04, -1.61, 0.06, 2.65, 2.56, 0x38bdf8, 0.22);
+      addPlantPot(-1.95, 0.05, -2.55, 0.92);
+      addPlantPot(-1.95, 0.05, -0.68, 0.92);
+      [-2.62, -1.61, -0.60].forEach((zp) => {
+        createFixtureLight({ x: -1.72, y: h - 0.14, z: zp, circuitId: 'COF_WC_LOGIA', colorHex: cctToHex(3000), watt: 9, beamDeg: 55, fixtureKind: 'opple' });
+      });
+      addBox(-1.42, 0.04, 0.125, 0.60, h, 0.25, 0x64748b);
+
+      // Bedroom North (100% identical)
+      const bedX = 0.63;
+      addBox(bedX, 0.04, -3.14, 3.20, 2.86, 0.10, 0x78350f);
+      addBox(bedX, 0.04, -2.02, 2.00, 0.44, 2.15, 0x475569);
+      addBox(bedX, 0.48, -2.00, 1.86, 0.12, 2.02, 0xe2e8f0);
+      addBox(bedX - 0.48, 0.60, -2.76, 0.68, 0.14, 0.42, 0xf8fafc);
+      addBox(bedX + 0.48, 0.60, -2.76, 0.68, 0.14, 0.42, 0xf8fafc);
+      addBox(bedX, 0.61, -1.26, 1.88, 0.04, 0.48, 0xea580c);
+      addBox(bedX - 1.32, 0.34, -2.92, 0.54, 0.24, 0.42, 0x451a03);
+      addBox(bedX + 1.32, 0.34, -2.92, 0.54, 0.24, 0.42, 0x451a03);
+      addBox(2.49, 0.04, -1.01, 0.58, 2.90, 2.00, 0x78350f, 0.88);
+      createCoveStrip({ x: 2.18, y: 2.38, z: -1.01, w: 0.05, d: 1.85, circuitId: 'COF_L19', colorHex: cctToHex(3000) });
+
+      addBox(bedX, h - 0.16, -2.94, 3.45, 0.16, 0.55, 0x475569, 0.48);
+      addFourSidedCoffer(0.805, h, -1.522, 2.61, 2.285, 'COF_L14', cctToHex(3000));
+      createCoveStrip({ x: -1.02, y: h - 0.14, z: -1.61, w: 0.09, d: 2.45, circuitId: 'COF_L14', colorHex: cctToHex(3000) });
+      addLinearACSlot(-0.344, h, -1.310, 0.15, 1.00);
+      addLinearACSlot(1.954, h, -1.310, 0.15, 1.00);
+
+      [bedX - 0.75, bedX + 0.75].forEach((xp) => {
+        createFixtureLight({ x: xp, y: h - 0.16, z: -2.815, circuitId: 'COF_SLEEP', colorHex: cctToHex(4000), watt: 8, baseTiltDeg: 15, baseYawDeg: 180, beamDeg: 24, fixtureKind: 'spot' });
+      });
+      [-2.084, -0.534].forEach((zp) => {
+        createFixtureLight({ x: 1.955, y: h - 0.10, z: zp, circuitId: 'COF_SLEEP', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+      });
+      [bedX - 0.075, bedX + 0.075].forEach((xp) => {
+        createFixtureLight({ x: xp, y: h, z: -1.215, circuitId: 'COF_SLEEP', colorHex: cctToHex(4000), watt: 6, beamDeg: 24, cutoutMm: 45, fixtureKind: 'mini45' });
+      });
+
+      // Axis B Partition PA 1C-1 (1.690×550mm — 76mm CLEAR of XHOME Coffer!)
+      const vx = -0.275, vz = 0.275;
+      addBox(vx, 0.04, vz, 1.69, 2.90, 0.55, 0x334155);
+      addBox(vx, 1.05, -0.02, 1.18, 1.15, 0.04, 0xd97706);
+      createCoveStrip({ x: vx, y: 1.66, z: -0.03, w: 1.22, d: 0.05, circuitId: 'COF_L19', colorHex: cctToHex(3000) });
+      createCoveStrip({ x: vx, y: 2.38, z: 0.56, w: 1.54, d: 0.05, circuitId: 'COF_L19', colorHex: cctToHex(3000) });
+      addFloorLabel(1.145, 0.04, 0.28, 1.02, 0.56, 'LỐI ĐÔNG', '1.150mm', '#065f46', '#10b981');
+
+      // --- KHU THAY ĐỒ PA 3: HỘP TRẦN GIẬT CẤP NGUYÊN BẢN XHOME KT-4.02 (2.570×1.340m · +3.080m) + 06 BÓNG LƯỚI 2×3! ---
+      const cxCoffer = -0.06; // CAD X=1790 -> 1790 - 1850 = -60mm
+      const czCoffer = 1.296; // CAD Y=4186 -> 4186 - 2890 = +1296mm
+      addBox(cxCoffer, 0.04, czCoffer, 1.05, 0.74, 0.50, 0x0f172a);
+      addBox(cxCoffer, 0.78, czCoffer, 1.05, 0.10, 0.50, 0x38bdf8, 0.42);
+      createCoveStrip({ x: cxCoffer, y: 0.80, z: czCoffer, w: 0.88, d: 0.34, circuitId: 'COF_L19', colorHex: cctToHex(3000) });
+
+      // XHOME Coffer 2.570 x 1.340m (+3.080m) + 4-Sided LED Cove L17 (3000K)
+      addFourSidedCoffer(cxCoffer, h, czCoffer, 2.57, 1.34, 'COF_L17', cctToHex(3000));
+      addLinearACSlot(-1.195, h, 1.295, 0.15, 0.80); // WIC_SAG_W inside XHOME coffer
+      addLinearACSlot(1.076, h, 1.295, 0.15, 0.80);  // WIC_RAG_E inside XHOME coffer
+
+      // Live Toggle: !altOptionActive = PA 3 Pure XHOME Coffer (NO Dome!) | altOptionActive = PA B Coffer + Compact Ø800mm Dome!
+      const showCompactDome = altOptionActive;
+      if (showCompactDome) {
+        addBarrisolMoonDome(cxCoffer, h - 0.01, czCoffer, 0.40, 'COF_L17', cctToHex(3500));
+      }
+
+      // EXACT XHOME 6-LIGHT 2×3 STRAIGHT GRID INSIDE COFFER (L18: 06 OSRAM 65° 10W 4K — INCLUDES WC-AXIS LIGHT!)
+      [-1.195, -0.060, 1.076].forEach((xp) => {
+        [0.776, 1.816].forEach((zp) => {
+          createFixtureLight({ x: xp, y: h, z: zp, circuitId: 'COF_L18', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+        });
+      });
+
+      // West Vanity Desk + Glowing 4000K LED Mirror (COF_L19 — NO stray ceiling hole over desk!)
+      addBox(-1.46, 0.68, 1.325, 0.50, 0.10, 1.95, 0x451a03);
+      addBox(-1.69, 0.82, 1.30, 0.03, 0.92, 0.78, 0xbae6fd, 0.46);
+      createCoveStrip({ x: -1.66, y: 1.28, z: 1.30, w: 0.04, d: 0.76, circuitId: 'COF_L19', colorHex: cctToHex(4000), intensity: 0.42 });
+
+      // South Wardrobes #1 & #2 + WC Glass Door
+      addBox(-1.13, 0.04, 2.64, 1.16, 2.86, 0.58, 0x78350f, 0.88);
+      addBox(1.13, 0.04, 2.64, 1.16, 2.86, 0.58, 0x78350f, 0.88);
+      addBox(0.00, 0.04, 2.93, 1.08, 2.86, 0.04, 0x94a3b8, 0.28);
+      createCoveStrip({ x: -1.13, y: 2.38, z: 2.33, w: 1.00, d: 0.05, circuitId: 'COF_L19', colorHex: cctToHex(3000) });
+      createCoveStrip({ x: 1.13, y: 2.38, z: 2.33, w: 1.00, d: 0.05, circuitId: 'COF_L19', colorHex: cctToHex(3000) });
+
+      // WC-02 Master (04 lights — 100% identical)
+      const wcH = 2.40;
+      const wcCeil = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.44, 1.55),
+        new THREE.MeshStandardMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.15, side: THREE.DoubleSide, depthWrite: false })
+      );
+      wcCeil.rotation.x = Math.PI / 2;
+      wcCeil.position.set(0.00, wcH, 3.725);
+      rootGroup.add(wcCeil);
+      addBox(-1.18, 0.04, 3.75, 0.78, 0.56, 1.38, 0xe2e8f0);
+      addBox(0.00, 0.04, 4.18, 1.28, 0.82, 0.50, 0x475569);
+      createCoveStrip({ x: 0.00, y: 1.55, z: 4.44, w: 1.20, d: 0.05, circuitId: 'COF_WC_LOGIA', colorHex: cctToHex(4000) });
+      createFixtureLight({ x: 0.00, y: wcH, z: 3.46, circuitId: 'COF_WC_LOGIA', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+      createFixtureLight({ x: 0.00, y: wcH, z: 3.97, circuitId: 'COF_WC_LOGIA', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+      createFixtureLight({ x: -1.132, y: wcH, z: 3.895, circuitId: 'COF_WC_LOGIA', colorHex: cctToHex(4000), watt: 8, beamDeg: 36, fixtureKind: 'spot' });
+      createFixtureLight({ x: 1.215, y: wcH, z: 3.456, circuitId: 'COF_WC_LOGIA', colorHex: cctToHex(4000), watt: 8, beamDeg: 36, fixtureKind: 'spot' });
+
+      createHeatmapPatch(cxCoffer, 0.88, czCoffer, 1.15, showCompactDome ? 415 : 385, 'COF_L18');
+      createHeatmapPatch(-1.35, 0.78, 1.30, 0.75, 340, 'COF_L19');
+      createHeatmapPatch(0.00, 0.86, 4.02, 0.85, 380, 'COF_WC_LOGIA');
+
+      labelAnchors = [
+        { pos: new THREE.Vector3(cxCoffer, 2.98, czCoffer), text: showCompactDome ? 'PA B: Hộp XHOME + Vòm Thu Gọn Ø800 (Hở Đèn 78mm!)' : 'PA 3: Hộp Giật Cấp XHOME 2570×1340 + LED L17 (0 Vòm · Tiết Kiệm 8–12 Tr!)', cls: showCompactDome ? 'purple' : 'emerald' },
+        { pos: new THREE.Vector3(-0.06, 2.86, 1.816), text: 'Giữ Đủ Bóng Nam-Giữa Dọc Lối Vào WC-02 (0mm XHOME!)', cls: 'sky', cams: ['iso', 'top', 'wc_axis', 'wic_n'] },
+        { pos: new THREE.Vector3(-1.58, 1.75, 1.30), text: 'Gương LED 4000K (L19) · Bỏ Bóng Trần Đỉnh Đầu!', cls: 'amber', cams: ['iso', 'top', 'west_o2'] },
+        { pos: new THREE.Vector3(1.145, 2.55, 0.28), text: 'Hộp Giật Cấp Hở Vách PA 1C-1 76mm (PA 2 hở 176mm)', cls: 'emerald', cams: ['iso', 'top', 'bed_s'] }
+      ];
+    }
+
     // ==================== LIFECYCLE & LIVE SIMULATION ====================
     function loadZone(zoneId) {
       if (zoneId === 'TUM_WC') zoneId = 'TUM';
@@ -2527,6 +2699,7 @@
       else if (zoneId === 'BED_AB') buildZoneBedAB();
       else if (zoneId === 'BED_BD') buildZoneBedBD();
       else if (zoneId === 'MASTER_CENTER') buildZoneMasterCenter();
+      else if (zoneId === 'MASTER_COFFER') buildZoneMasterCoffer();
       else buildZoneWCDetail();
 
       applyScenePreset(cfg.scenes[0].id, false);
