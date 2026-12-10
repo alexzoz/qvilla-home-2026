@@ -635,12 +635,14 @@
             <button type="button" class="zone-tab-btn" data-zone-tab="BED_BD">🛌 7. Soi Cận: P.Ngủ B–D (Bỏ Ray)</button>
             <button type="button" class="zone-tab-btn" data-zone-tab="WC_DETAIL">🪞 8. Soi Cận: WC Chuẩn (Gương 380mm)</button>
             <button type="button" class="zone-tab-btn" data-zone-tab="MASTER_CENTER" style="border-color:rgba(245,158,11,0.55);color:#fde68a;">💎 9. PA 2: Master Vách Giữa (2 Lối 750mm)</button>
-            <button type="button" class="zone-tab-btn" data-zone-tab="MASTER_COFFER" style="border-color:rgba(16,185,129,0.65);color:#6ee7b7;">🏛️ 10. PA 3: Giật Cấp XHOME (Bỏ Vòm · 6 Đèn)</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="MASTER_COFFER" style="border-color:rgba(16,185,129,0.65);color:#6ee7b7;">🏛️ 10. PA 3: Giật Cấp XHOME (Vách Tây · Bỏ Vòm)</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="MASTER_COFFER_CENTER" style="border-color:rgba(56,189,248,0.68);color:#bae6fd;">🏛️ 11. PA 4: Giật Cấp Bỏ Vòm + Vách Giữa (2 Lối)</button>
           </div>
           <div class="studio-quick-bar">
             <button type="button" class="studio-chip btn-toggle-alt-option" style="border-color:rgba(245,158,11,0.55);color:#fde68a;">🔄 So sánh Chốt Final ↔ Bản Cũ</button>
-            <button type="button" class="studio-chip" style="border-color:rgba(245,158,11,0.65);color:#fde68a;background:rgba(245,158,11,0.12);" onclick="openBlueprintModal('assets/tran_den_final/master_pa2_center_01_lighting.jpg', 'PA Riêng Master T2 — Vách Giữa 1,34m × 450mm & 2 Lối Đi 750mm (Ánh Sáng & Công Tắc · Chuẩn KT-2.08)')">💎 CAD Master PA 2</button>
-            <button type="button" class="studio-chip" style="border-color:rgba(16,185,129,0.65);color:#6ee7b7;background:rgba(16,185,129,0.12);" onclick="openBlueprintModal('assets/tran_den_final/master_pa3_coffer_01_lighting.jpg', 'PA Riêng Master T2 — PA 3 Trần Giật Cấp XHOME Bỏ Vòm Barrisol (06 Đèn Lưới 2×3 · Giữ Lối WC)')">🏛️ CAD PA 3 (Bỏ Vòm)</button>
+            <button type="button" class="studio-chip" style="border-color:rgba(245,158,11,0.65);color:#fde68a;background:rgba(245,158,11,0.12);" onclick="openBlueprintModal('assets/tran_den_final/master_pa2_center_01_lighting.jpg', 'PA Riêng Master T2 — PA 2 Vách Giữa 1,34m × 450mm & 2 Lối 750mm (Có Vòm)')">💎 CAD PA 2</button>
+            <button type="button" class="studio-chip" style="border-color:rgba(16,185,129,0.65);color:#6ee7b7;background:rgba(16,185,129,0.12);" onclick="openBlueprintModal('assets/tran_den_final/master_pa3_coffer_01_lighting.jpg', 'PA Riêng Master T2 — PA 3 Trần Giật Cấp XHOME Bỏ Vòm + Vách Tây 1,69m')">🏛️ CAD PA 3</button>
+            <button type="button" class="studio-chip" style="border-color:rgba(56,189,248,0.68);color:#bae6fd;background:rgba(56,189,248,0.12);" onclick="openBlueprintModal('assets/tran_den_final/master_pa4_coffer_center_01_lighting.jpg', 'PA Riêng Master T2 — PA 4 Trần Giật Cấp XHOME Bỏ Vòm + Vách Giữa 1,34m (2 Lối 750mm)')">🏛️ CAD PA 4 (Vách Giữa)</button>
             <button type="button" class="studio-chip" style="border-color:rgba(16,185,129,0.5);color:#6ee7b7;" onclick="openBlueprintModal('assets/tran_den_final/lighting_02.jpg', 'Mặt Bằng Ánh Sáng Chốt Tầng 1 (Sảnh Phẳng 3 Bóng • Bàn Ăn 2×2 & Quạt Panasonic • Thông Tầng L7 • Đảo 36°)')">📐 CAD Đèn T1</button>
             <button type="button" class="studio-chip" style="border-color:rgba(56,189,248,0.5);color:#bae6fd;" onclick="openBlueprintModal('assets/tran_den_final/lighting_03.jpg', 'Mặt Bằng Ánh Sáng Chốt Tầng 2 (Master PA 1C-1 KT-2.08 · Vách 1,69m · Lối 1,15m · Vòm Tâm 1720 · Pantry D7A)')">📐 CAD Đèn T2</button>
             <button type="button" class="studio-chip" style="border-color:rgba(168,85,247,0.5);color:#e9d5ff;" onclick="openBlueprintModal('assets/tran_den_final/lighting_04.jpg', 'Mặt Bằng Ánh Sáng Chốt Tầng 3 (P.Thờ PA1+W7 65° 3K • P.LV 5000K • Đọc Sách D7A 3K)')">📐 CAD Đèn T3</button>
@@ -871,6 +873,41 @@
             <ul>
               <li><strong>Khớp <code>0mm</code> với <code>06</code> dấu cộng gốc XHOME <code>KT-4.07</code>:</strong> Tây <code>525 — 1.135 — 1.135 — Đông 644</code>, hộp <code>2.570 × 1.340mm</code> hở Tủ Nam <code>384mm</code> — dùng chung 100% cả Vách <code>PA 1C-1</code> &amp; <code>PA 2</code>!</li>
               <li>Vẽ sẵn nét đứt tím minh họa <strong>tùy chọn Vòm thu gọn <code>Ø800mm</code></strong> nằm lọt gọn trong lòng hộp giật cấp (hở viền 2 bóng giữa <code>78mm</code>, 0% ảnh hưởng lưới 6 đèn).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- STANDALONE ALTERNATIVE OPTION PA 4 FOR MASTER T2: XHOME COFFERED CEILING (NO DOME) + CENTERED PARTITION -->
+      <div id="sec-master-pa4" style="margin-top:22px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,rgba(56,189,248,0.14),rgba(15,23,42,0.92));border:1.5px solid rgba(56,189,248,0.58);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+          <div>
+            <span style="display:inline-block;font-size:0.72rem;font-weight:900;letter-spacing:0.07em;text-transform:uppercase;color:#bae6fd;background:rgba(56,189,248,0.22);padding:3px 9px;border-radius:999px;border:1px solid rgba(56,189,248,0.48);">🏛️ PHƯƠNG ÁN RIÊNG PA 4 • GIẬT CẤP XHOME (BỎ VÒM) + VÁCH GIỮA 1,34M &amp; 2 LỐI 750MM</span>
+            <h3 style="font-size:1.12rem;font-weight:900;color:#fff;margin-top:6px;">Phòng Master Tầng 2 — PA 4: Trần Giật Cấp XHOME (Bỏ Vòm · <code>06</code> Đèn <code>2×3</code>) + Vách Giữa <code>1.340×450mm</code> &amp; 2 Lối <code>750mm</code></h3>
+            <p style="font-size:0.84rem;color:#cbd5e1;margin-top:4px;line-height:1.5;">
+              Ghép trọn ưu điểm <strong>PA 2</strong> (Vách giữa <code>1.340×450mm</code> mở 2 lối đối xứng <code>750mm</code> — <strong>hở hộp giật cấp tận <code>176mm</code></strong>, thoát hoàn toàn cả rãnh LED <code>130mm</code>!) &amp; <strong>PA 3</strong> (Hộp giật cấp XHOME <code>2.570×1.340</code> + LED <code>L17</code> + đúng <strong><code>06</code> đèn <code>2×3</code> giữ bóng lối WC</strong> · <strong><code>16/16</code> lỗ đèn GIỐNG HỆT 100% PA 3!</strong>). Tiết kiệm <strong>~8–12 triệu ₫ làm Vòm</strong> &amp; <code>-01</code> đèn <code>Φ75</code> (chỉ cấy sẵn thanh thép <code>40×40</code> &amp; đặt lỗ thăm ĐH ở lối Đông <code>750mm</code>, hở hộp <code>146mm</code>!).
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="Phuong_An_Rieng_Master_T2_PA4_Giat_Cap_Bo_Vom_Vach_Giua_QVilla.pdf" target="_blank" class="hero-btn sky">⬇️ Tải PDF 2 Tờ A3 Riêng (PA 4)</a>
+            <button type="button" class="hero-btn emerald" onclick="document.querySelector('[data-zone-tab=MASTER_COFFER_CENTER]').click();document.getElementById('sec-3d-studio').scrollIntoView({behavior:'smooth'});">🧊 Mở Ngay 3D Tab 11 (PA 4 ↔ PA 3 Live) ↑</button>
+          </div>
+        </div>
+        <div class="cards-3" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr));margin-top:0;">
+          <div class="info-card" style="border-top:4px solid var(--sky);">
+            <h3>🏛️ Trang 1/2: Ánh Sáng PA 4 &amp; Ma Trận Đủ 4 Phương Án (2 Vách × 2 Trần)</h3>
+            <img src="assets/tran_den_final/master_pa4_coffer_center_01_lighting.jpg" alt="PA Riêng Master T2 — PA 4 Giật Cấp XHOME Bỏ Vòm + Vách Giữa 1,34m (Trang 1/2)" loading="lazy" onclick="openBlueprintModal(this.src, this.alt)">
+            <ul>
+              <li><strong>Hở sạch <code>176mm</code> trước hộp giật cấp:</strong> Vách giữa chỉ sâu <code>450mm</code> (<code>Y=2890..3340</code>) đứng hoàn toàn bên ngoài cả mép hộp (<code>3516</code>) lẫn khe LED (<code>3366</code>), giữ nguyên <code>06</code> đèn <code>2×3</code> XHOME &amp; Gương LED <code>4K</code> bàn phấn Tây!</li>
+              <li>Tích hợp <strong>Bảng Ma Trận Đủ 4 Phương Án</strong> (<code>PA 1C-1 · PA 2 · PA 3 · PA 4</code>) giúp chủ nhà đối chiếu 1 lượt toàn bộ lối đi, trần, đèn và chi phí.</li>
+            </ul>
+          </div>
+          <div class="info-card" style="border-top:4px solid var(--emerald);">
+            <h3>📐 Trang 2/2: Bắn Laser KT-ĐV-M4 (16/16 Lỗ Giống PA 3 · Thép 40×40)</h3>
+            <img src="assets/tran_den_final/master_pa4_coffer_center_02_cutout.jpg" alt="PA Riêng Master T2 — PA 4 Định Vị Bắn Laser KT-ĐV-M4 (Trang 2/2)" loading="lazy" onclick="openBlueprintModal(this.src, this.alt)">
+            <ul>
+              <li><strong><code>16/16</code> lỗ đèn thạch cao &amp; hộp <code>2.570×1.340</code> GIỐNG HỆT 100% PA 3!</strong> Cấy sẵn thanh thép hộp <code>40×40</code> trên trần (tốn &lt;300k) là đợt 2 đổi qua lại PA 3 ↔ PA 4 thoải mái không phải vá lỗ.</li>
+              <li>Lỗ thăm ĐH <code>450×450</code> đặt đúng tâm lối Đông <code>750mm</code> (cách vách <code>150</code> · cách hộp <code>146</code> · cách đèn <code>299mm</code> — 0% va chạm!).</li>
             </ul>
           </div>
         </div>

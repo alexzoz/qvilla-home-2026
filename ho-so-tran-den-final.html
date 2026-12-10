@@ -696,6 +696,22 @@
       <div class="sheets-grid" id="masterPa3Grid"></div>
     </section>
 
+    <!-- SECTION 2-E: STANDALONE MASTER T2 PA 4 (XHOME COFFERED CEILING NO DOME + CENTERED PARTITION 1.34M) -->
+    <section id="sec-master-pa4" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag" style="background:rgba(56,189,248,0.18);color:#7dd3fc;border-color:rgba(56,189,248,0.4);">PHẦN II-E • PHƯƠNG ÁN RIÊNG PA 4 — GIẬT CẤP XHOME BỎ VÒM + VÁCH GIỮA 1,34M &amp; 2 LỐI 750MM (2 TỜ A3)</span>
+          <h2>🏛️ Hồ Sơ Riêng Master T2: PA 4 Giật Cấp Bỏ Vòm + Vách Giữa (Hở Hộp 176mm · 16/16 Lỗ Chung PA 3)</h2>
+          <p>Hoàn thiện ma trận 4 phương án (<strong>2 kiểu vách × 2 kiểu trần</strong>): Vách giữa <strong><code>1.340×450mm</code></strong> mở 2 lối <code>750mm</code> (<strong>hở hộp giật cấp tận <code>176mm</code></strong>, thoát hoàn toàn cả rãnh LED <code>130mm</code>!) + Hộp giật cấp XHOME <code>2.570×1.340</code> bỏ Vòm &amp; đúng <strong><code>06</code> đèn lưới <code>2×3</code></strong> (giữ đủ bóng lối WC · <strong><code>16/16</code> lỗ giống hệt PA 3!</strong> · tiết kiệm ~8–12 triệu ₫!). <a href="mo-phong-chieu-sang-3d-chot.html" style="color:#7dd3fc;font-weight:700;">Mở 3D Tab 11 so sánh live PA 4 ↔ PA 3 →</a></p>
+        </div>
+        <a href="Phuong_An_Rieng_Master_T2_PA4_Giat_Cap_Bo_Vom_Vach_Giua_QVilla.pdf" target="_blank" class="btn btn-outline" style="border-color:rgba(56,189,248,0.6);color:#bae6fd;">
+          ⬇️ Tải PDF Master PA 4 (2 Tờ A3)
+        </a>
+      </div>
+
+      <div class="sheets-grid" id="masterPa4Grid"></div>
+    </section>
+
     <!-- SECTION 3: 168-FIXTURE BOQ, OPPLE ADVICE & ZALO ORDER COPY -->
     <section id="sec-boq" class="sec">
       <div class="sec-head">
@@ -1204,7 +1220,26 @@ Anh lên báo giá chốt chi tiết và gửi giúp em 01 bóng mẫu Φ75 + 01
       }
     ];
 
-    const ALL_ITEMS = [...DRYWALL_SHEETS, ...LIGHTING_SHEETS, ...CIRCUIT_SHEETS, ...MASTER_PA2_SHEETS, ...MASTER_PA3_SHEETS];
+    const MASTER_PA4_SHEETS = [
+      {
+        code: "MASTER PA 4 • 1/2",
+        cls: "light",
+        img: "assets/tran_den_final/master_pa4_coffer_center_01_lighting.jpg",
+        title: "Master T2 PA 4: Giật Cấp Bỏ Vòm + Vách Giữa 1,34m & Ma Trận 4 PA",
+        desc: "Vách giữa 1.340×450mm mở 2 lối 750mm hở sạch hộp giật cấp XHOME 176mm (thoát luôn rãnh LED 130mm!) + đúng 06 bóng 65° lưới 2×3 giữ bóng lối WC + Gương LED 4K. Kèm bảng so sánh đủ 4 PA (2 Vách × 2 Trần)!",
+        pill: "Hở hộp 176mm · 2 lối"
+      },
+      {
+        code: "KT-ĐV-M4 • 2/2",
+        cls: "dv",
+        img: "assets/tran_den_final/master_pa4_coffer_center_02_cutout.jpg",
+        title: "Master T2 PA 4: Định Vị Bắn Laser (16/16 Lỗ Giống PA 3 · Thép 40×40)",
+        desc: "16/16 lỗ đèn & hộp giật cấp 2.570×1.340 GIỐNG HỆT 100% PA 3 (0mm sai số XHOME KT-4.07) — cấy sẵn thanh thép hộp 40×40 trên trần & đặt lỗ thăm ĐH 450×450 ở lối Đông 750mm (hở hộp 146mm · 0% va chạm!).",
+        pill: "16/16 lỗ giống PA 3"
+      }
+    ];
+
+    const ALL_ITEMS = [...DRYWALL_SHEETS, ...LIGHTING_SHEETS, ...CIRCUIT_SHEETS, ...MASTER_PA2_SHEETS, ...MASTER_PA3_SHEETS, ...MASTER_PA4_SHEETS];
     let currentIdx = 0;
 
     function renderGrid(containerId, items, offset) {
@@ -1236,6 +1271,7 @@ Anh lên báo giá chốt chi tiết và gửi giúp em 01 bóng mẫu Φ75 + 01
     renderGrid("circuitsGrid", CIRCUIT_SHEETS, DRYWALL_SHEETS.length + LIGHTING_SHEETS.length);
     renderGrid("masterPa2Grid", MASTER_PA2_SHEETS, DRYWALL_SHEETS.length + LIGHTING_SHEETS.length + CIRCUIT_SHEETS.length);
     renderGrid("masterPa3Grid", MASTER_PA3_SHEETS, DRYWALL_SHEETS.length + LIGHTING_SHEETS.length + CIRCUIT_SHEETS.length + MASTER_PA2_SHEETS.length);
+    renderGrid("masterPa4Grid", MASTER_PA4_SHEETS, DRYWALL_SHEETS.length + LIGHTING_SHEETS.length + CIRCUIT_SHEETS.length + MASTER_PA2_SHEETS.length + MASTER_PA3_SHEETS.length);
 
     // Filter tabs for Drywall 11 sheets
     document.querySelectorAll("#drywallFilters .pill-btn").forEach((btn) => {
