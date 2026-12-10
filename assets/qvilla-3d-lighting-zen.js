@@ -1,6 +1,6 @@
 /**
  * Q VILLA — PHÒNG LAB CHIẾU SÁNG 3D NÂNG CẤP (ZEN DIMMER 24V • THẠCH CAO • SÂN SAU • ĐƯỜNG LUỒNG)
- * Kết hợp hồ sơ chốt 185 đèn OSRAM CRI 97 + OPPLE (139 âm trần + 03 hắt tường cầu thang + 43 ngoài trời · conversation 264c10df) & triết lý @thietkechieusang:
+ * Kết hợp hồ sơ chốt 186 đèn OSRAM CRI 97 + OPPLE (140 âm trần + 03 hắt tường cầu thang + 43 ngoài trời · conversation 264c10df) & triết lý @thietkechieusang:
  *  - Đồng bộ 02 Quạt trần Panasonic 5 cánh KHÔNG ĐÈN (Ø1,50m · L6 Khách & L6A Bàn ăn): giữ 12 bóng viền Khách (264–306 lx),
  *    nâng cấp Bàn ăn L5A lên khung 2×2 (1.400×1.725mm, +3 bóng ròng, 307 lx CRI 97, 0% chớp cánh Ø1,50m!) & bổ sung Lộ 7 Thông tầng (T1-03)
  *  - Đổi 15 bóng điểm nhấn sang 3000K (0₫ chênh giá): 03 Đảo Bếp 36° + 12 Mini Φ45 đuôi giường (Master PA1 bỏ 02 Spot rọi tranh trần, dùng LED hốc tranh Đợt 2!)
@@ -179,7 +179,7 @@
       id: 'T2_MASTER',
       badge: 'TẦNG 2 • MASTER PA 1C-1 GỌN (MINI Φ45 3000K • BỎ RỌI TRANH TRẦN • DIMMER 24V) + PANTRY D7A',
       title: 'Tầng 2 Master PA 1C-1 (PA1 Gọn Sạch): Đồng Màu 3000K Nghỉ Dưỡng (Mini Φ45 3K & LED Hốc Tranh) • Dimmer Hộp +3.08 • LED Gầm Giường',
-      subtitle: 'Đã chuẩn hóa 1:1 ThiCongKienTruc.pdf (KT-2.08) + PA1 gọn sạch + nâng cấp @thietkechieusang: Vách Tủ 1,69m từ mỏ tường gạch Trục B (600×250mm), dành hốc Tây 600mm đặt Bàn phấn O2, lối đi Đông 1,15m, Vòm Ø1.2m chính tâm Tây 1,72m/Nam 1,50m • Bỏ 02 Spot rọi tranh trần (dùng LED hốc tranh Đợt 2) • Hộp Ngủ 2,30×2,00m • 02 Mini Φ45 đuôi giường 3000K • LED gầm giường 24V • Bo dầm 20cm phẳng +2.92m',
+      subtitle: 'Đã chuẩn hóa 1:1 KT-2.08 & Điều hòa CĐ-16 (04 cửa gió thật SAG/RAG 150×1000 & 150×800): Vách Tủ 1,69m từ mỏ gạch Trục B (600×250mm), hốc Tây 600mm đặt Bàn phấn O2, lối đi Đông 1,15m, Vòm Ø1.2m tâm 1,72m/1,50m • ĐỦ 07 đèn Thay Đồ né 100% cửa gió ĐH • Hộp Ngủ 2,61×2,28m • CT2 né 2 đầu RAG 150×1000 • 02 Mini Φ45 đuôi giường 3000K • LED gầm giường 24V • Bo dầm 20cm phẳng +2.92m',
       dims: { w: 7.4, d: 7.8, h: 3.08 },
       defaultTilt: 18,
       defaultBeam: 24,
@@ -193,13 +193,13 @@
         pantry: { pos: [3.2, 1.85, 1.45], target: [2.45, 1.25, -1.65], name: '🚰 5. Pantry RO D7A (+3.000m)' }
       },
       circuits: [
-        { id: 'M14', code: 'Lộ 14 (LED Hắt +3.08 & Rèm — DIMMER 24V)', name: 'LED COB 24V 3000K hắt 4 cạnh hộp ngủ cân đối 2,30×2,00m + khe rèm Logia (Fade-in 1.8s, Dim 10–100%, KHÔNG xẻ LED bụng dầm!)', watt: 85, cct: 3000, luxContrib: 55, on: true, dimmable: true, aimable: false },
+        { id: 'M14', code: 'Lộ 14 (LED Hắt +3.08 & Rèm — DIMMER 24V)', name: 'LED COB 24V 3000K hắt 4 cạnh hộp ngủ 2,61×2,28m (ôm trọn 02 cửa gió thật SAG/RAG 150×1000) + khe rèm Logia (Fade-in 1.8s, Dim 10–100%, KHÔNG xẻ LED bụng dầm!)', watt: 85, cct: 3000, luxContrib: 55, on: true, dimmable: true, aimable: false },
         { id: 'M_BED24V', code: 'LED Gầm & Đầu Giường (Chạm Dimmer 24V)', name: 'Đợt 2 chi phí thấp chuẩn Huy: LED 2700K gầm giường + hắt sau vách đầu giường + cảm biến chạm dimmer 24V (tắt đèn báo xanh)', watt: 24, cct: 2700, luxContrib: 35, on: true, dimmable: true, aimable: false },
         { id: 'M_CT1', code: 'CT1 Đầu Giường (24° 4K · Thoát Dầm 400mm)', name: '02 Spotlight OSRAM 8W 24° 4000K dịch cách tường Bắc 400mm (thoát dầm 200mm), bước 1.500mm — đọc sách/sinh hoạt', watt: 16, cct: 4000, luxContrib: 75, on: true, dimmable: false, aimable: true, defaultTilt: 15, defaultYaw: 180, beam: 24 },
-        { id: 'M_CT2', code: 'CT2 Tủ #3 (65° 4K · Cách Đông 800mm)', name: '02 Downlight OSRAM 65° Đen 10W 4000K cách Đông 800mm trước tủ áo âm tường #3 (thoát hoàn toàn hộp trần +3.080m)', watt: 20, cct: 4000, luxContrib: 95, on: true, dimmable: false, aimable: false },
+        { id: 'M_CT2', code: 'CT2 Tủ #3 (65° 4K · Né 2 Đầu RAG 150×1000)', name: '02 Downlight OSRAM 65° Đen 10W 4000K cách Đông 835mm, bước 1.550mm đặt 2 đầu cửa gió RAG 150×1000 (né 273mm · 0% đè cửa gió!)', watt: 20, cct: 4000, luxContrib: 95, on: true, dimmable: false, aimable: false },
         { id: 'M_CT3', code: 'CT3 Mini Φ45 Đuôi Giường (ĐÃ ĐỔI 3000K!)', name: '02 OSRAM Mini Φ45 (5–6W · 24° · 3000K đồng màu LED hắt!) cách đuôi 200mm, bước 150mm, 0% chói', watt: 12, cct: 3000, luxContrib: 65, on: true, dimmable: false, aimable: false },
-        { id: 'M17', code: 'Lộ 17 (Vòm Barrisol Chính Tâm 1.72m)', name: 'Vòm Mặt Trăng Ø1.200mm (3500K · âm +150mm · chính tâm Tây 1.720 · Nam 1.500 đồng trục Đảo R80 & WC-02) + 01 OSRAM 65° cửa O1', watt: 70, cct: 3500, luxContrib: 210, on: true, dimmable: true, aimable: false },
-        { id: 'M18', code: 'Lộ 18 (05 Bóng Thay Đồ PA 1C-1 · 4K)', name: '04 Spot 36° bẻ 18° rọi Vách Tủ 1,69m (Tây 940/2140) & Tủ #1/#2 + 01 DL 65° Bàn Phấn Hốc Tây 600 cách gương 380mm', watt: 50, cct: 4000, luxContrib: 205, on: true, dimmable: false, aimable: true, defaultTilt: 18, defaultYaw: 0, beam: 36 },
+        { id: 'M17', code: 'Lộ 17 (Vòm Ø1.2m + 02 Bóng Lối Đông/O1)', name: 'Vòm Mặt Trăng Ø1.200mm (3500K · âm +150mm · tâm 1.720/1.500) + 02 OSRAM 65° Lối Đông-Bắc (đầu RAG né 194mm) & Cửa O1 (Đông RAG 285mm)', watt: 80, cct: 3500, luxContrib: 225, on: true, dimmable: true, aimable: false },
+        { id: 'M18', code: 'Lộ 18 (05 Bóng L18 · Đủ 07 Đèn Thay Đồ)', name: '02 Spot 36° Vách Tủ 1,69m (940/2140) + 02 Spot 36° Tủ #1/#2 (đuôi SAG/RAG né 355mm) + 01 DL 65° Bàn Phấn Tây 275mm (né SAG 176mm)', watt: 50, cct: 4000, luxContrib: 215, on: true, dimmable: false, aimable: true, defaultTilt: 18, defaultYaw: 0, beam: 36 },
         { id: 'M19', code: 'Lộ 19 (LED Hốc Tranh Vách 1,69m & Tủ Cảm Biến)', name: 'LED Hắt Hốc Tranh Vách Tủ 1,69m 3000K (Đợt 2, bỏ đèn trần) + LED Đảo R80 Tâm Phòng + Tủ #1-#3', watt: 78, cct: 3000, luxContrib: 115, on: true, dimmable: true, aimable: false },
         { id: 'M_LOGIA', code: 'Lộ 26 Logia & Cây Xanh Xuyên Kính (3K)', name: '03 Downlight Basi Logia 3000K + Đèn rọi chậu cây 24V 3K tạo view xanh ấm nhìn từ giường', watt: 33, cct: 3000, luxContrib: 40, on: true, dimmable: true, aimable: false },
         { id: 'M_PANTRY', code: 'Pantry RO D7A (+3.0m) & Hành Lang', name: '01 DL 65° 4000K trần phẳng Pantry D7A + OSRAM 65° hành lang T2', watt: 40, cct: 4000, luxContrib: 120, on: true, dimmable: false, aimable: false },
@@ -1533,19 +1533,20 @@
       addBox(mx + 1.98, 0, -1.75, 0.58, 2.95, 2.00, 0x78350f, 0.86);
       createCoveStrip({ x: mx + 1.68, y: 2.35, z: -1.75, w: 0.05, d: 1.82, circuitId: 'M19', colorHex: cctToHex(3000) });
 
-      // Lớp Thạch Cao Bo Dầm Bắc 550mm + Hộp Nguồn/Dimmer 24V (Hộp Ngủ cân đối 2,30×2,00m)
+      // Lớp Thạch Cao Bo Dầm Bắc 550mm + Hộp Nguồn/Dimmer 24V (Hộp Ngủ 2,55×2,20m + 02 Cửa gió thật SAG/RAG 150×1000)
       addBox(mx, h - 0.16, -3.35, 3.44, 0.16, 0.55, 0x475569, 0.52, drywallGroup);
       addDrywallFramingSlab(mx, h - 0.16, 0.55, 3.44, 3.15, 0x38bdf8);
       addDrywallPSUBox(mx + 1.12, h - 0.10, -0.35, 'Lỗ thăm ĐH: Nguồn + Dimmer M14');
-      addFourSidedCoffer(mx, h, -2.18, 2.30, 2.00, 'M14', cctToHex(3000));
+      addFourSidedCoffer(mx + 0.10, h, -2.08, 2.55, 2.20, 'M14', cctToHex(3000));
       createCoveStrip({ x: mx - 1.58, y: h - 0.14, z: -2.20, w: 0.10, d: 2.35, circuitId: 'M14', colorHex: cctToHex(3000) });
-      addLinearACSlot(mx, h - 0.16, -0.96, 1.10, 0.15);
+      addLinearACSlot(mx - 0.98, h, -2.05, 0.15, 1.00); // BED_SAG_W 150×1000 (CĐ-16 thật)
+      addLinearACSlot(mx + 1.48, h, -2.05, 0.15, 1.00); // BED_RAG_E 150×1000 (CĐ-16 thật)
 
-      // CT1 + CT2
+      // CT1 + CT2 (né 2 đầu RAG 150×1000!)
       [mx - 0.75, mx + 0.75].forEach((xp) => {
         createFixtureLight({ x: xp, y: h - 0.16, z: -3.16, circuitId: 'M_CT1', colorHex: cctToHex(4000), watt: 8, baseTiltDeg: 15, baseYawDeg: 180, beamDeg: 24, fixtureKind: 'spot' });
       });
-      [-2.30, -1.30].forEach((zp) => {
+      [-2.82, -1.28].forEach((zp) => {
         createFixtureLight({ x: mx + 1.48, y: h - 0.10, z: zp, circuitId: 'M_CT2', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       });
 
@@ -1573,13 +1574,17 @@
       createCoveStrip({ x: xCab, y: 1.66, z: -0.88, w: 1.22, d: 0.05, circuitId: 'M19', colorHex: cctToHex(3000) });
       createCoveStrip({ x: xCab, y: 2.35, z: -0.29, w: 1.54, d: 0.05, circuitId: 'M19', colorHex: cctToHex(3000) });
 
-      // Khu Thay Đồ PA 1C-1 KT-2.08: Vòm Ø1.2m CHÍNH TÂM PHÒNG (xDome = mx · Tây 1.720 · Nam 1.500) + Đảo R80 + Tủ #1/#2 + Bàn Phấn Hốc Tây 600mm
+      // Khu Thay Đồ PA 1C-1 KT-2.08 + CĐ-16: Vòm Ø1.2m CHÍNH TÂM + 02 Cửa gió thật SAG/RAG 150×800 + ĐỦ 07 BÓNG NÉ ĐH!
       const xDome = mx;
       addBox(xDome, 0, 0.72, 1.05, 0.74, 0.50, 0x0f172a);
       addBox(xDome, 0.74, 0.72, 1.05, 0.10, 0.50, 0x38bdf8, 0.42);
       createCoveStrip({ x: xDome, y: 0.76, z: 0.72, w: 0.88, d: 0.34, circuitId: 'M19', colorHex: cctToHex(3000) });
       addBarrisolMoonDome(xDome, h - 0.01, 0.72, 0.60, 'M17', cctToHex(3500));
-      createFixtureLight({ x: mx + 1.13, y: h - 0.16, z: 0.22, circuitId: 'M17', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+      addLinearACSlot(mx - 1.18, h - 0.16, 0.68, 0.15, 0.80); // WIC_SAG_W 150×800 (CĐ-16 thật)
+      addLinearACSlot(mx + 1.08, h - 0.16, 0.68, 0.15, 0.80); // WIC_RAG_E 150×800 (CĐ-16 thật)
+      // L17 (02 bóng OSRAM 65°): Lối Đông-Bắc (đầu RAG né 194mm) + Cửa O1 (Đông RAG 285mm)
+      createFixtureLight({ x: mx + 1.08, y: h - 0.16, z: 0.02, circuitId: 'M17', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+      createFixtureLight({ x: mx + 1.44, y: h - 0.16, z: 0.68, circuitId: 'M17', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
 
       addBox(mx - 1.12, 0, 1.78, 1.16, 2.90, 0.58, 0x78350f, 0.88);
       addBox(mx + 1.12, 0, 1.78, 1.16, 2.90, 0.58, 0x78350f, 0.88);
@@ -1587,13 +1592,14 @@
       createCoveStrip({ x: mx - 1.12, y: 2.35, z: 1.48, w: 1.00, d: 0.05, circuitId: 'M19', colorHex: cctToHex(3000) });
       createCoveStrip({ x: mx + 1.12, y: 2.35, z: 1.48, w: 1.00, d: 0.05, circuitId: 'M19', colorHex: cctToHex(3000) });
 
+      // L18 (05 bóng: 2 Vách 1,69m + 2 Tủ Nam đuôi SAG/RAG + 1 Bàn phấn Tây né SAG 176mm -> TỔNG ĐỦ 07 BÓNG THAY ĐỒ!)
       [mx - 0.78, mx + 0.42].forEach((xp) => {
         createFixtureLight({ x: xp, y: h - 0.16, z: -0.05, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, baseTiltDeg: 18, baseYawDeg: 180, beamDeg: 36, fixtureKind: 'spot' });
       });
-      [mx - 1.13, mx + 1.13].forEach((xp) => {
-        createFixtureLight({ x: xp, y: h - 0.12, z: 1.24, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, baseTiltDeg: 18, baseYawDeg: 0, beamDeg: 36, fixtureKind: 'spot' });
+      [mx - 1.18, mx + 1.08].forEach((xp) => {
+        createFixtureLight({ x: xp, y: h - 0.12, z: 1.32, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, baseTiltDeg: 18, baseYawDeg: 0, beamDeg: 36, fixtureKind: 'spot' });
       });
-      createFixtureLight({ x: mx - 1.34, y: h - 0.12, z: 0.72, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+      createFixtureLight({ x: mx - 1.44, y: h - 0.12, z: 0.68, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
 
       // WC Master + LED Gầm tủ 3K
       const wcH = 2.40;
