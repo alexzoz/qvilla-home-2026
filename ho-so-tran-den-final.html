@@ -664,6 +664,22 @@
       <div class="sheets-grid" id="circuitsGrid"></div>
     </section>
 
+    <!-- SECTION 2-C: STANDALONE MASTER T2 PA 2 (CENTERED PARTITION + DUAL WALKWAYS) -->
+    <section id="sec-master-pa2" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag amber">PHẦN II-C • PHƯƠNG ÁN RIÊNG SO SÁNH — MASTER T2 VÁCH GIỮA 1,34M &amp; 2 LỐI ĐI 750MM (2 TỜ A3)</span>
+          <h2>💎 Hồ Sơ Riêng Phòng Master Tầng 2: PA 2 Vách Giữa &amp; 2 Lối Đi (Không Ghi Đè Bản Chốt PA 1C-1)</h2>
+          <p>Hiệu chỉnh chuẩn 1:1 tường xây <code>KT-2.08</code> (mỏ gạch <code>600×250mm</code> Trục B &amp; khoảng mở <code>2.840mm</code> → Vách giữa <strong><code>1.340×450mm</code></strong> + <strong>2 lối đi <code>750mm</code></strong>). Giữ nguyên <code>185</code> bộ đèn &amp; <code>04</code> đế công tắc Aqara H1 — chỉ dịch tọa độ <strong>03 lỗ khoét Thay Đồ + 01 lỗ thăm ĐH</strong>. Bấm xem chi tiết hoặc <a href="mo-phong-chieu-sang-3d-chot.html" style="color:#fde68a;font-weight:700;">mở 3D Tab 9 so sánh live PA 2 ↔ PA 1C-1 →</a></p>
+        </div>
+        <a href="Phuong_An_Rieng_Master_T2_Vach_Giua_2_Loi_Di_QVilla.pdf" target="_blank" class="btn btn-amber">
+          ⬇️ Tải PDF Master PA 2 (2 Tờ A3)
+        </a>
+      </div>
+
+      <div class="sheets-grid" id="masterPa2Grid"></div>
+    </section>
+
     <!-- SECTION 3: 168-FIXTURE BOQ, OPPLE ADVICE & ZALO ORDER COPY -->
     <section id="sec-boq" class="sec">
       <div class="sec-head">
@@ -1134,7 +1150,26 @@ Anh lên báo giá chốt chi tiết và gửi giúp em 01 bóng mẫu Φ75 + 01
       }
     ];
 
-    const ALL_ITEMS = [...DRYWALL_SHEETS, ...LIGHTING_SHEETS, ...CIRCUIT_SHEETS];
+    const MASTER_PA2_SHEETS = [
+      {
+        code: "MASTER PA 2 • 1/2",
+        cls: "light",
+        img: "assets/tran_den_final/master_pa2_center_01_lighting.jpg",
+        title: "Master T2 PA 2: Ánh Sáng, Chia Lộ & So Sánh Trực Tiếp PA 1C-1",
+        desc: "Vách giữa độc lập 1.340×450mm bo R100 mở 2 lối đi đối xứng 750mm chuẩn 1:1 KT-2.08 (cạnh bàn phấn hốc Tây 600mm mở rộng 850mm). Giữ nguyên 19 bộ đèn Master & 04 đế Aqara H1 — khoanh vàng 03 bóng dịch tọa độ.",
+        pill: "0 ₫ phát sinh đèn"
+      },
+      {
+        code: "KT-ĐV-M2 • 2/2",
+        cls: "dv",
+        img: "assets/tran_den_final/master_pa2_center_02_cutout.jpg",
+        title: "Master T2 PA 2: Định Vị Bắn Laser Khoét Lỗ Φ75 & Mini Φ45",
+        desc: "13/16 lỗ thạch cao giữ nguyên 100% tọa độ PA 1C-1; chỉ dịch 02 Spot Vách giữa về Tây 1.650/2.390 (bước 740, cách mặt Nam vách 250, né mép Vòm 150mm), 01 đèn cửa O1 cách Đông 375mm & lỗ thăm ĐH vào tâm lối Đông 750mm + cấy thanh thép hộp 40×40 neo đỉnh vách.",
+        pill: "Chỉ dịch 3 lỗ + 1 thăm"
+      }
+    ];
+
+    const ALL_ITEMS = [...DRYWALL_SHEETS, ...LIGHTING_SHEETS, ...CIRCUIT_SHEETS, ...MASTER_PA2_SHEETS];
     let currentIdx = 0;
 
     function renderGrid(containerId, items, offset) {
@@ -1164,6 +1199,7 @@ Anh lên báo giá chốt chi tiết và gửi giúp em 01 bóng mẫu Φ75 + 01
     renderGrid("drywallGrid", DRYWALL_SHEETS, 0);
     renderGrid("lightingGrid", LIGHTING_SHEETS, DRYWALL_SHEETS.length);
     renderGrid("circuitsGrid", CIRCUIT_SHEETS, DRYWALL_SHEETS.length + LIGHTING_SHEETS.length);
+    renderGrid("masterPa2Grid", MASTER_PA2_SHEETS, DRYWALL_SHEETS.length + LIGHTING_SHEETS.length + CIRCUIT_SHEETS.length);
 
     // Filter tabs for Drywall 11 sheets
     document.querySelectorAll("#drywallFilters .pill-btn").forEach((btn) => {

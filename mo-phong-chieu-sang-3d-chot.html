@@ -634,9 +634,11 @@
             <button type="button" class="zone-tab-btn" data-zone-tab="BED_AB">🛏️ 6. Soi Cận: P.Ngủ A–B (Mini Φ45)</button>
             <button type="button" class="zone-tab-btn" data-zone-tab="BED_BD">🛌 7. Soi Cận: P.Ngủ B–D (Bỏ Ray)</button>
             <button type="button" class="zone-tab-btn" data-zone-tab="WC_DETAIL">🪞 8. Soi Cận: WC Chuẩn (Gương 380mm)</button>
+            <button type="button" class="zone-tab-btn" data-zone-tab="MASTER_CENTER" style="border-color:rgba(245,158,11,0.55);color:#fde68a;">💎 9. PA Riêng: Master Vách Giữa (2 Lối 750mm)</button>
           </div>
           <div class="studio-quick-bar">
             <button type="button" class="studio-chip btn-toggle-alt-option" style="border-color:rgba(245,158,11,0.55);color:#fde68a;">🔄 So sánh Chốt Final ↔ Bản Cũ</button>
+            <button type="button" class="studio-chip" style="border-color:rgba(245,158,11,0.65);color:#fde68a;background:rgba(245,158,11,0.12);" onclick="openBlueprintModal('assets/tran_den_final/master_pa2_center_01_lighting.jpg', 'PA Riêng Master T2 — Vách Giữa 1,34m × 450mm & 2 Lối Đi 750mm (Ánh Sáng & Công Tắc · Chuẩn KT-2.08)')">💎 CAD Master PA 2 (Vách Giữa)</button>
             <button type="button" class="studio-chip" style="border-color:rgba(16,185,129,0.5);color:#6ee7b7;" onclick="openBlueprintModal('assets/tran_den_final/lighting_02.jpg', 'Mặt Bằng Ánh Sáng Chốt Tầng 1 (Sảnh Phẳng 3 Bóng • Bàn Ăn 2×2 & Quạt Panasonic • Thông Tầng L7 • Đảo 36°)')">📐 CAD Đèn T1</button>
             <button type="button" class="studio-chip" style="border-color:rgba(56,189,248,0.5);color:#bae6fd;" onclick="openBlueprintModal('assets/tran_den_final/lighting_03.jpg', 'Mặt Bằng Ánh Sáng Chốt Tầng 2 (Master PA 1C-1 KT-2.08 · Vách 1,69m · Lối 1,15m · Vòm Tâm 1720 · Pantry D7A)')">📐 CAD Đèn T2</button>
             <button type="button" class="studio-chip" style="border-color:rgba(168,85,247,0.5);color:#e9d5ff;" onclick="openBlueprintModal('assets/tran_den_final/lighting_04.jpg', 'Mặt Bằng Ánh Sáng Chốt Tầng 3 (P.Thờ PA1+W7 65° 3K • P.LV 5000K • Đọc Sách D7A 3K)')">📐 CAD Đèn T3</button>
@@ -799,6 +801,41 @@
             <li>Đếm khớp 1:1 theo tọa độ CAD: <strong><code>139</code> Thạch cao</strong> (<code>91</code> DL <code>65°</code> + <code>29</code> Spot + <code>12</code> Mini <code>Φ45</code> + <code>07</code> OPPLE Tum) + <strong><code>03</code> Hắt tường Cầu thang</strong> + <strong><code>43</code> Ngoài trời</strong> = <strong><code>185</code> đèn</strong>.</li>
             <li>Bố trí rõ vị trí đặt <code>13</code> bộ nguồn <code>24V OSRAM</code> (chạy dư tải <code>&gt;50%</code>) và lưu ý lùi lỗ tránh cánh tủ đợt 2.</li>
           </ul>
+        </div>
+      </div>
+
+      <!-- STANDALONE ALTERNATIVE OPTION FOR MASTER T2: CENTERED PARTITION + DUAL WALKWAYS -->
+      <div id="sec-master-pa2" style="margin-top:22px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,rgba(245,158,11,0.12),rgba(15,23,42,0.92));border:1.5px solid rgba(245,158,11,0.52);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+          <div>
+            <span style="display:inline-block;font-size:0.72rem;font-weight:900;letter-spacing:0.07em;text-transform:uppercase;color:#fde68a;background:rgba(245,158,11,0.22);padding:3px 9px;border-radius:999px;border:1px solid rgba(245,158,11,0.45);">💎 PHƯƠNG ÁN RIÊNG ĐỂ SO SÁNH (KHÔNG GHI ĐÈ BẢN CHỐT PA 1C-1)</span>
+            <h3 style="font-size:1.12rem;font-weight:900;color:#fff;margin-top:6px;">Phòng Master Tầng 2 — PA 2: Vách Giữa 1,34m × 450mm &amp; 2 Lối Đi Đối Xứng 750mm (Chuẩn 1:1 KT-2.08)</h3>
+            <p style="font-size:0.84rem;color:#cbd5e1;margin-top:4px;line-height:1.5;">
+              Hiệu chỉnh chính xác theo tường xây <code>KT-2.08</code> (giữ nguyên mỏ gạch <code>600×250mm</code> Trục B &amp; khoảng mở <code>2.840mm</code>): thu vách giữa về <strong><code>1.340×450mm</code></strong> bo <code>R100</code> mở đủ <strong>2 lối đi <code>750mm</code></strong> (cạnh bàn phấn Tây rộng <code>850mm</code>). <strong>Giữ nguyên 100% số lượng 185 đèn &amp; 04 đế công tắc Aqara H1 (0 ₫ phát sinh!)</strong> — chỉ dịch tọa độ <strong>03 lỗ khoét Thay Đồ + 01 lỗ thăm ĐH</strong> &amp; cấy thanh thép hộp <code>40×40</code> neo đỉnh vách đảo.
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="Phuong_An_Rieng_Master_T2_Vach_Giua_2_Loi_Di_QVilla.pdf" target="_blank" class="hero-btn amber">⬇️ Tải PDF 2 Tờ A3 Riêng (PA 2)</a>
+            <button type="button" class="hero-btn emerald" onclick="document.querySelector('[data-zone-tab=MASTER_CENTER]').click();document.getElementById('sec-3d-studio').scrollIntoView({behavior:'smooth'});">🧊 Mở Ngay 3D Tab 9 So Sánh Live ↑</button>
+          </div>
+        </div>
+        <div class="cards-3" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr));margin-top:0;">
+          <div class="info-card" style="border-top:4px solid var(--amber);">
+            <h3>💎 Trang 1/2: Ánh Sáng, Chia Lộ &amp; Bảng So Sánh PA 1C-1 ↔ PA 2</h3>
+            <img src="assets/tran_den_final/master_pa2_center_01_lighting.jpg" alt="PA Riêng Master T2 — Vách Giữa 1,34m & 2 Lối 750mm (Trang 1/2: Ánh Sáng & Công Tắc)" loading="lazy" onclick="openBlueprintModal(this.src, this.alt)">
+            <ul>
+              <li>Khoanh rõ <strong>vòng vàng nét đứt</strong> chỉ <strong>03 đèn thay đổi vị trí</strong> (<code>02</code> Spot <code>36°</code> vách giữa + <code>01</code> bóng <code>[1]</code> tâm lối Đông <code>750mm</code>).</li>
+              <li>Giữ nguyên 100% khu Ngủ (6 bóng), Vòm <code>Ø1.2m</code> &amp; Đảo <code>R80</code> chính tâm <code>1.720</code> (nới thoáng Bắc lên <code>750mm</code>), Bàn phấn Tây &amp; WC Master <code>04</code> bóng.</li>
+            </ul>
+          </div>
+          <div class="info-card" style="border-top:4px solid var(--emerald);">
+            <h3>📐 Trang 2/2: Bắn Laser Khoét Lỗ KT-ĐV-M2 &amp; Bảng Đối Chiếu Tọa Độ</h3>
+            <img src="assets/tran_den_final/master_pa2_center_02_cutout.jpg" alt="PA Riêng Master T2 — Định Vị Bắn Laser Khoét Lỗ KT-ĐV-M2 (Trang 2/2)" loading="lazy" onclick="openBlueprintModal(this.src, this.alt)">
+            <ul>
+              <li>Đo mm từ tường hoàn thiện: <code>02</code> Spot vách giữa tại <strong>Tây <code>1.650 / 2.390</code></strong> (bước <code>740</code>, cách mặt Nam vách <code>250</code>, cách mép Vòm <code>150mm</code>); đèn cửa <code>O1</code> cách Đông <code>375mm</code>.</li>
+              <li>Ghi rõ vị trí <strong>cấy thanh thép hộp <code>40×40</code></strong> trên trần neo đỉnh vách đảo độc lập &amp; dịch lỗ thăm ĐH <code>450×450</code> vào tâm lối Đông <code>750mm</code>.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
