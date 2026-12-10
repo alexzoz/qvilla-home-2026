@@ -55,7 +55,7 @@
         { id: 'L5A', code: 'Lộ 5A (Khung 2×2 Bàn Ăn + Dãy Đông · +3 Bóng!)', name: '04 bóng khung 2×2 (1.400×1.725mm) thoát mũi cánh Panasonic 360–370mm (307 Lux CRI 97 · 0% chớp!) + 04 dãy Đông + 01 hành lang', watt: 90, cct: 4000, luxContrib: 307, on: true, dimmable: false, aimable: false },
         { id: 'L6A', code: 'Lộ 6A (Quạt Panasonic Ø1,5m KHÔNG ĐÈN — Bàn Ăn)', name: 'Quạt trần 5 cánh Panasonic Ø1,50m không đèn chính tâm Bàn ăn — xoay êm giữa khung đèn 2×2, 0% chớp cánh!', watt: 37, cct: 0, luxContrib: 0, on: true, dimmable: false, aimable: false, isFanOnly: true },
         { id: 'L7', code: 'Lộ 7 (MỚI — Thông Tầng T1 · Đế T1-03 · 3000K)', name: 'Mái kính dời sát sàn Tum (~11m): 02 Đèn hắt tường 2 đầu IP65 12W 3000K (+2,2m) hắt giếng trời (134 lx · xóa hố đen sau bàn ăn!)', watt: 24, cct: 3000, luxContrib: 85, on: true, dimmable: false, aimable: false },
-        { id: 'L12B', code: 'Lộ 12b (Đảo Bếp 36° — ĐÃ ĐỔI 3000K!)', name: '03 Spotlight OSRAM Đen (8W · 36° · Đổi 3000K hết lệch màu!) bước 250-250mm — quầy bar mini cực sang', watt: 24, cct: 3000, luxContrib: 155, on: true, dimmable: false, aimable: true, defaultTilt: 0, defaultYaw: 0, beam: 36 },
+        { id: 'L12B', code: 'Lộ 12b (Đảo Bếp 36° — ĐÃ ĐỔI 3000K!)', name: '03 Spotlight OSRAM Đen (8W · 36° · Đổi 3000K hết lệch màu!) bước 200-200mm chuẩn XHOME KT-4.06 — quầy bar mini cực sang', watt: 24, cct: 3000, luxContrib: 155, on: true, dimmable: false, aimable: true, defaultTilt: 0, defaultYaw: 0, beam: 36 },
         { id: 'L12A', code: 'Lộ 12a + L10 (Bếp Chữ L 4K)', name: '04 Downlight OSRAM 65° (10W · 4K) + LED đáy tủ bếp L10 (4K) đạt 550 Lux sơ chế', watt: 65, cct: 4000, luxContrib: 240, on: true, dimmable: false, aimable: false },
         { id: 'L13A', code: 'Lộ 13a (Sân Sau Công Năng 4K IP65)', name: '03 đèn IP65 4000K (T1-07 Nút 1): Giặt/Rửa -3cm + Xà gồ Bếp phụ 4 ô + Cụm Lọc Composite góc Nam', watt: 36, cct: 4000, luxContrib: 110, on: true, dimmable: false, aimable: false },
         { id: 'L13B', code: 'Lộ 13b (Sân Sau Vườn Cây WPC 3000K)', name: '01 đèn tường hắt xuống 3K (T1-07 Nút 2) + Đèn rọi chậu cây 24V 3K ôm trọn cửa sổ S1B Phòng Ông Bà!', watt: 16, cct: 3000, luxContrib: 45, on: true, dimmable: true, aimable: false }
@@ -198,8 +198,8 @@
         { id: 'M_CT1', code: 'CT1 Đầu Giường (24° 4K · Thoát Dầm 400mm)', name: '02 Spotlight OSRAM 8W 24° 4000K dịch cách tường Bắc 400mm (thoát dầm 200mm), bước 1.500mm — đọc sách/sinh hoạt', watt: 16, cct: 4000, luxContrib: 75, on: true, dimmable: false, aimable: true, defaultTilt: 15, defaultYaw: 180, beam: 24 },
         { id: 'M_CT2', code: 'CT2 Tủ #3 (65° 4K · Né 2 Đầu RAG 150×1000)', name: '02 Downlight OSRAM 65° Đen 10W 4000K cách Đông 835mm, bước 1.550mm đặt 2 đầu cửa gió RAG 150×1000 (né 273mm · 0% đè cửa gió!)', watt: 20, cct: 4000, luxContrib: 95, on: true, dimmable: false, aimable: false },
         { id: 'M_CT3', code: 'CT3 Mini Φ45 Đuôi Giường (ĐÃ ĐỔI 3000K!)', name: '02 OSRAM Mini Φ45 (5–6W · 24° · 3000K đồng màu LED hắt!) cách đuôi 200mm, bước 150mm, 0% chói', watt: 12, cct: 3000, luxContrib: 65, on: true, dimmable: false, aimable: false },
-        { id: 'M17', code: 'Lộ 17 (Vòm Ø1.2m + 02 Bóng Lối Đông/O1)', name: 'Vòm Mặt Trăng Ø1.200mm (3500K · âm +150mm · tâm 1.720/1.500) + 02 OSRAM 65° Lối Đông-Bắc (đầu RAG né 194mm) & Cửa O1 (Đông RAG 285mm)', watt: 80, cct: 3500, luxContrib: 225, on: true, dimmable: true, aimable: false },
-        { id: 'M18', code: 'Lộ 18 (05 Bóng L18 · Đủ 07 Đèn Thay Đồ)', name: '02 Spot 36° Vách Tủ 1,69m (940/2140) + 02 Spot 36° Tủ #1/#2 (đuôi SAG/RAG né 355mm) + 01 DL 65° Bàn Phấn Tây 275mm (né SAG 176mm)', watt: 50, cct: 4000, luxContrib: 215, on: true, dimmable: false, aimable: true, defaultTilt: 18, defaultYaw: 0, beam: 36 },
+        { id: 'M17', code: 'Lộ 17 (Vòm Ø1.2m + 02 Bóng Lối Đông/O1)', name: 'Vòm Mặt Trăng Ø1.200mm (3500K · âm +150mm · tâm 1.720/1.500) + 02 OSRAM 65° Lối Đông-Bắc (hàng Bắc Y=3.590 · đầu RAG né 194mm) & Cửa O1 (ngang tâm Vòm Y=4.340 · Đông RAG 285mm)', watt: 80, cct: 3500, luxContrib: 225, on: true, dimmable: true, aimable: false },
+        { id: 'M18', code: 'Lộ 18 (05 Bóng L18 · Lưới Thẳng 3×3)', name: 'Lưới thẳng 3 hàng × 3 trục (dùng chung 100% PA 1C-1 & PA 2): Hàng Bắc 02 Spot 36° (Tây 525 đầu SAG & Giữa 1.720 trục Vòm) + Hàng Giữa 01 DL 65° Bàn Phấn Tây 275mm (ngang tâm Vòm · né SAG 176mm) + Hàng Nam 02 Spot 36° Tủ #1/#2 (thẳng dọc SAG/RAG né 355mm)', watt: 50, cct: 4000, luxContrib: 215, on: true, dimmable: false, aimable: true, defaultTilt: 18, defaultYaw: 0, beam: 36 },
         { id: 'M19', code: 'Lộ 19 (LED Hốc Tranh Vách 1,69m & Tủ Cảm Biến)', name: 'LED Hắt Hốc Tranh Vách Tủ 1,69m 3000K (Đợt 2, bỏ đèn trần) + LED Đảo R80 Tâm Phòng + Tủ #1-#3', watt: 78, cct: 3000, luxContrib: 115, on: true, dimmable: true, aimable: false },
         { id: 'M_LOGIA', code: 'Lộ 26 Logia & Cây Xanh Xuyên Kính (3K)', name: '03 Downlight Basi Logia 3000K + Đèn rọi chậu cây 24V 3K tạo view xanh ấm nhìn từ giường', watt: 33, cct: 3000, luxContrib: 40, on: true, dimmable: true, aimable: false },
         { id: 'M_PANTRY', code: 'Pantry RO D7A (+3.0m) & Hành Lang', name: '01 DL 65° 4000K trần phẳng Pantry D7A + OSRAM 65° hành lang T2', watt: 40, cct: 4000, luxContrib: 120, on: true, dimmable: false, aimable: false },
@@ -266,9 +266,9 @@
         { id: 'W14A', code: 'Lộ 14a P.Thờ (04 Bóng 65° 3K)', name: '04 Downlight OSRAM 65° 10W 3000K hàng Bắc & Tây — chiếu nền dịu', watt: 40, cct: 3000, luxContrib: 120, on: true, dimmable: false, aimable: false },
         { id: 'W14B', code: 'Lộ 14b P.Thờ (04 Bóng 65° 3K)', name: '04 Downlight OSRAM 65° 10W 3000K hàng Nam & Đông — bật lễ Tết', watt: 40, cct: 3000, luxContrib: 120, on: true, dimmable: false, aimable: false },
         { id: 'W16_W7', code: 'Lộ 15+16+W7 (Trúc Chỉ & Dimmer L15)', name: 'Vách W7 LED 2700K + Tranh Trúc Chỉ + Đèn lồng L16 + LED hắt trần L15 (Dimmer 24V Fade-in)', watt: 88, cct: 2700, luxContrib: 125, on: true, dimmable: true, aimable: false },
-        { id: 'S1', code: 'Lộ S1 (Bàn LV Đôi — 5000K)', name: '03 Downlight OSRAM 65° 10W 5000K dọc tường Tây (ban ngày / chiều)', watt: 30, cct: 5000, luxContrib: 310, on: true, dimmable: false, aimable: false },
-        { id: 'S3', code: 'Lộ S3 (Nền P.LV & Sofa — 5000K)', name: '04 Downlight OSRAM 65° 10W 5000K trần phẳng +3.130m', watt: 40, cct: 5000, luxContrib: 215, on: true, dimmable: false, aimable: false },
-        { id: 'S2', code: 'Lộ S2 (02 Spot Tủ Sách 24° 5K)', name: '02 Spotlight OSRAM 8W 24° 5000K bẻ 24° rọi mặt tủ sách Nam (background Họp Online)', watt: 16, cct: 5000, luxContrib: 115, on: true, dimmable: false, aimable: true, defaultTilt: 24, defaultYaw: 0, beam: 24 },
+        { id: 'S1', code: 'Lộ S1 (Bàn LV Đôi — 5000K)', name: '03 Downlight OSRAM 65° 10W 5000K dọc tường Tây 450mm · 3 hàng thẳng bước 1.425-1.425mm (ban ngày / chiều)', watt: 30, cct: 5000, luxContrib: 310, on: true, dimmable: false, aimable: false },
+        { id: 'S3', code: 'Lộ S3 (Nền P.LV & Sofa — 5000K)', name: '04 Downlight OSRAM 65° 10W 5000K lưới thẳng 3 hàng (Bắc 1.185-1.185 · Đông 550 bước 1.425) trần phẳng +3.130m', watt: 40, cct: 5000, luxContrib: 215, on: true, dimmable: false, aimable: false },
+        { id: 'S2', code: 'Lộ S2 (02 Spot Tủ Sách 24° 5K)', name: '02 Spotlight OSRAM 8W 24° 5000K thẳng hàng Nam 4 bóng bước 790-790-790 (cách tủ sách 350mm · bẻ 24° background Họp Online)', watt: 16, cct: 5000, luxContrib: 115, on: true, dimmable: false, aimable: true, defaultTilt: 24, defaultYaw: 0, beam: 24 },
         { id: 'S2_LED3K', code: 'LED Kệ Sách & Đèn Bàn Khuya (3000K Dim)', name: 'Nâng cấp theo Huy: LED kệ tủ sách 3000K + Đèn bàn làm việc 3000K để làm khuya sau 20h30 không mất ngủ!', watt: 24, cct: 3000, luxContrib: 125, on: true, dimmable: true, aimable: false },
         { id: 'D7A_READ', code: 'Window Seat D7A (3K) & Hành Lang', name: '01 Downlight 65° 3000K trần phẳng D7A + OSRAM 65° hành lang T3', watt: 40, cct: 3000, luxContrib: 155, on: true, dimmable: false, aimable: false }
       ],
@@ -1217,9 +1217,9 @@
       addBox(3.55, 1.45, -2.66, 2.45, 0.84, 0.36, 0x475569);
       createCoveStrip({ x: 3.55, y: 1.43, z: -2.48, w: 2.32, d: 0.08, circuitId: 'L12A', colorHex: cctToHex(4000) });
 
-      // L12b Đảo Bếp: ĐÃ ĐỔI 3000K (hết lệch màu!)
+      // L12b Đảo Bếp: ĐÃ ĐỔI 3000K (hết lệch màu!) · bước 200-200mm chuẩn XHOME KT-4.06
       const daoHex = !altOptionActive ? cctToHex(3000) : cctToHex(4000);
-      [0.10, 0.35, 0.60].forEach((zp) => {
+      [0.15, 0.35, 0.55].forEach((zp) => {
         createFixtureLight({ x: 2.45, y: h - 0.13, z: zp, circuitId: 'L12B', colorHex: daoHex, watt: 8, beamDeg: 36, fixtureKind: 'spot' });
       });
       // L12a Bếp Chữ L (4 bóng 65° 4K)
@@ -1582,9 +1582,9 @@
       addBarrisolMoonDome(xDome, h - 0.01, 0.72, 0.60, 'M17', cctToHex(3500));
       addLinearACSlot(mx - 1.18, h - 0.16, 0.68, 0.15, 0.80); // WIC_SAG_W 150×800 (CĐ-16 thật)
       addLinearACSlot(mx + 1.08, h - 0.16, 0.68, 0.15, 0.80); // WIC_RAG_E 150×800 (CĐ-16 thật)
-      // L17 (02 bóng OSRAM 65°): Lối Đông-Bắc (đầu RAG né 194mm) + Cửa O1 (Đông RAG 285mm)
+      // L17 (02 bóng OSRAM 65°): Lối Đông-Bắc (hàng Bắc Y=3590 · đầu RAG né 194mm) + Cửa O1 (ngang tâm Vòm Y=4340 · Đông RAG 285mm)
       createFixtureLight({ x: mx + 1.08, y: h - 0.16, z: 0.02, circuitId: 'M17', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
-      createFixtureLight({ x: mx + 1.44, y: h - 0.16, z: 0.68, circuitId: 'M17', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+      createFixtureLight({ x: mx + 1.44, y: h - 0.16, z: 0.72, circuitId: 'M17', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
 
       addBox(mx - 1.12, 0, 1.78, 1.16, 2.90, 0.58, 0x78350f, 0.88);
       addBox(mx + 1.12, 0, 1.78, 1.16, 2.90, 0.58, 0x78350f, 0.88);
@@ -1592,14 +1592,14 @@
       createCoveStrip({ x: mx - 1.12, y: 2.35, z: 1.48, w: 1.00, d: 0.05, circuitId: 'M19', colorHex: cctToHex(3000) });
       createCoveStrip({ x: mx + 1.12, y: 2.35, z: 1.48, w: 1.00, d: 0.05, circuitId: 'M19', colorHex: cctToHex(3000) });
 
-      // L18 (05 bóng: 2 Vách 1,69m + 2 Tủ Nam đuôi SAG/RAG + 1 Bàn phấn Tây né SAG 176mm -> TỔNG ĐỦ 07 BÓNG THAY ĐỒ!)
-      [mx - 0.78, mx + 0.42].forEach((xp) => {
-        createFixtureLight({ x: xp, y: h - 0.16, z: -0.05, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, baseTiltDeg: 18, baseYawDeg: 180, beamDeg: 36, fixtureKind: 'spot' });
+      // L18 (05 bóng — Lưới thẳng 3 hàng × 3 trục: Hàng Bắc Tây 525 & Giữa 1720 + Hàng Nam Tủ #1/#2 thẳng SAG/RAG + Bàn phấn Tây ngang tâm Vòm -> ĐỦ 07 BÓNG THAY ĐỒ!)
+      [mx - 1.18, mx].forEach((xp) => {
+        createFixtureLight({ x: xp, y: h - 0.16, z: 0.02, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, baseTiltDeg: 18, baseYawDeg: 180, beamDeg: 36, fixtureKind: 'spot' });
       });
       [mx - 1.18, mx + 1.08].forEach((xp) => {
         createFixtureLight({ x: xp, y: h - 0.12, z: 1.32, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, baseTiltDeg: 18, baseYawDeg: 0, beamDeg: 36, fixtureKind: 'spot' });
       });
-      createFixtureLight({ x: mx - 1.44, y: h - 0.12, z: 0.68, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+      createFixtureLight({ x: mx - 1.44, y: h - 0.12, z: 0.72, circuitId: 'M18', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
 
       // WC Master + LED Gầm tủ 3K
       const wcH = 2.40;
@@ -1690,14 +1690,15 @@
       createCoveStrip({ x: -3.45, y: 1.20, z: 0.72, w: 0.14, d: 0.55, circuitId: 'S2_LED3K', colorHex: cctToHex(3000), intensity: 0.30 });
       createCoveStrip({ x: -3.45, y: 1.20, z: 2.58, w: 0.14, d: 0.55, circuitId: 'S2_LED3K', colorHex: cctToHex(3000), intensity: 0.30 });
 
-      [0.45, 1.73, 3.01].forEach((zp) => {
+      // PA T3-A 100% STRAIGHT 3-ROW EQUAL-STEP GRID (3 rows z=0.25 / 1.625 / 3.00; North 3 equal; South 4 equal!)
+      [0.25, 1.625, 3.00].forEach((zp) => {
         createFixtureLight({ x: -3.15, y: h - 0.02, z: zp, circuitId: 'S1', colorHex: cctToHex(5000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       });
-      [[-1.85, 0.45], [-0.45, 0.45], [0.75, 1.45], [0.75, 2.75]].forEach(([xp, zp]) => {
+      [[-1.20, 0.25], [0.75, 0.25], [0.75, 1.625], [0.75, 3.00]].forEach(([xp, zp]) => {
         createFixtureLight({ x: xp, y: h - 0.02, z: zp, circuitId: 'S3', colorHex: cctToHex(5000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       });
-      [-1.70, -0.70].forEach((xp) => {
-        createFixtureLight({ x: xp, y: h - 0.02, z: 2.98, circuitId: 'S2', colorHex: cctToHex(5000), watt: 8, baseTiltDeg: 24, baseYawDeg: 0, beamDeg: 24, fixtureKind: 'spot' });
+      [-1.85, -0.55].forEach((xp) => {
+        createFixtureLight({ x: xp, y: h - 0.02, z: 3.00, circuitId: 'S2', colorHex: cctToHex(5000), watt: 8, baseTiltDeg: 24, baseYawDeg: 0, beamDeg: 24, fixtureKind: 'spot' });
       });
 
       // Window Seat D7A
