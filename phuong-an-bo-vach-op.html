@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phương Án Bỏ Vách Ốp Gỗ Trang Trí (44,58 m²) — Q Villa</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-soft: #faf8f5;
+      --ink: #1f1c18;
+      --muted: #665e54;
+      --line: #e5ded3;
+      --accent: #8f6b43;
+      --accent-dark: #5e4428;
+      --accent-soft: #f3eadf;
+      --green: #1d6b47;
+      --green-bg: #e8f5ee;
+      --amber: #8a5600;
+      --amber-bg: #fdf3dc;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(31, 28, 24, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .brand-badge {
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      transition: all 0.15s ease;
+    }
+    .nav-links a:hover {
+      color: var(--ink);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #25201b 0%, #3b3228 60%, #4b3d2f 100%);
+      color: #f7f3ed;
+      border-radius: 20px;
+      padding: 32px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 16px 40px rgba(31, 28, 24, 0.14);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e7cfa8;
+      background: rgba(231, 207, 168, 0.14);
+      border: 1px solid rgba(231, 207, 168, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+      line-height: 1.25;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .hero p {
+      color: #ddd4c7;
+      max-width: 860px;
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      color: #cfc4b5;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .kpi-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: #e7cfa8;
+      margin-top: 4px;
+    }
+
+    /* Global Controls */
+    .controls-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .controls-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .controls-hint strong { color: var(--ink); }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Section title */
+    .sec-head {
+      margin: 28px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sec-head h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .sec-head span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Room Comparison Cards */
+    .room-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+    }
+    .room-header {
+      padding: 18px 22px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+    .room-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .room-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pill-floor { background: #ece5da; color: #4c3d2c; }
+    .pill-save { background: var(--green-bg); color: var(--green); }
+    .pill-keep { background: var(--amber-bg); color: var(--amber); }
+    .room-header h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .room-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Before/After Slider Stage */
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1c1917;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+      --pos: 50%;
+    }
+    .compare-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      display: block;
+    }
+    .compare-stage .img-after {
+      clip-path: inset(0 0 0 var(--pos));
+    }
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--pos);
+      width: 3px;
+      background: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.55);
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .stage-label {
+      position: absolute;
+      top: 14px;
+      z-index: 5;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 6px 11px;
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+    .label-before {
+      left: 14px;
+      background: rgba(31, 28, 24, 0.78);
+      color: #f3eadf;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .label-after {
+      right: 14px;
+      background: rgba(20, 92, 59, 0.88);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .compare-stage.mode-before { cursor: zoom-in; }
+    .compare-stage.mode-before .img-after { clip-path: inset(0 0 0 100%); }
+    .compare-stage.mode-before .compare-divider,
+    .compare-stage.mode-before .label-after { opacity: 0; }
+
+    .compare-stage.mode-after { cursor: zoom-in; }
+    .compare-stage.mode-after .img-after { clip-path: inset(0 0 0 0); }
+    .compare-stage.mode-after .compare-divider,
+    .compare-stage.mode-after .label-before { opacity: 0; }
+
+    /* Card details footer */
+    .room-body {
+      padding: 18px 22px 20px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+    .detail-list li {
+      padding-left: 20px;
+      position: relative;
+      color: #35302a;
+    }
+    .detail-list li::before {
+      content: "•";
+      position: absolute;
+      left: 6px;
+      color: var(--accent);
+      font-weight: 900;
+    }
+    .cost-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+    }
+    .cost-box h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .cost-row:last-child { border-bottom: none; padding-top: 7px; font-weight: 800; color: var(--green); }
+
+    /* Single feature keep card */
+    .keep-card {
+      background: var(--surface);
+      border: 2px solid #d8bf96;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+    }
+    .keep-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #1c1917;
+      cursor: zoom-in;
+    }
+    .keep-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .keep-content {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .keep-content h3 { font-size: 1.15rem; font-weight: 800; }
+    .keep-content p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Tables & Checklist Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .panel h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-soft);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    tr.total-row td {
+      background: #f3eadf;
+      font-weight: 800;
+      color: var(--ink);
+      border-top: 2px solid var(--accent);
+    }
+
+    .reinvest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .reinvest-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .reinvest-item .step-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .reinvest-item h4 { font-size: 0.96rem; margin-bottom: 6px; }
+    .reinvest-item p { font-size: 0.85rem; color: var(--muted); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .step-box {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+    }
+    .step-box strong { display: block; margin-bottom: 4px; color: var(--ink); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 13, 11, 0.92);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 82vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+    .lb-caption {
+      color: #f3eadf;
+      font-size: 0.92rem;
+      margin-top: 12px;
+      text-align: center;
+    }
+    .lb-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: #fff;
+      color: var(--ink);
+      border: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .room-body, .keep-card, .reinvest-grid, .steps-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 22px 18px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .stage-label { font-size: 0.68rem; padding: 4px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top Navigation -->
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-badge">Q VILLA • 2026</span>
+        <span>Phương Án Cắt Bỏ Vách Ốp Gỗ Trang Trí (44,58 m²)</span>
+      </div>
+      <div class="nav-links">
+        <a href="phoi-canh-3d-wm08-plus.html">🖼️ Bộ 25 Góc Gốc</a>
+        <a href="phong-master-tang2.html">👑 Master T2</a>
+        <a href="#so-sanh-5-phong">↔ 5 Phòng So Sánh</a>
+        <a href="#tai-phan-bo">💰 Tái Phân Bổ Tiền</a>
+        <a href="#quy-trinh-son">🎨 Lưu Ý Sơn Tường</a>
+      </div>
+    </div>
+
+    <!-- Hero Summary -->
+    <section class="hero">
+      <div class="hero-eyebrow">Trang So Sánh Trực Quan 1:1 • Giữ Tủ &amp; Giường Xịn — Bỏ Vách Ốp Thừa</div>
+      <h1>Thử Bỏ 44,58 m² Vách Ốp Gỗ Tường: Nhà Thực Tế Trông Như Thế Nào?</h1>
+      <p>
+        Toàn bộ 5 phòng dưới đây được dựng lại trên <strong>đúng góc máy 1:1 của Q Villa</strong>, gỡ bỏ hoàn toàn các mảng vách gỗ ốp kín tường trang trí
+        (nhưng giữ nguyên 100% tủ kịch trần, bàn học, cửa &amp; công năng), đồng thời cập nhật đúng <strong>sàn gạch 1200×1200 mm</strong> và
+        <strong>giường gỗ Sồi Mỹ chân cao 14 cm cho robot hút bụi</strong> ở Tầng 2 để anh/chị xem thực tế trước khi chốt báo giá.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Tổng vách gỗ cắt bỏ</div>
+          <div class="kpi-val">44,58 m²</div>
+          <div class="kpi-sub">7 hạng mục vách (5 không gian)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Tiết kiệm trực tiếp</div>
+          <div class="kpi-val">54 – 69 tr</div>
+          <div class="kpi-sub">Ròng còn ~45 – 55 tr sau sơn Stucco &amp; tranh</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Nồm ẩm Phú Xuyên</div>
+          <div class="kpi-val">0% Ẩm Ngầm</div>
+          <div class="kpi-sub">Tường thở tự nhiên, không mốc sau vách</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Đầu tư lại cực hời</div>
+          <div class="kpi-val">Lên Plywood + Sồi</div>
+          <div class="kpi-sub">Đủ nâng tủ Plywood ENF &amp; 3 giường Sồi Mỹ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Global Compare Controls -->
+    <div class="controls-bar" id="so-sanh-5-phong">
+      <div class="controls-hint">
+        <strong>Mẹo xem nhanh:</strong> Kéo thanh trắng ở giữa từng ảnh sang trái/phải để so sánh trực tiếp <strong>TRƯỚC (Có vách gỗ)</strong> ↔ <strong>SAU (Bỏ vách — Sơn đẹp)</strong>
+      </div>
+      <div class="btn-group">
+        <button class="btn active" data-global-mode="split">↔ Kéo So Sánh Tất Cả</button>
+        <button class="btn" data-global-mode="before">Xem Toàn Bộ TRƯỚC (Có Vách)</button>
+        <button class="btn" data-global-mode="after">Xem Toàn Bộ SAU (Bỏ Vách)</button>
+      </div>
+    </div>
+
+    <!-- ROOM 1: MASTER BEDROOM -->
+    <article class="room-card" data-card="master">
+      <div class="room-header">
+        <div class="room-title-wrap">
+          <div class="room-tags">
+            <span class="pill pill-floor">Tầng 2 • 05. Phòng Ngủ Master</span>
+            <span class="pill pill-save">Bỏ 10,92 m² vách gỗ • Tiết kiệm ròng ~9 – 11 tr</span>
+          </div>
+          <h3>1. Đầu Giường Master: Thay Vách Gỗ 14,2–16,4 tr Bằng Sơn Hiệu Ứng Stucco Mờ</h3>
+        </div>
+        <div class="room-actions">
+          <button class="btn active" data-mode="split">↔ So sánh</button>
+          <button class="btn" data-mode="before">Trước</button>
+          <button class="btn" data-mode="after">Sau</button>
+          <button class="btn" data-zoom="after">🔍 Phóng to bản Sau</button>
+        </div>
+      </div>
+
+      <div class="compare-stage" data-slider>
+        <img class="img-before" src="assets/wm08_plus_t2_v02_master_bed.jpg" alt="Master Trước: Ốp vách gỗ đầu giường 10,92m2" />
+        <img class="img-after" src="assets/bo_vach_op/master_bed_after.jpg" alt="Master Sau: Bỏ vách gỗ, sơn hiệu ứng Stucco kem cát, giường Sồi chân 14cm, sàn gạch 1200x1200" />
+        <span class="stage-label label-before">TRƯỚC • Ốp vách gỗ (10,92 m²)</span>
+        <span class="stage-label label-after">SAU • Sơn Stucco mờ + Gạch 1m2 + Giường Sồi/Da</span>
+        <div class="compare-divider"><div class="compare-knob">↔</div></div>
+      </div>
+
+      <div class="room-body">
+        <ul class="detail-list">
+          <li><strong>Thay thế đắt giá nhất:</strong> Bỏ toàn bộ mảng ốp gỗ + nẹp đồng + khe LED đứng sau giường (`10,92 m²`), thay bằng <strong>sơn hiệu ứng Stucco / vân cát kem mờ</strong> (chỉ ~`4 – 5 triệu`) + 1 bức tranh trừu tượng tối giản.</li>
+          <li><strong>Hiệu ứng thẩm mỹ thực tế:</strong> Phòng sáng rộng, nhẹ mắt và mang đúng khí chất khách sạn boutique châu Âu (không bị nặng nề gỗ tối như bản cũ), đặc biệt không lo nồm ẩm sau vách ở tường Bắc giáp ngoài trời.</li>
+          <li><strong>Cập nhật đúng thực tế nhà anh:</strong> Nền <strong>gạch Porcelain 1200×1200 mm</strong> kem cát + <strong>giường gỗ Sồi Mỹ bo góc R60 chân giật lùi 14 cm</strong> (robot hút bụi chạy lọt) + đầu giường bọc Da Microfiber cao cấp.</li>
+        </ul>
+        <div class="cost-box">
+          <h4>Đối chiếu chi phí (Master)</h4>
+          <div class="cost-row"><span>Vách gỗ báo giá (KES / BC / Karma)</span><span>12,8 / 14,2 / 16,4 tr</span></div>
+          <div class="cost-row"><span>Sơn hiệu ứng Stucco + Tranh lớn</span><span>~4,5 – 5,5 tr</span></div>
+          <div class="cost-row"><span>Tiết kiệm ròng (bản Bảo Chính)</span><span>~9,0 – 10,0 triệu</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ROOM 2: PN1 KIDS BEDROOM -->
+    <article class="room-card" data-card="pn1">
+      <div class="room-header">
+        <div class="room-title-wrap">
+          <div class="room-tags">
+            <span class="pill pill-floor">Tầng 2 • 03. Phòng Ngủ 1 (Phòng Con)</span>
+            <span class="pill pill-save">Bỏ 14,01 m² (3 vách) • Tiết kiệm 18,3 – 23,4 tr</span>
+          </div>
+          <h3>2. Phòng Ngủ 1 (PN1): Bỏ Cả 3 Mảng Vách (Đầu Giường Phẳng + Cong + Vách TV)</h3>
+        </div>
+        <div class="room-actions">
+          <button class="btn active" data-mode="split">↔ So sánh</button>
+          <button class="btn" data-mode="before">Trước</button>
+          <button class="btn" data-mode="after">Sau</button>
+          <button class="btn" data-zoom="after">🔍 Phóng to bản Sau</button>
+        </div>
+      </div>
+
+      <div class="compare-stage" data-slider>
+        <img class="img-before" src="assets/wm08_plus_1to1/t2_c3_photo.jpg" alt="PN1 Trước: Ốp vách gỗ kịch trần sau giường" />
+        <img class="img-after" src="assets/bo_vach_op/pn1_bed_after.jpg" alt="PN1 Sau: Tường sơn mờ kem ấm + 2 tranh khung sồi + giường Sồi chân 14cm + gạch 1200x1200" />
+        <span class="stage-label label-before">TRƯỚC • Ốp vách gỗ kịch trần (14,01 m²)</span>
+        <span class="stage-label label-after">SAU • Tường sơn mờ sạch + Giường Sồi chân 14cm</span>
+        <div class="compare-divider"><div class="compare-knob">↔</div></div>
+      </div>
+
+      <div class="room-body">
+        <ul class="detail-list">
+          <li><strong>Khoản cắt giảm hiệu quả nhất toàn nhà:</strong> Báo giá cũ đang gánh tới 3 vách ở riêng PN1 (`Vách phẳng 7,56 m² + Vách cong 4,20 m² + Vách TV 2,25 m² = 14,01 m²`). Cắt sạch cả 3 vách giúp phòng con cực kỳ thoáng khí và giảm mạnh lượng ván công nghiệp sát chỗ ngủ của bé.</li>
+          <li><strong>Giường gỗ Sồi Mỹ bo góc an toàn:</strong> Đổi giường hộp sát sàn sang <strong>khung gỗ Sồi tự nhiên bo tròn R60, chân cao 14 cm</strong> cho robot dọn sạch bụi/tóc mỗi ngày + tựa đầu giường bọc mềm dễ tựa đọc sách.</li>
+          <li><strong>Trang trí linh hoạt theo tuổi lớn của con:</strong> Tường sơn mờ dễ lau chùi + 2 khung tranh nhẹ (`~1–1,5 tr`), sau này con lớn muốn đổi tranh/đổi màu tường cực kỳ dễ dàng.</li>
+        </ul>
+        <div class="cost-box">
+          <h4>Đối chiếu chi phí (PN1)</h4>
+          <div class="cost-row"><span>3 vách báo giá (KES / BC / Karma)</span><span>18,3 / 20,3 / 23,4 tr</span></div>
+          <div class="cost-row"><span>2 khung tranh + sơn hoàn thiện</span><span>~1,5 tr</span></div>
+          <div class="cost-row"><span>Tiết kiệm ròng (bản Bảo Chính)</span><span>~18,8 triệu</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ROOM 3: PN2 KIDS BEDROOM -->
+    <article class="room-card" data-card="pn2">
+      <div class="room-header">
+        <div class="room-title-wrap">
+          <div class="room-tags">
+            <span class="pill pill-floor">Tầng 2 • 04. Phòng Ngủ 2 (Phòng Con)</span>
+            <span class="pill pill-save">Bỏ vách ốp 5,88 m² • Tiết kiệm 6,9 – 8,8 tr</span>
+          </div>
+          <h3>3. Phòng Ngủ 2 (PN2): Tường Sơn Nắng Ấm + Tranh Ngang + Giường Sồi Chân Cao</h3>
+        </div>
+        <div class="room-actions">
+          <button class="btn active" data-mode="split">↔ So sánh</button>
+          <button class="btn" data-mode="before">Trước</button>
+          <button class="btn" data-mode="after">Sau</button>
+          <button class="btn" data-zoom="after">🔍 Phóng to bản Sau</button>
+        </div>
+      </div>
+
+      <div class="compare-stage" data-slider>
+        <img class="img-before" src="assets/wm08_plus_1to1/t2_c4_photo.jpg" alt="PN2 Trước: Mảng vách gỗ ốp kín lớn hắt LED sau giường" />
+        <img class="img-after" src="assets/bo_vach_op/pn2_bed_after.jpg" alt="PN2 Sau: Tường sơn kem ấm + tranh ngang + giường Sồi chân 14cm + sàn gạch 1200x1200" />
+        <span class="stage-label label-before">TRƯỚC • Vách gỗ ốp lớn hắt LED</span>
+        <span class="stage-label label-after">SAU • Tường sơn phẳng + Tranh + Giường Sồi chân 14cm</span>
+        <div class="compare-divider"><div class="compare-knob">↔</div></div>
+      </div>
+
+      <div class="room-body">
+        <ul class="detail-list">
+          <li><strong>Bỏ vách ốp đầu giường &amp; vách bàn học (`5,88 m²`):</strong> Không cần ốp mảng gỗ to bản hắt LED phía sau giường hay sau bàn học; thay bằng tường sơn kem ấm dễ lau chùi + 1 bức tranh ngang khung gỗ sồi đồng màu 2 táp tròn.</li>
+          <li><strong>Nhìn trực quan giữa 2 ảnh:</strong> Khi bỏ mảng vách gỗ lớn, ánh nắng ban công tràn lên tường sơn phẳng trông nhẹ nhàng, rộng rãi và đỡ bị "nặng gỗ" hơn hẳn cho diện tích phòng `13,5 m²`.</li>
+          <li><strong>Đồng bộ kết cấu bền 20 năm:</strong> Giường gỗ Sồi Mỹ bo tròn cạnh + thang thép hộp + giát nan thẳng khe `≤ 3 cm` + chân cao `14 cm` trên nền gạch `1200×1200 mm`.</li>
+        </ul>
+        <div class="cost-box">
+          <h4>Đối chiếu chi phí (PN2)</h4>
+          <div class="cost-row"><span>Vách bàn học báo giá (KES / BC / Karma)</span><span>6,9 / 7,6 / 8,8 tr</span></div>
+          <div class="cost-row"><span>Tranh khung gỗ sồi (nếu mua thêm)</span><span>~1,2 tr</span></div>
+          <div class="cost-row"><span>Tiết kiệm ròng (bản Bảo Chính)</span><span>~6,4 triệu</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ROOM 4: T1 FOYER -->
+    <article class="room-card" data-card="sanh">
+      <div class="room-header">
+        <div class="room-title-wrap">
+          <div class="room-tags">
+            <span class="pill pill-floor">Tầng 1 • 01. Tiền Sảnh &amp; Cầu Thang</span>
+            <span class="pill pill-save">Bỏ 7,05 m² vách sảnh • Tiết kiệm 8,3 – 10,6 tr</span>
+          </div>
+          <h3>4. Tiền Sảnh Tầng 1: Bỏ Vách Ốp Gỗ Sảnh — Chuyển Sang Tranh Gallery &amp; Đèn Rọi</h3>
+        </div>
+        <div class="room-actions">
+          <button class="btn active" data-mode="split">↔ So sánh</button>
+          <button class="btn" data-mode="before">Trước</button>
+          <button class="btn" data-mode="after">Sau</button>
+          <button class="btn" data-zoom="after">🔍 Phóng to bản Sau</button>
+        </div>
+      </div>
+
+      <div class="compare-stage" data-slider>
+        <img class="img-before" src="assets/wm08_plus_1to1/t1_c3_photo.jpg" alt="Sảnh T1 Trước: Tường trống dự kiến ốp 7,05m2 gỗ trang trí" />
+        <img class="img-after" src="assets/bo_vach_op/t1_sanh_after.jpg" alt="Sảnh T1 Sau: Giữ tường sơn kem mịn + tranh đứng khung đồng & đèn rọi gallery" />
+        <span class="stage-label label-before">TRƯỚC • Tường dự kiến ốp gỗ sảnh (7,05 m²)</span>
+        <span class="stage-label label-after">SAU • Tường sơn mịn + Tranh đứng Gallery + Đèn rọi</span>
+        <div class="compare-divider"><div class="compare-knob">↔</div></div>
+      </div>
+
+      <div class="room-body">
+        <ul class="detail-list">
+          <li><strong>Giữ nguyên 100% điểm nhấn đắt giá sẵn có:</strong> Cụm <strong>Tủ giày kịch trần + hốc gương tròn LED + ghế ngồi đi giày</strong> và <strong>cửa gỗ Lim D1 + cầu thang kính LED bậc</strong> vốn đã rất nhiều chất liệu gỗ/đá.</li>
+          <li><strong>Không cần ốp thêm `7,05 m²` vách gỗ:</strong> Chỉ cần để tường sơn mờ cao cấp, treo 1 bức tranh khổ đứng khung đồng mảnh bên tường cầu thang kèm 1 bóng spotlight rọi tranh từ trần — sảnh nhìn sang kiểu phòng trưng bày mà tiết kiệm ngay `~7 triệu`.</li>
+        </ul>
+        <div class="cost-box">
+          <h4>Đối chiếu chi phí (Sảnh T1)</h4>
+          <div class="cost-row"><span>Vách sảnh báo giá (KES / BC / Karma)</span><span>8,2 / 9,2 / 10,6 tr</span></div>
+          <div class="cost-row"><span>Tranh đứng khung đồng + 1 đèn rọi</span><span>~2,0 tr</span></div>
+          <div class="cost-row"><span>Tiết kiệm ròng (bản Bảo Chính)</span><span>~7,2 triệu</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ROOM 5: T3 SOFA / STUDY WALL -->
+    <article class="room-card" data-card="t3sofa">
+      <div class="room-header">
+        <div class="room-title-wrap">
+          <div class="room-tags">
+            <span class="pill pill-floor">Tầng 3 • 06. Vách Sau Sofa (Phòng Làm Việc / SHC)</span>
+            <span class="pill pill-save">Bỏ 6,72 m² vách sofa • Tiết kiệm 7,9 – 10,1 tr</span>
+          </div>
+          <h3>5. Mảng Tường Sau Sofa Tầng 3: Bỏ Vách Ốp Xẻ Rãnh — Giữ Tường Phẳng Liền Mạch</h3>
+        </div>
+        <div class="room-actions">
+          <button class="btn active" data-mode="split">↔ So sánh</button>
+          <button class="btn" data-mode="before">Trước</button>
+          <button class="btn" data-mode="after">Sau</button>
+          <button class="btn" data-zoom="after">🔍 Phóng to bản Sau</button>
+        </div>
+      </div>
+
+      <div class="compare-stage" data-slider>
+        <img class="img-before" src="assets/wm08_plus_1to1/t3_c3_photo.jpg" alt="T3 Sofa Trước: Ốp vách tấm xẻ rãnh dọc sau sofa" />
+        <img class="img-after" src="assets/bo_vach_op/t3_sofa_after.jpg" alt="T3 Sofa Sau: Bỏ hoàn toàn vách ốp, tường sơn kem cát liền mạch + tranh khổ lớn" />
+        <span class="stage-label label-before">TRƯỚC • Ốp vách xẻ rãnh sau Sofa (6,72 m²)</span>
+        <span class="stage-label label-after">SAU • Tường sơn kem cát liền mạch + Tranh lớn</span>
+        <div class="compare-divider"><div class="compare-knob">↔</div></div>
+      </div>
+
+      <div class="room-body">
+        <ul class="detail-list">
+          <li><strong>Kéo thanh trượt sẽ thấy rõ nhất:</strong> Mảng tường sau sofa khi bỏ hẳn các đường xẻ rãnh gỗ đi trông <strong>tĩnh tại, liền khối và tôn bức tranh nghệ thuật hơn hẳn</strong> so với ốp vách chia ô!</li>
+          <li><strong>Dễ vệ sinh &amp; không bám bụi rãnh:</strong> Không còn các khe rãnh dọc dễ đọng bụi, chỉ cần sơn mờ cao cấp dễ lau chùi.</li>
+        </ul>
+        <div class="cost-box">
+          <h4>Đối chiếu chi phí (Vách Sofa)</h4>
+          <div class="cost-row"><span>Vách Sofa báo giá (KES / BC / Karma)</span><span>7,9 / 8,7 / 10,1 tr</span></div>
+          <div class="cost-row"><span>Chi phí thay thế (tranh sẵn có + sơn)</span><span>0 đ</span></div>
+          <div class="cost-row"><span>Tiết kiệm ròng (bản Bảo Chính)</span><span>~8,7 triệu</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- THE ONE FEATURE WALL WORTH KEEPING -->
+    <div class="sec-head">
+      <h2>Mảng Ốp DUY NHẤT Khuyên Giữ Lại Trong Nhà</h2>
+      <span>Cắt đúng chỗ thừa, giữ đúng chỗ tạo đẳng cấp cho mặt tiền tầng 1</span>
+    </div>
+    <section class="keep-card">
+      <div class="keep-img-wrap" data-zoom-src="assets/wm08_plus_1to1/t1_c1_photo.jpg" data-zoom-cap="Phòng Khách Tầng 1 — Hộp TV 85 inch (Mảng ốp duy nhất nên giữ lại)">
+        <img src="assets/wm08_plus_1to1/t1_c1_photo.jpg" alt="Phòng Khách Tầng 1 — Hộp TV 85 inch giữ lại" />
+        <span class="stage-label label-before" style="background:rgba(138,86,0,0.9);color:#fff;">NÊN GIỮ • Trung tâm Phòng Khách T1</span>
+      </div>
+      <div class="keep-content">
+        <span class="pill pill-keep" style="align-self:flex-start;">01. Phòng Khách T1 • Hộp TV 4,125 m²</span>
+        <h3>Hộp TV Phòng Khách 85" — Đầu Tư Đúng Trọng Tâm</h3>
+        <p>
+          Khác với các vách trang trí đầu giường hay sau sofa, <strong>vách/hộp TV phòng khách</strong> có công năng thật sự:
+          giấu toàn bộ dây HDMI, ổ điện, cục mạng Wi-Fi, soundbar và tạo chiều sâu sang trọng ngay khi bước từ cửa chính vào nhà.
+        </p>
+        <p>
+          <strong>Lưu ý kiểm tra giá với QUYENNOITHAT:</strong> Cả 3 bản báo giá đều dùng chung vật liệu <em>MDF Laminate AICA 18 mm</em> (`17,33 tr`), nhớ yêu cầu họ sửa lỗi nhảy giá vô lý lên `20,01 tr` ở bản Karma.
+        </p>
+      </div>
+    </section>
+
+    <!-- FINANCIAL SUMMARY & SMART REALLOCATION -->
+    <section class="panel" id="tai-phan-bo">
+      <h3>📊 Bảng Tổng Hợp Chi Phí Cắt Bỏ 7 Mảng Vách &amp; Cách Tái Phân Bổ Thông Minh</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hạng mục vách cắt bỏ</th>
+              <th class="num">Diện tích</th>
+              <th class="num">Bản KES S6</th>
+              <th class="num">Bản Bảo Chính</th>
+              <th class="num">Bản Karma</th>
+              <th>Thay thế đề xuất</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01. Vách trang trí Sảnh T1</td>
+              <td class="num">7,05 m²</td>
+              <td class="num">8.248.500</td>
+              <td class="num">9.165.000</td>
+              <td class="num">10.575.000</td>
+              <td>Tường sơn mờ + 1 tranh đứng &amp; đèn rọi (~2 tr)</td>
+            </tr>
+            <tr>
+              <td>03. Vách phẳng + Vách cong + Vách TV (PN1)</td>
+              <td class="num">14,01 m²</td>
+              <td class="num">18.281.700</td>
+              <td class="num">20.313.000</td>
+              <td class="num">23.409.000</td>
+              <td>Tường sơn mờ sạch + 2 tranh khung sồi (~1,5 tr)</td>
+            </tr>
+            <tr>
+              <td>04. Vách bàn học (PN Con trai / PN2)</td>
+              <td class="num">5,88 m²</td>
+              <td class="num">6.879.600</td>
+              <td class="num">7.644.000</td>
+              <td class="num">8.820.000</td>
+              <td>Tường sơn dễ lau chùi + kệ sách/tranh (~1,2 tr)</td>
+            </tr>
+            <tr>
+              <td>05. Vách trang trí đầu giường Master</td>
+              <td class="num">10,92 m²</td>
+              <td class="num">12.776.400</td>
+              <td class="num">14.196.000</td>
+              <td class="num">16.380.000</td>
+              <td>Sơn hiệu ứng Stucco vân cát + Tranh (~4,5–5,5 tr)</td>
+            </tr>
+            <tr>
+              <td>06. Vách ốp sau Sofa (Phòng làm việc)</td>
+              <td class="num">6,72 m²</td>
+              <td class="num">7.862.400</td>
+              <td class="num">8.736.000</td>
+              <td class="num">10.080.000</td>
+              <td>Tường sơn kem cát liền mạch + Tranh khổ lớn</td>
+            </tr>
+            <tr class="total-row">
+              <td>TỔNG TIỀN VÁCH CẮT BỎ (chưa VAT)</td>
+              <td class="num">44,58 m²</td>
+              <td class="num">54.048.600 đ</td>
+              <td class="num">60.054.000 đ</td>
+              <td class="num">69.264.000 đ</td>
+              <td>Sau trừ ~9–10 tr sơn Stucco &amp; tranh → Dư ròng ~45–55 tr</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="reinvest-grid">
+        <div class="reinvest-item">
+          <span class="step-num">Tái đầu tư 1 • +28 tr</span>
+          <h4>Nâng toàn bộ hệ tủ lên Plywood ENF 18mm</h4>
+          <p>Dùng ngay khoản dư từ cắt vách để nâng cấp toàn nhà từ MDF KES S6 lên <strong>Plywood Bảo Chính ENF 18mm dán cạnh PUR</strong> — chống ẩm, bám vít bền hơn hẳn cho khí hậu Phú Xuyên.</p>
+        </div>
+        <div class="reinvest-item">
+          <span class="step-num">Tái đầu tư 2 • +8–12 tr</span>
+          <h4>Nâng 3 giường Tầng 2 lên Gỗ Sồi Mỹ + Thép hộp</h4>
+          <p>Toàn bộ khung giường gỗ Sồi Mỹ bo tròn R60 sơn Inchem siêu mờ, chân cao 14 cm cho robot hút bụi, thang thép hộp 40×40 + giát nan thẳng khe ≤ 3 cm bảo vệ đệm cao su/lò xo.</p>
+        </div>
+        <div class="reinvest-item">
+          <span class="step-num">Tái đầu tư 3 • +9–10 tr</span>
+          <h4>Sơn hiệu ứng Stucco Master + Tranh &amp; Đèn rọi</h4>
+          <p>Hoàn thiện mảng đầu giường Master bằng sơn hiệu ứng Stucco mờ chuẩn châu Âu kèm tranh khung đồng/sồi cho các phòng — <strong>tổng tiền không tăng mà đẳng cấp nhà tăng hẳn 1 bậc!</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAINTING COORDINATION CHECKLIST -->
+    <section class="panel" id="quy-trinh-son">
+      <h3>🎨 Checklist 4 Bước Phối Hợp Thợ Sơn ↔ Thợ Nội Thất (Áp Dụng Khi Bỏ Vách Ốp)</h3>
+      <div class="steps-grid">
+        <div class="step-box">
+          <strong>1. Tường sau tủ kín vẫn bắt buộc sơn lót kháng kiềm</strong>
+          Các mảng sau tủ áo, tủ giày, tủ trang trí kín không cần lăn 2 nước sơn màu đắt tiền, nhưng <em>bắt buộc lăn đủ 1–2 lớp sơn lót chống kiềm/chống ẩm</em> để tránh mốc âm thầm mùa nồm; nhớ lăn màu lấn vào sau mép tủ 15–20 cm.
+        </div>
+        <div class="step-box">
+          <strong>2. Chia trình tự sơn đúng 2 đợt (không sơn xong 100% trước khi lắp tủ)</strong>
+          Đợt 1: Sơn hoàn thiện 100% trần thạch cao + sơn lót + lăn nước màu 1. Đợt 2: Sau khi thợ nội thất lắp xong toàn bộ tủ &amp; bắn keo viền mới bả vá vết va quẹt và lăn nước màu cuối toàn tường hở.
+        </div>
+        <div class="step-box">
+          <strong>3. Chọn sơn mờ cao cấp dễ lau chùi cho toàn bộ tường bỏ vách</strong>
+          Ưu tiên sơn nội thất bóng mờ nhẹ / mờ lì dễ lau chùi (Jotun Majestic Đẹp Hoàn Hảo mờ hoặc Dulux EasyClean mờ), màu kem cát ấm (warm sand/greige nhẹ) để nền gạch 1200×1200 mm và gỗ sồi hòa vào nhau thật dịu mắt.
+        </div>
+        <div class="step-box">
+          <strong>4. Thi công Sơn hiệu ứng Stucco đầu giường Master sau khi xong trần &amp; điện</strong>
+          Sơn hiệu ứng Stucco/Limewash đầu giường Master thi công sau khi hoàn thiện trần và gắn xong hộp âm đèn tường/ổ cắm, trước khi lắp táp đầu giường và kê giường Sồi vào.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Q Villa • Hồ sơ so sánh trực quan phương án Bỏ Vách Ốp Gỗ Trang Trí (44,58 m²) — Dựng riêng để anh/chị xem thực tế trước khi chốt khối lượng với xưởng nội thất.
+    </footer>
+  </div>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-close" id="lbClose">✕ Đóng (Esc)</button>
+    <img id="lbImg" src="" alt="Xem phóng to" />
+    <div class="lb-caption" id="lbCap"></div>
+  </div>
+
+  <script>
+    // Interactive Before/After Sliders
+    const cards = Array.from(document.querySelectorAll('.room-card'));
+
+    function setCardMode(card, mode) {
+      const stage = card.querySelector('.compare-stage');
+      stage.classList.remove('mode-before', 'mode-after');
+      if (mode === 'before') stage.classList.add('mode-before');
+      if (mode === 'after') stage.classList.add('mode-after');
+      if (mode === 'split') stage.style.setProperty('--pos', '50%');
+
+      card.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+    }
+
+    cards.forEach(card => {
+      const stage = card.querySelector('.compare-stage');
+      let dragging = false;
+
+      function updatePos(clientX) {
+        const rect = stage.getBoundingClientRect();
+        let pct = ((clientX - rect.left) / rect.width) * 100;
+        pct = Math.max(2, Math.min(98, pct));
+        stage.style.setProperty('--pos', pct.toFixed(2) + '%');
+      }
+
+      stage.addEventListener('pointerdown', e => {
+        if (stage.classList.contains('mode-before')) {
+          openLightbox(stage.querySelector('.img-before').src, card.querySelector('h3').textContent + ' — Bản TRƯỚC (Có vách ốp)');
+          return;
+        }
+        if (stage.classList.contains('mode-after')) {
+          openLightbox(stage.querySelector('.img-after').src, card.querySelector('h3').textContent + ' — Bản SAU (Bỏ vách ốp)');
+          return;
+        }
+        dragging = true;
+        stage.setPointerCapture(e.pointerId);
+        updatePos(e.clientX);
+      });
+
+      stage.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        updatePos(e.clientX);
+      });
+
+      stage.addEventListener('pointerup', e => {
+        if (!dragging) return;
+        dragging = false;
+        try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
+      });
+      stage.addEventListener('pointercancel', () => { dragging = false; });
+
+      card.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => setCardMode(card, btn.dataset.mode));
+      });
+
+      const zoomBtn = card.querySelector('[data-zoom]');
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', () => {
+          const img = stage.querySelector('.img-after');
+          openLightbox(img.src, card.querySelector('h3').textContent + ' — Phương án Bỏ Vách Ốp');
+        });
+      }
+    });
+
+    // Global mode toggle
+    document.querySelectorAll('[data-global-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.globalMode;
+        document.querySelectorAll('[data-global-mode]').forEach(b => b.classList.toggle('active', b === btn));
+        cards.forEach(card => setCardMode(card, mode));
+      });
+    });
+
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCap = document.getElementById('lbCap');
+    function openLightbox(src, cap) {
+      lbImg.src = src;
+      lbCap.textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() { lb.classList.remove('open'); }
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    document.querySelectorAll('[data-zoom-src]').forEach(el => {
+      el.addEventListener('click', () => openLightbox(el.dataset.zoomSrc, el.dataset.zoomCap));
+    });
+  </script>
+</body>
+</html>
