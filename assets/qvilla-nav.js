@@ -14,6 +14,31 @@
 
   var NAV_GROUPS = [
     {
+      id: "karma",
+      label: "🪵 Nội Thất KARMA",
+      fullLabel: "🪵 Nội Thất Plywood KARMA ENF 18mm (Mới)",
+      accent: "emerald",
+      sections: [
+        {
+          heading: "🪵 Phối Cảnh 3D Thực Tế 1:1 — Chuẩn Ván KARMA 2025–2026",
+          items: [
+            { href: "noi-that-plywood-karma.html", icon: "🪵", title: "Trang Tổng Hợp Nội Thất Plywood KARMA (5 Không Gian 1:1)", badge: "MỚI • KARMA" },
+            { href: "noi-that-plywood-karma.html#sec-materials", icon: "🎨", title: "Hệ Ván Đồng Bộ (KMC-06 • KMC-038 • KMC-034 • TERRA • STRATA)" },
+            { href: "noi-that-plywood-karma.html#sec-t1", icon: "1️⃣", title: "Tầng 1: Khách TV 75\" • Sofa Kem Trầm • Đảo & Bếp KITPRO" },
+            { href: "noi-that-plywood-karma.html#sec-master", icon: "👑", title: "Tầng 2: Master PA 1C-1 · PA M1 · WIC Cách B (1:1)", badge: "CHỐT" },
+            { href: "noi-that-plywood-karma.html#sec-kids", icon: "🛏️", title: "Tầng 2: 2 Phòng Ngủ Con PN1 & PN2 (1:1 • Đủ 2 PA • 0% TV)" },
+            { href: "noi-that-plywood-karma.html#sec-office", icon: "💻", title: "Tầng 3: Làm Việc Đôi PA Đ2 (1 Nâng Hạ • Vách Gỗ • SHC)" }
+          ]
+        },
+        {
+          heading: "🔎 Tài Liệu So Sánh Liên Quan",
+          items: [
+            { href: "phuong-an-bo-vach-op.html", icon: "✨", title: "So Sánh Trước/Sau Bỏ 44,58 m² Vách Ốp Gỗ Tường" }
+          ]
+        }
+      ]
+    },
+    {
       id: "floors",
       label: "✨ Nội Thất",
       fullLabel: "✨ Nội Thất Theo Tầng (T1 → Tum)",
@@ -79,7 +104,7 @@
         {
           heading: "📐 Hồ Sơ Kỹ Thuật Hoàn Thiện Theo Hạng Mục",
           items: [
-            { href: "op-lat-chia-gach.html", icon: "📐", title: "Chia Khổ Gạch 1m/1m2 T1, Gỗ Xương Cá & 4 WC" },
+            { href: "op-lat-chia-gach.html", icon: "📐", title: "Chia Gạch Chốt AMY 1m2 (VENDOME Ivory) & 4 WC" },
             { href: "tran-thach-cao.html", icon: "✨", title: "Trần Thạch Cao 4 Tầng (T1 → T2 → T3 → Tum)" },
             { href: "ho-so-tran-den-final.html", icon: "📐", title: "Hồ Sơ Final Giao Thợ: 11 Tờ Thạch Cao + 6 Tờ Đèn (176 Bộ)", badge: "FINAL" },
             { href: "kich-ban-chieu-sang-dimmer-3d.html", icon: "🌅", title: "Kịch Bản 3D + Dimmer LED 24V + Thạch Cao & Sân Sau / Đường Luồng", badge: "MỚI · ZEN 3D" },

@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nội Thất Plywood KARMA ENF 18mm — Phối Cảnh 3D Thực Tế 1:1 Q Villa</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --ink: #1e1b17;
+      --muted: #645c52;
+      --line: #e4ddd2;
+      --accent: #8c653d;
+      --accent-dark: #5c4024;
+      --accent-soft: #f4ebe0;
+      --emerald: #10b981;
+      --emerald-ink: #0f6848;
+      --emerald-bg: #e7f6ef;
+      --amber-ink: #8a5600;
+      --amber-bg: #fdf2db;
+      --header-bg: #0f172a;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(30, 27, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Unified Site Header (compatible with assets/qvilla-nav.js) */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      color: #f8fafc;
+    }
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 54px;
+    }
+    header a.brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #f8fafc;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .brand-title h1 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0;
+    }
+
+    /* Main content wrapper */
+    main.wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 22px 18px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e1b17 0%, #332a20 55%, #463728 100%);
+      color: #f7f3ed;
+      border-radius: 22px;
+      padding: 34px 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 42px rgba(30, 27, 23, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 18%, rgba(231, 207, 168, 0.16), transparent 48%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.24;
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+    .hero p.lead {
+      font-size: 0.98rem;
+      color: #e6ddd0;
+      max-width: 900px;
+      margin-bottom: 22px;
+    }
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 13px 15px;
+    }
+    .kpi-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #dfd3c2;
+      margin-bottom: 3px;
+    }
+    .kpi-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: #cfc1ae;
+      margin-top: 2px;
+    }
+
+    /* Quick Jump Pill Bar */
+    .jump-bar {
+      position: sticky;
+      top: 56px;
+      z-index: 80;
+      background: rgba(246, 243, 238, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(30, 27, 23, 0.05);
+    }
+    .jump-bar a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .jump-bar a:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+    .jump-tip {
+      margin-left: auto;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--emerald-ink);
+      background: var(--emerald-bg);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Section Shell */
+    section.room-sec {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 24px 28px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 120px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .sec-tag.emerald {
+      color: var(--emerald-ink);
+      background: var(--emerald-bg);
+    }
+    .sec-head h3 {
+      font-size: clamp(1.2rem, 2.2vw, 1.52rem);
+      line-height: 1.28;
+      color: var(--ink);
+    }
+    .sec-desc {
+      font-size: 0.91rem;
+      color: var(--muted);
+      margin-top: 5px;
+      max-width: 860px;
+    }
+    .sec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .chip.green {
+      background: var(--emerald-bg);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--emerald-ink);
+    }
+    .chip.amber {
+      background: var(--amber-bg);
+      border-color: rgba(217, 119, 6, 0.35);
+      color: var(--amber-ink);
+    }
+
+    /* Official Karma 4-Code Swatch Grid */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .swatch-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .swatch-thumb {
+      height: 148px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      cursor: zoom-in;
+      position: relative;
+    }
+    .swatch-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .swatch-thumb:hover img {
+      transform: scale(1.04);
+    }
+    .swatch-code-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(30, 27, 23, 0.86);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .swatch-body {
+      padding: 13px 14px 14px;
+      flex: 1;
+    }
+    .swatch-role {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+    .swatch-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* 3D Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .gallery-grid.single-lead .shot-card:first-child {
+      grid-column: 1 / -1;
+    }
+    @media (max-width: 860px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid.single-lead .shot-card:first-child {
+        grid-column: auto;
+      }
+    }
+
+    .shot-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .shot-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(30, 27, 23, 0.09);
+    }
+    .shot-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #e8e1d7;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .shot-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+    .shot-media:hover img {
+      transform: scale(1.02);
+    }
+    .shot-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(24, 21, 18, 0.82);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .shot-badge.main-pick {
+      background: linear-gradient(135deg, #059669, #047857);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .shot-badge.backup-pick {
+      background: rgba(120, 74, 28, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .sub-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 12px;
+      padding: 10px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+    }
+    .sub-head.emerald {
+      border-left-color: var(--emerald);
+      background: #f3fbf7;
+    }
+    .sub-head h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+    }
+    .sub-head span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .shot-zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(24, 21, 18, 0.78);
+      color: #f8f5ef;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+    .shot-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .shot-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .shot-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .code-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .kcode {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .kdot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      flex: none;
+    }
+    .dot-038 { background: #cfc9c2; }
+    .dot-034 { background: #e3e2dd; }
+    .dot-013 { background: #c0a47f; }
+    .dot-006 { background: #a87e4f; }
+    .dot-012 { background: #261d17; }
+    .dot-030 { background: #1e1d1c; }
+    .dot-terra { background: #d6c5ae; }
+    .dot-strata { background: linear-gradient(90deg, #75533a 0%, #d6b26f 50%, #75533a 100%); }
+    .dot-taupe { background: #a69583; }
+    .dot-cognac { background: #9b592c; }
+    .dot-oak { background: #b58d5e; }
+    .dot-wall { background: #ebe5d9; }
+
+    /* Callout Banner */
+    .callout {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    .callout.emerald {
+      background: var(--emerald-bg);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #0b4a33;
+    }
+    .callout.amber {
+      background: var(--amber-bg);
+      border-color: rgba(217, 119, 6, 0.35);
+      color: #6b4100;
+    }
+
+    /* Spec Table */
+    .spec-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-top: 10px;
+    }
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: var(--surface);
+    }
+    table.spec-table th, table.spec-table td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    table.spec-table th {
+      background: var(--surface-soft);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    table.spec-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Fullscreen Zoom Lightbox Modal */
+    .lb-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(10, 12, 16, 0.94);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      color: #f8fafc;
+    }
+    .lb-overlay.open {
+      display: flex;
+    }
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(15, 23, 42, 0.92);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      flex: none;
+    }
+    .lb-caption {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f8fafc;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .lb-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: none;
+    }
+    .lb-btn {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .lb-btn:hover {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: #10b981;
+    }
+    .lb-btn.close-btn {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+    .lb-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: none;
+    }
+    .lb-stage img {
+      max-width: 94vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 6px;
+      transform-origin: center center;
+      transition: transform 0.14s ease;
+      cursor: grab;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .lb-stage img.dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+    .lb-nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 10;
+    }
+    .lb-nav-arrow:hover {
+      background: rgba(16, 185, 129, 0.45);
+      border-color: #10b981;
+    }
+    .lb-prev { left: 14px; }
+    .lb-next { right: 14px; }
+    .lb-foot {
+      padding: 9px 18px;
+      background: rgba(15, 23, 42, 0.92);
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 0.79rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    footer.page-foot {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-top: 10px;
+    }
+    footer.page-foot a {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 24px 18px; }
+      section.room-sec { padding: 18px 15px 20px; }
+      .jump-tip { display: none; }
+      .lb-nav-arrow { width: 36px; height: 36px; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" title="Về Trang Chủ Q Villa">
+        <span class="brand-badge">🪵 KARMA ENF</span>
+        <div class="brand-title">
+          <h1>Nội Thất Plywood KARMA — Phối Cảnh 3D Thực Tế 1:1 Q Villa</h1>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng Q Villa">
+        <a href="index.html">🏠 Trang Chủ</a>
+        <a href="noi-that-plywood-karma.html" aria-current="page">🪵 Nội Thất KARMA</a>
+        <a href="phuong-an-bo-vach-op.html">✨ Bỏ Vách Ốp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-eyebrow">🪵 Phiên Bản Riêng Chuẩn Cốt Ván Plywood KARMA ENF 18mm • Album Chính Hãng 2025–2026</div>
+      <h2>Toàn Bộ Phối Cảnh 3D Thực Tế Khóa 1:1 Theo Bảng Mã Ván KARMA</h2>
+      <p class="lead">
+        Trang chuyên biệt tổng hợp toàn bộ <strong>5 không gian trọng tâm</strong> (Phòng Khách + Bếp T1 · Master PA 1C-1 T2 · 2 Phòng Ngủ Con T2 · Phòng Làm Việc T3), dựng trực tiếp từ mô hình tỷ lệ 1:1 và áp chính xác <strong>4 mã bề mặt thật từ Album điện tử KARMA 2025–2026</strong> (<code>KMC-038</code> · <code>KMC-034</code> · <code>KMC-013</code> · <code>KMC-012</code>) trên nền gạch <strong>1200×1200 mm AMYGRES VENDOME Ivory</strong> &amp; sơn <strong>Dulux Kem Be 40YY 83/043</strong>.
+      </p>
+      <div class="hero-kpis">
+        <div class="kpi">
+          <div class="kpi-label">Cốt ván tiêu chuẩn</div>
+          <div class="kpi-val">Plywood Karma ENF 18mm</div>
+          <div class="kpi-sub">Keo PUR full 4 cạnh • Hậu 6–9mm soi rãnh</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Hệ mã ván KARMA chuẩn</div>
+          <div class="kpi-val">KMC-06 · 038 · 034 · 013 · 012</div>
+          <div class="kpi-sub">Phòng Khách Sồi ấm KMC-06 + TERRA/STRATA • T2/T3 kem thanh thoát</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Nguyên tắc đã khóa</div>
+          <div class="kpi-val">TV Khách cân tâm • 0% TV T2</div>
+          <div class="kpi-sub">Khách TV 75" cân trục 2,50m • Giữ vách Master • Bỏ ốp tường phòng khác</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Giường &amp; Nền sàn thực tế</div>
+          <div class="kpi-val">Sồi Mỹ 14cm • Gạch 1m2</div>
+          <div class="kpi-sub">3 giường T2 gỗ Sồi thịt • Nền gạch 1200×1200</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STICKY JUMP BAR -->
+    <nav class="jump-bar" aria-label="Đi nhanh tới từng không gian">
+      <a href="#sec-materials">🎨 Mã Ván &amp; Giải Phẫu</a>
+      <a href="#sec-t1">1️⃣ Khách &amp; Bếp T1 (Đã nâng cấp)</a>
+      <a href="#sec-master">👑 Master T2 PA M1 · Cách B (1:1)</a>
+      <a href="#sec-kids">🛏️ PN1 &amp; PN2 T2 (1:1 · 2 PA)</a>
+      <a href="#sec-office">💻 Làm Việc T3 (Chốt PA Đ2)</a>
+      <a href="#sec-spec">📋 Quy Cách Giao Xưởng</a>
+      <span class="jump-tip">🔍 Bấm vào bất kỳ ảnh nào để phóng to tới 300%</span>
+    </nav>
+
+    <!-- SECTION 1: MATERIALS & OPEN-DOOR + MACRO PROOF -->
+    <section id="sec-materials" class="room-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag emerald">Bước 1 • Khóa Đúng Mã Ván Từ Album KARMA 2025–2026</span>
+          <h3>Hệ 4 Mã Bề Mặt Thực Tế &amp; Giải Phẫu Chi Tiết 1 Sản Phẩm Hoàn Thiện</h3>
+          <p class="sec-desc">
+            Toàn bộ tủ nhà Q Villa khóa chung <strong>1 cốt ván duy nhất (Plywood Karma ENF 18mm cho cả thùng &amp; cánh)</strong>, chỉ phân tầng <strong>bề mặt phủ Melamine</strong> có chủ đích giữa cánh ngoài, thùng bên trong và khoang hở. Xem catalog gốc tại <a href="https://karma.vn/san-pham/" target="_blank" rel="noopener" style="color:var(--accent-dark);font-weight:700;">karma.vn/san-pham</a> và <a href="https://flbook.com.cn/c/NAcPMeYq1p" target="_blank" rel="noopener" style="color:var(--accent-dark);font-weight:700;">Album KARMA 2025–2026</a>.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 REAL SWATCH CARDS -->
+      <div class="swatch-grid">
+        <article class="swatch-card">
+          <div class="swatch-thumb" data-zoom-src="assets/karma_3d/swatches_karma_real.png" data-zoom-title="Bảng 4 mã ván thực tế trích trực tiếp từ Album điện tử KARMA 2025–2026">
+            <img src="assets/karma_3d/swatch_KMC038.png" alt="Mẫu ván thật KARMA KMC-038 Cashmere kem be mờ" loading="lazy" />
+            <span class="swatch-code-badge">KMC-038</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-role">Cánh tủ &amp; Mặt hồi lộ ngoài (Cashmere Kem Be Mờ)</div>
+            <p class="swatch-note">Bề mặt lì mịn chống bám vân tay, phủ cân bằng cả 2 mặt cánh &amp; tấm hồi bo cong R80. Mã dự phòng sáng nhẹ hơn: <strong>KMC-025</strong>.</p>
+          </div>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-thumb" data-zoom-src="assets/karma_3d/swatches_karma_real.png" data-zoom-title="Bảng 4 mã ván thực tế trích trực tiếp từ Album điện tử KARMA 2025–2026">
+            <img src="assets/karma_3d/swatch_KMC034.png" alt="Mẫu ván thật KARMA KMC-034 vân vải Linen sáng" loading="lazy" />
+            <span class="swatch-code-badge">KMC-034</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-role">Thùng tủ &amp; Hậu tủ bên trong (Vân Vải Linen Sáng)</div>
+            <p class="swatch-note">Sợi vải dệt dọc mịn sáng dùng đồng nhất cho toàn bộ thùng tủ kín &amp; hậu 6–9mm cả 3 tầng — mở tủ ra cực sáng, sang chuẩn boutique và giảm hao hụt cắt ván.</p>
+          </div>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-thumb" data-zoom-src="assets/karma_3d/swatches_karma_real.png" data-zoom-title="Bảng 4 mã ván thực tế trích trực tiếp từ Album điện tử KARMA 2025–2026">
+            <img src="assets/karma_3d/swatch_KMC013.png" alt="Mẫu ván thật KARMA KMC-013 vân gỗ Sồi mật sáng" loading="lazy" />
+            <span class="swatch-code-badge">KMC-013</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-role">Hốc mở • Bàn phấn • Bàn học • Tủ sách (Vân Sồi Mật)</div>
+            <p class="swatch-note">Vân gỗ thẳng tinh tế, dùng cho mọi khoang không cánh, mặt bàn, vách đầu giường Master &amp; ngăn kéo trong. Mã ấm hơn chút: <strong>KMC-06</strong>.</p>
+          </div>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-thumb" data-zoom-src="assets/karma_3d/swatches_karma_real.png" data-zoom-title="Bảng 4 mã ván thực tế trích trực tiếp từ Album điện tử KARMA 2025–2026">
+            <img src="assets/karma_3d/swatch_KMC012.png" alt="Mẫu ván thật KARMA KMC-012 vân gỗ Óc Chó trầm" loading="lazy" />
+            <span class="swatch-code-badge">KMC-012</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-role">Điểm nhấn sang trọng (Vân Óc Chó Trầm)</div>
+            <p class="swatch-note">Dùng có tiết chế tại tủ rượu cánh kính T1, tủ trưng bày góc Tây Nam Master và kệ sách đèn LED Phòng Làm Việc T3. Mã nâu sáng hơn: <strong>KMC-017</strong>.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- OPEN-DOOR & MACRO PROOF -->
+      <div class="gallery-grid">
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/demo_open_wardrobe.jpg" data-zoom-title="Giải phẫu hoàn thiện mở cánh 95°: Cánh KMC-038 • Thùng vải KMC-034 • Hốc mở &amp; ngăn kéo KMC-013 • Thanh căng chống cong Hafele">
+            <img src="assets/karma_3d/demo_open_wardrobe.jpg" alt="Tủ áo kịch trần hoàn thiện mở cánh 95 độ chuẩn Plywood Karma" loading="lazy" />
+            <span class="shot-badge">GIẢI PHẪU 1 • MỞ CÁNH 95°</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 300%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Soi đủ 5 vị trí ván trên 1 chiếc tủ thật (Tủ Vách Master 1,69 × 2,95 m)</div>
+            <p class="shot-desc">
+              Cánh trái đóng &amp; hồi bo cong R80 bên phải dùng <strong>KMC-038</strong>; mở cánh phải 95° lộ mặt sau cánh phủ cân bằng 2 mặt, <strong>5 bản lề giảm chấn + thanh căng chống cong Hafele</strong> chạy dọc cánh cao 2,95m; toàn bộ thùng &amp; hậu soi rãnh bên trong dùng vân vải <strong>KMC-034</strong> sáng rực; hốc túi xách &amp; 2 ngăn kéo trong dùng vân Sồi <strong>KMC-013</strong>.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-038"></span>Cánh + Hồi R80: KMC-038</span>
+              <span class="kcode"><span class="kdot dot-034"></span>Thùng trong: KMC-034</span>
+              <span class="kcode"><span class="kdot dot-013"></span>Hốc mở + Ngăn kéo: KMC-013</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/demo_macro_joinery.jpg" data-zoom-title="Cận cảnh Macro: Đường dán cạnh keo PUR khít tuyệt đối • Bản lề inox bám cốt Plywood • Vân vải Linen KMC-034 • 2 cục mẫu cắt lộ lõi Plywood 18mm nhiều lớp">
+            <img src="assets/karma_3d/demo_macro_joinery.jpg" alt="Cận cảnh Macro đường dán cạnh PUR, bản lề và mặt cắt lõi Plywood Karma 18mm" loading="lazy" />
+            <span class="shot-badge">GIẢI PHẪU 2 • MACRO LÕI 18MM &amp; PUR</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 300%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Ảnh Macro nghiệm thu tại xưởng: Keo PUR, Bản lề, Vân Linen &amp; Lõi Plywood</div>
+            <p class="shot-desc">
+              Phóng to thấy rõ từng sợi dệt dọc của <strong>KMC-034</strong> dưới thanh LED âm 3000K, mép cánh <strong>KMC-038</strong> dán keo <strong>PUR</strong> khít không đường keo trắng, bản lề inox bắt chắc vào cốt ván ép và 2 mẫu cắt thực tế lộ rõ <strong>11–13 lớp lạng Plywood ép chéo đặc ruột không rỗng mắt</strong>.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-038"></span>Keo PUR full 4 cạnh</span>
+              <span class="kcode"><span class="kdot dot-034"></span>Thớ vải Linen KMC-034</span>
+              <span class="kcode"><span class="kdot dot-013"></span>Lõi Plywood ENF 18mm</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FLOOR 1 LIVING + FOYER + KITCHEN/DINING -->
+    <section id="sec-t1" class="room-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag emerald">Không Gian 1 • Tầng 1 — Đã Nâng Cấp Chi Tiết Phòng Khách &amp; Tiền Sảnh</span>
+          <h3>Phòng Khách Gỗ Sồi Ấm KMC-06 · Sofa PA S4-Plus Kem Trầm (+2 Backup) · Vách TV Cân Tâm 4,22m</h3>
+          <p class="sec-desc">
+            Khóa 100% tỷ lệ 1:1 mặt bằng Tầng 1 (trục tâm <strong>X = 2,50 m</strong> thẳng hàng Quạt trần – Vách TV 75" – Bàn trà – Sofa 2,70m). Chuyển chủ đạo Phòng Khách &amp; Tiền Sảnh sang <strong>Gỗ Sồi Ấm KMC-06</strong> phối đá/điểm nhấn KARMA, giữ nguyên chủ trương <strong>bỏ vách gỗ ốp tường sảnh/cầu thang</strong> và chốt trọn bộ <strong>Sofa + Bàn trà dễ vệ sinh, ngồi sang – nằm sướng</strong> kèm 2 phương án Backup rõ ràng.
+          </p>
+        </div>
+        <div class="sec-pills">
+          <span class="chip green">Chốt: PA S4-Plus Kem Trầm</span>
+          <span class="chip green">2 Backup: Da Cognac &amp; Gỗ Sồi S2</span>
+          <span class="chip">Trục TV–Sofa cân tâm 2,50m</span>
+          <span class="chip amber">Tủ Bếp Chính: Đơn Vị Riêng</span>
+        </div>
+      </div>
+
+      <!-- 2A: SOFA & COFFEE TABLE (PRIMARY + 2 BACKUPS) -->
+      <div class="sub-head emerald">
+        <h4>🛋️ 1A. Bộ Sofa (2,70 m) &amp; Bàn Trà Phòng Khách — Chốt Chính PA S4-Plus Kem Trầm + 2 Phương Án Backup</h4>
+        <span>Ngồi sang · Nằm sướng · Gầm 14 cm robot · Da Microfiber dễ lau · ~32–44 triệu</span>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t1_sofa_main_taupe_day.jpg" data-zoom-title="CHỐT CHÍNH (Ban ngày) • Sofa PA S4-Plus Da Microfiber Kem Trầm (Warm Taupe) tay đệm vát êm + Đôn 85×85 gầm 14cm + Bàn trà đôi Đá Nung Kết PA S5 (Sahara Noir &amp; Travertine mờ) + Thảm dệt phẳng">
+            <img src="assets/karma_3d/t1_sofa_main_taupe_day.jpg" alt="Phương án chính PA S4-Plus màu Kem Trầm Warm Taupe chế độ ban ngày và bàn trà đá nung kết PA S5" loading="lazy" />
+            <span class="shot-badge main-pick">⭐ CHỐT CHÍNH • PA S4-PLUS KEM TRẦM (BAN NGÀY)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 300%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">PA S4-Plus Kem Trầm (Warm Taupe) × Bàn Đá Nung Kết PA S5 — Chế Độ Tiếp Khách Ban Ngày</div>
+            <p class="shot-desc">
+              Bọc <strong>Da Microfiber loại 1 màu Kem Trầm (Taupe)</strong> sáng phòng, tinh tế và giấu vết bẩn tốt hơn hẳn màu trắng kem; <strong>tay vịn gối đệm dày vát êm</strong> gối đầu xem TV cực sướng; chân thép đen/đồng <strong>cao 14 cm</strong> cho robot hút bụi. Đi kèm cặp <strong>Bàn trà đôi Đá Nung Kết PA S5</strong> (Sahara Noir đen chỉ vàng + Travertine mờ kín lỗ trên thân Plywood phẳng trơn) &amp; <strong>thảm dệt phẳng flatweave</strong>.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-taupe"></span>Da Microfiber Kem Trầm</span>
+              <span class="kcode"><span class="kdot dot-030"></span>Đá Nung Kết Sahara Noir + Travertine</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>Gầm 14cm • Thảm Flatweave</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t1_sofa_main_taupe_lmode.jpg" data-zoom-title="CHỐT CHÍNH (Chế độ Buổi Tối Ghép Chữ L) • Đẩy sát đôn 85×85 cm vào ghế trái biến thành Sofa Chữ L nằm xem phim thoải mái 2 người mà lối cầu thang &amp; rèm V1 vẫn thoáng 100%">
+            <img src="assets/karma_3d/t1_sofa_main_taupe_lmode.jpg" alt="Phương án chính PA S4-Plus màu Kem Trầm chế độ buổi tối ghép đôn thành chữ L nằm xem phim" loading="lazy" />
+            <span class="shot-badge main-pick">⭐ CHỐT CHÍNH • CHẾ ĐỘ GHÉP CHỮ L XEM PHIM</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 300%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">PA S4-Plus Kem Trầm — Buổi Tối Đẩy Đôn 85×85 Thành Sofa Chữ L Nằm Duỗi Chân</div>
+            <p class="shot-desc">
+              Đôn vuông lớn <strong>85 × 85 cm</strong> (cao bằng khít mặt đệm 42–43 cm, chân lót nỉ trượt nhẹ trên sàn gạch) đẩy sát góc trái tạo thành ghế dài L-chaise rộng rãi. Lòng ngồi sâu <strong>62–65 cm</strong> mút K43 + bông mềm cho phép 1 người duỗi chân góc L và 1 người nằm gối đầu lên tay đệm vát bên phải mà lối đi cầu thang &amp; rèm V1 vẫn thông thoáng 100%.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-taupe"></span>Đôn ghép chữ L: 85×85 cm</span>
+              <span class="kcode"><span class="kdot dot-006"></span>Dự toán trọn bộ: ~32–44 tr</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t1_sofa_backup1_cognac_day.jpg" data-zoom-title="BACKUP 1 (Dùng Da) • PA S4-Plus Da Microfiber Nâu Cognac/Caramel chế độ ban ngày + Bàn Đá Nung Kết PA S5 — Giấu bẩn cực tốt cho nhà có 2 bé nhỏ">
+            <img src="assets/karma_3d/t1_sofa_backup1_cognac_day.jpg" alt="Phương án Backup 1 dùng da PA S4-Plus màu Nâu Cognac chế độ ban ngày" loading="lazy" />
+            <span class="shot-badge backup-pick">🔄 BACKUP 1 (DÙNG DA) • PA S4-PLUS NÂU COGNAC</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Backup 1 (Phương Án Dùng Da) — PA S4-Plus Màu Nâu Cognac (Giấu Bẩn Số 1)</div>
+            <p class="shot-desc">
+              Giữ nguyên 100% form công thái học ngồi sang – nằm sướng của <strong>PA S4-Plus</strong> + bàn Đá Nung Kết <strong>PA S5</strong>, đổi sắc da sang <strong>Nâu Cognac / Caramel</strong> ấm đậm kiểu biệt thự Ý. Ưu thế tuyệt đối: <strong>giấu vết bẩn tốt nhất</strong> với nhà có trẻ nhỏ và ăn rơ hoàn hảo với bộ ghế ăn / cửa Lim D1.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-cognac"></span>Da Microfiber Nâu Cognac</span>
+              <span class="kcode"><span class="kdot dot-030"></span>Bàn Đá Nung Kết PA S5</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t1_sofa_backup1_cognac_lmode.jpg" data-zoom-title="BACKUP 1 (Ghép Chữ L) • PA S4-Plus Nâu Cognac khi đẩy sát đôn 85×85 cm tạo Sofa chữ L xem phim buổi tối">
+            <img src="assets/karma_3d/t1_sofa_backup1_cognac_lmode.jpg" alt="Phương án Backup 1 PA S4-Plus Nâu Cognac chế độ ghép chữ L" loading="lazy" />
+            <span class="shot-badge backup-pick">🔄 BACKUP 1 (DÙNG DA) • COGNAC GHÉP CHỮ L</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Backup 1 (Chế Độ Ghép Chữ L) — Nâu Cognac Khi Nằm Xem Phim Buổi Tối</div>
+            <p class="shot-desc">
+              Minh họa chế độ tối của bản Backup da Cognac: đẩy đôn 85×85 cm vào góc trái, vắt thêm chiếc chăn dệt mỏng màu yến mạch tạo góc thư giãn gia đình cực ấm áp và gọn gàng, cuối ngày vệ sinh nhanh chỉ bằng 1 lần lau khăn ẩm.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-cognac"></span>Cognac L-Chaise 85×85</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>Gầm 14cm robot hút sạch</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card" style="grid-column: 1 / -1;">
+          <div class="shot-media" style="aspect-ratio: 21 / 9;" data-zoom-src="assets/karma_3d/t1_sofa_backup2_oak_s2.jpg" data-zoom-title="BACKUP 2 (Dùng Gỗ Sồi Mỹ + Plywood) • PA S2 Bệ Gỗ Sồi Mỹ tích hợp 2 táp tay để trà (đổi đệm sang Da Microfiber chống bẩn) + Bàn trà hộp bo góc R120 Plywood Karma KMC-06 có 2 ngăn kéo &amp; mặt đá chống thấm">
+            <img src="assets/karma_3d/t1_sofa_backup2_oak_s2.jpg" alt="Phương án Backup 2 dùng gỗ PA S2 bệ gỗ Sồi Mỹ có 2 táp tay và bàn trà hộp Plywood bo cong R120" loading="lazy" />
+            <span class="shot-badge backup-pick">🔄 BACKUP 2 (DÙNG GỖ SỒI + PLYWOOD) • PA S2 BỆ SỒI CÓ TÁP TAY &amp; BÀN HỘP R120</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 300%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Backup 2 (Phương Án Dùng Gỗ) — Sofa Bệ Gỗ Sồi Mỹ PA S2 (2 Táp Tay Phẳng) × Bàn Hộp Plywood R120</div>
+            <p class="shot-desc">
+              Phương án dự phòng đồng bộ chất gỗ Sồi ấm với Vách TV &amp; Tủ giày: <strong>khung bệ Gỗ Sồi Mỹ tự nhiên mặt phẳng không nan sọc</strong> (dễ lau bụi, gầm cao 14 cm cho robot), tích hợp sẵn <strong>2 táp tay gỗ</strong> để cốc trà/điều khiển rất tiện (khi đặt đóng khuyên đổi vỏ đệm sang <strong>Da Microfiber Kem Trầm</strong> để dễ lau &amp; thêm gối tay tựa êm khi nằm). Bàn trà hộp bo góc an toàn <strong>R120 Plywood Karma KMC-06</strong> có 2 ngăn kéo ray âm &amp; mặt đá nung kết mờ (dự toán trọn bộ ~36–48 tr).
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-oak"></span>Bệ Gỗ Sồi Mỹ + 2 Táp phẳng</span>
+              <span class="kcode"><span class="kdot dot-006"></span>Bàn hộp R120: Plywood KMC-06</span>
+              <span class="kcode"><span class="kdot dot-taupe"></span>Đệm khuyên dùng: Da Microfiber</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 2B: CENTERED 4.22m TV WALL (3 OPTIONS) & WARM OAK FOYER -->
+      <div class="sub-head">
+        <h4>📺 1B. Vách TV Cân Tâm 4,22m (Trục X = 2,50m · 3 Phương Án KARMA) &amp; Tiền Sảnh Sồi Ấm KMC-06</h4>
+        <span>Giữ 3 phương án Vách TV cân tâm để 2 vợ chồng bấm phóng to chọn 1 bản chốt cuối</span>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t1_living_tv_paa_terra.jpg" data-zoom-title="Vách TV Cân Tâm PA A • KARMA TERRA Organic Luxury: Cánh trái đá Terracotta 86cm + Tâm 2,52m đá Travertine &amp; TV 75&quot; cân tâm Sofa + Tủ kính Sồi 84cm + Kệ treo KMC-06 dài 4,18m">
+            <img src="assets/karma_3d/t1_living_tv_paa_terra.jpg" alt="Vách TV cân tâm PA A KARMA TERRA kết hợp gỗ Sồi ấm KMC-06" loading="lazy" />
+            <span class="shot-badge">VÁCH TV • PA A — KARMA TERRA × SỒI KMC-06</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">PA A — KARMA TERRA (Đá Travertine + Terracotta) × Sồi Ấm KMC-06</div>
+            <p class="shot-desc">
+              Mở rộng trọn mảng tường <strong>4,22 m</strong> cân trục tuyệt đối với Sofa: cánh trái 86 cm ốp đá <strong>Terracotta</strong>, tâm 2,52 m đá <strong>Travertine rỗ khí</strong> treo TV 75" + loa thanh, phải 84 cm tủ kính bo cong &amp; kệ treo liền 4,18 m bằng <strong>KMC-06</strong>. Gu Organic Resort rất ăn khớp với Sofa Kem Trầm Taupe.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-terra"></span>KARMA TERRA</span>
+              <span class="kcode"><span class="kdot dot-006"></span>Kệ + Tủ kính: KMC-06</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t1_living_tv_pab_strata.jpg" data-zoom-title="Vách TV Cân Tâm PA B • KARMA STRATA Maybach × Đá Cẩm Thạch Vân Vàng KMC-026: Cánh trái gỗ chỉ đồng STRATA 86cm + Tâm 2,52m đá KMC-026 &amp; TV 75&quot; + Tủ kính hậu STRATA 84cm">
+            <img src="assets/karma_3d/t1_living_tv_pab_strata.jpg" alt="Vách TV cân tâm PA B KARMA STRATA chỉ đồng kết hợp đá cẩm thạch vân vàng KMC-026" loading="lazy" />
+            <span class="shot-badge">VÁCH TV • PA B — KARMA STRATA × ĐÁ KMC-026</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">PA B — KARMA STRATA (Gỗ Chỉ Đồng Maybach) × Đá Cẩm Thạch KMC-026</div>
+            <p class="shot-desc">
+              Cánh trái 86 cm &amp; hậu tủ kính phải dùng dòng gỗ cao cấp <strong>KARMA STRATA</strong> chạy chỉ vàng đồng sắc nét; tâm 2,52 m ốp đá sáng vân vàng <strong>KMC-026</strong> cân tâm TV 75" &amp; loa decor. Phong cách Penthouse 5 sao gọn gàng, sáng thoáng.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-006"></span>KARMA STRATA</span>
+              <span class="kcode"><span class="kdot dot-terra"></span>Tâm đá: KMC-026</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t1_living_tv_pac_blackgold.jpg" data-zoom-title="Vách TV Cân Tâm PA C • Đá Đen Vân Vàng KMC-030 (ăn rơ 100% bàn trà Sahara Noir PA S5) × Full Gỗ Sồi Ấm KMC-06 4,22m + Hắt LED Halo">
+            <img src="assets/karma_3d/t1_living_tv_pac_blackgold.jpg" alt="Vách TV cân tâm PA C Đá đen vân vàng KMC-030 trên nền full gỗ Sồi ấm KMC-06" loading="lazy" />
+            <span class="shot-badge">VÁCH TV • PA C — ĐÁ ĐEN KMC-030 × FULL SỒI KMC-06</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">PA C — Đá Đen Vân Vàng KMC-030 × Full Sồi KMC-06 (Ăn Rơ Nhất Bàn Trà S5!)</div>
+            <p class="shot-desc">
+              Toàn bộ nền 4,22 m + tủ kính + kệ treo dùng <strong>100% Gỗ Sồi Ấm KMC-06</strong>, nổi bật khối giật cấp <strong>Đá đen chỉ vàng KMC-030</strong> hắt LED halo giúp TV 75" gần như "tàng hình" vào mặt đá — đồng điệu tuyệt đối với mặt bàn trà đá đen Sahara Noir <strong>PA S5</strong> và làm nổi bật bộ Sofa Kem Trầm!
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-030"></span>Khối tâm: Đá KMC-030</span>
+              <span class="kcode"><span class="kdot dot-006"></span>Nền + Tủ + Kệ: Full KMC-06</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t1_02_foyer_shoe_warm_oak.jpg" data-zoom-title="Tiền Sảnh Đồng Bộ • Chuyển 100% cánh Tủ Giày kịch trần sang Gỗ Sồi Ấm KMC-06 + Hốc ghế thay giày &amp; gương tròn LED ốp đá KARMA TERRA (giữ nguyên bỏ vách ốp tường sảnh)">
+            <img src="assets/karma_3d/t1_02_foyer_shoe_warm_oak.jpg" alt="Tiền Sảnh Tầng 1 tủ giày kịch trần gỗ Sồi ấm KMC-06 và hốc đá KARMA TERRA" loading="lazy" />
+            <span class="shot-badge main-pick">⭐ TIỀN SẢNH • TỦ GIÀY SỒI ẤM KMC-06 &amp; TERRA</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Tiền Sảnh D1 (Đã Nâng Cấp) — Tủ Giày Kịch Trần Sồi Ấm KMC-06 + Hốc Đá TERRA</div>
+            <p class="shot-desc">
+              Chuyển toàn bộ cánh tủ giày kịch trần cạnh cửa Lim D1 từ màu kem sang <strong>Gỗ Sồi Ấm KMC-06</strong> có gầm thoáng cho robot, ghép hốc ngồi thay giày + gương tròn LED ốp <strong>đá Travertine KARMA TERRA</strong>. Vẫn giữ nguyên tường sảnh &amp; cầu thang sơn Dulux Kem Be phẳng (bỏ sạch vách gỗ ốp sảnh).
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-006"></span>Cánh tủ giày: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-terra"></span>Hốc gương: KARMA TERRA</span>
+              <span class="kcode"><span class="kdot dot-034"></span>Thùng trong: KMC-034</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 2C: DINING / ISLAND / OPPOSITE CABINET / KITPRO MATTE GLASS KITCHEN -->
+      <div class="sub-head emerald">
+        <h4>🍽️ 1C. Bàn Ăn (2,20m) · Đảo Vuông Góc (1,40m) · Tủ Đối Diện (2,88m) &amp; Bếp Cánh Kính Mờ KITPRO</h4>
+        <span>Chốt Đảo vuông góc giật lùi 22cm (bỏ đảo song song) • Chốt Cánh kính mờ lụa chống chói 4000K CRI 97</span>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t1_kd_kitpro_2tone_k2.jpg" data-zoom-title="KỊCH BẢN 1 (Đề xuất số 1 — Đồng bộ 10/10 Tầng 1) • Tủ bếp KITPRO Inox cánh kính mờ lụa 2 tông (Trên VH-04 Kem Be + Dưới VH-10 Nâu Mocha viền champagne) × Đảo Sồi KMC-06 giật lùi 22cm + Bàn ăn Đá Nung Kết Sahara Noir &amp; 8 ghế Kem Trầm (PA K2)">
+            <img src="assets/karma_3d/t1_kd_kitpro_2tone_k2.jpg" alt="Kịch bản 1 Tủ bếp cánh kính mờ KITPRO 2 tông VH-04 và VH-10 ghép PA K2 Sahara Noir và ghế Kem Trầm" loading="lazy" />
+            <span class="shot-badge main-pick">🏆 KỊCH BẢN 1 • KITPRO KÍNH MỜ VH-04/10 × PA K2</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 300%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Kịch Bản 1 (Đồng Bộ 10/10 Phòng Khách) — KITPRO Kính Mờ 2 Tông × Bàn Sahara Noir &amp; Ghế Kem Trầm</div>
+            <p class="shot-desc">
+              Tủ bếp Inox <strong>KITPRO</strong> đổi sang <strong>kính mờ lụa chống chói</strong> (Trên <strong>VH-04</strong> Kem Be + Dưới <strong>VH-10</strong> Nâu Mocha, tay nắm âm nhôm champagne chạy suốt cạnh, LED 4000K khớp đèn trần CRI 97). Ghép cùng <strong>PA K2</strong>: Đảo bo cong phẳng <strong>Sồi KMC-06</strong> giật lùi 22cm + Bàn ăn Đá Nung Kết <strong>Sahara Noir</strong> &amp; 8 ghế da <strong>Kem Trầm</strong> đồng bộ 100% Sofa &amp; Bàn trà!
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-038"></span>KITPRO Mờ: VH-04 + VH-10</span>
+              <span class="kcode"><span class="kdot dot-006"></span>Đảo: Sồi KMC-06</span>
+              <span class="kcode"><span class="kdot dot-030"></span>Bàn: Sahara Noir</span>
+              <span class="kcode"><span class="kdot dot-taupe"></span>8 Ghế Kem Trầm</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t1_kd_kitpro_fullvh04_k1.jpg" data-zoom-title="KỊCH BẢN 2 (Sáng Tối Giản Rộng Thoáng) • Tủ bếp KITPRO Inox Full kính mờ lụa VH-04 Kem Be viền champagne × Đảo bo cong Sồi KMC-06 giật lùi 22cm + Bàn ăn Đá Nung Kết Travertine mờ &amp; 8 ghế da Cognac (PA K1)">
+            <img src="assets/karma_3d/t1_kd_kitpro_fullvh04_k1.jpg" alt="Kịch bản 2 Tủ bếp cánh kính mờ KITPRO Full VH-04 ghép đảo Sồi KMC-06 và bàn ăn Travertine PA K1" loading="lazy" />
+            <span class="shot-badge backup-pick">🥈 KỊCH BẢN 2 • KITPRO FULL VH-04 × ĐẢO SỒI &amp; PA K1</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 300%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Kịch Bản 2 (Sáng Thoáng Tối Giản) — KITPRO Full Kính Mờ VH-04 × Đảo Sồi &amp; Bàn Travertine</div>
+            <p class="shot-desc">
+              Cả dãy tủ bếp trên &amp; dưới dùng đồng nhất <strong>Kính mờ lụa VH-04 Kem Be</strong> liền khối tạo cảm giác bếp siêu rộng và nhẹ mắt, tôn nổi trọn vẹn thân <strong>Đảo bo cong Gỗ Sồi Ấm KMC-06</strong> cùng <strong>Bàn ăn Đá Nung Kết Travertine mờ</strong> bo góc R100 &amp; 8 ghế da Microfiber Nâu Cognac.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-038"></span>KITPRO Mờ: Full VH-04</span>
+              <span class="kcode"><span class="kdot dot-006"></span>Đảo + Trụ bàn: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-terra"></span>Bàn: Travertine mờ</span>
+              <span class="kcode"><span class="kdot dot-cognac"></span>8 Ghế Cognac</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t1_kd_c9_k2_saharanoir.jpg" data-zoom-title="Tủ Đối Diện Tủ Bếp 2,88m (PA K2 — Ăn rơ Kịch bản 1) • 3 khoang: Tủ Kho 73cm + Hốc đáy 22cm giấu Robot · Quầy Coffee 1,30m ốp Đá Sahara Noir · Tủ Rượu kính 85cm thùng Óc Chó KMC-012 + Đảo Sồi KMC-06">
+            <img src="assets/karma_3d/t1_kd_c9_k2_saharanoir.jpg" alt="Tủ đối diện tủ bếp 2,88m phương án PA K2 gỗ Sồi KMC-06 hốc đá đen Sahara Noir và tủ rượu Óc Chó" loading="lazy" />
+            <span class="shot-badge main-pick">TỦ ĐỐI DIỆN 2,88M • PA K2 (SAHARA NOIR × SỒI)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Tủ Đối Diện 2,88m — PA K2: Full Cánh Sồi KMC-06 · Hốc Coffee Sahara Noir · Tủ Rượu Óc Chó</div>
+            <p class="shot-desc">
+              Chia chuẩn 3 khoang kịch trần giật hộp kín bụi: <strong>Phải 73cm</strong> tủ kho đồ khô có hốc đáy 22cm giấu trạm sạc Robot; <strong>Giữa 1,30m</strong> quầy Coffee/máy lọc nước ốp Đá Nung Kết <strong>Sahara Noir</strong> chống thấm; <strong>Trái 85cm</strong> tủ rượu cánh kính trà thùng <strong>Óc Chó KMC-012</strong> LED 3000K mở thoáng 100% không chạm đảo.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-006"></span>Cánh + Đảo: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-030"></span>Hốc Coffee: Sahara Noir</span>
+              <span class="kcode"><span class="kdot dot-012"></span>Tủ rượu: KMC-012</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t1_kd_c9_k1_travertine.jpg" data-zoom-title="Tủ Đối Diện Tủ Bếp 2,88m (PA K1 — Sáng Dịu) • Tủ Kho &amp; Tủ Trên Kem Mờ KMC-038 + Hốc giấu Robot · Tủ Dưới &amp; Tủ Rượu Sồi KMC-06 · Hốc Coffee Đá Travertine mờ + Đảo Kem Mờ KMC-038">
+            <img src="assets/karma_3d/t1_kd_c9_k1_travertine.jpg" alt="Tủ đối diện tủ bếp 2,88m phương án PA K1 Kem mờ KMC-038 kết hợp Sồi KMC-06 và đá Travertine mờ" loading="lazy" />
+            <span class="shot-badge">TỦ ĐỐI DIỆN 2,88M • PA K1 (KEM KMC-038 × TRAVERTINE)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Tủ Đối Diện 2,88m — PA K1: Kem Mờ KMC-038 × Sồi KMC-06 · Hốc Coffee Đá Travertine Mờ</div>
+            <p class="shot-desc">
+              Bản phối sáng dịu nhất: Tủ kho phải &amp; tủ trên dùng <strong>Kem Mờ KMC-038</strong> tiệp màu cánh kính mờ <strong>VH-04</strong> đối diện; tủ dưới &amp; tủ rượu kính dùng <strong>Sồi KMC-06</strong> ấm áp; quầy Coffee ốp <strong>Đá Nung Kết Travertine mờ kín lỗ</strong> sáng sạch.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-038"></span>Tủ trên + Kho + Đảo: KMC-038</span>
+              <span class="kcode"><span class="kdot dot-006"></span>Tủ dưới + Rượu: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-terra"></span>Hốc: Travertine mờ</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t1_kd_c9_k3_strata.jpg" data-zoom-title="Tủ Đối Diện Tủ Bếp 2,88m (PA K3 — Luxury Penthouse) • Full Sồi KMC-06 nẹp đồng · Hốc Coffee Đá sáng vân vàng KMC-026 · Hậu Tủ Rượu gỗ chỉ đồng KARMA STRATA lấp lánh + Đảo Sồi KMC-06 có cánh chứa đồ mặt bếp">
+            <img src="assets/karma_3d/t1_kd_c9_k3_strata.jpg" alt="Tủ đối diện tủ bếp 2,88m phương án PA K3 Full Sồi KMC-06 và tủ rượu hậu KARMA STRATA chỉ đồng" loading="lazy" />
+            <span class="shot-badge">TỦ ĐỐI DIỆN 2,88M • PA K3 (STRATA CHỈ ĐỒNG × KMC-026)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Tủ Đối Diện 2,88m — PA K3: Full Sồi KMC-06 · Hậu Tủ Rượu KARMA STRATA · Đá KMC-026</div>
+            <p class="shot-desc">
+              Đồng bộ cực đẹp nếu Phòng Khách chọn Vách TV <strong>PA B (STRATA)</strong>: toàn bộ cánh dùng <strong>Sồi KMC-06</strong> nhấn nẹp đồng mảnh, hốc Coffee ốp đá sáng vân vàng <strong>KMC-026</strong>, hậu tủ rượu kính trà dùng gỗ chạy chỉ đồng <strong>KARMA STRATA</strong> và đảo Sồi bố trí cánh mở chứa đồ ngay mặt bếp.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-006"></span>Full Sồi KMC-06 + STRATA</span>
+              <span class="kcode"><span class="kdot dot-terra"></span>Hốc &amp; Mặt đảo: KMC-026</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t1_kd_c4_k3_strata.jpg" data-zoom-title="Góc Bàn Ăn → Đảo PA K3 • Bàn ăn Đá Nung Kết sáng vân vàng KMC-026 chân Sồi chạy chỉ đồng + 8 ghế da Cognac chân gỗ Sồi Mỹ + Đảo bo cong Sồi KMC-06">
+            <img src="assets/karma_3d/t1_kd_c4_k3_strata.jpg" alt="Góc bàn ăn và bàn đảo phương án PA K3 đá KMC-026 và ghế da Cognac chân gỗ Sồi" loading="lazy" />
+            <span class="shot-badge">BÀN ĂN &amp; ĐẢO • PA K3 (ĐÁ KMC-026 × GHẾ CHÂN SỒI)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">PA K3 (Góc Bàn Ăn → Đảo) — Đá Sáng Vân Vàng KMC-026 &amp; 8 Ghế Cognac Chân Sồi Mỹ</div>
+            <p class="shot-desc">
+              Bàn ăn 2,20×1,00m mặt Đá Nung Kết sáng vân vàng <strong>KMC-026</strong> bo góc R100 đặt trên đôi trụ Sồi chạy chỉ đồng champagne, kết hợp 8 ghế ăn da Microfiber Nâu Cognac chân gỗ Sồi Mỹ đồng điệu ấm áp với Đảo Sồi KMC-06 và cửa Lim.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-terra"></span>Mặt bàn: KMC-026</span>
+              <span class="kcode"><span class="kdot dot-cognac"></span>8 Ghế Cognac chân Sồi</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="callout emerald">
+        <strong>4 Khóa kỹ thuật chốt cứng Tầng 1:</strong> (1) <strong>Bỏ đảo song song</strong>, giữ Đảo Vuông Góc 1,40×0,80m (lối nấu rộng 1,105m, giật lùi 22cm ngồi 2 ghế bar không chạm gối). (2) <strong>Tủ bếp KITPRO đổi sang Kính Mờ Lụa (Acid-Etched Satin, không phun cát thô)</strong>, tay nắm âm nhôm champagne chạy suốt cạnh, giữ LED gầm <strong>4000K</strong> khớp đèn trần 4000K CRI 97; riêng kính ốp tường sau bếp từ giữ kính bóng hoặc ốp đá Vicostone. (3) Vách TV đi sẵn <strong>ống luồn dây âm Ø60 / máng 50×100mm</strong> để 0% dây lộ. (4) Hốc đáy 22cm tủ kho phải Tủ Đối Diện chờ sẵn 1 ổ cắm âm cho trạm sạc Robot hút bụi.
+      </div>
+    </section>
+
+    <!-- SECTION 3: FLOOR 2 MASTER SUITE PA 1C-1 (CHỐT PA M1 · CÁCH B · 1:1 BLENDER VERIFIED) -->
+    <section id="sec-master" class="room-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Không Gian 2 • Tầng 2 — Master Suite (⭐ CHỐT PA 1C-1 · PA M1 · CÁCH B · CHUẨN 1:1)</span>
+          <h3>Master PA 1C-1 (CHỐT PA M1): Sồi Ấm KMC-06 × Kem Mờ KMC-038 · Vách Tây Đẩy Phẳng Trục B · WIC Đối Xứng Cách B</h3>
+          <p class="sec-desc">
+            Đã kiểm chứng kích thước thực trên mô hình Blender 1:1: <strong>chốt Vách Tây PA 1C-1 (2,26 m × sâu 450 mm, không vách giữa)</strong> đẩy phẳng mép Bắc Trục B giúp <strong>lối đi đuôi giường rộng 72 cm</strong>; <strong>giữ duy nhất mảng vách đầu giường 3,20 m (KMC-06 × KMC-038)</strong> cân trục giường <strong>Gỗ Sồi Mỹ chân thoáng 14 cm</strong> (Da Kem Trầm Warm Taupe); góc tường Bắc <strong>1,17 m cạnh cửa kính O2 (750 mm) để thoáng treo 1 tranh dọc</strong> thẳng trục <strong>hành lang Đông 1,12–1,19 m</strong> trước <strong>Tủ #3 (2,01 m)</strong>; <strong>WIC Cách B</strong> bỏ tủ góc Tây Nam cho <strong>2 tủ áo KMC-038 đối xứng gương 100%</strong> hai bên đôi cửa kính trà WC-02 dưới vòm <strong>Moon Barrisol</strong>.
+          </p>
+        </div>
+        <div class="sec-pills">
+          <span class="chip green">⭐ CHỐT PA M1 · KMC-06 × KMC-038</span>
+          <span class="chip green">Lối Đuôi Giường 72 cm · Đông 1,12 m</span>
+          <span class="chip green">Góc O2 Để Thoáng + Tranh</span>
+          <span class="chip green">WIC Cách B Đối Xứng 100%</span>
+        </div>
+      </div>
+
+      <div class="gallery-grid single-lead">
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t2_master_m1_bed_1to1.jpg" data-zoom-title="M-01 (CHỐT 1:1 • PA M1) • Khu Ngủ Master PA 1C-1: Vách đầu giường cân 3,20m (Sồi Ấm KMC-06 × Kem Mờ KMC-038), Giường Sồi Mỹ chân thoáng 14cm Da Kem Trầm, góc 1,17m để thoáng treo 1 tranh dọc cạnh cửa kính xanh O2 (750mm) &amp; Tủ #3 bo cong R80">
+            <img src="assets/karma_3d/t2_master_m1_bed_1to1.jpg" alt="Phòng ngủ Master PA M1 1:1 chuẩn Plywood Karma KMC-06 và KMC-038, giữ cửa kính O2 và Tủ 3" loading="lazy" />
+            <span class="shot-badge">⭐ CHỐT M-01 (1:1) • KHU NGỦ PA M1 (SỒI KMC-06 × KEM KMC-038)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 300%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Khu Ngủ Master 1:1 (CHỐT PA M1) — Vách Sồi Ấm KMC-06 × Kem KMC-038, Góc O2 Để Thoáng &amp; Tủ #3 Bo R80</div>
+            <p class="shot-desc">
+              Khóa 100% kích thước Blender 1:1: vách đầu giường duy nhất toàn nhà rộng <strong>3,20 m</strong> gồm tâm <strong>Sồi Ấm KMC-06</strong> viền LED 3000K + 2 cánh biên <strong>Kem Mờ KMC-038</strong> + đôi đèn tường đứng đồng bộ. Giường King <strong>Gỗ Sồi Mỹ tự nhiên</strong> bo góc R60 nâng <strong>chân thoáng rõ 14 cm</strong> (robot hút bụi chui sạch trên nền gạch <strong>1200×1200</strong>), đầu giường bọc <strong>Da Microfiber Kem Trầm</strong>. Hành lang Đông rộng <strong>1,19 m</strong> kết thúc bằng <strong>1 tranh dọc để thoáng</strong> cạnh cửa kính <strong>O2 (750 mm)</strong> và <strong>Tủ #3 (2,01 m)</strong> bo cong R80 có hốc mở LED Sồi KMC-06.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-006"></span>Vách tâm + Táp + Hốc Tủ #3: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-038"></span>Viền vách + Cánh Tủ #3: KMC-038</span>
+              <span class="kcode"><span class="kdot dot-oak"></span>Giường Sồi Mỹ Chân 14cm • Da Kem Trầm</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>Góc 1,17m Để Thoáng + Cửa Kính O2</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t2_master_m1_south_1to1.jpg" data-zoom-title="M-02 (CHỐT 1:1) • Góc nhìn ngược từ Giường về Nam: Lối đuôi giường rộng 72cm, Vách Tây PA 1C-1 (2,26m) ốp đá Travertine KARMA TERRA bo R80 treo 1 tranh (0% TV) &amp; Lối đi Đông 1,12m nhìn thẳng Vòm Moon Barrisol + Cửa kính trà WC-02">
+            <img src="assets/karma_3d/t2_master_m1_south_1to1.jpg" alt="Góc nhìn ngược 1:1 Vách Tây PA 1C-1 đá Travertine KARMA TERRA và lối đi Đông 1,12m vào WIC" loading="lazy" />
+            <span class="shot-badge">⭐ CHỐT M-02 (1:1) • VÁCH TÂY PA 1C-1 &amp; LỐI ĐÔNG 1,12M</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Góc Nhìn Ngược 1:1 — Vách Tây Đá Travertine KARMA TERRA (0% TV) · Lối Đuôi Giường 72 cm &amp; Lối Đông 1,12 m</div>
+            <p class="shot-desc">
+              Đẩy Vách Tây <strong>PA 1C-1 (2,26 m × sâu 450 mm)</strong> phẳng đúng Trục B giúp khoảng trống đuôi giường mở rộng tới <strong>72 cm</strong> (thấy rõ chân giường gỗ Sồi Mỹ 14 cm). Mặt vách ốp đá <strong>Travertine KARMA TERRA</strong> bo cong R80 treo duy nhất 1 bức tranh trừu tượng (<strong>0% TV, 0% ghế đôn đuôi giường</strong>), mở trọn lối đi Đông rộng <strong>1,12 m</strong> xuyên thẳng vào vòm sáng <strong>Moon Barrisol</strong>, Tủ #2 và đôi cửa kính trà <strong>WC-02</strong>.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-terra"></span>Vách Tây PA 1C-1: Đá KARMA TERRA</span>
+              <span class="kcode"><span class="kdot dot-038"></span>Tủ WIC #2 + Tủ #3: KMC-038</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>Lối Đuôi 72cm • Lối Đông 1,12m • 0% TV</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t2_master_m1_wic_sym_1to1.jpg" data-zoom-title="M-03 (CHỐT 1:1 • CÁCH B • PA M1) • Chính diện WIC đối xứng gương 100%: Vòm Moon Barrisol chính tâm, Tủ #1 (1,12m) &amp; Tủ #2 (1,13m) cánh phẳng Kem Mờ KMC-038 nẹp champagne đồng phẳng đôi cửa kính trà WC-02 (1,10m), bỏ tủ góc Tây Nam">
+            <img src="assets/karma_3d/t2_master_m1_wic_sym_1to1.jpg" alt="Chính diện WIC Cách B đối xứng gương 100% PA M1 cánh phẳng KMC-038 và Vòm Moon Barrisol" loading="lazy" />
+            <span class="shot-badge">⭐ CHỐT M-03 (1:1) • WIC CÁCH B ĐỐI XỨNG GƯƠNG 100% (PA M1)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Chính Diện WIC Cách B (1:1 · PA M1) — 2 Tủ Áo KMC-038 Đối Xứng Gương 100% Hai Bên Cửa Kính WC-02</div>
+            <p class="shot-desc">
+              Chốt <strong>Cách B</strong> (bỏ hẳn tủ góc Tây Nam 30 cm từng làm cấn mở cánh Tủ #1, dồn khu trưng bày túi sang tủ mặt sau Vách Tây 1,69 m) → <strong>Tủ #1 (1,12 m) — Cửa kính trà WC-02 (1,10 m) — Tủ #2 (1,13 m)</strong> đạt độ đối xứng gương tuyệt đối thẳng trục <strong>Vòm Moon Barrisol</strong> và <strong>Đảo trang sức gọn 1,00 × 0,48 m</strong> (Kem KMC-038 bo viền Sồi KMC-06). Cánh phẳng <strong>KMC-038</strong> nẹp đồng champagne mảnh giúp khoang WIC 3,38 m sáng rộng tối đa.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-038"></span>2 Tủ Áo Đối Xứng + Thân Đảo: KMC-038</span>
+              <span class="kcode"><span class="kdot dot-006"></span>Bàn Phấn + Viền Đảo: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-034"></span>Thùng Trong: KMC-034</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t2_master_1to1_plan.png" data-zoom-title="M-04 (BLENDER 1:1) • Mặt bằng cắt chuẩn milimet Master PA 1C-1 (Cách B): Chứng minh trực quan trục thẳng tắp WIC → Lối Đông 1,12m → Hành lang 1,19m trước Tủ #3 → Tranh &amp; Cửa kính O2; Giường X=1,82m gọn sau Vách Tây với lối đuôi 72cm">
+            <img src="assets/karma_3d/t2_master_1to1_plan.png" alt="Mặt bằng cắt Blender 1:1 phòng Master PA 1C-1 Cách B chuẩn milimet" loading="lazy" />
+            <span class="shot-badge">📐 M-04 • MẶT BẰNG CẮT BLENDER 1:1 (CHUẨN MILIMET)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Mặt Bằng Cắt Blender 1:1 — Khóa Mọi Khoảng Hở Thực Tế (72 cm · 1,12 m · 1,19 m · 64 cm Quanh Đảo)</div>
+            <p class="shot-desc">
+              Bản kiểm chứng hình học 1:1 cho thợ thi công: trục giường <strong>X = 1,82 m</strong> ăn thẳng tâm Đảo trang sức &amp; đôi cửa WC-02; Vách Tây <strong>PA 1C-1 (2,26 m × 450 mm)</strong> nằm phẳng Trục B mở <strong>72 cm</strong> đuôi giường và <strong>64–65 cm</strong> quanh Đảo; hành lang Đông chạy thẳng một mạch <strong>1,12–1,19 m</strong> trước Tủ #3 (2,01 m) tới cửa kính <strong>O2 (750 mm)</strong>.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-wall"></span>Trục Giường X = 1,82 m (Cân Vách Tây)</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>Lối Đuôi 72 cm • Lối Đông 1,12–1,19 m</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t2_master_04_wic_north.jpg" data-zoom-title="M-05 • Từ cửa kính WC-02 nhìn Bắc: Hốc bàn phấn KMC-06 (1,54m), Tủ mặt sau Vách Tây 1,69m (hốc túi LED + 2 cánh KMC-038) &amp; Lối đi Đông 1,12m">
+            <img src="assets/karma_3d/t2_master_04_wic_north.jpg" alt="Từ cửa WC-02 nhìn Bắc qua tủ vách 1,69m và lối đi Đông 1,12m" loading="lazy" />
+            <span class="shot-badge">M-05 • TỪ WC-02 NHÌN BẮC (TỦ VÁCH 1,69M &amp; BÀN PHẤN)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Mặt Sau Vách Tây (1,69 m) — Hốc Túi Xách LED Thay Tủ Góc + Hốc Bàn Phấn Riêng Tư 1,54 m</div>
+            <p class="shot-desc">
+              Khi bỏ tủ góc Tây Nam theo <strong>Cách B</strong>, toàn bộ bộ sưu tập túi xách/nước hoa được dồn gọn sang <strong>hốc trưng bày 5 tầng LED 3000K</strong> ở mặt sau Vách Tây 1,69 m (cạnh 2 cánh tủ phẳng <strong>KMC-038</strong> bo cong đầu Đông). Bàn phấn treo <strong>KMC-06</strong> (1,54 m) nằm riêng tư trong hốc trụ Tây 600 mm, không có lối đi cắt sau lưng.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-006"></span>Bàn Phấn + Hốc Túi: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-038"></span>2 Cánh Tủ Vách: KMC-038</span>
+              <span class="kcode"><span class="kdot dot-034"></span>Thùng Trong: KMC-034</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t2_master_05_wc02.jpg" data-zoom-title="M-06 • Bên trong WC-02 Master 3 khoang: Tủ Lavabo đôi thùng nhựa đặc Picomat 17mm + cánh Sồi Ấm KMC-06 đồng bộ mặt đá trắng">
+            <img src="assets/karma_3d/t2_master_05_wc02.jpg" alt="Phòng tắm Master WC-02 3 khoang với tủ lavabo đôi đồng bộ" loading="lazy" />
+            <span class="shot-badge">M-06 • BÊN TRONG WC-02 (3 KHOANG)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">WC-02 Master — Tủ Lavabo Đôi Thùng Nhựa Picomat 17mm + Cánh KMC-06 Đồng Bộ</div>
+            <p class="shot-desc">
+              Đồng trục thẳng cửa kính trà 2 cánh: hệ tủ Lavabo đôi 1,28 m treo tường bằng khung thép chịu lực, <strong>thùng nhựa đặc Picomat 17 mm</strong> chống nước tuyệt đối kết hợp mặt cánh <strong>Sồi Ấm KMC-06</strong> (hoặc full Picomat đồng màu), mặt đá thạch anh trắng và gương LED cảm ứng hậu.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-006"></span>Cánh Tủ Lavabo: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>Thùng Chịu Nước: Picomat 17mm</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t2_master_m2_strata_backup.jpg" data-zoom-title="BACKUP PA M2 (5★ KARMA STRATA) • Khu Ngủ 1:1 giữ nguyên bố cục PA 1C-1, nâng cấp 2 cánh biên gỗ chỉ đồng KARMA STRATA + Da Cognac + Hốc Tủ #3 Óc Chó KMC-012">
+            <img src="assets/karma_3d/t2_master_m2_strata_backup.jpg" alt="Backup PA M2 Khu ngủ Master 1:1 KARMA STRATA chỉ đồng và Da Cognac" loading="lazy" />
+            <span class="shot-badge">🔄 BACKUP PA M2 • KHU NGỦ KARMA STRATA 5★</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Backup Khu Ngủ (PA M2 5★) — Giữ Nguyên Bố Cục 1:1, Đổi Biên Gỗ Chỉ Đồng KARMA STRATA</div>
+            <p class="shot-desc">
+              Phương án dự phòng nếu anh/chị muốn tăng độ đầm ấm khách sạn 5 sao mà không đổi 1 milimet kích thước: thay 2 cánh biên đầu giường bằng <strong>KARMA STRATA</strong> chỉ vàng đồng, đổi da đầu giường sang <strong>Nâu Cognac</strong> và hốc Tủ #3 sang <strong>Óc Chó KMC-012</strong>.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-strata"></span>Biên Đầu Giường: KARMA STRATA</span>
+              <span class="kcode"><span class="kdot dot-012"></span>Hốc Tủ #3: KMC-012</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t2_master_m2_wic_backup.jpg" data-zoom-title="BACKUP WIC PA M2 (5★ KARMA STRATA • CÁCH B) • Giữ nguyên đối xứng Cách B 1:1, nâng cấp 2 tủ áo Nam gỗ chỉ đồng KARMA STRATA &amp; Đảo trang sức Óc Chó KMC-012">
+            <img src="assets/karma_3d/t2_master_m2_wic_backup.jpg" alt="Backup WIC Cách B PA M2 gỗ chỉ đồng KARMA STRATA và đảo Óc Chó KMC-012" loading="lazy" />
+            <span class="shot-badge">🔄 BACKUP WIC PA M2 • STRATA × ĐẢO ÓC CHÓ</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Backup WIC (PA M2 Cách B) — 2 Tủ Gỗ Chỉ Đồng KARMA STRATA &amp; Đảo Óc Chó KMC-012</div>
+            <p class="shot-desc">
+              Có thể phối chéo với Khu Ngủ <code>PA M1</code> nếu muốn lúc ngủ nhẹ mắt còn bước vào phòng thay đồ thấy hiệu ứng boutique couture giống ảnh mẫu vòm sáng.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-strata"></span>2 Tủ Áo Nam: KARMA STRATA</span>
+              <span class="kcode"><span class="kdot dot-012"></span>Đảo Trang Sức: KMC-012</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="callout emerald">
+        <strong>4 Lưu ý thi công sống còn cho Master PA 1C-1 (CHỐT PA M1 · Cách B):</strong> (1) Đóng <strong>Vách Tây 2,26 m sâu đúng 450 mm</strong> phẳng mép Bắc Trục B (thẳng hàng đầu Tủ #3) để bảo toàn lối đuôi giường <strong>72 cm</strong> &amp; khoảng trống <strong>64–65 cm</strong> quanh Đảo. (2) Đôi cửa kính trà <strong>WC-02 bắt buộc mở vào phía trong WC-02</strong> (hoặc trượt lùa âm) để không va Đảo trang sức. (3) Không cắt đục gạch 1200×1200 — dùng <strong>LED thanh pin sạc USB-C cảm biến</strong> ẩn viền kính Đảo. (4) Cánh tủ cao 2,95 m lắp <strong>thanh căng chống cong Hafele</strong> (hoặc tách cánh 2 tầng), thùng trong đồng bộ vân vải <strong>KMC-034</strong>.
+      </div>
+    </section>
+
+    <!-- SECTION 4: FLOOR 2 KIDS BEDROOMS PN1 & PN2 (1:1 BLENDER VERIFIED · 2 PA THƯ VIỆN) -->
+    <section id="sec-kids" class="room-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Không Gian 3 • Tầng 2 — 2 Phòng Ngủ Các Con (PN1 16,2 m² &amp; PN2 13,5 m² · CHUẨN 1:1)</span>
+          <h3>Bỏ 100% Vách Ốp · 0% TV · Giường Sồi Mỹ Chân 14cm · Sửa Cấn Ghế PN1 &amp; Đủ 2 PA Thư Viện (KMC-06 × KMC-038)</h3>
+          <p class="sec-desc">
+            Kiểm chứng trực tiếp trên Blender 1:1: <strong>sửa triệt để lỗi cấn ghế bàn học phòng PN1</strong> (dịch giường sang phía Tủ áo mở lối đuôi giường <strong>74 cm</strong> trước Thư viện mỏng 32 cm, tách trọn <strong>Bàn học đôi 2,00 m</strong> không chân giữa ra khu sáng ban công trống <strong>1,88 m</strong>); <strong>đồng bộ 1 lô ván KARMA KMC-06 × KMC-038 × KMC-034</strong> cùng Tầng 1 &amp; Master giúp giảm 5–8% hao hụt đề-xê tại xưởng; giữ <strong>0% vách ốp tường</strong> &amp; <strong>0% TV</strong>, cập nhật đủ 2 phương án <strong>PA T1 (Thư viện mở kinh tế)</strong> &amp; <strong>PA T2 (3 Cánh kính champagne chống bụi + ghế công thái học)</strong>.
+          </p>
+        </div>
+        <div class="sec-pills">
+          <span class="chip green">Sửa Cấn Ghế PN1 (Lối 74 cm)</span>
+          <span class="chip green">Bỏ 100% Vách Ốp · 0% TV</span>
+          <span class="chip green">Đồng Bộ KMC-06 Toàn Nhà</span>
+          <span class="chip">Đủ 2 PA: Mở (T1) &amp; Cánh Kính (T2)</span>
+        </div>
+      </div>
+
+      <div class="gallery-grid single-lead">
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t2_pn1_04_study_pa_t2_glass.jpg" data-zoom-title="PN1-T2 (GỢI Ý CHỐNG BỤI • 1:1) • Tường Nam PN1 3,75m: Bàn học đôi treo 2,00m (không chân giữa) + 2 ghế công thái học chỉnh độ cao + Tháp Thư Viện 1,75m lắp 3 cánh kính cường lực khung nhôm champagne chống bụi sách vở (LED 3000K/4000K)">
+            <img src="assets/karma_3d/t2_pn1_04_study_pa_t2_glass.jpg" alt="PN1 Tường Nam 3,75m PA T2 Thư viện 3 cánh kính champagne chống bụi và 2 ghế công thái học" loading="lazy" />
+            <span class="shot-badge">✨ PN1 • PA T2 (1:1) • THƯ VIỆN CÁNH KÍNH CHAMPAGNE CHỐNG BỤI</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 300%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">PN1 Tường Nam 3,75m — PA T2 (Chống Bụi Sách Vở): 3 Cánh Kính Champagne + Bàn Đôi 2,00m &amp; Ghế Công Thái Học</div>
+            <p class="shot-desc">
+              Nâng cấp đáng giá cho gia đình có trẻ nhỏ: giữ kệ 3×3 mở ngay trên bàn để bé rút sách giáo khoa nhanh mỗi ngày, nhưng <strong>đóng 3 cánh kính cường lực khung nhôm champagne mảnh</strong> cho toàn bộ Tháp Thư Viện <strong>1,75 m</strong> bên phải (bảo vệ sách, truyện, cúp lưu niệm 100% khỏi bụi mịn mà vẫn rực sáng LED 3000K). Bàn học đôi <strong>2,00 m</strong> dày 36 mm không chân giữa, tích hợp 2 nắp luồn dây nhôm + LED học <strong>4000K CRI ≥ 95</strong> và 2 ghế xoay công thái học chỉnh độ cao từ lớp 1 tới lớp 12.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-006"></span>Bàn Đôi 36mm + Thùng Sách: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-038"></span>Tủ Trên + Tủ Dưới: KMC-038</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>3 Cánh Kính Champagne Chống Bụi</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t2_pn1_02_study_wall.jpg" data-zoom-title="PN1-T1 (KỆ MỞ KINH TẾ • 1:1) • Tường Nam PN1 3,75m: Bàn học đôi treo 2,00m (không chân giữa) + Thư viện mở 3 cột 1,75m hắt LED 3000K hoàn thiện KARMA KMC-06 × KMC-038, 0% TV">
+            <img src="assets/karma_3d/t2_pn1_02_study_wall.jpg" alt="PN1 Tường Nam 3,75m PA T1 Bàn học đôi và thư viện mở hoàn thiện Karma KMC-06 và KMC-038" loading="lazy" />
+            <span class="shot-badge">📚 PN1 • PA T1 (1:1) • THƯ VIỆN MỞ KINH TẾ (3,75M)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">PN1 Tường Nam 3,75m — PA T1 (Thư Viện Mở): Lấy Sách Nhanh, Thoáng Mắt &amp; Tiết Kiệm ~4,5–6 Tr</div>
+            <p class="shot-desc">
+              Cùng 100% cấu trúc kỹ thuật 1:1 (bàn đôi <strong>2,00 m</strong> tách hẳn khỏi đuôi giường, đợt sách chia đố ≤ 65 cm + <strong>hậu 9 mm</strong> chống võng tuyệt đối), giữ toàn bộ 3 cột thư viện <strong>1,75 m</strong> dạng kệ mở hắt LED 3000K kết hợp giỏ mây đựng đồ gọn gàng, tiết kiệm chi phí hệ cánh kính nhôm.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-006"></span>Bàn Học + Thư Viện Mở: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-038"></span>Tủ Kịch Trần + Tủ Dưới: KMC-038</span>
+              <span class="kcode"><span class="kdot dot-034"></span>Thùng Kín: KMC-034</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t2_pn1_01_bed.jpg" data-zoom-title="PN1-01 (1:1) • Phòng Ngủ Con 1: Bỏ 100% vách ốp gỗ, tường Dulux Kem Be, Giường Sồi Mỹ chân thoáng 14cm Da Hồng Phấn Be, lối đuôi giường rộng 74cm &amp; 2 ghế bàn học nằm hoàn toàn bên khu sáng ban công D8">
+            <img src="assets/karma_3d/t2_pn1_01_bed.jpg" alt="Phòng Ngủ Con 1 chuẩn 1:1 không cấn ghế, giường Sồi Mỹ chân 14cm" loading="lazy" />
+            <span class="shot-badge">🛏️ PN1-01 (1:1) • KHU NGỦ &amp; GÓC HỌC KHÔNG CẤN GHẾ</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">PN1 Khu Ngủ (1:1) — Bỏ 100% Vách Ốp · Giường Sồi Mỹ Chân 14 cm · Lối Đuôi 74 cm &amp; Góc Học Cạnh Ban Công</div>
+            <p class="shot-desc">
+              Tường đầu giường để phẳng sơn <strong>Dulux Kem Be 40YY 83/043</strong> treo 1 tranh hoa màu nước khung Sồi mảnh. Giường <strong>Gỗ Sồi Mỹ 1,6×2,0m</strong> bo góc R60 nâng <strong>chân thoáng 14 cm</strong> cho robot, đầu giường bọc <strong>Da Microfiber Hồng Phấn Pha Be</strong> dễ lau sạch (có thể tùy chọn Kem/Be hoặc Xanh Sage). Lối đi trước Thư viện mỏng 32 cm rộng <strong>74 cm</strong>, còn 2 ghế học nằm hoàn toàn ở khoảng trống <strong>1,88 m</strong> cạnh rèm ban công D8.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-oak"></span>Giường Sồi Mỹ Chân 14cm</span>
+              <span class="kcode"><span class="kdot dot-006"></span>Táp + Kệ + Bàn Học: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>0% Vách Ốp · Lối 74 cm</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t2_pn1_03_wardrobe_r80.jpg" data-zoom-title="PN1-03 (1:1) • Tủ Áo Tây PN1 (2,22m): 4 cánh kịch trần Kem Mờ KMC-038 tay nắm champagne + Đầu kệ mở bo cong R80 gỗ Sồi KMC-06 LED 3000K chào cửa an toàn">
+            <img src="assets/karma_3d/t2_pn1_03_wardrobe_r80.jpg" alt="Tủ áo Tây 2,22m PN1 cánh Kem Mờ KMC-038 và đầu kệ bo cong R80 gỗ Sồi KMC-06" loading="lazy" />
+            <span class="shot-badge">🚪 PN1-03 (1:1) • TỦ ÁO TÂY 2,22M + KỆ BO CONG R80</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">PN1 Tủ Áo Tây 2,22m + Đầu Kệ Bo R80 Chào Cửa — Triệt Tiêu Góc Nhọn &amp; Mở Lối Đứng Thay Đồ 82 cm</div>
+            <p class="shot-desc">
+              Đặt lùi gọn sau cánh mở cửa Lim D3 gồm 4 cánh phẳng <strong>KMC-038</strong> tay nắm champagne đồng bộ Master + mô-đun <strong>đầu kệ bo cong R80 rộng 36 cm bằng KMC-06</strong> hắt LED 3000K ngay lối cửa vào để cặp sách, gấu bông, khung ảnh gia đình và loại bỏ hoàn toàn góc vuông nhọn cho bé.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-038"></span>4 Cánh Tủ Áo: KMC-038</span>
+              <span class="kcode"><span class="kdot dot-006"></span>Đầu Kệ Bo R80 LED: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-034"></span>Thùng Trong: KMC-034</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t2_pn2_01_bed.jpg" data-zoom-title="PN2-01 (1:1) • Phòng Ngủ Con 2 (13,5m²): Bỏ 100% vách ốp gỗ, tường Dulux Kem Be, Giường Sồi Mỹ chân thoáng 14cm &amp; 2 táp trụ gọn Ø38cm KMC-06 không cấn rèm ban công D4">
+            <img src="assets/karma_3d/t2_pn2_01_bed.jpg" alt="Phòng Ngủ Con 2 bỏ vách gỗ, giường Sồi Mỹ chân 14cm và 2 táp trụ gọn KMC-06" loading="lazy" />
+            <span class="shot-badge">🛏️ PN2-01 (1:1) • PHÒNG CON 2 (13,5M² SIÊU THOÁNG)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">PN2 (13,5m² · 1:1) — Không Gian Siêu Nhẹ Nhàng Khi Bỏ Vách Ốp, Giường Sồi Chân 14 cm &amp; 2 Táp Trụ Ø38 cm</div>
+            <p class="shot-desc">
+              Bỏ hoàn toàn vách ốp gỗ nặng nề giúp diện tích 13,5 m² đón trọn ánh nắng ban công Đông D4 trên nền gạch <strong>1200×1200</strong>. Giường <strong>Gỗ Sồi Mỹ 1,6×2,0m</strong> chân thoáng <strong>14 cm</strong> bọc Da Microfiber Hồng Kem dịu mắt, thu gọn 2 táp trụ bo tròn <strong>KMC-06</strong> xuống <strong>Ø38 cm</strong> để rèm buông suôn đẹp không bị cấn.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-oak"></span>Giường Sồi Mỹ Chân 14cm</span>
+              <span class="kcode"><span class="kdot dot-006"></span>2 Táp Trụ Ø38cm: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>0% Vách Ốp · Tường Dulux</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t2_pn2_02_study_wardrobe.jpg" data-zoom-title="PN2-02 (1:1) • Tường Bắc PN2 (2,87m): Hệ liên hoàn Tủ áo 98cm KMC-038 tay nắm champagne + Bàn học 1,86m (khoang gối rộng 1,40m) &amp; Giá sách 3×3 KMC-06 (0% TV)">
+            <img src="assets/karma_3d/t2_pn2_02_study_wardrobe.jpg" alt="Hệ liên hoàn tủ áo 98cm KMC-038 và bàn học 1,86m tủ sách KMC-06 phòng PN2" loading="lazy" />
+            <span class="shot-badge">📚 PN2-02 (1:1) • HỆ LIÊN HOÀN TỦ ÁO + BÀN HỌC 2,87M</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">PN2 Tường Bắc 2,87m (1:1 · 0% TV) — Tủ Áo 98 cm KMC-038 Tay Nắm Champagne + Bàn Học 1,86 m Khoang Gối 1,40 m</div>
+            <p class="shot-desc">
+              Khoảng sàn giữa đuôi giường và bàn học rộng tới <strong>1,57 m</strong> cực kỳ thoáng cho bé chơi. Hệ liên hoàn <strong>2,87 m</strong> gồm Tủ áo 2 cánh kịch trần <strong>98 cm</strong> (<strong>KMC-038</strong> tay nắm champagne đồng bộ Master) nối liền mặt bàn <strong>1,86 m</strong> dày 36 mm (<strong>KMC-06</strong>, khoang gối rộng <strong>1,40 m</strong> đặt 1 ghế công thái học thoải mái kèm chỗ bố mẹ ngồi học cùng) + Giá sách 3×3 LED học <strong>4000K</strong>.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-038"></span>Tủ Áo + Tủ Trên + Ngăn Kéo: KMC-038</span>
+              <span class="kcode"><span class="kdot dot-006"></span>Bàn Học + Kệ Sách 3×3: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-034"></span>Thùng Áo: KMC-034</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t2_kids_1to1_plan.png" data-zoom-title="PN-PLAN (BLENDER 1:1) • Mặt bằng cắt 1:1 đồng thời PN1 (trên) &amp; PN2 (dưới): Chứng minh PN1 hở đuôi giường 74cm &amp; 2 ghế học trống 1,88m bên ban công; PN2 trống sàn 1,57m không cấn bất kỳ cánh cửa nào">
+            <img src="assets/karma_3d/t2_kids_1to1_plan.png" alt="Mặt bằng cắt Blender 1:1 hai phòng ngủ con PN1 và PN2 tầng 2" loading="lazy" />
+            <span class="shot-badge">📐 PN-PLAN • MẶT BẰNG CẮT BLENDER 1:1 (PN1 &amp; PN2)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Mặt Bằng Cắt Blender 1:1 (PN1 &amp; PN2) — Khóa Sạch Mọi Lối Đi &amp; Góc Mở Cửa</div>
+            <p class="shot-desc">
+              Hồ sơ kiểm chứng tỷ lệ thực: <strong>PN1</strong> chừa 82 cm trước tủ áo Tây, 74 cm trước Thư viện 32 cm và 1,88 m trống sau 2 ghế bàn học Đông; <strong>PN2</strong> chừa 1,57 m khoảng chơi giữa giường và hệ bàn học 2,87 m, cánh cửa Lim D3 mở gọn không chạm nội thất.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-wall"></span>PN1: Lối 82cm · 74cm · Học 1,88m</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>PN2: Sàn Trống 1,57m · Gối 1,40m</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FLOOR 3 DOUBLE HOME OFFICE & READING LOUNGE (CHỐT PA Đ2 • HỘP KT 80×30CM • 1 BÀN NÂNG HẠ • VÁCH LÙA GỖ) -->
+    <section id="sec-office" class="room-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Không Gian 4 • Tầng 3 — Phòng Làm Việc Đôi (⭐ CHỐT PA Đ2 · 14,5 m² = 3,42 × 4,24 m) &amp; Khu Đọc Sách / SHC</span>
+          <h3>Hộp KT 80×30cm Sơn Phẳng · Tủ Thấp 75cm + 2 Kệ Treo (PA Đ2) · 1 Bàn Nâng Hạ · Vách Lùa Gỗ 4 Cánh</h3>
+          <p class="sec-desc">
+            Chuẩn 100% hiện trạng hộp kỹ thuật <strong>80 × 30 cm kịch trần sơn phẳng Dulux Kem Be</strong> (không ốp đá, nới lòng phòng thêm +20 cm): tường Nam chốt <strong>PA Đ2 Tủ thấp 4 cánh phẳng KMC-038 (2,58 m × sâu 32 cm × cao 75 cm)</strong> mặt gỗ <strong>KMC-06</strong> cực tiện để đồ linh tinh + <strong>2 đợt kệ treo gỗ Sồi KMC-06</strong> thoáng nhẹ &amp; tiết kiệm ~45% tiền gỗ; tường Tây bố trí <strong>1 Bàn nâng hạ 2 động cơ (1,52 × 0,68 m) + Tủ máy in giữa (38 cm, khe hở 3 cm) + 1 Bàn cố định (1,55 × 0,68 m)</strong> đều cắt mặt <strong>KMC-06 dày 36 mm</strong>; tường Bắc dùng <strong>Vách cửa lùa gỗ 4 cánh (0% ray sàn)</strong> ngăn gian thờ.
+          </p>
+        </div>
+        <div class="sec-pills">
+          <span class="chip green">⭐ CHỐT PA Đ2 · Tủ Thấp + 2 Kệ Treo</span>
+          <span class="chip green">Hộp KT 80×30cm Sơn Phẳng</span>
+          <span class="chip green">1 Bàn Nâng Hạ + 1 Cố Định</span>
+          <span class="chip green">Vách Lùa Gỗ 4 Cánh (0% Ray Sàn)</span>
+        </div>
+      </div>
+
+      <div class="gallery-grid single-lead">
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t3_office_01_pad2_low_floating.jpg" data-zoom-title="T3-Đ2 (⭐ CHỐT 1:1) • Phòng Làm Việc Đôi T3 14,5m²: Hộp KT 80×30cm kịch trần sơn phẳng Dulux + Tủ thấp 4 cánh phẳng KMC-038 (2,58m × sâu 32cm × cao 75cm) mặt KMC-06 dễ để đồ linh tinh + 2 đợt kệ treo KMC-06 LED 3000K + 1 Bàn nâng hạ &amp; 1 Bàn cố định">
+            <img src="assets/karma_3d/t3_office_01_pad2_low_floating.jpg" alt="Phòng Làm Việc Đôi Tầng 3 1:1 CHỐT PA Đ2 tủ thấp 75cm và 2 đợt kệ treo gỗ Sồi KMC-06 chuẩn hộp KT 80x30cm" loading="lazy" />
+            <span class="shot-badge">⭐ CHỐT T3 • PA Đ2 (1:1) • TỦ THẤP 75CM + 2 KỆ TREO THOÁNG SẠCH</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 300%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">CHỐT PA Đ2 (1:1) — Tủ Thấp 75cm Mặt Gỗ Dễ Để Đồ + 2 Đợt Kệ Treo KMC-06, 1 Bàn Nâng Hạ &amp; Hộp KT 80×30cm</div>
+            <p class="shot-desc">
+              Hộp kỹ thuật <strong>80 × 30 cm</strong> góc trái sơn phẳng Dulux hòa tệp vào tường; tủ thấp <strong>2,58 m × sâu 32 cm × cao 75 cm</strong> (4 cánh nhấn mở không tay nắm <strong>KMC-038</strong> + mặt trên <strong>KMC-06</strong> cao bằng bàn cố định) tạo mặt bàn phụ siêu rộng để máy móc, đồ linh tinh gọn gàng. Phía trên để tường sơn thoáng kết hợp <strong>2 đợt kệ treo Sồi KMC-06 dày 36 mm</strong> (bắt chốt thép âm tường chịu lực + LED 3000K) giúp phòng nhẹ mắt và tiết kiệm <strong>~45–50% chi phí gỗ</strong>. Tường Tây là <strong>1 Bàn nâng hạ 2 động cơ</strong> (khay dây + ống con sâu dọc gọn) tách 3 cm cạnh Tủ máy in và <strong>1 Bàn cố định</strong>.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-038"></span>Tủ Thấp 4 Cánh (32cm) + Tủ Máy In: KMC-038</span>
+              <span class="kcode"><span class="kdot dot-006"></span>Mặt Tủ + 2 Kệ Treo + 2 Mặt Bàn 36mm: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>Hộp KT 80×30cm Sơn Dulux Phẳng</span>
+              <span class="kcode"><span class="kdot dot-cognac"></span>Sofa Nghỉ Trưa: Da Cognac</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t3_office_02_pad1_flush_backup.jpg" data-zoom-title="T3-Đ1 (BACKUP KỊCH TRẦN • 1:1) • Tủ kịch trần phẳng tối giản 2,58m × sâu 32cm phẳng lỳ hộp KT 80×30cm: 70% cánh kín nhấn mở KMC-038 chống bụi + đúng 1 khoang hở 2 tầng Sồi KMC-06 LED 3000K">
+            <img src="assets/karma_3d/t3_office_02_pad1_flush_backup.jpg" alt="Backup PA Đ1 Phòng Làm Việc Tầng 3 tủ phẳng kịch trần 32cm tối giản" loading="lazy" />
+            <span class="shot-badge">🔄 BACKUP T3 • PA Đ1 (1:1) • TỦ PHẲNG KỊCH TRẦN TỐI GIẢN (32CM)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Backup PA Đ1 (Tủ Phẳng Kịch Trần 32 cm) — Nếu Sau Này Cần Tăng Tối Đa Khoang Chứa Kín</div>
+            <p class="shot-desc">
+              Phương án dự phòng giữ đúng độ mỏng <strong>32 cm</strong> phẳng lỳ hộp kỹ thuật <strong>80 × 30 cm</strong> từ sàn tới trần: 70% cánh kín nhấn mở <strong>KMC-038</strong> chống bụi tuyệt đối + duy nhất 1 khoang hở 2 tầng <strong>KMC-06</strong> êm mắt (không cánh kính, gọn nhẹ và kinh tế hơn nhiều so với hệ tủ sâu 50 cm).
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-038"></span>70% Cánh Kín Phẳng: KMC-038</span>
+              <span class="kcode"><span class="kdot dot-006"></span>1 Khoang Hở 2 Tầng: KMC-06</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t3_office_03_wood_divider.jpg" data-zoom-title="T3-03 (1:1 ĐẢO 180° • VÁCH GỖ NGĂN GIAN THỜ) • Chính diện Vách cửa lùa gỗ 4 cánh (2,40m × 2,85m, treo âm trần 0% ray sàn) khung gỗ Sồi ấm + pano gỗ đặc phía dưới &amp; kính mờ lụa xuyên sáng phía trên; Cửa Lim O1 thông thoáng 100% bên phải">
+            <img src="assets/karma_3d/t3_office_03_wood_divider.jpg" alt="Góc đảo 180 độ 1:1 Phòng Làm Việc Tầng 3 nhìn Vách cửa lùa gỗ 4 cánh ngăn gian thờ không ray sàn và cửa Lim O1" loading="lazy" />
+            <span class="shot-badge">🪵 T3-03 (1:1) • VÁCH CỬA LÙA GỖ 4 CÁNH NGĂN GIAN THỜ (0% RAY SÀN)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Góc Đảo 180° Nhìn Bắc — Vách Cửa Lùa Gỗ 4 Cánh Ngăn Gian Thờ (0% Ray Sàn) &amp; Cửa Lim O1 Thông Thoáng</div>
+            <p class="shot-desc">
+              Thiết kế đúng ý chủ nhà: thay khung nhôm đen bằng <strong>Vách cửa lùa gỗ 4 cánh (2,40 × 2,85 m)</strong> tông gỗ Sồi/tự nhiên ấm đồng điệu cửa gỗ Lim O1 và không gian thờ cúng (pano gỗ đặc 92 cm phía dưới tạo sự trang nghiêm + kính mờ lụa phía trên lấy sáng dịu), <strong>treo ray âm trần hoàn toàn (0% ray sàn)</strong> để sàn gạch <strong>1200×1200</strong> phẳng sạch cho robot hút bụi. Bên trái thấy rõ bước chênh gọn của Bàn nâng hạ và Bàn cố định.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-oak"></span>Vách Cửa Lùa Gỗ 4 Cánh + Kính Mờ Lụa</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>0% Ray Sàn · Gia Cố Thép 50×50 Âm Trần</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t3_office_02_lounge.jpg" data-zoom-title="T3-04 • Khu Đọc Sách / SHC Phía Bắc: Bỏ sạch 6,72m² vách ốp xẻ rãnh sau sofa, giữ tường sơn Dulux Kem Be phẳng + Tranh khổ lớn khung Sồi KMC-06 &amp; Sofa Kem chân 14cm">
+            <img src="assets/karma_3d/t3_office_02_lounge.jpg" alt="Khu đọc sách và sinh hoạt chung tầng 3 bỏ sạch vách ốp tường" loading="lazy" />
+            <span class="shot-badge">🛋️ T3-04 • KHU ĐỌC SÁCH / SHC PHÍA BẮC (0% VÁCH ỐP)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Khu Đọc Sách / SHC — Bỏ Sạch 6,72 m² Vách Xẻ Rãnh Sau Sofa, Sáng Rộng Chuẩn Gallery</div>
+            <p class="shot-desc">
+              Loại bỏ hoàn toàn vách ốp tấm xẻ rãnh dễ bám bụi sau sofa; giữ bức tường sơn phẳng <strong>Dulux Kem Be</strong> kết hợp 1 bức tranh trừu tượng khung gỗ Sồi mảnh đồng tông <strong>KMC-06</strong> với đế sofa kem chân thoáng 14 cm, bàn trà đá Travertine và ánh nắng tràn qua rèm voan ban công Tây D9.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-wall"></span>Tường Phẳng Dulux Kem Be (0% Vách Ốp)</span>
+              <span class="kcode"><span class="kdot dot-006"></span>Đế Sofa &amp; Khung Tranh: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-terra"></span>Bàn Trà Đá Travertine</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t3_office_04_1to1_plan.png" data-zoom-title="T3-PLAN (BLENDER 1:1) • Mặt bằng cắt 1:1 chuẩn Hộp KT 80×30cm &amp; Tủ mỏng 32cm: Lòng phòng nới thêm +20cm, lối đi giữa rộng 2,04–2,14m, khe hở 3cm giữa Bàn nâng hạ &amp; Tủ máy in, cửa Lim O1 mở tự do 100%">
+            <img src="assets/karma_3d/t3_office_04_1to1_plan.png" alt="Mặt bằng cắt Blender 1:1 Phòng Làm Việc Tầng 3 chuẩn 14,5m2 với hộp kỹ thuật 80x30cm" loading="lazy" />
+            <span class="shot-badge">📐 T3-PLAN • MẶT BẰNG CẮT 1:1 (HỘP KT 80×30CM · TỦ 32CM)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Mặt Bằng Cắt Blender 1:1 (14,5 m²) — Khóa Chuẩn Hộp KT 80×30 cm, Tủ Mỏng 32 cm &amp; Khe Bàn Nâng Hạ 3 cm</div>
+            <p class="shot-desc">
+              Khớp chính xác 100% hiện trạng <strong>3,42 × 4,24 m</strong> với hộp kỹ thuật <strong>80 × 30 cm</strong> góc Đông Nam giúp nới sâu phòng thêm +20 cm, tách gọn 3 khối bàn tường Tây, Vách cửa lùa gỗ 4 cánh tường Bắc, Cửa Lim O1 &amp; Sofa Đông không cấn nhau.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-wall"></span>Hộp KT 80×30 cm · Tủ Sâu 32 cm</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>Lối Giữa 2,04 m · Khe Nâng Hạ 3 cm</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="callout emerald">
+        <strong>4 Lưu ý thi công M&amp;E sống còn cho Phòng Làm Việc T3 (CHỐT PA Đ2 + 1 Bàn Nâng Hạ + Vách Gỗ):</strong> (1) <strong>Gia cố thép hộp 50×50 âm trần</strong> tại vách Bắc (2,40 m) TRƯỚC khi bắn thạch cao để treo bộ <strong>Vách lùa gỗ 4 cánh 0% ray sàn</strong>. (2) 2 đợt kệ treo <strong>PA Đ2 (KMC-06 dày 36 mm)</strong> bắt bằng <strong>ty thép âm tường Ø12 mm</strong> khoan sâu vào tường gạch đặc để chịu nặng sách không bao giờ xệ. (3) Bàn nâng hạ lắp <strong>khay thép + ổ cắm âm gầm + 1 ống con sâu dẫn dây dọc</strong>, chừa <strong>khe an toàn 2,5–3 cm</strong> cạnh Tủ máy in giữa và trích điện 220V lên hốc rèm Tây (+3,05 m). (4) Dời công tắc đèn (SW-T3) về sát mép cửa gỗ Lim O1 bên trong phòng làm việc.
+      </div>
+    </section>
+
+    <!-- SECTION 6: QUICK WORKSHOP SPEC SUMMARY -->
+    <section id="sec-spec" class="room-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag emerald">Tóm Tắt Khóa Kỹ Thuật Khi Làm Việc Với Xưởng</span>
+          <h3>Quy Cách Chuẩn Plywood KARMA ENF 18mm &amp; 5 Tiêu Chí Nghiệm Thu</h3>
+        </div>
+      </div>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th style="width:24%;">Hạng mục / Chi tiết</th>
+              <th style="width:42%;">Quy cách khóa cứng gửi xưởng</th>
+              <th style="width:34%;">Cách chủ nhà kiểm tra thực tế</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Cốt ván chính (Thùng + Cánh)</strong></td>
+              <td><strong>100% Plywood Karma tiêu chuẩn ENF dày 18mm</strong> (nhập khẩu nội địa Trung, phân phối bởi KARMA WOOD DECOR) cho cả thùng lẫn cánh — tuyệt đối không hạ cốt thùng xuống MDF.</td>
+              <td>Kiểm tra ván nguyên kiện tại xưởng trước khi cắt CNC: tem mác Karma, chứng từ xuất kho đại lý &amp; mặt cắt lõi 11–13 lớp đặc không rỗng mắt.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Bề mặt phủ &amp; Hậu tủ</strong></td>
+              <td>Phủ <strong>Melamine 2 mặt cân bằng</strong> đúng 4 mã <code>KMC-038</code> / <code>KMC-034</code> / <code>KMC-013</code> / <code>KMC-012</code>. Hậu tủ <strong>6mm</strong> (tủ áo) và nâng <strong>9mm</strong> (tủ sách PN1, PN2, T3), <strong>soi rãnh lùa âm</strong>.</td>
+              <td>Ký duyệt bộ 4 miếng mẫu ván thật 2 bên giữ. Kiểm tra tuyệt đối không bắn đinh ghim ngoài ở hậu tủ và không bỏ phủ mặt sau cánh.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Dán cạnh &amp; Bo cong</strong></td>
+              <td>Dán full 4 cạnh (cả cạnh áp tường &amp; đỉnh tủ) bằng <strong>keo PUR chống ẩm</strong> + nẹp đồng màu Karma. Các góc bo cong R80 dùng <strong>tấm bo cong đồng bộ 18mm</strong> của Karma.</td>
+              <td>Soi sát góc cánh: không lộ vệt keo trắng/vàng, không mẻ mép cắt; các cạnh khuất sát tường vẫn phải được dán chỉ kín ngăn hơi ẩm mùa nồm.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Cánh cao, Đợt dài &amp; Phụ kiện</strong></td>
+              <td>Cánh nguyên tấm cao &gt; 2,2m gắn <strong>thanh căng chống cong Hafele</strong> (hoặc tách cánh 2 tầng). Đợt sách nhịp &gt; 80cm chia đố đứng hoặc chập đôi 36mm. Bản lề &amp; ray âm giảm chấn <strong>Hafele chính hãng</strong>.</td>
+              <td>Kiểm đếm phụ kiện nguyên hộp trước khi lắp; nghiệm thu thanh toán theo số lượng bản lề &amp; ray lắp thực tế.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Khu ẩm (WC) &amp; Giường Tầng 2</strong></td>
+              <td>Tủ Lavabo: <strong>Thùng nhựa Picomat 17mm + Cánh KMC-013/038</strong> + khung thép treo tường. 3 Giường Tầng 2: <strong>Gỗ Sồi Mỹ tự nhiên</strong> + thang thép 40×40 mạ kẽm + dát phẳng khe ≤ 3cm + gầm thoáng 14cm.</td>
+              <td>Đo khe dát giường thực tế ≤ 3cm, gầm ≥ 14cm; xác nhận mặt đá Lavabo + đá Bàn đảo đã tách rõ đội đá hay gộp xưởng ngay từ đầu.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Sofa &amp; Bàn Trà Phòng Khách</strong></td>
+              <td><strong>Chính:</strong> Sofa <code>PA S4-Plus</code> (2,70×0,98m, lòng ngồi 62–65cm, mút K43, tay đệm vát êm, gầm thép 14cm, <strong>Da Microfiber loại 1 Kem Trầm / Warm Taupe</strong>) + Đôn ghép chữ L 85×85cm + <strong>Bàn trà đôi Đá Nung Kết PA S5</strong> (Sahara Noir + Travertine mờ kín lỗ, thân Plywood phẳng) + Thảm dệt phẳng <em>flatweave</em>.<br><strong>Backup 1 (Da):</strong> Đổi sang da Microfiber <strong>Nâu Cognac</strong>.<br><strong>Backup 2 (Gỗ):</strong> Sofa bệ Gỗ Sồi Mỹ <code>PA S2</code> (2 táp tay phẳng + đệm da Microfiber) + Bàn trà hộp R120 <code>KMC-06</code>.</td>
+              <td>Kiểm tra mẫu da Microfiber loại 1 (test mực bút bi/cà phê lau bằng khăn ẩm), đo rõ khoảng sáng gầm ≥ 14cm cho robot và kiểm tra mặt đá nung kết kín mịn 100% không rỗ lỗ.</td>
+            </tr>
+            <tr>
+              <td><strong>7. Khu Bếp – Đảo – Tủ Đối Diện &amp; KITPRO</strong></td>
+              <td><strong>Bếp chính KITPRO (4,95m):</strong> Inox 3 lớp + <strong>Cánh Kính Mờ Lụa (Acid-Etched Satin)</strong> mã <code>VH-04</code> trên + <code>VH-10</code> dưới (hoặc Full <code>VH-04</code>), khung &amp; tay nắm âm nhôm champagne chạy suốt cạnh, LED 4000K khớp đèn trần CRI 97, đá Vicostone Nhóm A.<br><strong>Đảo vuông góc (1,40×0,80m):</strong> Giật lùi 22cm mặt Tây ngồi 2 ghế bar, thân Plywood phẳng (không nan sọc) + mặt đá trắng.<br><strong>Tủ Đối Diện (2,88×0,54×2,80m):</strong> Tủ rượu kính 85cm + Quầy Coffee đá nung kết 1,30m + Tủ kho đồ khô 73cm (hốc đáy 22cm giấu Robot).</td>
+              <td>Sờ trực tiếp mẫu kính mờ KITPRO phải mịn như lụa (tuyệt đối không lấy kính phun cát hạt thô bám dầu); đo hở mở cánh Tủ Rượu không chạm Đảo và kiểm tra ổ cắm âm trong hốc Coffee + hốc Robot.</td>
+            </tr>
+            <tr>
+              <td><strong>8. Phòng Master T2 (CHỐT PA 1C-1 · PA M1 · Cách B)</strong></td>
+              <td><strong>Vách Tây PA 1C-1 (2,26×0,45×2,98m):</strong> Đẩy phẳng mép Bắc Trục B → <strong>lối đuôi giường 72 cm</strong>, mặt Bắc ốp đá Travertine <code>KARMA TERRA</code> bo R80 treo 1 tranh (0% TV), mặt Nam hốc túi LED 5 tầng + 2 cánh <code>KMC-038</code>.<br><strong>Khu Ngủ PA M1:</strong> Giường Gỗ Sồi Mỹ chân 14 cm (Da Kem Trầm Warm Taupe) trục X=1,82m + vách đầu giường 3,20m (tâm <code>KMC-06</code> + 2 biên <code>KMC-038</code>); góc Bắc 1,17m cạnh cửa kính O2 (750mm) <strong>để thoáng treo 1 tranh dọc</strong>; Tủ #3 (2,01m) bo R80 cánh <code>KMC-038</code> hốc LED <code>KMC-06</code>.<br><strong>WIC Cách B:</strong> Bỏ tủ góc Tây Nam → 2 tủ áo <code>KMC-038</code> (1,12m &amp; 1,13m) đối xứng gương 100% hai bên cửa kính trà WC-02 (mở vào trong), Đảo gọn 1,00×0,48m (<code>KMC-038</code> + viền <code>KMC-06</code>, LED pin USB-C), Bàn phấn 1,54m <code>KMC-06</code>.<br><em>Backup:</em> Nâng cấp gỗ chỉ đồng <code>KARMA STRATA</code> + Đảo Óc Chó <code>KMC-012</code> (<code>PA M2</code>).</td>
+              <td>Kiểm tra tim vách Tây phẳng đúng Trục B trước khi cố định khung; xác nhận hướng mở cửa kính WC-02 vào trong; nghiệm thu gầm giường Sồi Mỹ ≥ 14 cm &amp; thanh căng chống cong Hafele cho cánh tủ cao 2,95 m.</td>
+            </tr>
+            <tr>
+              <td><strong>9. 2 Phòng Ngủ Con T2 (PN1 &amp; PN2 · 0% Vách · 0% TV)</strong></td>
+              <td><strong>Đồng bộ toàn nhà:</strong> 100% Plywood KARMA ENF 18mm <code>KMC-06</code> × <code>KMC-038</code> × thùng <code>KMC-034</code>; bỏ sạch vách ốp tường; 2 giường Gỗ Sồi Mỹ 1,6×2,0m chân thoáng 14 cm (Da Microfiber Hồng Phấn Be / Kem / Sage).<br><strong>PN1 (16,2 m²):</strong> Dịch giường sát Tủ áo Tây 2,22m + kệ bo R80 (lối 82 cm) → lối đuôi giường rộng <strong>74 cm</strong> trước Thư viện 1,75m (sâu 32 cm) &amp; Bàn học đôi 2,00m dày 36mm không chân giữa bên khu ban công trống 1,88m. Đủ 2 PA: <strong>PA T1 (kệ mở)</strong> &amp; <strong>PA T2 (3 cánh kính champagne chống bụi + ghế công thái học)</strong>.<br><strong>PN2 (13,5 m²):</strong> Hệ liên hoàn Tường Bắc 2,87m (Tủ áo 98 cm + Bàn học 1,86m khoang gối 1,40m + Kệ 3×3) &amp; 2 táp trụ Ø38 cm gọn rèm ban công.</td>
+              <td>Bắt buộc dùng <strong>hậu 9mm soi rãnh</strong> &amp; đố đứng ≤ 65cm cho toàn bộ kệ sách; kiểm tra mặt bàn chập đôi dày 36mm (có thanh thép giằng dưới nếu bàn 2,00m không chân giữa) và LED học tập <strong>4000K CRI ≥ 95</strong> chống cận.</td>
+            </tr>
+            <tr>
+              <td><strong>10. Phòng Làm Việc Đôi T3 (⭐ CHỐT PA Đ2 · Hộp KT 80×30cm · Vách Lùa Gỗ)</strong></td>
+              <td><strong>Tường Nam (Hộp KT 80×30cm sơn phẳng Dulux):</strong> <strong>CHỐT PA Đ2</strong> — Tủ thấp 4 cánh phẳng nhấn mở <code>KMC-038</code> (2,58×0,32×0,75m, mặt trên <code>KMC-06</code> tiện để đồ linh tinh) + <strong>2 đợt kệ treo gỗ Sồi <code>KMC-06</code> dày 36 mm</strong> (LED 3000K, tiết kiệm ~45% tiền gỗ). <em>Backup:</em> <code>PA Đ1</code> tủ phẳng kịch trần 32cm.<br><strong>Bàn Tây 3,50 m (1 Nâng Hạ + 1 Cố Định):</strong> 1 Bàn nâng hạ 2 động cơ (1,52×0,68m, khay dây + ống con sâu dọc) + Tủ Máy In/Wifi giữa (38cm, <strong>khe an toàn 3 cm</strong>) + 1 Bàn cố định (1,55×0,68m) đều mặt <strong>Plywood KARMA <code>KMC-06</code> dày 36 mm</strong>.<br><strong>Vách Bắc ngăn gian thờ:</strong> <strong>Vách cửa lùa gỗ 4 cánh (2,40×2,85m)</strong> pano gỗ dưới + kính mờ lụa trên, treo âm trần <strong>0% ray sàn</strong>. Khu Đọc Sách SHC bỏ sạch vách ốp sau sofa.</td>
+              <td>Gia cố thép hộp 50×50 âm trần trước khi đóng thạch cao treo vách gỗ 4 cánh; 2 đợt kệ treo PA Đ2 bắt <strong>ty thép âm tường Ø12 mm</strong> vào tường gạch đặc; đo khe an toàn 2,5–3 cm cạnh bàn nâng hạ; trích điện 220V hốc rèm Tây (+3,05m) &amp; dời công tắc SW-T3 vào sát cửa Lim O1.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      Hồ sơ nội thất 3D chuẩn vật liệu <strong>Plywood KARMA ENF 18mm</strong> — Q Villa · Đối chiếu trực tiếp với <a href="phuong-an-bo-vach-op.html">Trang So Sánh Bỏ Vách Ốp</a> &amp; <a href="index.html">Trang Chủ Q Villa</a>.
+    </footer>
+  </main>
+
+  <!-- FULLSCREEN INTERACTIVE ZOOM LIGHTBOX -->
+  <div id="karmaLightbox" class="lb-overlay" role="dialog" aria-modal="true" aria-label="Trình phóng to ảnh 3D KARMA">
+    <div class="lb-top">
+      <div id="lbCaption" class="lb-caption">Ảnh 3D KARMA</div>
+      <div class="lb-controls">
+        <button type="button" class="lb-btn" id="lbZoomOut">− Thu nhỏ</button>
+        <button type="button" class="lb-btn" id="lbZoomReset">100%</button>
+        <button type="button" class="lb-btn" id="lbZoomIn">+ Phóng to</button>
+        <button type="button" class="lb-btn close-btn" id="lbClose">✕ Đóng</button>
+      </div>
+    </div>
+    <div id="lbStage" class="lb-stage">
+      <button type="button" class="lb-nav-arrow lb-prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
+      <img id="lbImg" src="" alt="" draggable="false" />
+      <button type="button" class="lb-nav-arrow lb-next" id="lbNext" aria-label="Ảnh tiếp theo">›</button>
+    </div>
+    <div class="lb-foot">
+      <span id="lbCounter">1 / 17</span>
+      <span>Mẹo: Cuộn chuột hoặc bấm <strong>+ Phóng to</strong> (tới 300%), kéo giữ chuột để di chuyển soi từng vân gỗ/vân vải • Phím <strong>← / →</strong> chuyển ảnh • <strong>ESC</strong> đóng</span>
+    </div>
+  </div>
+
+  <script src="assets/qvilla-nav.js" defer></script>
+  <script>
+    (function () {
+      var triggers = Array.prototype.slice.call(document.querySelectorAll("[data-zoom-src]"));
+      var overlay = document.getElementById("karmaLightbox");
+      var imgEl = document.getElementById("lbImg");
+      var capEl = document.getElementById("lbCaption");
+      var cntEl = document.getElementById("lbCounter");
+      var stageEl = document.getElementById("lbStage");
+      var btnIn = document.getElementById("lbZoomIn");
+      var btnOut = document.getElementById("lbZoomOut");
+      var btnReset = document.getElementById("lbZoomReset");
+      var btnClose = document.getElementById("lbClose");
+      var btnPrev = document.getElementById("lbPrev");
+      var btnNext = document.getElementById("lbNext");
+
+      // Deduplicate sequential gallery list while preserving order
+      var gallery = [];
+      triggers.forEach(function (el) {
+        var src = el.getAttribute("data-zoom-src");
+        var title = el.getAttribute("data-zoom-title") || "";
+        var idx = gallery.findIndex(function (g) { return g.src === src; });
+        if (idx === -1) {
+          idx = gallery.length;
+          gallery.push({ src: src, title: title });
+        }
+        el.dataset.galleryIndex = String(idx);
+        el.addEventListener("click", function () {
+          openAt(parseInt(el.dataset.galleryIndex, 10));
+        });
+      });
+
+      var curIdx = 0;
+      var scale = 1;
+      var tx = 0;
+      var ty = 0;
+      var dragging = false;
+      var startX = 0;
+      var startY = 0;
+
+      function applyTransform() {
+        if (scale <= 1) { tx = 0; ty = 0; }
+        imgEl.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";
+        btnReset.textContent = Math.round(scale * 100) + "%";
+      }
+
+      function setScale(nextScale) {
+        scale = Math.max(1, Math.min(3.5, nextScale));
+        applyTransform();
+      }
+
+      function openAt(idx) {
+        curIdx = (idx + gallery.length) % gallery.length;
+        var item = gallery[curIdx];
+        scale = 1; tx = 0; ty = 0;
+        imgEl.src = item.src;
+        imgEl.alt = item.title;
+        capEl.textContent = item.title;
+        cntEl.textContent = (curIdx + 1) + " / " + gallery.length;
+        applyTransform();
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        overlay.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      btnIn.addEventListener("click", function () { setScale(scale + 0.5); });
+      btnOut.addEventListener("click", function () { setScale(scale - 0.5); });
+      btnReset.addEventListener("click", function () { scale = 1; tx = 0; ty = 0; applyTransform(); });
+      btnClose.addEventListener("click", closeModal);
+      btnPrev.addEventListener("click", function () { openAt(curIdx - 1); });
+      btnNext.addEventListener("click", function () { openAt(curIdx + 1); });
+
+      stageEl.addEventListener("click", function (e) {
+        if (e.target === stageEl) closeModal();
+      });
+
+      imgEl.addEventListener("dblclick", function () {
+        if (scale > 1.05) { scale = 1; tx = 0; ty = 0; applyTransform(); }
+        else { setScale(2.2); }
+      });
+
+      stageEl.addEventListener("wheel", function (e) {
+        if (!overlay.classList.contains("open")) return;
+        e.preventDefault();
+        setScale(scale + (e.deltaY < 0 ? 0.25 : -0.25));
+      }, { passive: false });
+
+      imgEl.addEventListener("pointerdown", function (e) {
+        if (scale <= 1) return;
+        dragging = true;
+        startX = e.clientX - tx;
+        startY = e.clientY - ty;
+        imgEl.classList.add("dragging");
+        imgEl.setPointerCapture(e.pointerId);
+      });
+      imgEl.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        tx = e.clientX - startX;
+        ty = e.clientY - startY;
+        applyTransform();
+      });
+      imgEl.addEventListener("pointerup", function () {
+        dragging = false;
+        imgEl.classList.remove("dragging");
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (!overlay.classList.contains("open")) return;
+        if (e.key === "Escape") closeModal();
+        else if (e.key === "ArrowLeft") openAt(curIdx - 1);
+        else if (e.key === "ArrowRight") openAt(curIdx + 1);
+        else if (e.key === "+" || e.key === "=") setScale(scale + 0.5);
+        else if (e.key === "-") setScale(scale - 0.5);
+      });
+    })();
+  </script>
+</body>
+</html>
