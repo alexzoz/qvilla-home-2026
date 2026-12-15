@@ -20,8 +20,9 @@
       accent: "emerald",
       sections: [
         {
-          heading: "⭐ 3 Trang Nội Thất Chống Bẩn & Ướm Mẫu Xưởng (Header Gọn)",
+          heading: "⭐ Cổng Nhanh Nội Thất KARMA & Ướm Mẫu Xưởng (Header Gọn)",
           items: [
+            { href: "index.html", icon: "🏠", title: "Trang Chính — Chọn Nhanh Nội Thất Plywood KARMA & Option Mặt Cánh", badge: "TRANG CHỦ" },
             { href: "bo-suu-tap-mat-canh-noi-that.html", icon: "🎨", title: "Bộ Sưu Tập Mặt Cánh & Cửa WC-02 Giấu Khuôn F1 (0% Kính Tủ Áo)", badge: "⭐ CHỐT F1" },
             { href: "noi-that-karma-kes-s9.html", icon: "⚡", title: "Bản 1 — Hybrid KARMA × KES S9 (Chống Bẩn • Vượt Khổ 3050mm • Tiết Kiệm 15–22%)", badge: "HYBRID S9" },
             { href: "noi-that-full-karma-van-vai-da.html", icon: "🪵", title: "Bản 2 — Full 100% Plywood KARMA ENF (Chống Bẩn • LINEN × TERRA × KMC-06)", badge: "FULL 100%" },
@@ -53,12 +54,13 @@
       accent: "gold",
       sections: [
         {
-          heading: "🌟 Tổng Thể Nội Thất & Dự Toán",
+          heading: "🌟 Tổng Thể Công Trình, Nội Thất & Dự Toán",
           items: [
+            { href: "tong-the.html", icon: "🗂️", title: "Trang Tổng Thể 13 Hạng Mục Hoàn Thiện & Bản Đồ 4 Tầng Q Villa", badge: "TỔNG THỂ" },
+            { href: "tong-the.html#sec-cost-table", icon: "💰", title: "Bảng Dự Toán Chi Tiết 52 Hạng Mục Hoàn Thiện" },
             { href: "phoi-canh-3d-wm08-plus.html", icon: "🏡", title: "Phối Cảnh Thực Tế 25 Góc Khóa 1:1 (WM-08 Plus • Bỏ TV PN Con)", badge: "25 góc MỚI" },
             { href: "noi-that-toan-nha.html", icon: "🪑", title: "Dự Toán & Mã Ván Nội Thất Toàn Nhà (Plywood + MDF)" },
-            { href: "ho-so-xuong-noi-that.html", icon: "🔧", title: "Hồ Sơ Nội Thất Giao Xưởng (T1 → T3)", badge: "Đủ 3 tầng" },
-            { href: "index.html#sec-cost-table", icon: "💰", title: "Bảng Dự Toán Chi Tiết 52 Hạng Mục Hoàn Thiện" }
+            { href: "ho-so-xuong-noi-that.html", icon: "🔧", title: "Hồ Sơ Nội Thất Giao Xưởng (T1 → T3)", badge: "Đủ 3 tầng" }
           ]
         },
         {
@@ -98,7 +100,7 @@
             { href: "cua-chinh-d1.html", icon: "🚪", title: "Cửa Chính Gỗ Lim D1 (PA 1B — 09 Mẫu & Pivot)" },
             { href: "mo-phong-3d-cua-d1.html", icon: "🧊", title: "Mô Phỏng 3D Tương Tác Đóng/Mở Cửa Chính D1" },
             { href: "cua-go-lim-d3.html", icon: "🚪", title: "Hồ Sơ 07 Mẫu Cửa Gỗ Lim Phẳng Hiện Đại D3" },
-            { href: "index.html#sec-cost-table", icon: "🪟", title: "Hệ 28 Bộ Cửa Nhôm Kính DCONS (Bản 3.1)" }
+            { href: "tong-the.html#sec-cost-table", icon: "🪟", title: "Hệ 28 Bộ Cửa Nhôm Kính DCONS (Bản 3.1)" }
           ]
         }
       ]
@@ -342,13 +344,22 @@
     var homeLink = document.createElement("a");
     homeLink.href = "index.html";
     homeLink.className = "qv-nav-home";
-    homeLink.innerHTML = "<span aria-hidden='true'>🏠</span><span>Trang Chủ</span>";
+    homeLink.innerHTML = "<span aria-hidden='true'>🏠</span><span>KARMA Hub</span>";
     if (curFile === "index.html") {
       homeLink.setAttribute("aria-current", "page");
     }
     desktopWrap.appendChild(homeLink);
 
-    if (curFile === "index.html") {
+    var overviewLink = document.createElement("a");
+    overviewLink.href = "tong-the.html";
+    overviewLink.className = "qv-nav-home";
+    overviewLink.innerHTML = "<span aria-hidden='true'>🗂️</span><span>Tổng Thể</span>";
+    if (curFile === "tong-the.html") {
+      overviewLink.setAttribute("aria-current", "page");
+    }
+    desktopWrap.appendChild(overviewLink);
+
+    if (curFile === "tong-the.html") {
       var costLink = document.createElement("a");
       costLink.href = "#sec-cost-table";
       costLink.className = "qv-nav-home";
@@ -412,11 +423,20 @@
     var mobHome = document.createElement("a");
     mobHome.href = "index.html";
     mobHome.className = "qv-nav-home";
-    mobHome.innerHTML = "<span aria-hidden='true'>🏠</span><span>Trang Chủ Q Villa</span>";
+    mobHome.innerHTML = "<span aria-hidden='true'>🏠</span><span>KARMA Hub</span>";
     if (curFile === "index.html") {
       mobHome.setAttribute("aria-current", "page");
     }
     quickRow.appendChild(mobHome);
+
+    var mobOverview = document.createElement("a");
+    mobOverview.href = "tong-the.html";
+    mobOverview.className = "qv-nav-home";
+    mobOverview.innerHTML = "<span aria-hidden='true'>🗂️</span><span>Tổng Thể 13 Hạng Mục</span>";
+    if (curFile === "tong-the.html") {
+      mobOverview.setAttribute("aria-current", "page");
+    }
+    quickRow.appendChild(mobOverview);
 
     preservedButtons.forEach(function (origBtn) {
       var cloneBtn = origBtn.cloneNode(true);
