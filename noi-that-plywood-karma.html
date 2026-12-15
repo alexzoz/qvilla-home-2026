@@ -696,6 +696,64 @@
       .jump-tip { display: none; }
       .lb-nav-arrow { width: 36px; height: 36px; font-size: 1rem; }
     }
+
+    /* Compact Image-First Header & Hero Strip */
+    header.site-header .header-inner { min-height: 50px; }
+    main.wrap { padding: 12px 18px 72px; }
+    .compact-hero {
+      background: linear-gradient(135deg, #161d29 0%, #1c3550 55%, #1e3d36 100%);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 13px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+    }
+    .compact-hero.warm-theme {
+      background: linear-gradient(135deg, #211913 0%, #3d2e22 55%, #1d3c34 100%);
+    }
+    .compact-hero.classic-theme {
+      background: linear-gradient(135deg, #1e1b17 0%, #352b21 55%, #473828 100%);
+    }
+    .ch-left { min-width: 0; flex: 1 1 420px; }
+    .ch-title {
+      font-size: clamp(1.04rem, 1.85vw, 1.28rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ch-pill {
+      font-size: 0.67rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      color: #a7f3d0; background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(16, 185, 129, 0.45);
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .ch-sub { font-size: 0.81rem; color: #d6dde6; margin-top: 3px; }
+    .ch-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .sw-btn {
+      display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+      font-size: 0.75rem; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      color: #f1f5f9; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: all 0.14s ease; white-space: nowrap;
+    }
+    .sw-btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+    .sw-btn.active { background: linear-gradient(135deg, #0ea5e9, #10b981); border-color: rgba(255, 255, 255, 0.5); color: #ffffff; }
+    .sw-btn.active-warm { background: linear-gradient(135deg, #b07d48, #059669); border-color: rgba(255, 255, 255, 0.5); color: #ffffff; }
+    .sw-btn.amber { background: rgba(217, 119, 6, 0.28); border-color: rgba(251, 191, 36, 0.5); color: #fef3c7; }
+    .sw-btn.blue { background: rgba(14, 165, 233, 0.24); border-color: rgba(56, 189, 248, 0.48); color: #bae6fd; }
+    .sw-btn.karma { background: rgba(180, 125, 62, 0.28); border-color: rgba(245, 198, 128, 0.48); color: #fef3c7; }
+    .jump-bar { top: 52px; padding: 6px 10px; margin-bottom: 14px; border-radius: 11px; gap: 6px; }
+    .jump-bar a { font-size: 0.78rem; padding: 4px 10px; }
+    .jump-tip { font-size: 0.74rem; padding: 4px 10px; }
+    section.room-sec { padding: 18px 20px 22px; margin-bottom: 18px; scroll-margin-top: 108px; }
+    .sec-head { margin-bottom: 14px; padding-bottom: 10px; }
   </style>
 </head>
 <body>
@@ -717,147 +775,32 @@
 
   <main class="wrap">
     <!-- HERO -->
-    <section class="hero">
-      <div class="hero-eyebrow">🪵 Phiên Bản Riêng Chuẩn Cốt Ván Plywood KARMA ENF 18mm • Album Chính Hãng 2025–2026</div>
-      <h2>Toàn Bộ Phối Cảnh 3D Thực Tế Khóa 1:1 Theo Bảng Mã Ván KARMA</h2>
-      <p class="lead">
-        Trang chuyên biệt tổng hợp toàn bộ <strong>5 không gian trọng tâm</strong> (Phòng Khách + Bếp T1 · Master PA 1C-1 T2 · 2 Phòng Ngủ Con T2 · Phòng Làm Việc T3), dựng trực tiếp từ mô hình tỷ lệ 1:1 và áp chính xác <strong>4 mã bề mặt thật từ Album điện tử KARMA 2025–2026</strong> (<code>KMC-038</code> · <code>KMC-034</code> · <code>KMC-013</code> · <code>KMC-012</code>) trên nền gạch <strong>1200×1200 mm AMYGRES VENDOME Ivory</strong> &amp; sơn <strong>Dulux Kem Be 40YY 83/043</strong>.
-      </p>
-      <div class="hero-kpis">
-        <div class="kpi">
-          <div class="kpi-label">Cốt ván tiêu chuẩn</div>
-          <div class="kpi-val">Plywood Karma ENF 18mm</div>
-          <div class="kpi-sub">Keo PUR full 4 cạnh • Hậu 6–9mm soi rãnh</div>
+    <section class="compact-hero classic-theme">
+      <div class="ch-left">
+        <div class="ch-title">
+          <span>📜 Full Plywood KARMA ENF 18mm — Bản Tông Kem Cashmere (5 Không Gian 1:1)</span>
+          <span class="ch-pill">Bản Tham Khảo Kem Cũ</span>
         </div>
-        <div class="kpi">
-          <div class="kpi-label">Hệ mã ván KARMA chuẩn</div>
-          <div class="kpi-val">KMC-06 · 038 · 034 · 013 · 012</div>
-          <div class="kpi-sub">Phòng Khách Sồi ấm KMC-06 + TERRA/STRATA • T2/T3 kem thanh thoát</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Nguyên tắc đã khóa</div>
-          <div class="kpi-val">TV Khách cân tâm • 0% TV T2</div>
-          <div class="kpi-sub">Khách TV 75" cân trục 2,50m • Giữ vách Master • Bỏ ốp tường phòng khác</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Giường &amp; Nền sàn thực tế</div>
-          <div class="kpi-val">Sồi Mỹ 14cm • Gạch 1m2</div>
-          <div class="kpi-sub">3 giường T2 gỗ Sồi thịt • Nền gạch 1200×1200</div>
-        </div>
+        <p class="ch-sub">Bản đối chiếu tông Kem Cashmere KMC-038 × Sồi KMC-06 × Thùng KMC-034 trên nền gạch 1200×1200 AMYGRES &amp; tường Dulux Kem Be.</p>
+      </div>
+      <div class="ch-links">
+        <a class="sw-btn amber" href="bo-suu-tap-mat-canh-noi-that.html">🎨 5 Option Mới</a>
+        <a class="sw-btn blue" href="noi-that-karma-kes-s9.html">⚡ Hybrid S9</a>
+        <a class="sw-btn karma" href="noi-that-full-karma-van-vai-da.html">🪵 Full KARMA Mới</a>
+        <a class="sw-btn active-warm" href="noi-that-plywood-karma.html">📜 Kem Cũ</a>
       </div>
     </section>
 
     <!-- STICKY JUMP BAR -->
     <nav class="jump-bar" aria-label="Đi nhanh tới từng không gian">
+      <a href="#sec-t1">1️⃣ Khách &amp; Bếp T1</a>
+      <a href="#sec-master">👑 Master T2 PA M1 · Cách B</a>
+      <a href="#sec-kids">🛏️ PN1 &amp; PN2 (2 PA)</a>
+      <a href="#sec-office">💻 Làm Việc T3 (PA Đ2)</a>
       <a href="#sec-materials">🎨 Mã Ván &amp; Giải Phẫu</a>
-      <a href="#sec-t1">1️⃣ Khách &amp; Bếp T1 (Đã nâng cấp)</a>
-      <a href="#sec-master">👑 Master T2 PA M1 · Cách B (1:1)</a>
-      <a href="#sec-kids">🛏️ PN1 &amp; PN2 T2 (1:1 · 2 PA)</a>
-      <a href="#sec-office">💻 Làm Việc T3 (Chốt PA Đ2)</a>
-      <a href="#sec-spec">📋 Quy Cách Giao Xưởng</a>
-      <span class="jump-tip">🔍 Bấm vào bất kỳ ảnh nào để phóng to tới 300%</span>
+      <a href="#sec-spec">📋 Quy Cách Xưởng</a>
+      <span class="jump-tip">🔍 Bấm ảnh phóng to 300%</span>
     </nav>
-
-    <!-- SECTION 1: MATERIALS & OPEN-DOOR + MACRO PROOF -->
-    <section id="sec-materials" class="room-sec">
-      <div class="sec-head">
-        <div>
-          <span class="sec-tag emerald">Bước 1 • Khóa Đúng Mã Ván Từ Album KARMA 2025–2026</span>
-          <h3>Hệ 4 Mã Bề Mặt Thực Tế &amp; Giải Phẫu Chi Tiết 1 Sản Phẩm Hoàn Thiện</h3>
-          <p class="sec-desc">
-            Toàn bộ tủ nhà Q Villa khóa chung <strong>1 cốt ván duy nhất (Plywood Karma ENF 18mm cho cả thùng &amp; cánh)</strong>, chỉ phân tầng <strong>bề mặt phủ Melamine</strong> có chủ đích giữa cánh ngoài, thùng bên trong và khoang hở. Xem catalog gốc tại <a href="https://karma.vn/san-pham/" target="_blank" rel="noopener" style="color:var(--accent-dark);font-weight:700;">karma.vn/san-pham</a> và <a href="https://flbook.com.cn/c/NAcPMeYq1p" target="_blank" rel="noopener" style="color:var(--accent-dark);font-weight:700;">Album KARMA 2025–2026</a>.
-          </p>
-        </div>
-      </div>
-
-      <!-- 4 REAL SWATCH CARDS -->
-      <div class="swatch-grid">
-        <article class="swatch-card">
-          <div class="swatch-thumb" data-zoom-src="assets/karma_3d/swatches_karma_real.png" data-zoom-title="Bảng 4 mã ván thực tế trích trực tiếp từ Album điện tử KARMA 2025–2026">
-            <img src="assets/karma_3d/swatch_KMC038.png" alt="Mẫu ván thật KARMA KMC-038 Cashmere kem be mờ" loading="lazy" />
-            <span class="swatch-code-badge">KMC-038</span>
-          </div>
-          <div class="swatch-body">
-            <div class="swatch-role">Cánh tủ &amp; Mặt hồi lộ ngoài (Cashmere Kem Be Mờ)</div>
-            <p class="swatch-note">Bề mặt lì mịn chống bám vân tay, phủ cân bằng cả 2 mặt cánh &amp; tấm hồi bo cong R80. Mã dự phòng sáng nhẹ hơn: <strong>KMC-025</strong>.</p>
-          </div>
-        </article>
-
-        <article class="swatch-card">
-          <div class="swatch-thumb" data-zoom-src="assets/karma_3d/swatches_karma_real.png" data-zoom-title="Bảng 4 mã ván thực tế trích trực tiếp từ Album điện tử KARMA 2025–2026">
-            <img src="assets/karma_3d/swatch_KMC034.png" alt="Mẫu ván thật KARMA KMC-034 vân vải Linen sáng" loading="lazy" />
-            <span class="swatch-code-badge">KMC-034</span>
-          </div>
-          <div class="swatch-body">
-            <div class="swatch-role">Thùng tủ &amp; Hậu tủ bên trong (Vân Vải Linen Sáng)</div>
-            <p class="swatch-note">Sợi vải dệt dọc mịn sáng dùng đồng nhất cho toàn bộ thùng tủ kín &amp; hậu 6–9mm cả 3 tầng — mở tủ ra cực sáng, sang chuẩn boutique và giảm hao hụt cắt ván.</p>
-          </div>
-        </article>
-
-        <article class="swatch-card">
-          <div class="swatch-thumb" data-zoom-src="assets/karma_3d/swatches_karma_real.png" data-zoom-title="Bảng 4 mã ván thực tế trích trực tiếp từ Album điện tử KARMA 2025–2026">
-            <img src="assets/karma_3d/swatch_KMC013.png" alt="Mẫu ván thật KARMA KMC-013 vân gỗ Sồi mật sáng" loading="lazy" />
-            <span class="swatch-code-badge">KMC-013</span>
-          </div>
-          <div class="swatch-body">
-            <div class="swatch-role">Hốc mở • Bàn phấn • Bàn học • Tủ sách (Vân Sồi Mật)</div>
-            <p class="swatch-note">Vân gỗ thẳng tinh tế, dùng cho mọi khoang không cánh, mặt bàn, vách đầu giường Master &amp; ngăn kéo trong. Mã ấm hơn chút: <strong>KMC-06</strong>.</p>
-          </div>
-        </article>
-
-        <article class="swatch-card">
-          <div class="swatch-thumb" data-zoom-src="assets/karma_3d/swatches_karma_real.png" data-zoom-title="Bảng 4 mã ván thực tế trích trực tiếp từ Album điện tử KARMA 2025–2026">
-            <img src="assets/karma_3d/swatch_KMC012.png" alt="Mẫu ván thật KARMA KMC-012 vân gỗ Óc Chó trầm" loading="lazy" />
-            <span class="swatch-code-badge">KMC-012</span>
-          </div>
-          <div class="swatch-body">
-            <div class="swatch-role">Điểm nhấn sang trọng (Vân Óc Chó Trầm)</div>
-            <p class="swatch-note">Dùng có tiết chế tại tủ rượu cánh kính T1, tủ trưng bày góc Tây Nam Master và kệ sách đèn LED Phòng Làm Việc T3. Mã nâu sáng hơn: <strong>KMC-017</strong>.</p>
-          </div>
-        </article>
-      </div>
-
-      <!-- OPEN-DOOR & MACRO PROOF -->
-      <div class="gallery-grid">
-        <article class="shot-card">
-          <div class="shot-media" data-zoom-src="assets/karma_3d/demo_open_wardrobe.jpg" data-zoom-title="Giải phẫu hoàn thiện mở cánh 95°: Cánh KMC-038 • Thùng vải KMC-034 • Hốc mở &amp; ngăn kéo KMC-013 • Thanh căng chống cong Hafele">
-            <img src="assets/karma_3d/demo_open_wardrobe.jpg" alt="Tủ áo kịch trần hoàn thiện mở cánh 95 độ chuẩn Plywood Karma" loading="lazy" />
-            <span class="shot-badge">GIẢI PHẪU 1 • MỞ CÁNH 95°</span>
-            <span class="shot-zoom-hint">🔍 Phóng to 300%</span>
-          </div>
-          <div class="shot-body">
-            <div class="shot-title">Soi đủ 5 vị trí ván trên 1 chiếc tủ thật (Tủ Vách Master 1,69 × 2,95 m)</div>
-            <p class="shot-desc">
-              Cánh trái đóng &amp; hồi bo cong R80 bên phải dùng <strong>KMC-038</strong>; mở cánh phải 95° lộ mặt sau cánh phủ cân bằng 2 mặt, <strong>5 bản lề giảm chấn + thanh căng chống cong Hafele</strong> chạy dọc cánh cao 2,95m; toàn bộ thùng &amp; hậu soi rãnh bên trong dùng vân vải <strong>KMC-034</strong> sáng rực; hốc túi xách &amp; 2 ngăn kéo trong dùng vân Sồi <strong>KMC-013</strong>.
-            </p>
-            <div class="code-row">
-              <span class="kcode"><span class="kdot dot-038"></span>Cánh + Hồi R80: KMC-038</span>
-              <span class="kcode"><span class="kdot dot-034"></span>Thùng trong: KMC-034</span>
-              <span class="kcode"><span class="kdot dot-013"></span>Hốc mở + Ngăn kéo: KMC-013</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="shot-card">
-          <div class="shot-media" data-zoom-src="assets/karma_3d/demo_macro_joinery.jpg" data-zoom-title="Cận cảnh Macro: Đường dán cạnh keo PUR khít tuyệt đối • Bản lề inox bám cốt Plywood • Vân vải Linen KMC-034 • 2 cục mẫu cắt lộ lõi Plywood 18mm nhiều lớp">
-            <img src="assets/karma_3d/demo_macro_joinery.jpg" alt="Cận cảnh Macro đường dán cạnh PUR, bản lề và mặt cắt lõi Plywood Karma 18mm" loading="lazy" />
-            <span class="shot-badge">GIẢI PHẪU 2 • MACRO LÕI 18MM &amp; PUR</span>
-            <span class="shot-zoom-hint">🔍 Phóng to 300%</span>
-          </div>
-          <div class="shot-body">
-            <div class="shot-title">Ảnh Macro nghiệm thu tại xưởng: Keo PUR, Bản lề, Vân Linen &amp; Lõi Plywood</div>
-            <p class="shot-desc">
-              Phóng to thấy rõ từng sợi dệt dọc của <strong>KMC-034</strong> dưới thanh LED âm 3000K, mép cánh <strong>KMC-038</strong> dán keo <strong>PUR</strong> khít không đường keo trắng, bản lề inox bắt chắc vào cốt ván ép và 2 mẫu cắt thực tế lộ rõ <strong>11–13 lớp lạng Plywood ép chéo đặc ruột không rỗng mắt</strong>.
-            </p>
-            <div class="code-row">
-              <span class="kcode"><span class="kdot dot-038"></span>Keo PUR full 4 cạnh</span>
-              <span class="kcode"><span class="kdot dot-034"></span>Thớ vải Linen KMC-034</span>
-              <span class="kcode"><span class="kdot dot-013"></span>Lõi Plywood ENF 18mm</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
 
     <!-- SECTION 2: FLOOR 1 LIVING + FOYER + KITCHEN/DINING -->
     <section id="sec-t1" class="room-sec">
@@ -1629,6 +1572,109 @@
         <strong>4 Lưu ý thi công M&amp;E sống còn cho Phòng Làm Việc T3 (CHỐT PA Đ2 + 1 Bàn Nâng Hạ + Vách Gỗ):</strong> (1) <strong>Gia cố thép hộp 50×50 âm trần</strong> tại vách Bắc (2,40 m) TRƯỚC khi bắn thạch cao để treo bộ <strong>Vách lùa gỗ 4 cánh 0% ray sàn</strong>. (2) 2 đợt kệ treo <strong>PA Đ2 (KMC-06 dày 36 mm)</strong> bắt bằng <strong>ty thép âm tường Ø12 mm</strong> khoan sâu vào tường gạch đặc để chịu nặng sách không bao giờ xệ. (3) Bàn nâng hạ lắp <strong>khay thép + ổ cắm âm gầm + 1 ống con sâu dẫn dây dọc</strong>, chừa <strong>khe an toàn 2,5–3 cm</strong> cạnh Tủ máy in giữa và trích điện 220V lên hốc rèm Tây (+3,05 m). (4) Dời công tắc đèn (SW-T3) về sát mép cửa gỗ Lim O1 bên trong phòng làm việc.
       </div>
     </section>
+
+
+    <!-- SECTION 1: MATERIALS & OPEN-DOOR + MACRO PROOF -->
+    <section id="sec-materials" class="room-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag emerald">Bước 1 • Khóa Đúng Mã Ván Từ Album KARMA 2025–2026</span>
+          <h3>Hệ 4 Mã Bề Mặt Thực Tế &amp; Giải Phẫu Chi Tiết 1 Sản Phẩm Hoàn Thiện</h3>
+          <p class="sec-desc">
+            Toàn bộ tủ nhà Q Villa khóa chung <strong>1 cốt ván duy nhất (Plywood Karma ENF 18mm cho cả thùng &amp; cánh)</strong>, chỉ phân tầng <strong>bề mặt phủ Melamine</strong> có chủ đích giữa cánh ngoài, thùng bên trong và khoang hở. Xem catalog gốc tại <a href="https://karma.vn/san-pham/" target="_blank" rel="noopener" style="color:var(--accent-dark);font-weight:700;">karma.vn/san-pham</a> và <a href="https://flbook.com.cn/c/NAcPMeYq1p" target="_blank" rel="noopener" style="color:var(--accent-dark);font-weight:700;">Album KARMA 2025–2026</a>.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 REAL SWATCH CARDS -->
+      <div class="swatch-grid">
+        <article class="swatch-card">
+          <div class="swatch-thumb" data-zoom-src="assets/karma_3d/swatches_karma_real.png" data-zoom-title="Bảng 4 mã ván thực tế trích trực tiếp từ Album điện tử KARMA 2025–2026">
+            <img src="assets/karma_3d/swatch_KMC038.png" alt="Mẫu ván thật KARMA KMC-038 Cashmere kem be mờ" loading="lazy" />
+            <span class="swatch-code-badge">KMC-038</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-role">Cánh tủ &amp; Mặt hồi lộ ngoài (Cashmere Kem Be Mờ)</div>
+            <p class="swatch-note">Bề mặt lì mịn chống bám vân tay, phủ cân bằng cả 2 mặt cánh &amp; tấm hồi bo cong R80. Mã dự phòng sáng nhẹ hơn: <strong>KMC-025</strong>.</p>
+          </div>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-thumb" data-zoom-src="assets/karma_3d/swatches_karma_real.png" data-zoom-title="Bảng 4 mã ván thực tế trích trực tiếp từ Album điện tử KARMA 2025–2026">
+            <img src="assets/karma_3d/swatch_KMC034.png" alt="Mẫu ván thật KARMA KMC-034 vân vải Linen sáng" loading="lazy" />
+            <span class="swatch-code-badge">KMC-034</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-role">Thùng tủ &amp; Hậu tủ bên trong (Vân Vải Linen Sáng)</div>
+            <p class="swatch-note">Sợi vải dệt dọc mịn sáng dùng đồng nhất cho toàn bộ thùng tủ kín &amp; hậu 6–9mm cả 3 tầng — mở tủ ra cực sáng, sang chuẩn boutique và giảm hao hụt cắt ván.</p>
+          </div>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-thumb" data-zoom-src="assets/karma_3d/swatches_karma_real.png" data-zoom-title="Bảng 4 mã ván thực tế trích trực tiếp từ Album điện tử KARMA 2025–2026">
+            <img src="assets/karma_3d/swatch_KMC013.png" alt="Mẫu ván thật KARMA KMC-013 vân gỗ Sồi mật sáng" loading="lazy" />
+            <span class="swatch-code-badge">KMC-013</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-role">Hốc mở • Bàn phấn • Bàn học • Tủ sách (Vân Sồi Mật)</div>
+            <p class="swatch-note">Vân gỗ thẳng tinh tế, dùng cho mọi khoang không cánh, mặt bàn, vách đầu giường Master &amp; ngăn kéo trong. Mã ấm hơn chút: <strong>KMC-06</strong>.</p>
+          </div>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-thumb" data-zoom-src="assets/karma_3d/swatches_karma_real.png" data-zoom-title="Bảng 4 mã ván thực tế trích trực tiếp từ Album điện tử KARMA 2025–2026">
+            <img src="assets/karma_3d/swatch_KMC012.png" alt="Mẫu ván thật KARMA KMC-012 vân gỗ Óc Chó trầm" loading="lazy" />
+            <span class="swatch-code-badge">KMC-012</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-role">Điểm nhấn sang trọng (Vân Óc Chó Trầm)</div>
+            <p class="swatch-note">Dùng có tiết chế tại tủ rượu cánh kính T1, tủ trưng bày góc Tây Nam Master và kệ sách đèn LED Phòng Làm Việc T3. Mã nâu sáng hơn: <strong>KMC-017</strong>.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- OPEN-DOOR & MACRO PROOF -->
+      <div class="gallery-grid">
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/demo_open_wardrobe.jpg" data-zoom-title="Giải phẫu hoàn thiện mở cánh 95°: Cánh KMC-038 • Thùng vải KMC-034 • Hốc mở &amp; ngăn kéo KMC-013 • Thanh căng chống cong Hafele">
+            <img src="assets/karma_3d/demo_open_wardrobe.jpg" alt="Tủ áo kịch trần hoàn thiện mở cánh 95 độ chuẩn Plywood Karma" loading="lazy" />
+            <span class="shot-badge">GIẢI PHẪU 1 • MỞ CÁNH 95°</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 300%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Soi đủ 5 vị trí ván trên 1 chiếc tủ thật (Tủ Vách Master 1,69 × 2,95 m)</div>
+            <p class="shot-desc">
+              Cánh trái đóng &amp; hồi bo cong R80 bên phải dùng <strong>KMC-038</strong>; mở cánh phải 95° lộ mặt sau cánh phủ cân bằng 2 mặt, <strong>5 bản lề giảm chấn + thanh căng chống cong Hafele</strong> chạy dọc cánh cao 2,95m; toàn bộ thùng &amp; hậu soi rãnh bên trong dùng vân vải <strong>KMC-034</strong> sáng rực; hốc túi xách &amp; 2 ngăn kéo trong dùng vân Sồi <strong>KMC-013</strong>.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-038"></span>Cánh + Hồi R80: KMC-038</span>
+              <span class="kcode"><span class="kdot dot-034"></span>Thùng trong: KMC-034</span>
+              <span class="kcode"><span class="kdot dot-013"></span>Hốc mở + Ngăn kéo: KMC-013</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/demo_macro_joinery.jpg" data-zoom-title="Cận cảnh Macro: Đường dán cạnh keo PUR khít tuyệt đối • Bản lề inox bám cốt Plywood • Vân vải Linen KMC-034 • 2 cục mẫu cắt lộ lõi Plywood 18mm nhiều lớp">
+            <img src="assets/karma_3d/demo_macro_joinery.jpg" alt="Cận cảnh Macro đường dán cạnh PUR, bản lề và mặt cắt lõi Plywood Karma 18mm" loading="lazy" />
+            <span class="shot-badge">GIẢI PHẪU 2 • MACRO LÕI 18MM &amp; PUR</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 300%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Ảnh Macro nghiệm thu tại xưởng: Keo PUR, Bản lề, Vân Linen &amp; Lõi Plywood</div>
+            <p class="shot-desc">
+              Phóng to thấy rõ từng sợi dệt dọc của <strong>KMC-034</strong> dưới thanh LED âm 3000K, mép cánh <strong>KMC-038</strong> dán keo <strong>PUR</strong> khít không đường keo trắng, bản lề inox bắt chắc vào cốt ván ép và 2 mẫu cắt thực tế lộ rõ <strong>11–13 lớp lạng Plywood ép chéo đặc ruột không rỗng mắt</strong>.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-038"></span>Keo PUR full 4 cạnh</span>
+              <span class="kcode"><span class="kdot dot-034"></span>Thớ vải Linen KMC-034</span>
+              <span class="kcode"><span class="kdot dot-013"></span>Lõi Plywood ENF 18mm</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
 
     <!-- SECTION 6: QUICK WORKSHOP SPEC SUMMARY -->
     <section id="sec-spec" class="room-sec">

@@ -20,12 +20,20 @@
       accent: "emerald",
       sections: [
         {
-          heading: "🪵 Phối Cảnh 3D Thực Tế 1:1 — Chuẩn Ván KARMA 2025–2026",
+          heading: "⭐ 3 Trang Nội Thất Chống Bẩn & Ướm Mẫu Xưởng (Header Gọn)",
           items: [
-            { href: "noi-that-plywood-karma.html", icon: "🪵", title: "Trang Tổng Hợp Nội Thất Plywood KARMA (5 Không Gian 1:1)", badge: "MỚI • KARMA" },
-            { href: "noi-that-plywood-karma.html#sec-materials", icon: "🎨", title: "Hệ Ván Đồng Bộ (KMC-06 • KMC-038 • KMC-034 • TERRA • STRATA)" },
+            { href: "bo-suu-tap-mat-canh-noi-that.html", icon: "🎨", title: "Bộ Sưu Tập Mặt Cánh & Cửa WC-02 Giấu Khuôn F1 (0% Kính Tủ Áo)", badge: "⭐ CHỐT F1" },
+            { href: "noi-that-karma-kes-s9.html", icon: "⚡", title: "Bản 1 — Hybrid KARMA × KES S9 (Chống Bẩn • Vượt Khổ 3050mm • Tiết Kiệm 15–22%)", badge: "HYBRID S9" },
+            { href: "noi-that-full-karma-van-vai-da.html", icon: "🪵", title: "Bản 2 — Full 100% Plywood KARMA ENF (Chống Bẩn • LINEN × TERRA × KMC-06)", badge: "FULL 100%" },
+            { href: "noi-that-karma-kes-s9.html#sec-compare", icon: "⚖️", title: "Bảng So Sánh 2 Bản Chống Bẩn (Gửi Xưởng Báo Giá 2 Cột)" }
+          ]
+        },
+        {
+          heading: "📜 Bản Tham Khảo Tông Kem Cashmere Cũ (Full KARMA KMC-038)",
+          items: [
+            { href: "noi-that-plywood-karma.html", icon: "🪵", title: "Full 100% Plywood KARMA — Bản Tông Kem Cashmere (5 Không Gian 1:1)", badge: "KEM CŨ" },
             { href: "noi-that-plywood-karma.html#sec-t1", icon: "1️⃣", title: "Tầng 1: Khách TV 75\" • Sofa Kem Trầm • Đảo & Bếp KITPRO" },
-            { href: "noi-that-plywood-karma.html#sec-master", icon: "👑", title: "Tầng 2: Master PA 1C-1 · PA M1 · WIC Cách B (1:1)", badge: "CHỐT" },
+            { href: "noi-that-plywood-karma.html#sec-master", icon: "👑", title: "Tầng 2: Master PA 1C-1 · PA M1 · WIC Cách B (1:1)" },
             { href: "noi-that-plywood-karma.html#sec-kids", icon: "🛏️", title: "Tầng 2: 2 Phòng Ngủ Con PN1 & PN2 (1:1 • Đủ 2 PA • 0% TV)" },
             { href: "noi-that-plywood-karma.html#sec-office", icon: "💻", title: "Tầng 3: Làm Việc Đôi PA Đ2 (1 Nâng Hạ • Vách Gỗ • SHC)" }
           ]

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bộ Sưu Tập Option Mặt Cánh &amp; Cửa Giấu Khuôn Master (0% Kính Tủ Áo) — Q Villa</title>
+  <style>
+    :root {
+      --bg: #f4f3f0;
+      --surface: #ffffff;
+      --surface-soft: #faf9f6;
+      --ink: #17191f;
+      --muted: #5a606e;
+      --line: #e2e0da;
+      --accent: #7c4d25;
+      --accent-dark: #4f2f14;
+      --accent-soft: #f5ece2;
+      --emerald: #10b981;
+      --emerald-ink: #0c6244;
+      --emerald-bg: #e7f7f0;
+      --blue-ink: #0a3358;
+      --blue-bg: #eaf2fb;
+      --olive-ink: #364b2e;
+      --olive-bg: #eef3ea;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Unified Site Header (compatible with assets/qvilla-nav.js) */
+    header.site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22); color: #f8fafc;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; }
+    header a.brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: #f8fafc; }
+    .brand-badge {
+      background: linear-gradient(135deg, #d97706, #10b981);
+      color: #ffffff; font-weight: 800; font-size: 0.7rem; letter-spacing: 0.05em;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .brand-title h1 { font-size: 0.94rem; font-weight: 700; color: #f8fafc; margin: 0; }
+
+    main.wrap { max-width: 1280px; margin: 0 auto; padding: 12px 16px 70px; }
+
+    /* ULTRA-COMPACT IMAGE-FIRST HERO STRIP */
+    .compact-hero {
+      background: linear-gradient(135deg, #1b1714 0%, #2d2621 55%, #1d3632 100%);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 13px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+    }
+    .ch-left { min-width: 0; flex: 1 1 420px; }
+    .ch-title {
+      font-size: clamp(1.06rem, 1.9vw, 1.32rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ch-pill {
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      color: #fde68a; background: rgba(217, 119, 6, 0.25); border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .ch-sub { font-size: 0.82rem; color: #d6dde6; margin-top: 3px; }
+    .ch-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .sw-btn {
+      display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+      font-size: 0.76rem; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      color: #f1f5f9; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: all 0.14s ease; white-space: nowrap;
+    }
+    .sw-btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+    .sw-btn.active { background: linear-gradient(135deg, #d97706, #b45309); border-color: rgba(254, 243, 199, 0.55); color: #ffffff; }
+    .sw-btn.blue { background: rgba(14, 165, 233, 0.24); border-color: rgba(56, 189, 248, 0.48); color: #bae6fd; }
+    .sw-btn.karma { background: rgba(180, 125, 62, 0.28); border-color: rgba(245, 198, 128, 0.48); color: #fef3c7; }
+
+    /* Compact Sticky Jump Bar */
+    .jump-bar {
+      position: sticky; top: 52px; z-index: 80;
+      background: rgba(244, 243, 240, 0.94); backdrop-filter: blur(10px);
+      border: 1px solid var(--line); border-radius: 11px;
+      padding: 6px 10px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .jump-bar a {
+      text-decoration: none; font-size: 0.78rem; font-weight: 700; color: var(--ink);
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 4px 10px; border-radius: 999px; transition: all 0.14s ease; white-space: nowrap;
+    }
+    .jump-bar a:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+    .jump-tip {
+      margin-left: auto; font-size: 0.74rem; font-weight: 700;
+      color: var(--emerald-ink); background: var(--emerald-bg); padding: 4px 10px; border-radius: 999px;
+    }
+
+    /* Option Gallery Cards (Starts immediately above the fold!) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 900px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .opt-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 110px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .opt-card:hover { border-color: var(--accent); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1); }
+    .opt-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #e5e3de;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .opt-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.28s ease; }
+    .opt-media:hover img { transform: scale(1.02); }
+    .opt-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(15, 23, 42, 0.86); backdrop-filter: blur(6px);
+      color: #ffffff; font-size: 0.73rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; pointer-events: none;
+    }
+    .opt-badge.hot { background: linear-gradient(135deg, #92400e, #059669); border: 1px solid rgba(255, 255, 255, 0.35); }
+    .opt-badge.olive { background: linear-gradient(135deg, #3f5c37, #1f3b2e); border: 1px solid rgba(255, 255, 255, 0.35); }
+    .opt-badge.glass { background: linear-gradient(135deg, #1e3a5f, #7c4d25); border: 1px solid rgba(255, 255, 255, 0.35); }
+    .opt-zoom {
+      position: absolute; bottom: 9px; right: 9px;
+      background: rgba(15, 23, 42, 0.78); color: #f8fafc;
+      font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; pointer-events: none;
+    }
+    .opt-price-pill {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(255, 255, 255, 0.92); color: #1e293b;
+      font-size: 0.7rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .opt-body { padding: 14px 16px 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .opt-title { font-size: 1rem; font-weight: 800; color: var(--ink); line-height: 1.3; }
+    .opt-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.52; }
+
+    /* Mini Swatch Strip Inside Each Option Card */
+    .mini-swatches {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      padding: 8px 10px; border-radius: 10px;
+      background: var(--surface-soft); border: 1px solid var(--line);
+    }
+    .ms-item {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.74rem; font-weight: 700; color: var(--ink); cursor: zoom-in;
+    }
+    .ms-thumb {
+      width: 30px; height: 30px; border-radius: 6px; object-fit: cover;
+      border: 1px solid rgba(0,0,0,0.18); flex: none;
+    }
+    .ask-workshop {
+      font-size: 0.8rem; line-height: 1.48; padding: 8px 11px; border-radius: 9px;
+      background: #fdf9f2; border: 1px solid rgba(180, 125, 62, 0.32); color: #4f2f14;
+      margin-top: auto;
+    }
+    .ask-workshop strong { color: #1e1b17; }
+
+    .meta-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
+    .mchip {
+      font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+      background: var(--surface-soft); border: 1px solid var(--line); color: var(--ink);
+    }
+    .mchip.green { background: var(--emerald-bg); border-color: rgba(16, 185, 129, 0.35); color: var(--emerald-ink); }
+    .mchip.blue { background: var(--blue-bg); border-color: rgba(15, 76, 129, 0.28); color: var(--blue-ink); }
+
+    /* Section Shell for Cheat-Sheet Table */
+    section.guide-sec {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 20px 22px 22px; margin-bottom: 20px; box-shadow: var(--shadow); scroll-margin-top: 110px;
+    }
+    .guide-sec h3 { font-size: 1.18rem; margin-bottom: 6px; color: var(--ink); }
+    .guide-sub { font-size: 0.86rem; color: var(--muted); margin-bottom: 12px; }
+
+    .spec-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table.spec-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; background: var(--surface); }
+    table.spec-table th, table.spec-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table.spec-table th { background: var(--surface-soft); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 800; }
+    table.spec-table tr:last-child td { border-bottom: 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82em; background: rgba(15, 23, 42, 0.06); padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+
+    .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+    .test-box {
+      padding: 12px 14px; border-radius: 12px; background: var(--emerald-bg);
+      border: 1px solid rgba(16, 185, 129, 0.34); color: #0b4a33; font-size: 0.82rem;
+    }
+    .test-box strong { display: block; font-size: 0.85rem; margin-bottom: 3px; }
+
+    /* Lightbox */
+    .lb-overlay { position: fixed; inset: 0; z-index: 99999; background: rgba(10, 12, 16, 0.94); backdrop-filter: blur(8px); display: none; flex-direction: column; color: #f8fafc; }
+    .lb-overlay.open { display: flex; }
+    .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; background: rgba(15, 23, 42, 0.92); border-bottom: 1px solid rgba(148, 163, 184, 0.22); flex: none; }
+    .lb-caption { font-size: 0.88rem; font-weight: 700; color: #f8fafc; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lb-controls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .lb-btn { appearance: none; border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(30, 41, 59, 0.9); color: #f8fafc; font-size: 0.79rem; font-weight: 700; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+    .lb-btn:hover { background: rgba(16, 185, 129, 0.28); border-color: #10b981; }
+    .lb-btn.close-btn { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.55); }
+    .lb-stage { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; user-select: none; touch-action: none; }
+    .lb-stage img { max-width: 94vw; max-height: 82vh; object-fit: contain; border-radius: 6px; transform-origin: center center; transition: transform 0.14s ease; cursor: grab; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); }
+    .lb-stage img.dragging { transition: none; cursor: grabbing; }
+    .lb-nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(15, 23, 42, 0.78); color: #ffffff; font-size: 1.2rem; font-weight: 700; cursor: pointer; display: grid; place-items: center; z-index: 10; }
+    .lb-prev { left: 14px; }
+    .lb-next { right: 14px; }
+    .lb-foot { padding: 8px 16px; background: rgba(15, 23, 42, 0.92); border-top: 1px solid rgba(148, 163, 184, 0.18); font-size: 0.77rem; color: #cbd5e1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    footer.page-foot { text-align: center; font-size: 0.8rem; color: var(--muted); padding-top: 8px; }
+    footer.page-foot a { color: var(--accent-dark); font-weight: 700; }
+    @media (max-width: 640px) {
+      .jump-tip { display: none; }
+      .compact-hero { padding: 11px 13px; }
+      section.guide-sec { padding: 16px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" title="Về Trang Chủ Q Villa">
+        <span class="brand-badge">🎨 OPTION MẶT CÁNH</span>
+        <div class="brand-title">
+          <h1>Option Mặt Cánh &amp; Cửa Giấu Khuôn Master (0% Kính Tủ Áo) — Ướm Mẫu Xưởng Q Villa</h1>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng Q Villa"></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- COMPACT 1-STRIP HEADER: STRAIGHT INTO IMAGES! -->
+    <section class="compact-hero">
+      <div class="ch-left">
+        <div class="ch-title">
+          <span>Bộ Sưu Tập Option Mặt Cánh &amp; Cửa Giấu Khuôn Master (0% Kính Tủ Áo)</span>
+          <span class="ch-pill">Ướm Mẫu Thật Với Xưởng</span>
+        </div>
+        <p class="ch-sub">Khóa <strong>0% cánh kính tủ quần áo</strong> &amp; bổ sung <strong>2 bản Cửa Giấu Khuôn Đồng Phẳng (Tủ + Cửa WC-02 Master T2)</strong> cùng các bề mặt PETG siêu lì, Nan sọc 3D, Slim-Shaker &amp; Vữa đá khoáng.</p>
+      </div>
+      <div class="ch-links">
+        <a class="sw-btn active" href="bo-suu-tap-mat-canh-noi-that.html">🎨 Option Mặt Cánh</a>
+        <a class="sw-btn blue" href="noi-that-karma-kes-s9.html">⚡ Hybrid S9</a>
+        <a class="sw-btn karma" href="noi-that-full-karma-van-vai-da.html">🪵 Full KARMA Mới</a>
+        <a class="sw-btn" href="noi-that-plywood-karma.html">📜 Kem Cũ</a>
+      </div>
+    </section>
+
+    <nav class="jump-bar" aria-label="Chọn nhanh Option">
+      <a href="#opt-f1">🚪 F1. Cửa Giấu Khuôn Phẳng (Master)</a>
+      <a href="#opt-f2">🪵 F2. Cửa Ẩn Nan Sọc 3D (Master)</a>
+      <a href="#opt-b1">🌿 B1. Siêu Lì Xanh Ô-liu (PN1)</a>
+      <a href="#opt-b2">🤎 B2. Siêu Lì Étoupe (T3)</a>
+      <a href="#opt-c">✨ C. Nan Sọc × Slim-Shaker (T1)</a>
+      <a href="#opt-d">🏛️ D. Đá Raw Plaster × Karos</a>
+      <a href="#opt-a">👑 A. Sồi Khói Chỉ Đồng</a>
+      <a href="#sec-matrix">📋 Chấm Điểm &amp; Kỹ Thuật Cửa Ẩn</a>
+      <span class="jump-tip">🔍 Bấm ảnh phóng to 350%</span>
+    </nav>
+
+    <!-- IMMEDIATE 1:1 GALLERY ABOVE THE FOLD (START WITH NEW HIDDEN-FRAME MASTER WC OPTIONS!) -->
+    <div class="options-grid">
+      <!-- OPTION F1: MONOLITHIC FLUSH HIDDEN WC DOOR -->
+      <article id="opt-f1" class="opt-card">
+        <div class="opt-media" data-zoom-src="assets/options_mat_canh/opt_f1_hidden_door_wic_weave.jpg" data-zoom-title="OPTION F1 (⭐ MỚI · 0% KÍNH · 1:1 MASTER WIC CÁCH B) • Cửa WC-02 Giấu Khuôn Đồng Phẳng 100% cùng 2 Hệ Tủ Áo #1 &amp; #2 bằng Vân Vải Ghi Cát (S9 50990T / KARMA LINEN) — chỉ tách khe bóng 6mm &amp; tay nắm âm đồng tối, mở đẩy vào trong WC">
+          <img src="assets/options_mat_canh/opt_f1_hidden_door_wic_weave.jpg" alt="Option F1 Cửa WC-02 giấu khuôn đồng phẳng liền khối hệ tủ áo Vân Vải Ghi Cát không dùng kính tại Master Tầng 2" />
+          <span class="opt-badge hot">⭐ ĐÃ CHỐT MASTER T2 • F1: CỬA GIẤU KHUÔN ĐỒNG PHẲNG LIỀN TỦ (0% KÍNH)</span>
+          <span class="opt-price-pill">Cửa ẩn: +9–14 tr/bộ</span>
+          <span class="opt-zoom">🔍 Phóng to 350%</span>
+        </div>
+        <div class="opt-body">
+          <div class="opt-title">Option F1 — Master T2: Cửa WC-02 Giấu Khuôn Đồng Phẳng Liền 1 Khối Với 2 Hệ Tủ Áo (0% Kính!)</div>
+          <p class="opt-desc">
+            Giải pháp đẳng cấp nhất khi <strong>không dùng kính cho tủ áo &amp; cửa WC</strong>: toàn bộ tường Nam WIC <code>Cách B</code> (<code>Tủ #1</code> + <code>Cửa WC-02</code> + <code>Tủ #2</code> cao <code>2,95 m</code>) phẳng tắp thành <strong>1 mảng kiến trúc duy nhất</strong> bằng Vân Vải Ghi Cát (<code>S9 50990T</code> / <code>KARMA LINEN</code>), không lộ nẹp khuôn cửa, chỉ nhận ra lối vào WC nhờ khe âm <code>6 mm</code> sắc nét &amp; khóa âm đồng tối đẩy mở vào trong!
+          </p>
+          <div class="mini-swatches">
+            <div class="ms-item" data-zoom-src="assets/karma_kes_s9/swatches/s9_50990_weave_greige.jpg" data-zoom-title="Vân Vải Ghi Cát S9 50990T (khổ 3050mm) hoặc KARMA LINEN phủ đồng bộ cả cánh tủ lẫn mặt ngoài cửa ẩn WC-02">
+              <img class="ms-thumb" src="assets/karma_kes_s9/swatches/s9_50990_weave_greige.jpg" alt="S9 50990T Weave" />
+              <span>Đồng Chất: S9 50990T / KARMA LINEN</span>
+            </div>
+            <div class="ms-item" data-zoom-src="assets/karma_kes_s9/swatches/karma_KMC06_warm_oak.png" data-zoom-title="Đảo trang sức R80 KARMA KMC-06 phía trước">
+              <img class="ms-thumb" src="assets/karma_kes_s9/swatches/karma_KMC06_warm_oak.png" alt="KARMA KMC-06" />
+              <span>Đảo R80: KARMA KMC-06</span>
+            </div>
+          </div>
+          <div class="meta-chips">
+            <span class="mchip green">✓ 0% Kính · 100% Kín Đáo &amp; Chống Bụi</span>
+            <span class="mchip blue">Bản lề âm 3D Hafele · Mở đẩy vào WC</span>
+          </div>
+          <div class="ask-workshop">
+            <strong>Hỏi xưởng xác nhận kỹ thuật:</strong> Dùng <em>khung nhôm giấu khuôn âm tường + 3 bản lề âm 3D (60–80 kg)</em>, cánh dày <code>42–45 mm</code> lõi chống nước (Composite/Plywood dán HPL mặt trong WC) + <em>gioăng cao su 3 cạnh &amp; thanh chắn đáy Drop Seal</em> chặn mùi tuyệt đối!
+          </div>
+        </div>
+      </article>
+
+      <!-- OPTION F2: FLUTED OAK HIDDEN WC DOOR + SOLID MATTE WARDROBES -->
+      <article id="opt-f2" class="opt-card">
+        <div class="opt-media" data-zoom-src="assets/options_mat_canh/opt_f2_hidden_door_wic_fluted.jpg" data-zoom-title="OPTION F2 (⭐ MỚI · 0% KÍNH · 1:1 MASTER WIC CÁCH B) • Cửa WC-02 Giấu Khuôn Kịch Trần 2,95m ốp Nan Sọc Gỗ Sồi 3D + 2 khe LED siêu mảnh 3000K, kẹp giữa 2 hệ Tủ Áo Cánh Đặc Siêu Lì Nâu Ghi Étoupe">
+          <img src="assets/options_mat_canh/opt_f2_hidden_door_wic_fluted.jpg" alt="Option F2 Cửa WC-02 giấu khuôn ốp nan sọc gỗ Sồi 3D có LED khe âm kẹp giữa 2 hệ tủ áo cánh đặc Étoupe không kính" />
+          <span class="opt-badge olive">🔄 BACKUP • F2: CỬA ẨN NAN SỌC SỒI 3D + TỦ CÁNH ĐẶC ÉTOUPE (0% KÍNH)</span>
+          <span class="opt-price-pill">Cửa ẩn nan 3D: +12–18 tr/bộ</span>
+          <span class="opt-zoom">🔍 Phóng to 350%</span>
+        </div>
+        <div class="opt-body">
+          <div class="opt-title">Option F2 — Master T2: Cửa WC-02 Giấu Khuôn Ốp Nan Sọc Sồi 3D + Khe LED Âm Giữa 2 Tủ Áo Cánh Đặc</div>
+          <p class="opt-desc">
+            Nếu anh muốn tâm phòng thay đồ <code>WIC Cách B</code> có điểm nhấn nghệ thuật mạnh hơn bản phẳng hoàn toàn: 2 hệ tủ áo hai bên làm <strong>cánh đặc phẳng lì Nâu Ghi <code>Étoupe</code> / Vải Ghi Cát</strong> (0% kính!), còn <strong>cánh cửa giấu khuôn <code>WC-02</code> ở chính giữa ốp nan sọc dọc gỗ Sồi 3D</strong> kèm 2 đường LED khe âm siêu mảnh 3000K — ăn khớp tuyệt đối với Đảo gỗ Sồi <code>R80</code> phía trước!
+          </p>
+          <div class="mini-swatches">
+            <div class="ms-item" data-zoom-src="assets/options_mat_canh/swatches/s9_10236_etoupe.jpg" data-zoom-title="Tủ áo 2 bên cánh đặc phẳng lì Étoupe (PETG / S9 10236T) hoặc Vải Ghi Cát S9 50990T">
+              <img class="ms-thumb" src="assets/options_mat_canh/swatches/s9_10236_etoupe.jpg" alt="Étoupe Matte" />
+              <span>Tủ Đặc 2 Bên: Étoupe / Vải 50990T</span>
+            </div>
+            <div class="ms-item" data-zoom-src="assets/karma_kes_s9/swatches/karma_KMC06_warm_oak.png" data-zoom-title="Cửa ẩn WC-02 chạy nan sọc 3D gỗ Sồi đồng tông KMC-06">
+              <img class="ms-thumb" src="assets/karma_kes_s9/swatches/karma_KMC06_warm_oak.png" alt="Fluted Oak Door" />
+              <span>Cửa Ẩn WC-02: Nan Sọc 3D Sồi</span>
+            </div>
+          </div>
+          <div class="meta-chips">
+            <span class="mchip green">✓ 0% Kính · Biến Cửa WC Thành Điểm Nhấn Gỗ 3D</span>
+            <span class="mchip blue">Giấu kín đường cắt cửa giữa khe nan dọc!</span>
+          </div>
+          <div class="ask-workshop">
+            <strong>Mẹo siêu hay khi ốp nan sọc cho cửa ẩn:</strong> Khe hở <code>3–4 mm</code> của cánh cửa giấu khuôn <strong>trùng khít vào rãnh giữa các thanh nan dọc</strong> nên bằng mắt thường gần như <strong>tàng hình 100%</strong>!
+          </div>
+        </div>
+      </article>
+      <!-- OPTION A -->
+      <article id="opt-a" class="opt-card">
+        <div class="opt-media" data-zoom-src="assets/options_mat_canh/opt_a_smoked_oak_master.jpg" data-zoom-title="OPTION A (1:1 MASTER) • Quiet Luxury 5 Sao: Sồi Nâu Khói / Óc Chó Trầm (KES S9 22612EV / KARMA STRATA chỉ đồng mảnh) + 1 khoang cánh kính sọc trà LED 3000K + góc bo R80">
+          <img src="assets/options_mat_canh/opt_a_smoked_oak_master.jpg" alt="Option A Sồi Nâu Khói Óc Chó chỉ đồng và cánh kính sọc trà trên phòng Master 1:1" />
+          <span class="opt-badge hot">👑 OPTION A • SỒI KHÓI / ÓC CHÓ CHỈ ĐỒNG (ĐÓNG CÁNH ĐẶC)</span>
+          <span class="opt-price-pill">Giá: +15–25%</span>
+          <span class="opt-zoom">🔍 Phóng to 350%</span>
+        </div>
+        <div class="opt-body">
+          <div class="opt-title">Option A — Quiet Luxury 5 Sao: Gỗ Sồi Khói / Óc Chó Mờ Chạy Chỉ Đồng (Chuyển Full Cánh Đặc 0% Kính)</div>
+          <p class="opt-desc">
+            Tương phản cực sang trên nền sàn gạch <code>1200×1200 Ivory</code> &amp; tường Dulux sáng: mặt cánh gỗ trầm mờ lì chạy đường chỉ đồng siêu mảnh. <em>(Khi chốt bỏ kính tủ áo: khoang bên trái chuyển sang cánh gỗ đặc đồng bộ hoặc giữ kệ hở bo <code>R80</code> bày túi/decor — 0% cánh kính!).</em>
+          </p>
+          <div class="mini-swatches">
+            <div class="ms-item" data-zoom-src="assets/options_mat_canh/swatches/s9_22612_snug_walnut.jpg" data-zoom-title="Mẫu tham chiếu KES S9 22612EV Snug Walnut (hoặc S9 21461SC Maestro Oak)">
+              <img class="ms-thumb" src="assets/options_mat_canh/swatches/s9_22612_snug_walnut.jpg" alt="S9 22612EV Snug Walnut" />
+              <span>S9 22612EV / 21461SC</span>
+            </div>
+            <div class="ms-item" data-zoom-src="assets/options_mat_canh/swatches/karma_strata.png" data-zoom-title="Mẫu tham chiếu KARMA STRATA Gỗ Chỉ Đồng (karma.vn)">
+              <img class="ms-thumb" src="assets/options_mat_canh/swatches/karma_strata.png" alt="KARMA STRATA" />
+              <span>KARMA STRATA (Chỉ đồng)</span>
+            </div>
+          </div>
+          <div class="meta-chips">
+            <span class="mchip green">★ 5/5 Chống lộ vết bút bé</span>
+            <span class="mchip blue">Hợp nhất: Master T2 · Vách TV T1 · Tủ Rượu</span>
+          </div>
+          <div class="ask-workshop">
+            <strong>Hỏi xưởng rút mẫu ướm:</strong> Bộ <em>Veneer / Melamine Sồi Nâu Khói mờ (Real Touch / Synchronized)</em>, <em>KARMA STRATA</em> &amp; mẫu <em>nhôm nẹp chữ T màu đồng xước</em> + <em>kính sọc trà</em>.
+          </div>
+        </div>
+      </article>
+
+      <!-- OPTION B1: OLIVE SAGE SUPER MATTE -->
+      <article id="opt-b1" class="opt-card">
+        <div class="opt-media" data-zoom-src="assets/options_mat_canh/opt_b1_olive_matte_pn1.jpg" data-zoom-title="OPTION B1 (1:1 PN1) • PETG / Lacquered Laminate Siêu Lì Chống Vân Tay màu Xanh Rêu Ô-liu Khói (KES S9 10241 Olive / PETG Anti-Fingerprint) phối Sồi Ấm KARMA KMC-06">
+          <img src="assets/options_mat_canh/opt_b1_olive_matte_pn1.jpg" alt="Option B1 PETG siêu lì chống vân tay màu xanh rêu ô liu khói phối Sồi KMC-06 phòng PN1 1:1" />
+          <span class="opt-badge olive">🌿 OPTION B1 • SIÊU LÌ CHỐNG VÂN TAY XANH Ô-LIU × SỒI</span>
+          <span class="opt-price-pill">Giá: +15–25% (PETG)</span>
+          <span class="opt-zoom">🔍 Phóng to 350%</span>
+        </div>
+        <div class="opt-body">
+          <div class="opt-title">Option B1 — PETG / Lacquered Super Matte Chống Vân Tay: Xanh Rêu Ô-liu Khói × Sồi Ấm (Đỉnh Nhất Cho Phòng 2 Bé!)</div>
+          <p class="opt-desc">
+            Thoát hẳn lối mòn kem – hồng nhàm chán: tông <strong>Xanh Ô-liu khói (Desaturated Olive-Sage)</strong> dịu mắt cho trẻ học bài, bề mặt <strong>PETG / Lacquered Laminate Super Matte</strong> mịn như nhung, chống bám vân tay tuyệt đối và <strong>lau vết bút dạ/bút sáp của bé sạch tinh trong 2 giây</strong>!
+          </p>
+          <div class="mini-swatches">
+            <div class="ms-item" data-zoom-src="assets/options_mat_canh/swatches/s9_10241_olive.jpg" data-zoom-title="Mẫu tham chiếu KES S9 10241 Olive de Provence (hoặc bề mặt PETG / Lacquered Laminate màu Olive Sage)">
+              <img class="ms-thumb" src="assets/options_mat_canh/swatches/s9_10241_olive.jpg" alt="S9 10241 Olive" />
+              <span>KES S9 10241 / PETG Olive-Sage</span>
+            </div>
+            <div class="ms-item" data-zoom-src="assets/karma_kes_s9/swatches/karma_KMC06_warm_oak.png" data-zoom-title="Plywood KARMA KMC-06 Sồi Ấm cho bàn 36mm &amp; kệ sách">
+              <img class="ms-thumb" src="assets/karma_kes_s9/swatches/karma_KMC06_warm_oak.png" alt="KARMA KMC-06" />
+              <span>KARMA KMC-06 (Bàn &amp; Kệ)</span>
+            </div>
+          </div>
+          <div class="meta-chips">
+            <span class="mchip green">★ 5/5 Lau vết bút dễ nhất</span>
+            <span class="mchip blue">Hợp nhất: PN1 · PN2 · Tủ Bếp/Tủ Dưới T1</span>
+          </div>
+          <div class="ask-workshop">
+            <strong>Hỏi xưởng rút mẫu ướm:</strong> Quạt mẫu <em>PETG Super Matte / Lacquered Laminate (An Cường / KES / AICA)</em> màu <em>Sage / Olive Khói</em> — thử quẹt bút dạ bảng &amp; áp vân tay trực tiếp lên mẫu!
+          </div>
+        </div>
+      </article>
+
+      <!-- OPTION C: FLUTED OAK + SLIM SHAKER -->
+      <article id="opt-c" class="opt-card">
+        <div class="opt-media" data-zoom-src="assets/options_mat_canh/opt_c_fluted_shaker_t1.jpg" data-zoom-title="OPTION C (1:1 TẦNG 1) • Cánh Nan Sọc 3D Gỗ Sồi (Tủ kho &amp; Đảo bo R80) phối Cánh Viền Mảnh Slim-Shaker (khung 18mm) màu Nâu Ghi Lụa Étoupe tay nắm đồng mảnh">
+          <img src="assets/options_mat_canh/opt_c_fluted_shaker_t1.jpg" alt="Option C Cánh nan sọc 3D gỗ Sồi kết hợp cánh viền mảnh Slim-Shaker màu Étoupe tầng 1" />
+          <span class="opt-badge hot">✨ OPTION C • CÁNH NAN SỌC 3D × VIỀN MẢNH SLIM-SHAKER</span>
+          <span class="opt-price-pill">Giá: +20–35%</span>
+          <span class="opt-zoom">🔍 Phóng to 350%</span>
+        </div>
+        <div class="opt-body">
+          <div class="opt-title">Option C — Thủ Công Có Chiều Sâu 3D: Cánh Nan Sọc Dọc Sồi × Cánh Khung Viền Mảnh Slim-Shaker Étoupe</div>
+          <p class="opt-desc">
+            Phá vỡ hoàn toàn cảm giác tủ phẳng công nghiệp: nhấn 1 cánh kho cao <code>2,80 m</code> &amp; Đảo bếp bằng <strong>nan sọc gỗ Sồi 3D</strong> bắt bóng nắng cực nghệ thuật, ghép với dãy cánh <strong>Slim-Shaker (viền soi mảnh 18 mm)</strong> màu <strong>Nâu Ghi Lụa <code>Étoupe</code></strong> tay nắm đồng mảnh — nhìn đắt giá như tủ bếp nhập khẩu Ý!
+          </p>
+          <div class="mini-swatches">
+            <div class="ms-item" data-zoom-src="assets/options_mat_canh/swatches/s9_10236_etoupe.jpg" data-zoom-title="Mẫu màu KES S9 10236T Étoupe (hoặc sơn 2K / phủ màng PVC cánh Shaker màu Étoupe)">
+              <img class="ms-thumb" src="assets/options_mat_canh/swatches/s9_10236_etoupe.jpg" alt="S9 10236T Etoupe" />
+              <span>Étoupe Slim-Shaker (18mm)</span>
+            </div>
+            <div class="ms-item" data-zoom-src="assets/karma_kes_s9/swatches/karma_KMC06_warm_oak.png" data-zoom-title="Nan sọc dọc gỗ Sồi đồng tông KMC-06">
+              <img class="ms-thumb" src="assets/karma_kes_s9/swatches/karma_KMC06_warm_oak.png" alt="Fluted Oak" />
+              <span>Nan Sọc 3D Sồi Ấm</span>
+            </div>
+          </div>
+          <div class="meta-chips">
+            <span class="mchip green">★ 4.5/5 Siêu sang, giấu trầy tốt</span>
+            <span class="mchip blue">Hợp nhất: Tủ Đối Diện &amp; Đảo T1 · Tủ #3 Master</span>
+          </div>
+          <div class="ask-workshop">
+            <strong>Hỏi xưởng rút mẫu ướm:</strong> Mẫu <em>cánh Shaker viền mảnh 15–20 mm</em> (ép màng PVC hoặc sơn Inchem mịn — hỏi kỹ tránh nứt góc ghép!) và mẫu <em>cánh ghép nan sọc nhỏ (Fluted)</em>.
+          </div>
+        </div>
+      </article>
+
+      <!-- OPTION B2: ETOUPE SUPER MATTE ON T3 -->
+      <article id="opt-b2" class="opt-card">
+        <div class="opt-media" data-zoom-src="assets/options_mat_canh/opt_b2_etoupe_matte_t3.jpg" data-zoom-title="OPTION B2 (1:1 TẦNG 3 PA Đ2) • PETG / Lacquered Super Matte Nâu Ghi Lụa (Étoupe S9 10236T) cho Tủ thấp nhấn mở 75cm &amp; Tủ máy in 38cm phối 2 kệ treo &amp; 2 mặt bàn 36mm Sồi KARMA KMC-06">
+          <img src="assets/options_mat_canh/opt_b2_etoupe_matte_t3.jpg" alt="Option B2 PETG Super Matte màu Nâu Ghi Lụa Étoupe trên Phòng Làm Việc Tầng 3 PA Đ2 1:1" />
+          <span class="opt-badge">🤎 OPTION B2 • SIÊU LÌ CHỐNG VÂN TAY NÂU GHI LỤA ÉTOUPE</span>
+          <span class="opt-price-pill">Giá: +15–25% (PETG)</span>
+          <span class="opt-zoom">🔍 Phóng to 350%</span>
+        </div>
+        <div class="opt-body">
+          <div class="opt-title">Option B2 — PETG / Lacquered Super Matte Nâu Ghi Lụa (Étoupe) × Sồi Ấm — Tinh Tế Nhất Cho Cánh Nhấn Mở</div>
+          <p class="opt-desc">
+            Nếu anh thích vẻ phẳng mịn tối giản nhưng <strong>không muốn màu kem và không muốn họa tiết vân đá</strong>: màu <strong>Nâu Ghi Lụa (<code>Étoupe</code> — tông Hermès kinh điển)</strong> trên bề mặt <strong>PETG siêu lì chống vân tay</strong> nhìn cực trầm tĩnh, sạch dấu tay nhấn mở quanh năm và ăn khớp 100% Sofa Cognac + Sofa Kem Trầm T1!
+          </p>
+          <div class="mini-swatches">
+            <div class="ms-item" data-zoom-src="assets/options_mat_canh/swatches/s9_10236_etoupe.jpg" data-zoom-title="Mẫu màu KES S9 10236T Étoupe (hoặc PETG / Lacquered Super Matte màu Warm Taupe / Cashmere Dark)">
+              <img class="ms-thumb" src="assets/options_mat_canh/swatches/s9_10236_etoupe.jpg" alt="S9 10236T Etoupe" />
+              <span>KES S9 10236T / PETG Étoupe</span>
+            </div>
+            <div class="ms-item" data-zoom-src="assets/karma_kes_s9/swatches/karma_KMC06_warm_oak.png" data-zoom-title="KARMA KMC-06 Sồi Ấm dày 36mm">
+              <img class="ms-thumb" src="assets/karma_kes_s9/swatches/karma_KMC06_warm_oak.png" alt="KARMA KMC-06" />
+              <span>KARMA KMC-06 (Mặt 36mm)</span>
+            </div>
+          </div>
+          <div class="meta-chips">
+            <span class="mchip green">★ 5/5 Không ố dấu tay nhấn mở</span>
+            <span class="mchip blue">Hợp nhất: Toàn Nhà (T3 PA Đ2 · Master · T1 · PN)</span>
+          </div>
+          <div class="ask-workshop">
+            <strong>Hỏi xưởng rút mẫu ướm:</strong> Quạt <em>Lacquered Laminate / PETG / Fenix-like Anti-Fingerprint</em> các mã tông <em>Cashmere Trầm / Warm Taupe / Étoupe</em> (so trực tiếp cạnh mẫu Sồi KMC-06).
+          </div>
+        </div>
+      </article>
+
+      <!-- OPTION D: RAW PLASTER + KAROS STONE -->
+      <article id="opt-d" class="opt-card">
+        <div class="opt-media" data-zoom-src="assets/options_mat_canh/opt_d_raw_plaster_t1_tv.jpg" data-zoom-title="OPTION D (1:1 PHÒNG KHÁCH T1) • Minimalist Gallery: Tâm vách TV 75 inch bằng Đá Vữa Khoáng Ghi Ấm KES S9 30011XM Raw Plaster + Ngăn kéo kệ treo Đá Đậm KES S9 30001SMM Karos (chống va quẹt tuyệt đối)">
+          <img src="assets/options_mat_canh/opt_d_raw_plaster_t1_tv.jpg" alt="Option D Vữa Đá Khoáng Raw Plaster và Đá Karos trên vách TV Phòng Khách Tầng 1" />
+          <span class="opt-badge">🏛️ OPTION D • VỮA ĐÁ KHOÁNG RAW PLASTER × ĐÁ KAROS</span>
+          <span class="opt-price-pill">Giá: Tương đương S9</span>
+          <span class="opt-zoom">🔍 Phóng to 350%</span>
+        </div>
+        <div class="opt-body">
+          <div class="opt-title">Option D — Minimalist Gallery: Vữa Đá Khoáng Ghi Ấm (Raw Plaster) × Đá Đậm Karos — Sạch Vĩnh Viễn</div>
+          <p class="opt-desc">
+            Khác với Travertine chạy vân ngang cổ điển: <strong><code>S9 30011XM Raw Plaster</code></strong> (vữa khoáng ghi ấm) phối ngăn kéo tầm sàn <strong><code>S9 30001SMM Karos</code></strong> (đá ghi nâu xước mịn, hoặc <code>KARMA PATINA</code>) tạo cảm giác biệt thự tối giản hiện đại, cực kỳ nam tính và <strong>0% lộ vết bẩn hay va quẹt đồ chơi</strong>.
+          </p>
+          <div class="mini-swatches">
+            <div class="ms-item" data-zoom-src="assets/options_mat_canh/swatches/s9_30011_raw_plaster.jpg" data-zoom-title="Mẫu chính hãng KES S9 30011XM Raw Plaster (kesgroup.vn)">
+              <img class="ms-thumb" src="assets/options_mat_canh/swatches/s9_30011_raw_plaster.jpg" alt="S9 30011XM Raw Plaster" />
+              <span>KES S9 30011XM Raw Plaster</span>
+            </div>
+            <div class="ms-item" data-zoom-src="assets/options_mat_canh/swatches/s9_30001_karos.jpg" data-zoom-title="Mẫu chính hãng KES S9 30001SMM Karos (kesgroup.vn)">
+              <img class="ms-thumb" src="assets/options_mat_canh/swatches/s9_30001_karos.jpg" alt="S9 30001SMM Karos" />
+              <span>KES S9 30001SMM Karos</span>
+            </div>
+            <div class="ms-item" data-zoom-src="assets/options_mat_canh/swatches/karma_patina.jpg" data-zoom-title="Mẫu chính hãng KARMA PATINA Collection (karma.vn)">
+              <img class="ms-thumb" src="assets/options_mat_canh/swatches/karma_patina.jpg" alt="KARMA PATINA" />
+              <span>KARMA PATINA</span>
+            </div>
+          </div>
+          <div class="meta-chips">
+            <span class="mchip green">★ 5/5 Bất khả chiến bại với bút &amp; xước</span>
+            <span class="mchip blue">Hợp nhất: Vách TV &amp; Kệ TV T1 · Tủ Thấp T3 PA Đ2</span>
+          </div>
+          <div class="ask-workshop">
+            <strong>Hỏi xưởng rút mẫu ướm:</strong> Bộ <em>Melamine / Laminate Vân Xi Măng Nghệ Thuật &amp; Đá Xước</em> (<code>KES S9 30011XM / 30001SMM</code>, <code>KARMA PATINA</code>, hoặc nhóm <em>Concrete / Stucco</em> của An Cường).
+          </div>
+        </div>
+      </article>
+
+      <!-- OPTION D ENDS; OPTION E GLASS WARDROBE REMOVED PER HOMEOWNER 0% GLASS WARDROBE LOCK -->
+    </div>
+
+    <!-- DEDICATED TECHNICAL NOTE FOR HIDDEN-FRAME WC-02 DOOR -->
+    <section id="sec-hidden-tech" class="guide-sec">
+      <h3>🚪 4 Lưu Ý Kỹ Thuật Sống Còn Khi Làm Cửa Giấu Khuôn Liền Tủ + Cửa WC-02 Master (Option F1 &amp; F2)</h3>
+      <p class="guide-sub">Cửa giấu khuôn nhìn cực gọn sang, nhưng vì đặt ngay cửa nhà tắm <code>WC-02</code> và sát 2 tủ áo <code>#1/#2</code> nên bắt buộc khóa 4 điểm sau với xưởng ngay từ buổi họp:</p>
+      <div class="test-grid" style="margin-top:0;">
+        <div class="test-box">
+          <strong>1. Khung Nhôm Giấu Khuôn &amp; Bản Lề Âm 3D</strong>
+          Dùng khung nhôm định hình âm tường (tô trát/ốp phẳng lỳ trước khi lắp tủ) kết hợp tối thiểu <strong>3 bản lề âm 3D Hafele / Tectus (tải 60–80 kg)</strong> để chỉnh khe hở <code>3–4 mm</code> thẳng tắp với cánh tủ áo.
+        </div>
+        <div class="test-box">
+          <strong>2. Lõi Cánh 42–45 mm Chống Nước 2 Mặt</strong>
+          Mặt ngoài ốp vật liệu đồng bộ tủ áo (<code>S9 50990T</code> / <code>Nan Sồi</code>); lõi cánh bắt buộc dùng <strong>Gỗ nhựa Composite (WPC) hoặc Plywood chống ẩm</strong> và <strong>mặt trong phía WC dán Laminate HPL chống nước</strong> bọc kín 4 cạnh keo PUR.
+        </div>
+        <div class="test-box">
+          <strong>3. Chặn 100% Mùi &amp; Hơi Ẩm (Gioăng + Drop Seal)</strong>
+          Chạy <strong>gioăng cao su giảm chấn 3 cạnh</strong> trong khung nhôm và bắt buộc gắn <strong>thanh chắn chân cửa tự động (Automatic Drop Seal)</strong> âm dưới đáy cánh — đóng cửa là tự hạ khít sàn chặn mùi &amp; hơi nước tràn ra quần áo!
+        </div>
+        <div class="test-box">
+          <strong>4. Hướng Mở Vào Trong &amp; Khóa Từ Tính Âm</strong>
+          Cánh cửa <code>WC-02</code> <strong>mở đẩy vào trong phòng tắm</strong> (không vướng Đảo trang sức <code>R80</code>), dùng <strong>khóa âm từ tính (Magnetic Lock)</strong> màu đồng tối vừa đẹp tối giản vừa đóng mở êm ru không kẹt chốt.
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSHOP SAMPLE-MATCHING CHEAT SHEET -->
+    <section id="sec-matrix" class="guide-sec">
+      <h3>📋 Bảng Tổng Hợp 8 Phương Án Mặt Cánh Để Mang Đi Ướm Ván Thật Với Xưởng Nội Thất</h3>
+      <p class="guide-sub">Tất cả đều đặt trên cùng nền <strong>thùng Plywood KARMA ENF 18mm</strong> + <strong>sàn gạch 1200×1200 AMYGRES Ivory</strong> + <strong>tường Dulux Kem Be</strong>. Anh có thể mix 2–3 loại trong cùng 1 nhà tùy phòng!</p>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">Option / Chất liệu mặt</th>
+              <th style="width:22%;">Mã gợi ý khi ướm xưởng</th>
+              <th style="width:14%;">Chống bút bé</th>
+              <th style="width:14%;">Chênh giá vs S9</th>
+              <th style="width:30%;">Khuyên dùng cho phòng nào ở Q Villa?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Vải Ghi Cát × Đá Loang × Sồi</strong><br><em>(Trang Hybrid S9 / Full KARMA)</em></td>
+              <td><code>S9 50990T</code> · <code>30431BT</code> · <code>21437SV</code> / <code>KARMA LINEN · TERRA</code></td>
+              <td><strong>4.8 / 5 ★</strong></td>
+              <td>Chuẩn (0%)</td>
+              <td><strong>Toàn nhà cân bằng nhất</strong> (dễ phối, có khổ <code>3050 mm</code> liền tấm).</td>
+            </tr>
+            <tr>
+              <td><strong>2. Option A — Sồi Khói / Óc Chó Chỉ Đồng</strong></td>
+              <td><code>S9 22612EV</code> · <code>21461SC</code> · <code>KARMA STRATA</code> + nẹp đồng</td>
+              <td><strong>5 / 5 ★</strong></td>
+              <td>+15 – 25%</td>
+              <td><strong>Master T2 (Tủ #3 + đầu giường)</strong>, Vách TV T1 nếu thích gu trầm sang 5 sao.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Option B1 — PETG Siêu Lì Xanh Ô-liu</strong></td>
+              <td><code>PETG / Lacquered Olive-Sage</code> · <code>S9 10241</code></td>
+              <td><strong>5 / 5 ★</strong></td>
+              <td>+15 – 25%</td>
+              <td><strong>Đỉnh nhất cho 2 Phòng Con (PN1 &amp; PN2)</strong> — tươi mát, chống vân tay &amp; lau bút 2 giây sạch!</td>
+            </tr>
+            <tr>
+              <td><strong>4. Option B2 — PETG Siêu Lì Nâu Ghi Étoupe</strong></td>
+              <td><code>PETG / Lacquered Étoupe</code> · <code>S9 10236T</code></td>
+              <td><strong>5 / 5 ★</strong></td>
+              <td>+15 – 25%</td>
+              <td><strong>Tủ thấp nhấn mở T3 PA Đ2</strong>, Tủ đối diện T1 &amp; Master nếu thích mặt trơn mịn không vân.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Option C — Nan Sọc 3D × Slim-Shaker</strong></td>
+              <td>Cánh CNC / ép PVC <code>Slim-Shaker 18mm</code> + <code>Nan Sọc Sồi</code></td>
+              <td><strong>4.5 / 5 ★</strong></td>
+              <td>+20 – 35%</td>
+              <td><strong>Điểm nhấn Tầng 1 (Tủ đối diện + Đảo R80)</strong> &amp; Tủ <code>#3</code> Master tạo chiều sâu thủ công.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Option D — Đá Raw Plaster × Karos</strong></td>
+              <td><code>S9 30011XM</code> · <code>S9 30001SMM</code> · <code>KARMA PATINA</code></td>
+              <td><strong>5 / 5 ★</strong></td>
+              <td>0 – +10%</td>
+              <td><strong>Vách TV + Kệ TV Tầng 1</strong> &amp; Tủ thấp T3 gu tối giản hiện đại nam tính.</td>
+            </tr>
+            <tr>
+              <td><strong>7. Option F1 &amp; F2 — Cửa Giấu Khuôn Master (0% Kính)</strong></td>
+              <td>Khung nhôm âm + Bản lề âm 3D Hafele + Cánh đồng phẳng <code>S9 50990T</code> hoặc <code>Nan Sồi 3D</code></td>
+              <td><strong>5 / 5 ★</strong></td>
+              <td>+9 – 18 tr/bộ cửa</td>
+              <td><strong>Đỉnh nhất cho hệ Tủ Áo + Cửa WC-02 Master T2</strong> (kín đáo tuyệt đối, 0% kính, không lộ khuôn cửa!).</td>
+            </tr>
+            <tr>
+              <td><strong>8. Bản Kem Cashmere Cũ</strong><br><em>(Tham khảo đối chứng)</em></td>
+              <td><code>KMC-038</code> / <code>S9 50998T</code></td>
+              <td>3 / 5 ★</td>
+              <td>Chuẩn</td>
+              <td>Chỉ nên giữ ở thùng tủ trong hoặc tầng cao trên 1,8 m (tránh tầm tay 2 bé).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="test-grid">
+        <div class="test-box">
+          <strong>🧪 Mẹo Test 1 — Bút Dạ &amp; Bút Chì Ngay Tại Bàn</strong>
+          Mang theo 1 cây bút chì + 1 bút lông dầu/dạ bảng, gạch nhẹ lên góc mẫu <em>PETG Super Matte, Melamine Vải &amp; Đá</em> xưởng mang tới rồi lau bằng khăn ướt — mẫu nào lau sạch 100% không bóng dầu mới chốt!
+        </div>
+        <div class="test-box">
+          <strong>💡 Mẹo Test 2 — Đặt Mẫu Cạnh Viên Gạch 1200×1200 Thật</strong>
+          Nhớ lấy 1 viên gạch nền <code>AMYGRES VENDOME Ivory</code> &amp; bảng màu <code>Dulux 40YY 83/043</code> đặt cạnh mẫu ván dưới đèn <code>3000K–4000K</code> (tránh soi dưới đèn tuýp 6500K trắng xanh làm sai màu).
+        </div>
+        <div class="test-box">
+          <strong>📏 Mẹo Test 3 — Kiểm Tra Khổ Ván &amp; Nẹp Chỉ Cạnh</strong>
+          Hỏi thẳng xưởng 2 câu: <em>"Mã này có khổ 2m74 / 3m05 không hay phải chia 2 tầng?"</em> và <em>"Có chỉ dán cạnh đồng màu (Ton-sur-Ton) dán keo PUR không?"</em>.
+        </div>
+        <div class="test-box">
+          <strong>💰 Mẹo Test 4 — Mix Thông Minh Không Độn Giá</strong>
+          Dùng <strong>Option đắt (Cánh kính E / Nan sọc C / PETG B)</strong> ở 20–30% khu mặt tiền khách nhìn (Tủ đối diện T1, WIC Master, Tủ học PN1), còn 70% còn lại giữ <strong>Melamine S9 / KARMA</strong> là đẹp xuất sắc mà ngân sách không bị đội!
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      Bộ Sưu Tập 5 Option Mặt Cánh Nâng Cấp Q Villa ·
+      <a href="noi-that-karma-kes-s9.html">⚡ Hybrid KARMA × KES S9</a> ·
+      <a href="noi-that-full-karma-van-vai-da.html">🪵 Full 100% KARMA Chống Bẩn</a> ·
+      <a href="noi-that-plywood-karma.html">📜 Bản Kem Cũ</a> ·
+      <a href="index.html">🏠 Trang Chủ</a>
+    </footer>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div id="optLightbox" class="lb-overlay" role="dialog" aria-modal="true" aria-label="Phóng to Option Mặt Cánh">
+    <div class="lb-top">
+      <div id="lbCaption" class="lb-caption">Option Mặt Cánh Q Villa</div>
+      <div class="lb-controls">
+        <button type="button" class="lb-btn" id="lbZoomOut">− Thu nhỏ</button>
+        <button type="button" class="lb-btn" id="lbZoomReset">100%</button>
+        <button type="button" class="lb-btn" id="lbZoomIn">+ Phóng to</button>
+        <button type="button" class="lb-btn close-btn" id="lbClose">✕ Đóng</button>
+      </div>
+    </div>
+    <div id="lbStage" class="lb-stage">
+      <button type="button" class="lb-nav-arrow lb-prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
+      <img id="lbImg" src="" alt="" draggable="false" />
+      <button type="button" class="lb-nav-arrow lb-next" id="lbNext" aria-label="Ảnh tiếp theo">›</button>
+    </div>
+    <div class="lb-foot">
+      <span id="lbCounter">1 / 12</span>
+      <span>Cuộn chuột hoặc bấm <strong>+ Phóng to</strong> (tới 350%), kéo giữ chuột để soi từng chi tiết bề mặt • <strong>← / →</strong> chuyển ảnh • <strong>ESC</strong> đóng</span>
+    </div>
+  </div>
+
+  <script src="assets/qvilla-nav.js" defer></script>
+  <script>
+    (function () {
+      var triggers = Array.prototype.slice.call(document.querySelectorAll("[data-zoom-src]"));
+      var overlay = document.getElementById("optLightbox");
+      var imgEl = document.getElementById("lbImg");
+      var capEl = document.getElementById("lbCaption");
+      var cntEl = document.getElementById("lbCounter");
+      var stageEl = document.getElementById("lbStage");
+      var btnIn = document.getElementById("lbZoomIn");
+      var btnOut = document.getElementById("lbZoomOut");
+      var btnReset = document.getElementById("lbZoomReset");
+      var btnClose = document.getElementById("lbClose");
+      var btnPrev = document.getElementById("lbPrev");
+      var btnNext = document.getElementById("lbNext");
+
+      var gallery = [];
+      triggers.forEach(function (el) {
+        var src = el.getAttribute("data-zoom-src");
+        var title = el.getAttribute("data-zoom-title") || "";
+        var idx = gallery.findIndex(function (g) { return g.src === src; });
+        if (idx === -1) { idx = gallery.length; gallery.push({ src: src, title: title }); }
+        el.dataset.galleryIndex = String(idx);
+        el.addEventListener("click", function () { openAt(parseInt(el.dataset.galleryIndex, 10)); });
+      });
+
+      var curIdx = 0, scale = 1, tx = 0, ty = 0, dragging = false, startX = 0, startY = 0;
+      function applyTransform() {
+        if (scale <= 1) { tx = 0; ty = 0; }
+        imgEl.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";
+        btnReset.textContent = Math.round(scale * 100) + "%";
+      }
+      function setScale(nextScale) { scale = Math.max(1, Math.min(3.5, nextScale)); applyTransform(); }
+      function openAt(idx) {
+        curIdx = (idx + gallery.length) % gallery.length;
+        var item = gallery[curIdx];
+        scale = 1; tx = 0; ty = 0;
+        imgEl.src = item.src; imgEl.alt = item.title;
+        capEl.textContent = item.title;
+        cntEl.textContent = (curIdx + 1) + " / " + gallery.length;
+        applyTransform();
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal() { overlay.classList.remove("open"); document.body.style.overflow = ""; }
+
+      btnIn.addEventListener("click", function () { setScale(scale + 0.5); });
+      btnOut.addEventListener("click", function () { setScale(scale - 0.5); });
+      btnReset.addEventListener("click", function () { scale = 1; tx = 0; ty = 0; applyTransform(); });
+      btnClose.addEventListener("click", closeModal);
+      btnPrev.addEventListener("click", function () { openAt(curIdx - 1); });
+      btnNext.addEventListener("click", function () { openAt(curIdx + 1); });
+      stageEl.addEventListener("click", function (e) { if (e.target === stageEl) closeModal(); });
+      imgEl.addEventListener("dblclick", function () {
+        if (scale > 1.05) { scale = 1; tx = 0; ty = 0; applyTransform(); }
+        else { setScale(2.2); }
+      });
+      stageEl.addEventListener("wheel", function (e) {
+        if (!overlay.classList.contains("open")) return;
+        e.preventDefault();
+        setScale(scale + (e.deltaY < 0 ? 0.25 : -0.25));
+      }, { passive: false });
+      imgEl.addEventListener("pointerdown", function (e) {
+        if (scale <= 1) return;
+        dragging = true; startX = e.clientX - tx; startY = e.clientY - ty;
+        imgEl.classList.add("dragging"); imgEl.setPointerCapture(e.pointerId);
+      });
+      imgEl.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        tx = e.clientX - startX; ty = e.clientY - startY; applyTransform();
+      });
+      imgEl.addEventListener("pointerup", function () { dragging = false; imgEl.classList.remove("dragging"); });
+      document.addEventListener("keydown", function (e) {
+        if (!overlay.classList.contains("open")) return;
+        if (e.key === "Escape") closeModal();
+        else if (e.key === "ArrowLeft") openAt(curIdx - 1);
+        else if (e.key === "ArrowRight") openAt(curIdx + 1);
+        else if (e.key === "+" || e.key === "=") setScale(scale + 0.5);
+        else if (e.key === "-") setScale(scale - 0.5);
+      });
+    })();
+  </script>
+</body>
+</html>

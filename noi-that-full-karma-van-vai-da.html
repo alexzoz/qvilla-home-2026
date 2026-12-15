@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full 100% Plywood KARMA ENF 18mm — Vân Vải LINEN · Vân Đá TERRA · Vân Sồi Chống Bẩn Q Villa</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --ink: #1e1b17;
+      --muted: #645c52;
+      --line: #e4ddd2;
+      --accent: #8c653d;
+      --accent-dark: #5c4024;
+      --accent-soft: #f4ebe0;
+      --emerald: #10b981;
+      --emerald-ink: #0f6848;
+      --emerald-bg: #e7f6ef;
+      --blue-ink: #0a3358;
+      --blue-bg: #eaf2fb;
+      --header-bg: #0f172a;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(30, 27, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header.site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22); color: #f8fafc;
+    }
+    .container { max-width: 1260px; margin: 0 auto; padding: 0 18px; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; }
+    header a.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #f8fafc; }
+    .brand-badge {
+      background: linear-gradient(135deg, #b07d48, #10b981);
+      color: #ffffff; font-weight: 800; font-size: 0.72rem; letter-spacing: 0.06em;
+      padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .brand-title h1 { font-size: 0.98rem; font-weight: 700; color: #f8fafc; margin: 0; }
+
+    main.wrap { max-width: 1260px; margin: 0 auto; padding: 22px 18px 80px; }
+
+    /* Warm Organic Luxury Hero */
+    .hero {
+      background: linear-gradient(135deg, #211913 0%, #3d2e22 52%, #1d3c34 100%);
+      color: #f7f3ed;
+      border-radius: 22px;
+      padding: 34px 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 42px rgba(30, 27, 23, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(231, 207, 168, 0.18), transparent 46%),
+        radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.15), transparent 42%);
+      pointer-events: none;
+    }
+    .hero-top-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; position: relative; z-index: 2; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #a7f3d0; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.42);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .hero-switch-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .compare-pill {
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      font-size: 0.79rem; font-weight: 700;
+      color: #bae6fd; background: rgba(14, 165, 233, 0.22); border: 1px solid rgba(56, 189, 248, 0.48);
+      padding: 6px 13px; border-radius: 999px; transition: all 0.15s ease;
+    }
+    .compare-pill.subtle { color: #e2d8cc; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.22); }
+    .compare-pill:hover { transform: translateY(-1px); background: rgba(14, 165, 233, 0.38); }
+    .compare-pill.subtle:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .hero h2 { font-size: clamp(1.5rem, 3vw, 2.22rem); line-height: 1.24; margin-bottom: 10px; letter-spacing: -0.015em; color: #ffffff; position: relative; z-index: 2; }
+    .hero p.lead { font-size: 0.98rem; color: #e6ddd0; max-width: 960px; margin-bottom: 22px; position: relative; z-index: 2; }
+    .hero-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; position: relative; z-index: 2; }
+    .kpi { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 13px; padding: 13px 15px; }
+    .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #dfd3c2; margin-bottom: 3px; }
+    .kpi-val { font-size: 1.06rem; font-weight: 800; color: #ffffff; }
+    .kpi-sub { font-size: 0.78rem; color: #cfc1ae; margin-top: 2px; }
+
+    /* Sticky Jump Bar */
+    .jump-bar {
+      position: sticky; top: 56px; z-index: 80;
+      background: rgba(246, 243, 238, 0.94); backdrop-filter: blur(10px);
+      border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; margin-bottom: 24px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      box-shadow: 0 6px 18px rgba(30, 27, 23, 0.05);
+    }
+    .jump-bar a {
+      text-decoration: none; font-size: 0.82rem; font-weight: 700; color: var(--ink);
+      background: var(--surface); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px;
+      transition: all 0.15s ease; white-space: nowrap;
+    }
+    .jump-bar a:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+    .jump-tip { margin-left: auto; font-size: 0.78rem; font-weight: 600; color: var(--emerald-ink); background: var(--emerald-bg); padding: 5px 11px; border-radius: 999px; }
+
+    section.room-sec {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 26px 24px 28px; margin-bottom: 26px; box-shadow: var(--shadow); scroll-margin-top: 120px;
+    }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    }
+    .sec-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent-dark); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .sec-tag.emerald { color: var(--emerald-ink); background: var(--emerald-bg); }
+    .sec-head h3 { font-size: clamp(1.2rem, 2.2vw, 1.52rem); line-height: 1.28; color: var(--ink); }
+    .sec-desc { font-size: 0.91rem; color: var(--muted); margin-top: 5px; max-width: 890px; }
+    .sec-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip { font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); white-space: nowrap; }
+    .chip.green { background: var(--emerald-bg); border-color: rgba(16, 185, 129, 0.35); color: var(--emerald-ink); }
+    .chip.karma { background: var(--accent-soft); border-color: rgba(140, 101, 61, 0.35); color: var(--accent-dark); }
+
+    .sub-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin: 22px 0 12px; padding: 10px 14px;
+      background: var(--surface-soft); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px;
+    }
+    .sub-head.emerald { border-left-color: var(--emerald); background: #f3fbf7; }
+    .sub-head h4 { font-size: 0.96rem; font-weight: 800; color: var(--ink); margin: 0; }
+    .sub-head span { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .swatch-card { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .swatch-thumb { height: 152px; overflow: hidden; border-bottom: 1px solid var(--line); cursor: zoom-in; position: relative; background: #e8e1d7; }
+    .swatch-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .swatch-thumb:hover img { transform: scale(1.05); }
+    .swatch-code-badge {
+      position: absolute; top: 9px; left: 9px;
+      background: rgba(92, 64, 36, 0.92); color: #ffffff;
+      font-size: 0.73rem; font-weight: 800; letter-spacing: 0.03em; padding: 4px 9px; border-radius: 999px;
+    }
+    .swatch-size-tag {
+      position: absolute; bottom: 8px; right: 8px;
+      background: rgba(16, 185, 129, 0.94); color: #ffffff;
+      font-size: 0.69rem; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+    }
+    .swatch-body { padding: 12px 13px 13px; flex: 1; }
+    .swatch-role { font-size: 0.85rem; font-weight: 800; color: var(--accent-dark); margin-bottom: 4px; }
+    .swatch-note { font-size: 0.8rem; color: var(--muted); line-height: 1.48; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .gallery-grid.single-lead .shot-card:first-child { grid-column: 1 / -1; }
+    @media (max-width: 860px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-grid.single-lead .shot-card:first-child { grid-column: auto; }
+    }
+
+    .shot-card {
+      background: var(--surface-soft); border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .shot-card:hover { border-color: var(--accent); box-shadow: 0 12px 28px rgba(30, 27, 23, 0.09); }
+    .shot-media { position: relative; aspect-ratio: 16 / 9; background: #e8e1d7; overflow: hidden; cursor: zoom-in; }
+    .shot-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.28s ease; }
+    .shot-media:hover img { transform: scale(1.02); }
+    .shot-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(24, 21, 18, 0.84); backdrop-filter: blur(6px);
+      color: #ffffff; font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; pointer-events: none;
+    }
+    .shot-badge.main-pick { background: linear-gradient(135deg, #7c542c, #047857); border: 1px solid rgba(255, 255, 255, 0.35); }
+    .shot-zoom-hint {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(24, 21, 18, 0.78); color: #f8f5ef;
+      font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; pointer-events: none; opacity: 0.92;
+    }
+    .shot-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .shot-title { font-size: 0.98rem; font-weight: 800; color: var(--ink); line-height: 1.35; }
+    .shot-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.56; }
+    .code-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 5px; }
+    .kcode {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.73rem; font-weight: 800; padding: 3px 9px; border-radius: 7px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    }
+    .kcode.is-karma { border-color: rgba(140, 101, 61, 0.42); background: #fdf9f4; color: var(--accent-dark); }
+    .kdot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.18); flex: none; }
+    .dot-034 { background: #e3e2dd; }
+    .dot-006 { background: #a87e4f; }
+    .dot-012 { background: #2d2018; }
+    .dot-linen { background: #b7a693; }
+    .dot-linen-dark { background: #6b5c4f; }
+    .dot-terra { background: #c5b6a2; }
+    .dot-terra-stone { background: #b8a892; }
+    .dot-oak { background: #b58d5e; }
+    .dot-taupe { background: #a69583; }
+    .dot-cognac { background: #9b592c; }
+    .dot-wall { background: #ebe5d9; }
+
+    .callout { margin-top: 16px; padding: 13px 16px; border-radius: 12px; font-size: 0.85rem; line-height: 1.56; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); }
+    .callout.emerald { background: var(--emerald-bg); border-color: rgba(16, 185, 129, 0.35); color: #0b4a33; }
+    .callout.amber { background: #fdf2db; border-color: rgba(217, 119, 6, 0.35); color: #6b4100; }
+
+    .spec-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; margin-top: 10px; }
+    table.spec-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--surface); }
+    table.spec-table th, table.spec-table td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table.spec-table th { background: var(--surface-soft); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 800; }
+    table.spec-table tr:last-child td { border-bottom: 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.82em; background: rgba(30, 27, 23, 0.06); padding: 1px 5px; border-radius: 5px; font-weight: 700; }
+
+    /* Lightbox */
+    .lb-overlay { position: fixed; inset: 0; z-index: 99999; background: rgba(10, 12, 16, 0.94); backdrop-filter: blur(8px); display: none; flex-direction: column; color: #f8fafc; }
+    .lb-overlay.open { display: flex; }
+    .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; background: rgba(15, 23, 42, 0.92); border-bottom: 1px solid rgba(148, 163, 184, 0.22); flex: none; }
+    .lb-caption { font-size: 0.9rem; font-weight: 700; color: #f8fafc; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lb-controls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .lb-btn { appearance: none; border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(30, 41, 59, 0.9); color: #f8fafc; font-size: 0.8rem; font-weight: 700; padding: 6px 11px; border-radius: 8px; cursor: pointer; transition: all 0.14s ease; }
+    .lb-btn:hover { background: rgba(16, 185, 129, 0.28); border-color: #10b981; }
+    .lb-btn.close-btn { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.55); }
+    .lb-stage { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; user-select: none; touch-action: none; }
+    .lb-stage img { max-width: 94vw; max-height: 82vh; object-fit: contain; border-radius: 6px; transform-origin: center center; transition: transform 0.14s ease; cursor: grab; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); }
+    .lb-stage img.dragging { transition: none; cursor: grabbing; }
+    .lb-nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(15, 23, 42, 0.78); color: #ffffff; font-size: 1.25rem; font-weight: 700; cursor: pointer; display: grid; place-items: center; z-index: 10; }
+    .lb-nav-arrow:hover { background: rgba(16, 185, 129, 0.45); border-color: #10b981; }
+    .lb-prev { left: 14px; }
+    .lb-next { right: 14px; }
+    .lb-foot { padding: 9px 18px; background: rgba(15, 23, 42, 0.92); border-top: 1px solid rgba(148, 163, 184, 0.18); font-size: 0.79rem; color: #cbd5e1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    footer.page-foot { text-align: center; font-size: 0.82rem; color: var(--muted); padding-top: 10px; }
+    footer.page-foot a { color: var(--accent-dark); font-weight: 700; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 24px 18px; }
+      section.room-sec { padding: 18px 15px 20px; }
+      .jump-tip { display: none; }
+      .lb-nav-arrow { width: 36px; height: 36px; font-size: 1rem; }
+    }
+
+    /* Compact Image-First Header & Hero Strip */
+    header.site-header .header-inner { min-height: 50px; }
+    main.wrap { padding: 12px 18px 72px; }
+    .compact-hero {
+      background: linear-gradient(135deg, #161d29 0%, #1c3550 55%, #1e3d36 100%);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 13px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+    }
+    .compact-hero.warm-theme {
+      background: linear-gradient(135deg, #211913 0%, #3d2e22 55%, #1d3c34 100%);
+    }
+    .compact-hero.classic-theme {
+      background: linear-gradient(135deg, #1e1b17 0%, #352b21 55%, #473828 100%);
+    }
+    .ch-left { min-width: 0; flex: 1 1 420px; }
+    .ch-title {
+      font-size: clamp(1.04rem, 1.85vw, 1.28rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ch-pill {
+      font-size: 0.67rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      color: #a7f3d0; background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(16, 185, 129, 0.45);
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .ch-sub { font-size: 0.81rem; color: #d6dde6; margin-top: 3px; }
+    .ch-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .sw-btn {
+      display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+      font-size: 0.75rem; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      color: #f1f5f9; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: all 0.14s ease; white-space: nowrap;
+    }
+    .sw-btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+    .sw-btn.active { background: linear-gradient(135deg, #0ea5e9, #10b981); border-color: rgba(255, 255, 255, 0.5); color: #ffffff; }
+    .sw-btn.active-warm { background: linear-gradient(135deg, #b07d48, #059669); border-color: rgba(255, 255, 255, 0.5); color: #ffffff; }
+    .sw-btn.amber { background: rgba(217, 119, 6, 0.28); border-color: rgba(251, 191, 36, 0.5); color: #fef3c7; }
+    .sw-btn.blue { background: rgba(14, 165, 233, 0.24); border-color: rgba(56, 189, 248, 0.48); color: #bae6fd; }
+    .sw-btn.karma { background: rgba(180, 125, 62, 0.28); border-color: rgba(245, 198, 128, 0.48); color: #fef3c7; }
+    .jump-bar { top: 52px; padding: 6px 10px; margin-bottom: 14px; border-radius: 11px; gap: 6px; }
+    .jump-bar a { font-size: 0.78rem; padding: 4px 10px; }
+    .jump-tip { font-size: 0.74rem; padding: 4px 10px; }
+    section.room-sec { padding: 18px 20px 22px; margin-bottom: 18px; scroll-margin-top: 108px; }
+    .sec-head { margin-bottom: 14px; padding-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" title="Về Trang Chủ Q Villa">
+        <span class="brand-badge">🪵 FULL KARMA 100%</span>
+        <div class="brand-title">
+          <h1>Full 100% Plywood KARMA ENF 18mm — Vân Vải LINEN · Đá TERRA · Sồi Chống Bẩn Q Villa</h1>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng Q Villa"></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="compact-hero warm-theme">
+      <div class="ch-left">
+        <div class="ch-title">
+          <span>🪵 Full 100% Plywood KARMA ENF 18mm (Chống Bẩn · LINEN × TERRA × KMC-06)</span>
+          <span class="ch-pill">0% MDF · ENF Toàn Nhà</span>
+        </div>
+        <p class="ch-sub">100% cốt Plywood KARMA ENF 18mm cho cả thùng lẫn cánh — BST KARMA LINEN (Vải Ghi Cát) · KARMA TERRA (Đá Loang tầm thấp) · KMC-06 (Sồi Ấm).</p>
+      </div>
+      <div class="ch-links">
+        <a class="sw-btn amber" href="bo-suu-tap-mat-canh-noi-that.html">🎨 5 Option Mới</a>
+        <a class="sw-btn blue" href="noi-that-karma-kes-s9.html">⚡ Hybrid S9</a>
+        <a class="sw-btn active-warm" href="noi-that-full-karma-van-vai-da.html">🪵 Full KARMA Mới</a>
+        <a class="sw-btn" href="noi-that-plywood-karma.html">📜 Kem Cũ</a>
+      </div>
+    </section>
+
+    <!-- STICKY JUMP BAR -->
+    <nav class="jump-bar" aria-label="Điều hướng nhanh Full KARMA">
+      <a href="#sec-t1">1️⃣ Tầng 1 (Khách + Bếp)</a>
+      <a href="#sec-master">👑 Master T2 (PA 1C-1)</a>
+      <a href="#sec-kids">🛏️ PN1 &amp; PN2 (0% TV)</a>
+      <a href="#sec-office">💻 Làm Việc T3 (PA Đ2)</a>
+      <a href="#sec-karma-collections">🎨 5 BST KARMA &amp; Cốt</a>
+      <a href="#sec-diff">⚖️ So Với Hybrid S9</a>
+      <a href="#sec-spec">📋 10 Tiêu Chí Xưởng</a>
+      <span class="jump-tip">🔍 Bấm ảnh phóng to 350%</span>
+    </nav>
+
+    <!-- SECTION 3: FLOOR 1 -->
+    <section id="sec-t1" class="room-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Không Gian 1 • Tầng 1 — Khách TV 75" • Bếp KITPRO • Đảo R80 • Tủ Đối Diện 2,88 m</span>
+          <h3>Full KARMA Tầng 1: Tủ Đối Diện KARMA LINEN × Đá Tầm Thấp KARMA TERRA · Vách TV TERRA × ORIGIN</h3>
+          <p class="sec-desc">
+            Tầng 1 sử dụng <strong>100% cốt Plywood KARMA ENF 18mm</strong> cho cả thùng lẫn cánh: đặc biệt yên tâm tại vùng bếp &amp; sàn lau ướt quanh <strong>Đảo bếp <code>1,40×0,80 m</code></strong> và <strong>Tủ đối diện <code>2,88 m</code> có hốc Robot <code>22 cm</code></strong> — dãy cánh dưới dùng <strong><code>KARMA TERRA</code> Đá Cát Loang</strong> giấu sạch vết bẩn &amp; va chạm đồ chơi của bé!
+          </p>
+        </div>
+        <div class="sec-pills">
+          <span class="chip karma">🪵 100% Plywood KARMA ENF 18mm</span>
+          <span class="chip green">✓ KITPRO VH-04/VH-10 · Sofa PA S4-Plus</span>
+        </div>
+      </div>
+
+      <div class="gallery-grid single-lead">
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t1_opposite_cab_hybrid_s9.jpg" data-zoom-title="T1-K1 (1:1 FULL KARMA CHỐNG BẨN) • Tủ Đối Diện 2,88m: Cánh kho &amp; tủ trên KARMA LINEN (Vân Vải Ghi Cát) + Dãy cánh dưới tầm bé KARMA TERRA Đá Xi Măng Cát Loang + Hậu Coffee KARMA TERRA Travertine + Tháp Rượu KMC-012 + Đảo R80 KMC-06">
+            <img src="assets/karma_anticream/t1_opposite_cab_hybrid_s9.jpg" alt="Tủ đối diện bếp 2,88m Full Plywood KARMA LINEN và KARMA TERRA chống bẩn" loading="lazy" />
+            <span class="shot-badge main-pick">⭐ T1-K1 (FULL KARMA 1:1) • TỦ ĐỐI DIỆN 2,88M: KARMA LINEN × ĐÁ TERRA</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 350%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Tủ Đối Diện 2,88 m — 100% Plywood KARMA: Kho &amp; Tủ Trên KARMA LINEN × Cánh Dưới Chống Bẩn KARMA TERRA</div>
+            <p class="shot-desc">
+              Cả thùng tủ (<code>KMC-034</code>) lẫn toàn bộ cánh tủ đều là <strong>Plywood KARMA 18 mm</strong> chống ẩm tuyệt đối ngay cạnh hốc Robot hút bụi <code>22 cm</code>. Cánh dưới tầm tay 2 bé dùng <strong><code>KARMA TERRA</code> Đá Cát Loang</strong> siêu sạch, trên là <strong><code>KARMA LINEN</code></strong> và Tháp Rượu <strong><code>KMC-012</code></strong>. <em>(Lưu ý: cánh kho cao <code>2,80 m</code> trên bản Full KARMA chia gọn tầng trên 45 cm hoặc gắn thanh căng Hafele).</em>
+            </p>
+            <div class="code-row">
+              <span class="kcode is-karma"><span class="kdot dot-linen"></span>Kho &amp; Tủ Trên: KARMA LINEN</span>
+              <span class="kcode is-karma"><span class="kdot dot-terra-stone"></span>Cánh Dưới &amp; Coffee: KARMA TERRA</span>
+              <span class="kcode is-karma"><span class="kdot dot-012"></span>Tháp Rượu: KMC-012</span>
+              <span class="kcode is-karma"><span class="kdot dot-006"></span>Đảo R80: KMC-06</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t1_living_tv_hybrid_s9.jpg" data-zoom-title="T1-K2 (1:1 FULL KARMA) • Vách TV 75 inch cân trục 2,50m: Tâm đá KARMA TERRA Travertine + 2 biên gỗ Sồi KMC-06 / KARMA ORIGIN + Kệ TV treo Plywood KARMA KMC-06">
+            <img src="assets/karma_anticream/t1_living_tv_hybrid_s9.jpg" alt="Vách TV 75 inch Phòng Khách Full KARMA TERRA Travertine và Sồi KMC-06" loading="lazy" />
+            <span class="shot-badge main-pick">📺 T1-K2 (FULL KARMA) • VÁCH TV 75": KARMA TERRA × SỒI KMC-06 / ORIGIN</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Vách TV 75" Cân Trục 2,50 m — Tâm Đá KARMA TERRA Travertine × 2 Biên Sồi KARMA ORIGIN / KMC-06</div>
+            <p class="shot-desc">
+              Vách TV sử dụng <strong>100% Plywood KARMA</strong> đồng bộ với kệ TV treo <code>KMC-06</code> chịu lực cao; hộc ngăn kéo kệ TV dùng mặt <strong><code>KARMA LINEN</code></strong> hoặc <strong><code>KARMA TERRA</code></strong> chống lộ dấu tay bé.
+            </p>
+            <div class="code-row">
+              <span class="kcode is-karma"><span class="kdot dot-terra"></span>Tâm TV: KARMA TERRA</span>
+              <span class="kcode is-karma"><span class="kdot dot-006"></span>Biên &amp; Kệ TV: KMC-06 / ORIGIN</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t1_kitchen_dining_hybrid_s9.jpg" data-zoom-title="T1-K3 (1:1) • Bếp KITPRO cánh kính mờ lụa VH-04 / VH-10 + Đảo vuông góc 1,40×0,80m bo R80 Plywood KARMA KMC-06">
+            <img src="assets/karma_anticream/t1_kitchen_dining_hybrid_s9.jpg" alt="Khu bếp KITPRO cánh kính mờ lụa và Đảo bếp bo R80 KARMA KMC-06" loading="lazy" />
+            <span class="shot-badge">🍳 T1-K3 • BẾP KITPRO VH-04/VH-10 × ĐẢO R80 KARMA</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Bếp Inox KITPRO Cánh Kính Mờ Lụa VH-04 / VH-10 &amp; Đảo Vuông Góc Bo R80 KARMA KMC-06</div>
+            <p class="shot-desc">
+              Cánh kính dưới <code>VH-10</code> mờ lụa tông nâu ghi ăn khớp hoàn hảo với bộ đôi <code>KARMA LINEN</code> &amp; <code>KARMA TERRA</code> của Tủ đối diện.
+            </p>
+            <div class="code-row">
+              <span class="kcode is-karma"><span class="kdot dot-006"></span>Đảo R80: KARMA KMC-06</span>
+              <span class="kcode"><span class="kdot dot-taupe"></span>KITPRO: VH-04 / VH-10</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t1_sofa_main_taupe_day.jpg" data-zoom-title="T1-K4 • Sofa PA S4-Plus Da Microfiber Kem Trầm + Bàn Đá Nung Kết PA S5">
+            <img src="assets/karma_3d/t1_sofa_main_taupe_day.jpg" alt="Sofa PA S4-Plus Kem Trầm và Bàn đá nung kết PA S5" loading="lazy" />
+            <span class="shot-badge">🛋️ T1-K4 • SOFA PA S4-PLUS KEM TRẦM + BÀN ĐÁ PA S5</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Sofa PA S4-Plus Kem Trầm &amp; Bàn Đá Nung Kết PA S5 — Đồng Bộ 100% Với KARMA LINEN</div>
+            <p class="shot-desc">
+              Da Microfiber loại 1 màu <strong>Kem Trầm</strong> lau sạch vết mực bút bi, gầm thoáng 14 cm cho robot.
+            </p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-taupe"></span>Da Microfiber Kem Trầm</span>
+              <span class="kcode is-karma"><span class="kdot dot-linen"></span>Khớp KARMA LINEN</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FLOOR 2 MASTER -->
+    <section id="sec-master" class="room-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Không Gian 2 • Tầng 2 — Phòng Master (⭐ CHỐT PA 1C-1 · PA M1 · WIC Cách B · Option F1 Cửa WC-02 Giấu Khuôn · 0% Kính Tủ Áo)</span>
+          <h3>Full KARMA Master: 3 Tủ Áo &amp; Cửa WC-02 Giấu Khuôn Liền Khối KARMA LINEN × Đầu Giường KMC-06 × Vách Tây KARMA TERRA</h3>
+          <p class="sec-desc">
+            100% không khí trong phòng ngủ Master (đặc biệt khu thay đồ <strong>WIC Cách B</strong> áp sát tường ẩm <code>WC-02</code> — <strong>0% cánh kính tủ quần áo</strong>) đạt chuẩn <strong>ENF ≤ 0,025 mg/m³</strong> cả thùng lẫn cánh! Toàn bộ 3 hệ tủ áo &amp; <strong>⭐ CHỐT Option F1 Cửa WC-02 Giấu Khuôn Đồng Phẳng Liền Khối</strong> dùng đồng bộ <strong><code>KARMA LINEN</code></strong> Vân Vải Ghi Cát tay nắm đồng tối siêu sang; với chiều cao trần <code>2,95 m</code>, xưởng thiết kế chia khoang nóc vali cao <code>60 cm</code> tinh tế ngay sát trần (hoặc thanh căng Hafele).
+          </p>
+        </div>
+        <div class="sec-pills">
+          <span class="chip green">⭐ CHỐT Option F1 Cửa WC-02 Ẩn</span>
+          <span class="chip karma">🪵 3 Tủ Áo (0% Kính): 100% KARMA LINEN ENF</span>
+        </div>
+      </div>
+
+      <div class="gallery-grid single-lead">
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t2_master_bed_hybrid_s9.jpg" data-zoom-title="M-K1 (1:1 FULL KARMA) • Khu Ngủ Master PA M1: Đầu giường Sồi KMC-06/ORIGIN + 2 biên &amp; Tủ #3 (2,01m) dùng Vân Vải Ghi Cát KARMA LINEN tay nắm đồng tối + Bo cong R80 KARMA KMC-06 + Cửa kính O2 750mm thoáng">
+            <img src="assets/karma_anticream/t2_master_bed_hybrid_s9.jpg" alt="Phòng Master PA M1 Full Plywood KARMA LINEN Ghi Cát và Đầu giường Sồi KMC-06" loading="lazy" />
+            <span class="shot-badge main-pick">⭐ M-K1 (FULL KARMA 1:1) • KHU NGỦ MASTER: TỦ #3 KARMA LINEN × SỒI KMC-06</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 350%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Khu Ngủ Master PA M1 — Tủ #3 &amp; Biên Đầu Giường KARMA LINEN × Tâm Gỗ KMC-06 / ORIGIN &amp; Bo R80</div>
+            <p class="shot-desc">
+              Không còn cảm giác thuần kem đơn điệu: cánh tủ <strong><code>KARMA LINEN</code></strong> Ghi Cát kết hợp tay nắm đồng tối và đầu kệ bo cong <code>R80</code> đồng hãng KARMA <code>KMC-06</code> hắt LED 3000K, giữ nguyên cửa kính <strong>O2 (750 mm)</strong> &amp; góc <code>1,17 m</code> thoáng treo 1 tranh dọc.
+            </p>
+            <div class="code-row">
+              <span class="kcode is-karma"><span class="kdot dot-linen"></span>Tủ #3 &amp; Biên: KARMA LINEN</span>
+              <span class="kcode is-karma"><span class="kdot dot-006"></span>Đầu Giường &amp; Bo R80: KMC-06 / ORIGIN</span>
+              <span class="kcode"><span class="kdot dot-oak"></span>Giường Sồi Mỹ 14cm</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t2_master_wic_hybrid_s9.jpg" data-zoom-title="M-K2 (⭐ ĐÃ CHỐT OPTION F1 · FULL KARMA · 0% KÍNH) • WIC Cách B đối xứng 100% dưới Vòm Moon Barrisol: 100% Plywood KARMA ENF 18mm (Thùng KMC-034 + Cánh đặc KARMA LINEN Ghi Cát) + Cửa WC-02 GIẤU KHUÔN ĐỒNG PHẲNG LIỀN KHỐI (khung nhôm âm + 3 bản lề âm 3D Hafele + lõi chống nước 42–45mm dán HPL mặt trong WC + gioăng 3 cạnh &amp; Drop Seal, mở đẩy vào WC) + Đảo R80 KMC-06">
+            <img src="assets/karma_anticream/t2_master_wic_hybrid_s9.jpg" alt="Khu thay đồ WIC Cách B đối xứng 100 phần trăm Full Plywood KARMA LINEN chốt Option F1 cửa WC-02 giấu khuôn đồng phẳng liền khối không dùng kính dưới Vòm Moon Barrisol" loading="lazy" />
+            <span class="shot-badge main-pick">⭐ CHỐT F1 • M-K2: CỬA WC-02 GIẤU KHUÔN LIỀN KHỐI (0% KÍNH)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">⭐ CHỐT Option F1 · WIC Cách B — 100% Plywood KARMA LINEN (0% Kính) &amp; Cửa WC-02 Giấu Khuôn Liền Khối</div>
+            <p class="shot-desc">
+              <strong>0% cánh kính tủ quần áo — bảo vệ ẩm kép 100% Plywood KARMA ENF 18mm:</strong> cả thùng <code>KMC-034</code>, cánh đặc <code>Tủ #1/#2</code> lẫn mặt ngoài <strong>Cửa <code>WC-02</code> giấu khuôn đồng phẳng</strong> dùng chung 1 mã <code>KARMA LINEN</code> khe mạch đều <code>3–4 mm</code>. Cửa dùng <strong>khung nhôm âm + 3 bản lề âm 3D Hafele (60–80 kg)</strong>, lõi chống nước <code>42–45 mm</code> dán HPL mặt trong WC, gioăng 3 cạnh + <code>Drop Seal</code> đáy &amp; <strong>mở đẩy vào WC</strong> không vướng Đảo <code>R80</code>. (<a href="bo-suu-tap-mat-canh-noi-that.html#sec-hidden-tech" style="color:#0b4a33;font-weight:700;">Xem 4 chốt kỹ thuật F1 →</a>)
+            </p>
+            <div class="code-row">
+              <span class="kcode is-karma"><span class="kdot dot-linen"></span>Cánh Đặc + Cửa Ẩn F1: KARMA LINEN</span>
+              <span class="kcode is-karma"><span class="kdot dot-034"></span>Thùng: KMC-034</span>
+              <span class="kcode is-karma"><span class="kdot dot-006"></span>Đảo R80: KMC-06 · 0% Kính</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t2_master_south_hybrid_s9.jpg" data-zoom-title="M-K3 (⭐ CHỐT PA 1 · HỐC RÈM 250×250 + VÁCH BAY FULL KARMA 1:1) • Đúng tường chữ L 600×250mm &amp; cửa D6 sát góc: chừa Hốc Giấu Rèm 250×250mm đón trọn ray rèm D6 (0% che kính, bịt kín WIC) + Thân Vách Bay 1,44m dày 270mm ốp KARMA TERRA + Bo R80 KMC-06, hở gầm 20cm LED cảm biến đêm">
+            <img src="assets/karma_anticream/t2_master_south_hybrid_s9.jpg" alt="Vách Bay Áp Tây PA 1C-1 Full Plywood KARMA TERRA hở gầm 20cm LED đêm và hốc giấu rèm 250x250" loading="lazy" />
+            <span class="shot-badge main-pick">✨ M-K3 (⭐ CHỐT PA 1) • HỐC RÈM 250×250 + VÁCH BAY 1,44M HỞ GẦM 20CM</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Vách Bay Áp Tây PA 1C-1 (⭐ Chuẩn Tường Chữ L) — Hốc Giấu Rèm 250×250 + Thân Bay 1,44 m Hở Gầm 20 cm</div>
+            <p class="shot-desc">
+              Đúng 100% hiện trạng <strong>tường chữ L (<code>600×250 mm</code>) có cửa lùa <code>D6</code> sát rạt góc</strong>: chừa <strong>Hốc Giấu Rèm <code>250×250 mm</code></strong> ngay đầu mũi tường L (đón thẳng ray rèm <code>D6</code> không che kính, bịt kín mặt WIC + giằng thép cứng sang tường L); thân chính <strong><code>1,44 m × dày 270 mm</code></strong> ốp <code>KARMA TERRA</code> bay lơ lửng <strong><code>20 cm</code></strong> có LED đêm <code>3000K</code>.
+            </p>
+            <div class="code-row">
+              <span class="kcode is-karma"><span class="kdot dot-terra"></span>Vách Bay: KARMA TERRA</span>
+              <span class="kcode is-karma"><span class="kdot dot-006"></span>Bo R80: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>Hốc Rèm 250×250 · Gầm 20cm</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t2_master_vach_bay_back_wic.jpg" data-zoom-title="M-K4 (⭐ CHỐT CÁCH 1 · MẶT SAU WIC 1:1) • Mặt sau Vách Bay gọt mỏng 270mm ốp Full KARMA LINEN Ghi Cát + Hốc âm 6 ô KMC-012/KMC-06 LED 3000K trưng túi xách &amp; nước hoa (khoảng trống quanh Đảo tăng lên ~83–88cm!) + Gương Oval treo ty trần xoay 360° tại bàn phấn S4">
+            <img src="assets/karma_anticream/t2_master_vach_bay_back_wic.jpg" alt="Mặt sau Vách Bay Cách 1 Full KARMA LINEN có hốc âm 6 ô trưng túi xách LED và Gương Oval treo ty trần xoay được bàn phấn S4" loading="lazy" />
+            <span class="shot-badge main-pick">👜 M-K4 (⭐ CHỐT CÁCH 1) • MẶT SAU HỐC TÚI 6 Ô + GƯƠNG XOAY S4</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Mặt Sau Vách Bay (WIC) — Hốc Âm 6 Ô Trưng Túi Xách LED &amp; Gương Oval Treo Ty Trần Xoay Tại Bàn Phấn S4</div>
+            <p class="shot-desc">
+              Bỏ tủ cánh mở sau vách để gọt mỏng còn <strong>270 mm</strong>, khoét <strong>hốc âm 6 ô sâu 190 mm</strong> bọc <code>KARMA LINEN</code> &amp; gỗ trầm LED <code>3000K</code> → mở rộng khoảng thoáng tới Đảo trang sức lên <strong>~83–88 cm</strong>; bàn phấn Tây gắn <strong>gương oval treo ty trần xoay 360°</strong> đón trọn sáng cửa <code>S4</code>.
+            </p>
+            <div class="code-row">
+              <span class="kcode is-karma"><span class="kdot dot-linen"></span>Mặt Sau: KARMA LINEN</span>
+              <span class="kcode is-karma"><span class="kdot dot-006"></span>Lòng Hốc 6 Ô: Gỗ Trầm LED</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>Gương Oval Treo Ty S4</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t2_master_plan_1to1.png" data-zoom-title="M-PLAN (BLENDER 1:1 CẬP NHẬT VÁCH BAY CÁCH 1) • Mặt bằng cắt 1:1 Master PA 1C-1 · Vách Bay dày gọn 270mm, lối quanh Đảo ~83–88cm, lối Đông 1,12–1,15m &amp; WIC Cách B">
+            <img src="assets/karma_anticream/t2_master_plan_1to1.png" alt="Mặt bằng cắt Blender 1:1 Phòng Master PA 1C-1 cập nhật Vách Bay Cách 1 dày 270mm và WIC Cách B" loading="lazy" />
+            <span class="shot-badge">📐 M-PLAN • BLENDER 1:1 MASTER (CẬP NHẬT VÁCH BAY 270MM)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Mặt Bằng Cắt Blender 1:1 Chuẩn Tường Chữ L — Hốc Rèm 250×250, Vách Bay 1,44 m &amp; Lối Quanh Đảo ~83–88 cm</div>
+            <p class="shot-desc">Cập nhật đúng 100% <strong>tường chữ L + cửa lùa <code>D6</code> sát góc</strong>: Hốc giấu rèm <code>250×250 mm</code> kín mặt WIC, Vách Bay <code>1,44 m × 270 mm</code> hở gầm <code>200 mm</code> &amp; gương xoay bàn phấn <code>S4</code> giao xưởng CNC.</p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-wall"></span>Tường L 600 · Hốc Rèm 250×250</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>Vách Bay 1,44m · Lối Đông 1,15m</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card" style="grid-column: 1 / -1;">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t2_master_vach_bay_2d_tech.png" data-zoom-title="M-TECH 2D (CHUẨN TƯỜNG CHỮ L · KT-4.02 &amp; KT-6.02) • Mặt bằng &amp; Mặt đứng xử lý Tường chữ L 600×250mm + Cửa lùa D6 sát góc + Hốc giấu rèm 250×250mm + Khung thép 40×40 treo Dầm Trục B &amp; giằng tường L + Vách Bay 1.440mm hở gầm 200mm">
+            <img src="assets/karma_anticream/t2_master_vach_bay_2d_tech.png" alt="Sơ đồ kỹ thuật 2D Mặt bằng và Mặt đứng chuẩn tường chữ L, cửa D6 sát góc, hốc giấu rèm 250x250 và vách bay 1.440mm" loading="lazy" />
+            <span class="shot-badge main-pick">📐 M-TECH 2D • SƠ ĐỒ CHUẨN TƯỜNG CHỮ L · HỐC RÈM 250×250 &amp; VÁCH BAY 1.440MM</span>
+            <span class="shot-zoom-hint">🔍 Phóng to soi số mm</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Sơ Đồ Kỹ Thuật 2D Chuẩn Tường Chữ L &amp; Cửa D6 Sát Góc — Giao Đội Thạch Cao &amp; Xưởng Mộc</div>
+            <p class="shot-desc">
+              <strong>4 quy tắc bắt buộc:</strong> (1) Chạy <strong>hộp rèm <code>D6 (250 mm)</code></strong> lọt thẳng vào <strong>Hốc Giấu Rèm <code>250×250 mm</code></strong> ngay đầu mũi tường chữ L (0% che kính <code>D6</code>); (2) Hàn sẵn <strong>khung thép hộp <code>40×40×1.8 mm</code></strong> treo lên <strong>Dầm BTCT Trục B</strong> + thanh giằng sau lưng hốc rèm neo vào tường chữ L TRƯỚC khi đóng trần; (3) Đóng kín mặt WIC hốc rèm &amp; luồn dây <code>24V (L19)</code> xuống gầm bay <code>200 mm</code>; (4) Hộp rèm <code>S4</code> gọn <code>100–120 mm</code> + gia cố điểm bắt ty trần gương oval xoay.
+            </p>
+            <div class="code-row">
+              <span class="kcode is-karma"><span class="kdot dot-006"></span>600 Tường L + 250 Hốc Rèm + 1.440 Bay + 1.150 Lối = 3.440mm</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>Giữ Nguyên 20/20 Lỗ Đèn Trần T2</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FLOOR 2 KIDS BEDROOMS (PN1 & PN2) -->
+    <section id="sec-kids" class="room-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Không Gian 3 • Tầng 2 — 2 Phòng Ngủ Con (PN1 16,2 m² &amp; PN2 13,5 m² · 100% ENF · 0% Kem · 0% TV)</span>
+          <h3>An Toàn ENF 100% Cho 2 Bé: Tủ Áo Full Sồi KARMA KMC-06 × Tủ Học Đá Loang KARMA TERRA × Bàn 36 mm</h3>
+          <p class="sec-desc">
+            Điểm giá trị nhất của bản <strong>Full 100% Plywood KARMA</strong> tại 2 phòng ngủ của bé 7T &amp; 3T: <strong>không có bất kỳ tấm MDF nào trong phòng ngủ đóng kín máy lạnh</strong> (100% đạt chuẩn <strong>ENF ≤ 0,025 mg/m³</strong>), đồng thời loại bỏ hoàn toàn cánh kem trơn bằng <strong>Tủ áo Full Sồi <code>KMC-06</code></strong> &amp; <strong>Cánh tủ học Đá Loang <code>KARMA TERRA</code></strong> chống lộ vết bút vẽ!
+          </p>
+        </div>
+        <div class="sec-pills">
+          <span class="chip green">✓ 100% ENF Cho Bé · 0% MDF</span>
+          <span class="chip karma">🪵 Tủ Áo Full Sồi KMC-06 × Đá TERRA</span>
+        </div>
+      </div>
+
+      <div class="gallery-grid single-lead">
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t2_pn1_study_hybrid_s9.jpg" data-zoom-title="PN1-K1 (1:1 FULL KARMA CHỐNG BÚT BÉ) • Tường học 3,75m PN1: Toàn bộ cánh tủ dưới/trên &amp; ngăn kéo dùng KARMA TERRA Đá Xi Măng Cát Loang (100% Plywood ENF 18mm) + Bàn đôi 36mm &amp; Thư viện hậu 9mm KMC-06">
+            <img src="assets/karma_anticream/t2_pn1_study_hybrid_s9.jpg" alt="Tường học 3,75m PN1 Full Plywood KARMA TERRA Đá Loang và KMC-06" loading="lazy" />
+            <span class="shot-badge main-pick">⭐ PN1-K1 (FULL KARMA 1:1) • TƯỜNG HỌC 3,75M: ĐÁ TERRA × SỒI KMC-06</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 350%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">PN1 Tường Học Đôi 3,75 m — 100% Plywood KARMA: Cánh Tủ Đá Loang KARMA TERRA × Bàn 36 mm &amp; Kệ KMC-06</div>
+            <p class="shot-desc">
+              Lối đuôi giường rộng <strong>74 cm</strong>, khu bàn đôi bên ban công trống <strong>1,88 m</strong>. Toàn bộ cánh dưới ngang tầm tay bé, ngăn kéo bàn và dãy tủ nóc đều là <strong>Plywood KARMA <code>TERRA</code> Đá Cát Loang</strong> chống bẩn, chống va đập đồ chơi và an toàn chuẩn <strong>ENF</strong>.
+            </p>
+            <div class="code-row">
+              <span class="kcode is-karma"><span class="kdot dot-terra-stone"></span>Cánh Tủ &amp; Hộc: KARMA TERRA</span>
+              <span class="kcode is-karma"><span class="kdot dot-006"></span>Bàn 36mm &amp; Kệ Hậu 9mm: KMC-06</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t2_pn1_wardrobe_hybrid_s9.jpg" data-zoom-title="PN1-K2 (1:1 FULL KARMA) • Tủ Áo Tây PN1 (2,22m × 3,12m): 100% Plywood KARMA ENF 18mm Full Sồi KMC-06/ORIGIN tay nắm đồng tối + Đầu kệ bo R80 đồng hãng lót hậu KARMA LINEN trầm">
+            <img src="assets/karma_anticream/t2_pn1_wardrobe_hybrid_s9.jpg" alt="Tủ áo Tây PN1 Full Plywood KARMA Sồi KMC-06 và đầu kệ bo R80" loading="lazy" />
+            <span class="shot-badge main-pick">🪵 PN1-K2 (FULL KARMA 1:1) • TỦ ÁO TÂY FULL SỒI KMC-06 + BO R80</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">PN1 Tủ Áo Tây 2,22 × 3,12 m — Full Vân Sồi KARMA KMC-06 / ORIGIN &amp; Đầu Kệ Bo R80 Đồng Hãng</div>
+            <p class="shot-desc">
+              Bền đẹp 15 năm không lo con vẽ bẩn hay hở chỉ; vì khổ chuẩn Plywood KARMA cao <code>2,44 m</code>, xưởng thiết kế <strong>chia 2 tầng gọn gàng</strong> (cánh treo quần áo dưới <code>2,35 m</code> + khoang nóc <code>75 cm</code> để chăn ga mùa đông) cực kỳ tiện dụng cho 2 bé!
+            </p>
+            <div class="code-row">
+              <span class="kcode is-karma"><span class="kdot dot-006"></span>Cánh &amp; Bo R80: KMC-06 / ORIGIN</span>
+              <span class="kcode is-karma"><span class="kdot dot-linen-dark"></span>Hậu Kệ R80: KARMA LINEN Trầm</span>
+              <span class="kcode is-karma"><span class="kdot dot-034"></span>Thùng: KMC-034</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t2_pn2_study_hybrid_s9.jpg" data-zoom-title="PN2-K1 (1:1 FULL KARMA CHỐNG BẨN) • Hệ liên hoàn 2,87m Tường Bắc PN2: Tủ áo Full Sồi KMC-06 + Tủ trên &amp; Ngăn kéo Đá Loang KARMA TERRA + Bàn 36mm &amp; Kệ 3×3 KMC-06">
+            <img src="assets/karma_anticream/t2_pn2_study_hybrid_s9.jpg" alt="Hệ liên hoàn 2,87m PN2 Full Plywood KARMA Sồi KMC-06 và Đá Loang KARMA TERRA" loading="lazy" />
+            <span class="shot-badge main-pick">⭐ PN2-K1 (FULL KARMA 1:1) • HỆ 2,87M: TỦ ÁO SỒI KMC-06 × ĐÁ TERRA</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">PN2 Hệ Liên Hoàn 2,87 m — Tủ Áo Full Sồi KMC-06 × Tủ Trên &amp; Ngăn Kéo Đá Loang KARMA TERRA</div>
+            <p class="shot-desc">
+              Đồng bộ 100% từ thùng tới cánh bằng Plywood KARMA ENF 18mm: tủ áo <code>98 cm</code> Full Sồi <code>KMC-06</code> (chia khoang vali trên gọn mắt), bàn học <code>1,86 m</code> dày <code>36 mm</code> + Kệ 3×3 hậu <code>9 mm</code> &amp; ngăn kéo <strong><code>KARMA TERRA</code> Đá Loang</strong> chống bẩn tuyệt đối.
+            </p>
+            <div class="code-row">
+              <span class="kcode is-karma"><span class="kdot dot-006"></span>Tủ Áo, Bàn 36mm &amp; Kệ: KMC-06</span>
+              <span class="kcode is-karma"><span class="kdot dot-terra-stone"></span>Tủ Trên &amp; Ngăn Kéo: KARMA TERRA</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t2_kids_plan_1to1.png" data-zoom-title="PN-PLAN (BLENDER 1:1) • Mặt bằng cắt 1:1 PN1 &amp; PN2">
+            <img src="assets/karma_anticream/t2_kids_plan_1to1.png" alt="Mặt bằng cắt Blender 1:1 PN1 và PN2" loading="lazy" />
+            <span class="shot-badge">📐 PN-PLAN • MẶT BẰNG CẮT 1:1 (PN1 &amp; PN2)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Mặt Bằng Cắt Blender 1:1 (PN1 &amp; PN2) — Khóa Sạch Lối Đi &amp; 2 Giường Sồi Mỹ Chân 14 cm</div>
+            <p class="shot-desc"><code>PN1</code> lối 82 cm · 74 cm · học 1,88 m; <code>PN2</code> trống sàn chơi 1,57 m, 0% vách ốp gỗ.</p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-oak"></span>2 Giường Sồi Mỹ 14cm · 0% Vách Ốp</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FLOOR 3 OFFICE PA Đ2 -->
+    <section id="sec-office" class="room-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Không Gian 4 • Tầng 3 — Phòng Làm Việc Đôi (⭐ CHỐT PA Đ2 · 14,5 m²) &amp; Khu Đọc Sách / SHC</span>
+          <h3>Full KARMA PA Đ2: Tủ Thấp &amp; Tủ Máy In Đá Loang KARMA TERRA × 2 Kệ Treo &amp; 2 Mặt Bàn 36 mm KMC-06</h3>
+          <p class="sec-desc">
+            Tại Phòng Làm Việc Đôi <code>PA Đ2</code>, khối lượng gỗ vốn đã siêu gọn (tiết kiệm ~45% so với tủ kịch trần), nên dùng <strong>100% Plywood KARMA ENF 18mm</strong> cho cả 4 cánh nhấn mở <code>KARMA TERRA</code> Đá Cát Loang lẫn 2 kệ treo + 2 mặt bàn <code>36 mm</code> <code>KMC-06</code> chi phí chênh cực ít mà đạt độ chắc khỏe tuyệt đối!
+          </p>
+        </div>
+        <div class="sec-pills">
+          <span class="chip green">⭐ CHỐT PA Đ2 · Hộp KT 80×30cm</span>
+          <span class="chip karma">🪵 100% KARMA TERRA × KMC-06</span>
+        </div>
+      </div>
+
+      <div class="gallery-grid single-lead">
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t3_office_pad2_hybrid_s9.jpg" data-zoom-title="T3-K1 (⭐ FULL KARMA PA Đ2 1:1) • Hộp KT 80×30cm sơn Dulux phẳng + Tủ thấp 2,58×0,32×0,75m (4 cánh nhấn mở KARMA TERRA Đá Loang + mặt KMC-06) + 2 kệ treo 36mm ty Ø12 KMC-06 + 1 Bàn nâng hạ + Tủ máy in 38cm (khe 3cm) + 1 Bàn cố định">
+            <img src="assets/karma_anticream/t3_office_pad2_hybrid_s9.jpg" alt="Phòng Làm Việc Đôi Tầng 3 PA Đ2 Full KARMA TERRA Đá Loang và KMC-06" loading="lazy" />
+            <span class="shot-badge main-pick">⭐ CHỐT T3 • PA Đ2 FULL KARMA (1:1) • TỦ THẤP ĐÁ TERRA × KỆ BÀN KMC-06</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 350%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">CHỐT PA Đ2 Full KARMA (1:1) — Tủ Thấp 75 cm &amp; Tủ Máy In Đá Loang KARMA TERRA Không Lộ Dấu Tay</div>
+            <p class="shot-desc">
+              Cánh nhấn mở không tay nắm làm bằng <strong>Plywood <code>KARMA TERRA</code> Đá Cát Loang</strong> siêu bền sạch, không ố xám vị trí ấn tay như màu kem; 2 đợt kệ treo <code>36 mm</code> bắt ty thép âm Ø12 và 2 mặt bàn <code>36 mm</code> (1 nâng hạ + 1 cố định) dùng <strong><code>KARMA KMC-06</code></strong> kẹp tay arm màn hình chắc như đá.
+            </p>
+            <div class="code-row">
+              <span class="kcode is-karma"><span class="kdot dot-terra-stone"></span>Tủ Thấp &amp; Máy In: KARMA TERRA</span>
+              <span class="kcode is-karma"><span class="kdot dot-006"></span>2 Bàn &amp; 2 Kệ 36mm: KMC-06</span>
+              <span class="kcode"><span class="kdot dot-cognac"></span>Sofa Cognac · Hộp KT 80×30cm</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t3_office_divider_hybrid_s9.jpg" data-zoom-title="T3-K2 (1:1) • Vách cửa lùa gỗ 4 cánh ngăn gian thờ (2,40×2,85m, treo âm trần 0% ray sàn)">
+            <img src="assets/karma_anticream/t3_office_divider_hybrid_s9.jpg" alt="Vách cửa lùa gỗ 4 cánh ngăn gian thờ không ray sàn tầng 3" loading="lazy" />
+            <span class="shot-badge main-pick">🪵 T3-K2 • VÁCH CỬA LÙA GỖ 4 CÁNH (0% RAY SÀN)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Vách Cửa Lùa Gỗ 4 Cánh Ngăn Gian Thờ (0% Ray Sàn) &amp; Cửa Lim O1 Thông Thoáng</div>
+            <p class="shot-desc">Pano gỗ Sồi đồng tông <code>KMC-06</code> + kính sọc mờ phía trên, treo ray âm trần thép hộp <code>50×50</code> (0% ray sàn).</p>
+            <div class="code-row">
+              <span class="kcode is-karma"><span class="kdot dot-006"></span>Vách Gỗ 4 Cánh + Kính Sọc Mờ</span>
+              <span class="kcode"><span class="kdot dot-wall"></span>0% Ray Sàn</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/t3_office_02_lounge.jpg" data-zoom-title="T3-K3 • Khu Đọc Sách / SHC Phía Bắc: 0% vách ốp sau sofa">
+            <img src="assets/karma_3d/t3_office_02_lounge.jpg" alt="Khu đọc sách và sinh hoạt chung tầng 3 bỏ sạch vách ốp" loading="lazy" />
+            <span class="shot-badge">🛋️ T3-K3 • KHU ĐỌC SÁCH / SHC (0% VÁCH ỐP)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Khu Đọc Sách / SHC Phía Bắc — Bỏ Sạch 6,72 m² Vách Ốp, Giữ Tường Phẳng Dulux</div>
+            <p class="shot-desc">Tường sơn phẳng dễ bảo trì, kết hợp tranh khung Sồi <code>KMC-06</code> &amp; bàn trà Travertine.</p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-wall"></span>0% Vách Ốp · Tường Dulux</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_anticream/t3_office_plan_1to1.png" data-zoom-title="T3-PLAN (BLENDER 1:1) • Mặt bằng cắt 1:1 Tầng 3 chuẩn 14,5m²">
+            <img src="assets/karma_anticream/t3_office_plan_1to1.png" alt="Mặt bằng cắt Blender 1:1 Tầng 3" loading="lazy" />
+            <span class="shot-badge">📐 T3-PLAN • MẶT BẰNG CẮT 1:1 TẦNG 3 (14,5M²)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Mặt Bằng Cắt Blender 1:1 Tầng 3 — Khóa Hộp KT 80×30 cm &amp; Khe Bàn Nâng Hạ 3 cm</div>
+            <p class="shot-desc">Khóa chặt lối giữa <code>2,04–2,14 m</code> và khe chống kẹp <code>3 cm</code> cạnh Tủ máy in.</p>
+            <div class="code-row">
+              <span class="kcode"><span class="kdot dot-wall"></span>Hộp KT 80×30 · Tủ 32cm · Khe 3cm</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- SECTION 1: OFFICIAL KARMA ANTI-CREAM COLLECTIONS -->
+    <section id="sec-karma-collections" class="room-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Phần 1 • Bộ Sưu Tập Chống Bẩn Chính Hãng KARMA 2026–2027 (Trích Xuất Từ karma.vn)</span>
+          <h3>100% Cốt Plywood ENF 18mm — Thay Cánh Kem KMC-038 Bằng KARMA LINEN, KARMA TERRA &amp; KMC-06 / RAW</h3>
+          <p class="sec-desc">
+            Giữ toàn bộ giá trị đỉnh cao nhất của Plywood KARMA (không phồng rộp mùa nồm miền Bắc, không xệ vít bản lề, chuẩn phát thải <strong>ENF</strong> an toàn tuyệt đối cho phòng kín điều hòa của trẻ nhỏ), đồng thời nâng cấp 100% mặt ngoài sang các bề mặt có vân vải/đá/gỗ sâu sắc để chống lộ vết bút vẽ của 2 bé.
+          </p>
+        </div>
+        <div class="sec-pills">
+          <span class="chip green">✓ 100% Plywood ENF (0% MDF)</span>
+          <span class="chip karma">🪵 Đồng Hãng KARMA 100%</span>
+          <span class="chip">✓ Sàn Gạch 1200×1200 AMYGRES</span>
+        </div>
+      </div>
+
+      <div class="swatch-grid">
+        <article class="swatch-card">
+          <div class="swatch-thumb" data-zoom-src="assets/karma_anticream/swatches/karma_linen_weave.jpg" data-zoom-title="KARMA LINEN COLLECTION (karma.vn) — Vân Vải Dệt Ghi Cát / Be Trầm trên cốt Plywood ENF 18mm, dùng cho 3 tủ áo Master #1/#2/#3, Tủ kho T1 &amp; Tủ giày">
+            <img src="assets/karma_anticream/swatches/karma_linen_weave.jpg" alt="Bộ sưu tập KARMA LINEN Vân Vải Dệt Ghi Cát chính hãng karma.vn" loading="lazy" />
+            <span class="swatch-code-badge">KARMA LINEN</span>
+            <span class="swatch-size-tag">PLYWOOD ENF 18MM</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-role">Vân Vải Ghi Cát (Master &amp; T1)</div>
+            <p class="swatch-note">Thay thế hoàn toàn màu kem trơn <code>KMC-038</code>: bề mặt dệt vải có chiều sâu cho <strong>3 tủ Master <code>#1/#2/#3</code></strong>, tủ kho T1 &amp; tủ giày — sạch dấu tay, sang chuẩn khách sạn 5 sao.</p>
+          </div>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-thumb" data-zoom-src="assets/karma_anticream/swatches/karma_terra_collection.jpg" data-zoom-title="KARMA TERRA COLLECTION (karma.vn) — Vân Đá Travertine &amp; Đá Xi Măng Cát Loang trên cốt Plywood ENF 18mm cho Vách TV, Vách PA 1C-1 &amp; toàn bộ cánh tủ tầm thấp chống bút vẽ bé">
+            <img src="assets/karma_anticream/swatches/karma_terra_collection.jpg" alt="Bộ sưu tập KARMA TERRA Vân Đá Travertine và Xi Măng Cát chính hãng karma.vn" loading="lazy" />
+            <span class="swatch-code-badge">KARMA TERRA</span>
+            <span class="swatch-size-tag">CHỐNG BÚT BÉ</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-role">Đá Travertine &amp; Đá Cát Loang</div>
+            <p class="swatch-note">Bản Travertine cho <strong>Vách TV 75" T1</strong> &amp; <strong>Vách Tây Master <code>PA 1C-1</code></strong>; bản Đá Xi Măng Cát loang cho <strong>toàn bộ tủ dưới T1, tủ học <code>PN1/PN2</code> &amp; Tủ thấp <code>PA Đ2 T3</code></strong>.</p>
+          </div>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-thumb" data-zoom-src="assets/karma_anticream/swatches/karma_KMC06_warm_oak.png" data-zoom-title="KARMA KMC-06 (Sồi Ấm) — Tủ áo phòng con PN1/PN2, Đầu giường Master, Mặt bàn 36mm, 2 kệ treo T3, Đảo bếp &amp; Toàn bộ góc bo R80">
+            <img src="assets/karma_anticream/swatches/karma_KMC06_warm_oak.png" alt="Mẫu ván Plywood KARMA KMC-06 Sồi Ấm" loading="lazy" />
+            <span class="swatch-code-badge">KARMA • KMC-06</span>
+            <span class="swatch-size-tag">ENF 18 / 36MM</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-role">Sồi Ấm Chủ Đạo (PN1/PN2 &amp; Bàn 36mm)</div>
+            <p class="swatch-note">Chủ lực cho <strong>Full cánh tủ áo <code>PN1/PN2</code></strong> (0% kem!), mặt bàn <code>36 mm</code>, kệ sách hậu <code>9 mm</code>, Đảo bếp <code>R80</code> &amp; các đầu kệ bo cong <code>R80</code>.</p>
+          </div>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-thumb" data-zoom-src="assets/karma_anticream/swatches/karma_origin_oak.jpg" data-zoom-title="KARMA ORIGIN / RAW COLLECTION 2026–2027 (karma.vn) — Tùy chọn vân Sồi sâu chạm thật tay cho đầu giường Master, biên TV T1 &amp; vách lùa gỗ T3">
+            <img src="assets/karma_anticream/swatches/karma_origin_oak.jpg" alt="Bộ sưu tập KARMA ORIGIN 2026-2027 chính hãng karma.vn" loading="lazy" />
+            <span class="swatch-code-badge">KARMA ORIGIN / RAW</span>
+            <span class="swatch-size-tag">NEW 2026–2027</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-role">Sồi Vân Sâu (Đầu Giường &amp; Biên TV)</div>
+            <p class="swatch-note">Dòng vân gỗ sâu cao cấp 2026–2027 của KARMA cho mảng đầu giường Master, biên vách TV T1 &amp; vách cửa lùa gỗ 4 cánh T3.</p>
+          </div>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-thumb" data-zoom-src="assets/karma_anticream/swatches/karma_KMC034_linen.png" data-zoom-title="KARMA KMC-034 (Thùng Linen Nhạt) &amp; KMC-012 (Óc Chó Tháp Rượu) — 100% cốt Plywood ENF 18mm">
+            <img src="assets/karma_anticream/swatches/karma_KMC034_linen.png" alt="Mẫu ván thùng Plywood KARMA KMC-034 Linen Nhạt" loading="lazy" />
+            <span class="swatch-code-badge">KMC-034 &amp; KMC-012</span>
+            <span class="swatch-size-tag">THÙNG &amp; RƯỢU</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-role">Thùng Sáng Sạch &amp; Tháp Rượu Óc Chó</div>
+            <p class="swatch-note"><code>KMC-034</code> cho toàn bộ thùng tủ trong nhà (sáng sạch, dễ tìm đồ); <code>KMC-012</code> Óc Chó đậm cho Tháp Rượu kính trà Tầng 1.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- REAL PLYWOOD JOINERY PROOF -->
+      <div class="gallery-grid">
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/demo_macro_joinery.jpg" data-zoom-title="K01 • Soi cận 11–13 lớp cốt Plywood KARMA ENF 18mm &amp; keo dán cạnh PUR kín khít — áp dụng đồng nhất cho cả 100% thùng lẫn cánh trong bản Full KARMA">
+            <img src="assets/karma_3d/demo_macro_joinery.jpg" alt="Cận cảnh kết cấu lõi 11-13 lớp Plywood KARMA ENF 18mm và cạnh dán keo PUR" loading="lazy" />
+            <span class="shot-badge main-pick">🔬 K01 • LÕI 11–13 LỚP PLYWOOD KARMA ENF (CẢ THÙNG LẪN CÁNH)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to 350%</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Ưu Thế Tuyệt Đối Của Full 100% Plywood KARMA: Lõi Gỗ 11–13 Lớp &amp; Chuẩn ENF Toàn Bộ 100% Căn Nhà</div>
+            <p class="shot-desc">
+              Không chỉ thùng tủ mà <strong>toàn bộ cánh tủ &amp; vách ốp</strong> cũng là Plywood 11–13 lớp ép keo chuẩn <strong>ENF (≤ 0,025 mg/m³)</strong> — rơi nước lau sàn vào mép cánh dưới không bao giờ nở rộp, bắt vít tay nắm &amp; bản lề Hafele siêu chắc.
+            </p>
+            <div class="code-row">
+              <span class="kcode is-karma"><span class="kdot dot-006"></span>100% Plywood KARMA ENF 18mm</span>
+              <span class="kcode is-karma"><span class="kdot dot-034"></span>Keo PUR 4 Cạnh · 0% MDF</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media" data-zoom-src="assets/karma_3d/demo_open_wardrobe.jpg" data-zoom-title="K02 • Kết cấu tủ áo Full KARMA ENF 18mm: Thùng KMC-034 + Bản lề giảm chấn Hafele + Hộc kéo KMC-06 + Bo cong R80 đồng bộ 1 hãng">
+            <img src="assets/karma_3d/demo_open_wardrobe.jpg" alt="Cấu tạo tủ áo Full Plywood KARMA ENF 18mm và phụ kiện Hafele" loading="lazy" />
+            <span class="shot-badge main-pick">🧩 K02 • ĐỒNG BỘ 1 HÃNG KARMA (THÙNG KMC-034 × CÁNH LINEN/SỒI)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <div class="shot-title">Đồng Bộ 100% 1 Nhà Cung Cấp KARMA — Khớp Nẹp Chỉ, Tấm Bo Cong R80 &amp; Bảo Hành Thống Nhất</div>
+            <p class="shot-desc">
+              Không cần lo lệch màu giữa 2 hãng ván hay đặt ghép 2 đầu mối nhập hàng tại xưởng. Với tủ kịch trần <code>2,95–3,12 m</code> (khổ chuẩn KARMA <code>1220×2440 mm</code>), xưởng chỉ cần <strong>chia cánh 2 tầng (tủ áo dưới <code>2,25–2,35 m</code> + khoang vali trên <code>60–75 cm</code>)</strong> — vừa lấy đồ nóc tiện mà cánh cực bền không bao giờ vặn!
+            </p>
+            <div class="code-row">
+              <span class="kcode is-karma"><span class="kdot dot-034"></span>Thùng: KMC-034</span>
+              <span class="kcode is-karma"><span class="kdot dot-linen"></span>Cánh: KARMA LINEN / KMC-06</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- SECTION 2: DIFFERENCE VS HYBRID KES S9 -->
+    <section id="sec-diff" class="room-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag emerald">Phần 2 • So Sánh Thẳng Thắn: Full 100% Plywood KARMA vs Hybrid KES S9 + KARMA</span>
+          <h3>Giống Nhau 100% Phong Cách Chống Bẩn — Chọn Theo Ưu Tiên Của Gia Đình</h3>
+        </div>
+      </div>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th style="width:22%;">Tiêu chí lựa chọn</th>
+              <th style="width:39%;">🪵 Trang Này: Full 100% Plywood KARMA ENF 18mm</th>
+              <th style="width:39%;">⚡ Trang Hybrid: Plywood KARMA × KES Series 9</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Độ an toàn không khí</strong></td>
+              <td><strong>Tối đa tuyệt đối:</strong> 100% thùng &amp; cánh đều đạt <strong>ENF (≤ 0,025 mg/m³)</strong> — lý tưởng nhất cho nhà có bé 3T &amp; 7T ngủ phòng máy lạnh kín.</td>
+              <td>Chuẩn kép an toàn cao: 60% thùng <strong>ENF</strong> + 40% cánh ngoài <strong>CARB-P2/EPA (≤ 0,11 ppm)</strong> đạt chuẩn xuất Mỹ.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Chịu nước / Ẩm ở cánh tủ</strong></td>
+              <td><strong>Vượt trội cả cánh:</strong> Cánh dưới tủ đối diện bếp, cánh tủ giày, cánh tủ thấp dính nước lau nhà vẫn là cốt Plywood 11–13 lớp.</td>
+              <td>Thùng 100% Plywood chống ẩm; cánh ngoài dùng MDF HMR Plus lõi xanh (chịu ẩm tốt nhưng vẫn cần dán cạnh PUR thật kỹ).</td>
+            </tr>
+            <tr>
+              <td><strong>3. Tủ kịch trần 2,80–3,12 m</strong></td>
+              <td>Khổ ván chuẩn <code>1220×2440 mm</code> → <strong>chia cánh 2 tầng</strong> (khoang dưới treo đồ + khoang nóc để vali/chăn đông riêng gọn gàng).</td>
+              <td>Có <strong>ván vượt khổ <code>1220×3050 mm</code></strong> (<code>S9 50990T</code> &amp; <code>S9 21437SV</code>) → cắt <strong>liền 1 tấm thẳng từ sàn lên trần 0% mối nối</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Đồng bộ màu &amp; Chi phí</strong></td>
+              <td>Đồng nhất 1 hãng KARMA 100% (tấm phẳng + tấm bo <code>R80</code> + chỉ cạnh). Giá cao hơn bản Hybrid <strong>~15–22% (~45–75 triệu VNĐ)</strong>.</td>
+              <td><strong>Tiết kiệm ~15–22%</strong> (~45–75 triệu VNĐ); cần đặt 2 miếng mẫu gỗ Sồi KARMA &amp; KES cạnh nhau duyệt màu trước khi CNC.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <!-- SECTION 7: 10-POINT FULL KARMA CONTRACT CHECKLIST -->
+    <section id="sec-spec" class="room-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag emerald">Phần 7 • 10 Tiêu Chí Nghiệm Thu Hợp Đồng Full 100% Plywood KARMA Chống Bẩn</span>
+          <h3>Quy Cách Khóa Cứng Gửi Xưởng (0% MDF · 0% Cánh Kem Trơn)</h3>
+        </div>
+      </div>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th style="width:23%;">Hạng mục</th>
+              <th style="width:44%;">Quy cách khóa cứng gửi xưởng (Full 100% KARMA)</th>
+              <th style="width:33%;">Cách chủ nhà nghiệm thu thực tế</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 100% Cốt Ván Thùng + Cánh</strong></td>
+              <td><strong>100% Plywood KARMA tiêu chuẩn ENF dày 18 mm</strong> (lõi 11–13 lớp gỗ đặc) cho cả thùng tủ, đợt ngang, mặt bàn chập đôi <code>36 mm</code> lẫn toàn bộ cánh ngoài &amp; vách ốp — <strong>tuyệt đối 0% MDF</strong>.</td>
+              <td>Kiểm kiện ván nguyên đai tại xưởng trước khi cắt CNC: chứng từ đại lý KARMA &amp; soi mặt cắt lõi 11–13 lớp đặc.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Bộ 5 BST Chống Bẩn KARMA</strong></td>
+              <td>Duyệt mẫu thật tại xưởng gồm: <strong><code>KARMA LINEN</code></strong> (Vải Ghi Cát — tủ Master &amp; tủ kho T1), <strong><code>KARMA TERRA</code></strong> (Đá Travertine vách TV/PA 1C-1 &amp; Đá Cát Loang cho toàn bộ tủ dưới T1/PN1/PN2/T3), <strong><code>KMC-06 / ORIGIN</code></strong> (Sồi Ấm — tủ áo PN1/PN2 &amp; bàn 36 mm), <strong><code>KMC-034</code></strong> (Thùng trong), <strong><code>KMC-012</code></strong> (Tháp Rượu).</td>
+              <td>Ký duyệt bộ miếng mẫu thật 2 bên giữ; thử vẽ bút chì / bút dạ trên mẫu <code>KARMA LINEN</code> &amp; <code>KARMA TERRA</code> rồi lau khăn ẩm kiểm chứng trước khi đặt ván!</td>
+            </tr>
+            <tr>
+              <td><strong>3. Xử Lý Tủ Kịch Trần 2,80–3,12 m</strong></td>
+              <td>Do khổ chuẩn Plywood KARMA là <code>1220×2440 mm</code>, toàn bộ tủ cao <code>2,80–3,12 m</code> xử lý theo 1 trong 2 chuẩn: <strong>(Khuyên dùng) Chia cánh 2 tầng</strong> (khoang dưới treo đồ <code>2,25–2,35 m</code> + khoang nóc để vali/chăn đông <code>55–75 cm</code>) hoặc gắn <strong>thanh căng chống cong Hafele</strong> cho cánh cao &gt; 2,2 m.</td>
+              <td>Xác nhận rõ tỷ lệ đường chia tầng trên bản vẽ 2D shopdrawing trước khi cắt để đường khe ngang thẳng hàng đồng bộ toàn phòng.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Dán Cạnh Keo PUR &amp; Tấm Bo R80</strong></td>
+              <td>Dán kín 4 cạnh (cả cạnh áp tường &amp; đỉnh tủ) bằng <strong>keo PUR chống ẩm</strong> + nẹp chỉ đồng màu KARMA. Toàn bộ góc bo cong <code>R80</code> dùng <strong>tấm bo cong 18 mm đồng bộ của KARMA</strong>.</td>
+              <td>Soi mép dán cạnh sát không lộ chỉ keo trắng/vàng, không mẻ mép cắt.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Phụ Kiện Hafele &amp; Hậu 9 mm</strong></td>
+              <td>100% bản lề giảm chấn, ray âm, nhấn mở &amp; tay nắm đồng tối đồng bộ <strong>Hafele chính hãng</strong>. Hậu tủ áo <code>6 mm</code>, hậu tủ sách <code>PN1/PN2/T3</code> nâng <code>9 mm</code> <strong>soi rãnh lùa âm</strong>.</td>
+              <td>Kiểm hộp nguyên seal trước khi lắp; tuyệt đối không bắn đinh ghim ngoài ở hậu tủ.</td>
+            </tr>
+            <tr>
+              <td><strong>6. WC Picomat &amp; 3 Giường Sồi Mỹ</strong></td>
+              <td>Tủ Lavabo WC: <strong>Thùng nhựa Picomat 17 mm</strong> + khung thép treo + cánh KARMA đồng màu. 3 Giường Tầng 2: <strong>Gỗ Sồi Mỹ tự nhiên</strong> + thang thép 40×40 + dát khe ≤ 3 cm + <strong>gầm thoáng 14 cm</strong>.</td>
+              <td>Đo gầm giường ≥ 14 cm cho robot &amp; khe dát ≤ 3 cm.</td>
+            </tr>
+            <tr>
+              <td><strong>7. Sofa PA S4-Plus &amp; Bàn PA S5</strong></td>
+              <td>Sofa <code>PA S4-Plus</code> Da Microfiber loại 1 <strong>Kem Trầm</strong> (gầm 14 cm, đôn ghép L) + Bàn trà đôi <strong>Đá Nung Kết PA S5</strong> + Thảm dệt phẳng.</td>
+              <td>Test lau vết mực bút bi/cà phê bằng khăn ẩm trên mẫu da Microfiber loại 1.</td>
+            </tr>
+            <tr>
+              <td><strong>8. Bếp KITPRO, Đảo R80 &amp; Tủ 2,88 m</strong></td>
+              <td>Bếp chính <strong>KITPRO Inox</strong> + <strong>Cánh kính mờ lụa <code>VH-04 / VH-10</code></strong>, LED 4000K CRI 97; Đảo <code>1,40×0,80 m</code> (giật 22 cm) thân <code>KMC-06</code> bo <code>R80</code>; hốc Robot <code>22 cm</code> có ổ cắm âm.</td>
+              <td>Sờ mẫu kính mờ KITPRO mịn lụa; đo góc mở cánh Tủ Rượu không chạm Đảo.</td>
+            </tr>
+            <tr>
+              <td><strong>9. Master PA 1C-1 Vách Bay · F1 Cửa Ẩn &amp; PN1/PN2</strong></td>
+              <td>Master đúng <strong>tường chữ L (<code>600×250</code>) + cửa lùa <code>D6</code> sát góc</strong>: kẹp <strong>Hốc Giấu Rèm <code>250×250 mm</code></strong> (mở Bắc đón ray rèm <code>D6</code> không che kính, bịt kín mặt WIC) + <strong>Vách Bay <code>1,44 m × dày 270 mm</code></strong> (hở gầm <code>200 mm</code> + LED đêm 3000K, mặt sau hốc 6 ô túi xách, <strong>0% khoan gạch 1200×1200</strong>) + <strong>Gương Oval treo ty trần xoay 360°</strong> tại bàn phấn <code>S4</code>, giữ cửa kính <code>O2</code> &amp; <strong>WIC Cách B chốt Option F1 (0% kính tủ quần áo — Cửa <code>WC-02</code> giấu khuôn đồng phẳng liền khối <code>KARMA LINEN</code>, khung nhôm âm + 3 bản lề âm 3D Hafele <code>60–80 kg</code> + cánh chống nước <code>42–45 mm</code> dán HPL mặt trong + gioăng 3 cạnh &amp; <code>Drop Seal</code>, mở đẩy vào WC)</strong>. <code>PN1</code> lối 74 cm &amp; bàn đôi trống <code>1,88 m</code>; <code>PN2</code> hệ <code>2,87 m</code> khoang gối <code>1,40 m</code>.</td>
+              <td>Nghiệm thu <strong>khung thép 40×40×1.8 mm treo Dầm BTCT Trục B + thanh giằng sau hốc rèm neo vào tường chữ L</strong> &amp; chạy hộp rèm <code>D6 (250 mm)</code> lọt gọn vào hốc TRƯỚC khi đóng thạch cao; luồn dây 24V (<code>L19</code>) trong ống thép; <strong>bắt khung nhôm âm cửa <code>WC-02</code> Option F1 chuẩn độ phẳng mặt cánh Tủ #1/#2 (khe đều <code>3–4 mm</code>) + kiểm tra <code>Drop Seal</code> kín khít đáy cửa</strong>; kiểm giằng bàn đôi <code>PN1</code> &amp; đèn học 4000K CRI ≥ 95.</td>
+            </tr>
+            <tr>
+              <td><strong>10. Tầng 3 PA Đ2 &amp; Vách Gỗ 4 Cánh</strong></td>
+              <td>Hộp KT <code>80×30 cm</code> sơn Dulux phẳng + Tủ thấp <code>2,58×0,32×0,75 m</code> + 2 kệ treo <code>36 mm</code> ty Ø12 + 1 Bàn nâng hạ (khe <code>3 cm</code> cạnh tủ máy in) + 1 Bàn cố định + Vách cửa lùa gỗ 4 cánh (<code>0%</code> ray sàn).</td>
+              <td>Gia cố thép hộp <code>50×50</code> âm trần TRƯỚC khi đóng thạch cao; đo khe bàn nâng hạ <code>2,5–3 cm</code> &amp; kéo nguồn rèm (+3,05 m).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout amber">
+        <strong>⚡ Muốn tiết kiệm ~15–22% (~45–75 triệu VNĐ) &amp; cắt cánh cao 3,12 m liền 1 tấm không nối ngang?</strong>
+        Mở ngay trang đối chiếu song song: <a href="noi-that-karma-kes-s9.html" style="color:#6b4100;font-weight:800;">Trang Hybrid Plywood KARMA × KES Series 9 (Cùng Phong Cách Chống Bẩn)</a>!
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      Hồ sơ trang riêng <strong>Full 100% Plywood KARMA ENF 18mm (Bản Giảm Kem · Chống Bẩn: LINEN × TERRA × KMC-06)</strong> — Q Villa ·
+      <a href="noi-that-karma-kes-s9.html">So sánh Bản Hybrid KES S9 + KARMA</a> ·
+      <a href="noi-that-plywood-karma.html">Bản Kem Cashmere Cũ</a> ·
+      <a href="index.html">Trang Chủ Q Villa</a>.
+    </footer>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div id="fullKarmaLightbox" class="lb-overlay" role="dialog" aria-modal="true" aria-label="Trình phóng to ảnh 3D Full KARMA Chống Bẩn">
+    <div class="lb-top">
+      <div id="lbCaption" class="lb-caption">Ảnh 3D Full 100% Plywood KARMA</div>
+      <div class="lb-controls">
+        <button type="button" class="lb-btn" id="lbZoomOut">− Thu nhỏ</button>
+        <button type="button" class="lb-btn" id="lbZoomReset">100%</button>
+        <button type="button" class="lb-btn" id="lbZoomIn">+ Phóng to</button>
+        <button type="button" class="lb-btn close-btn" id="lbClose">✕ Đóng</button>
+      </div>
+    </div>
+    <div id="lbStage" class="lb-stage">
+      <button type="button" class="lb-nav-arrow lb-prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
+      <img id="lbImg" src="" alt="" draggable="false" />
+      <button type="button" class="lb-nav-arrow lb-next" id="lbNext" aria-label="Ảnh tiếp theo">›</button>
+    </div>
+    <div class="lb-foot">
+      <span id="lbCounter">1 / 20</span>
+      <span>Mẹo: Cuộn chuột hoặc bấm <strong>+ Phóng to</strong> (tới 350%), kéo giữ chuột để soi vân vải/vân đá/vân gỗ • Phím <strong>← / →</strong> chuyển ảnh • <strong>ESC</strong> đóng</span>
+    </div>
+  </div>
+
+  <script src="assets/qvilla-nav.js" defer></script>
+  <script>
+    (function () {
+      var triggers = Array.prototype.slice.call(document.querySelectorAll("[data-zoom-src]"));
+      var overlay = document.getElementById("fullKarmaLightbox");
+      var imgEl = document.getElementById("lbImg");
+      var capEl = document.getElementById("lbCaption");
+      var cntEl = document.getElementById("lbCounter");
+      var stageEl = document.getElementById("lbStage");
+      var btnIn = document.getElementById("lbZoomIn");
+      var btnOut = document.getElementById("lbZoomOut");
+      var btnReset = document.getElementById("lbZoomReset");
+      var btnClose = document.getElementById("lbClose");
+      var btnPrev = document.getElementById("lbPrev");
+      var btnNext = document.getElementById("lbNext");
+
+      var gallery = [];
+      triggers.forEach(function (el) {
+        var src = el.getAttribute("data-zoom-src");
+        var title = el.getAttribute("data-zoom-title") || "";
+        var idx = gallery.findIndex(function (g) { return g.src === src; });
+        if (idx === -1) { idx = gallery.length; gallery.push({ src: src, title: title }); }
+        el.dataset.galleryIndex = String(idx);
+        el.addEventListener("click", function () { openAt(parseInt(el.dataset.galleryIndex, 10)); });
+      });
+
+      var curIdx = 0, scale = 1, tx = 0, ty = 0, dragging = false, startX = 0, startY = 0;
+      function applyTransform() {
+        if (scale <= 1) { tx = 0; ty = 0; }
+        imgEl.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";
+        btnReset.textContent = Math.round(scale * 100) + "%";
+      }
+      function setScale(nextScale) { scale = Math.max(1, Math.min(3.5, nextScale)); applyTransform(); }
+      function openAt(idx) {
+        curIdx = (idx + gallery.length) % gallery.length;
+        var item = gallery[curIdx];
+        scale = 1; tx = 0; ty = 0;
+        imgEl.src = item.src; imgEl.alt = item.title;
+        capEl.textContent = item.title;
+        cntEl.textContent = (curIdx + 1) + " / " + gallery.length;
+        applyTransform();
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal() { overlay.classList.remove("open"); document.body.style.overflow = ""; }
+
+      btnIn.addEventListener("click", function () { setScale(scale + 0.5); });
+      btnOut.addEventListener("click", function () { setScale(scale - 0.5); });
+      btnReset.addEventListener("click", function () { scale = 1; tx = 0; ty = 0; applyTransform(); });
+      btnClose.addEventListener("click", closeModal);
+      btnPrev.addEventListener("click", function () { openAt(curIdx - 1); });
+      btnNext.addEventListener("click", function () { openAt(curIdx + 1); });
+      stageEl.addEventListener("click", function (e) { if (e.target === stageEl) closeModal(); });
+      imgEl.addEventListener("dblclick", function () {
+        if (scale > 1.05) { scale = 1; tx = 0; ty = 0; applyTransform(); }
+        else { setScale(2.2); }
+      });
+      stageEl.addEventListener("wheel", function (e) {
+        if (!overlay.classList.contains("open")) return;
+        e.preventDefault();
+        setScale(scale + (e.deltaY < 0 ? 0.25 : -0.25));
+      }, { passive: false });
+      imgEl.addEventListener("pointerdown", function (e) {
+        if (scale <= 1) return;
+        dragging = true; startX = e.clientX - tx; startY = e.clientY - ty;
+        imgEl.classList.add("dragging"); imgEl.setPointerCapture(e.pointerId);
+      });
+      imgEl.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        tx = e.clientX - startX; ty = e.clientY - startY; applyTransform();
+      });
+      imgEl.addEventListener("pointerup", function () { dragging = false; imgEl.classList.remove("dragging"); });
+      document.addEventListener("keydown", function (e) {
+        if (!overlay.classList.contains("open")) return;
+        if (e.key === "Escape") closeModal();
+        else if (e.key === "ArrowLeft") openAt(curIdx - 1);
+        else if (e.key === "ArrowRight") openAt(curIdx + 1);
+        else if (e.key === "+" || e.key === "=") setScale(scale + 0.5);
+        else if (e.key === "-") setScale(scale - 0.5);
+      });
+    })();
+  </script>
+</body>
+</html>
