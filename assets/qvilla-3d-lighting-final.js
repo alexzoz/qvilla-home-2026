@@ -6,7 +6,7 @@
  *  - Tầng 1 Full (100% mặt bằng): Mặt tiền & Hiên Basi · Đường luồng 0,9m · Tiền Sảnh phẳng 3 bóng · Khách 12 bóng + Quạt Panasonic L6
  *    Bàn Ăn 2×2 + Quạt L6A · Thông tầng L7 · Bếp & Đảo 36° · Cầu Thang T1 · WC-01 (5 bóng 380mm) & Giếng Trời · P.Ngủ Ông Bà 3 CT (+ bàn phấn ĐB) · Sân Sau 1:1
  *  - Tầng 2 Full (100% mặt bằng): Logia Basi · Master PA 1C-1 chuẩn KT-2.08 (Vách 1,69m từ mỏ tường Trục B, lối 1,15m, Bo dầm +2.92m, Vòm chính tâm 1.72m, WC Master 04 bóng chuẩn) · Pantry D7A · Hành Lang & Cầu Thang T1 (+1.9m) · WC Chung T2 · P.Ngủ 1 (B-D) & P.Ngủ 2 (A-B + L9 góc ĐB) + BC Đông
- *  - Tầng 3 Full (100% mặt bằng): Logia 02 · P.Thờ PA1+W7 (08 bóng 65° 3K) · P.Làm Việc Đôi (5000K) · Đọc sách D7A · Hành Lang & Cầu Thang T2 (+1.9m) · WC Chung T3 · P.Ngủ 3 & P.Ngủ 4 (+ L9 bàn phấn ĐB) + BC Đông
+ *  - Tầng 3 Full (100% mặt bằng): Logia 02 · P.Thờ PA1+W7 (08 bóng 65° 4K đồng bộ + Trúc Chỉ 2700K & LED khe 3K) · P.Làm Việc Đôi (5000K) · Đọc sách D7A (4K) · Hành Lang & Cầu Thang T2 (+1.9m) · WC Chung T3 · P.Ngủ 3 & P.Ngủ 4 (+ L9 bàn phấn ĐB) + BC Đông
  *  - Tầng Tum Full (100% mặt bằng): Sân Trước Basi 3K · Cầu Thang T3 (+1.9m · Đỉnh mái Polycarbonate) · Hành Lang (04 OPPLE) & Kho Solar (03 OPPLE) · Sân BBQ/Yoga Basi 3K + Mái Kính Thông Tầng · Sân Phơi Basi 4K
  */
 (function () {
@@ -153,14 +153,14 @@
 
     T3: {
       id: 'T3',
-      badge: 'TẦNG 3 FULL 100% • 51 ĐÈN • P.THỜ 3K • P.LV 5K • THANG T2 • WC-T3 • PN3 & PN4 (+ L9 BÀN PHẤN ĐB)',
-      title: 'Tầng 3 Full 100% (3 Màu 3K/4K/5K): P.Thờ PA1+W7 • P.LV 5000K • Đọc Sách D7A • Cầu Thang • WC-T3 • P.Ngủ 3 & 4',
-      subtitle: 'Đủ 100% mặt bằng Tầng 3 theo CAD 1:1: Logia 02 Tây (03 Ống bơ 3K) • P.Thờ PA1+W7 tường Đông (08 bóng 65° 3K + Trúc Chỉ 2700K + Đèn lồng) • P.Làm Việc Đôi duy nhất 5000K • Góc Đọc Sách D7A (3K) • Hành lang 03 OSRAM 65° & Cầu Thang T3 lên Tum • WC Chung T3 (5 bóng 380mm) & Giếng Trời • P.Ngủ 3 & P.Ngủ 4 (4K) + BC Đông',
+      badge: 'TẦNG 3 FULL 100% • 51 ĐÈN • P.THỜ 4K+W7 • P.LV 5K • THANG T2 • WC-T3 • PN3 & PN4 (+ L9 BÀN PHẤN ĐB)',
+      title: 'Tầng 3 Full 100%: P.Thờ PA1+W7 (4K Đồng Bộ) • P.LV 5000K • Đọc Sách D7A • Cầu Thang • WC-T3 • P.Ngủ 3 & 4',
+      subtitle: 'Đủ 100% mặt bằng Tầng 3 theo CAD 1:1: Logia 02 Tây (03 Ống bơ 3K) • P.Thờ PA1+W7 tường Đông (08 bóng 65° 4K đồng bộ + Trúc Chỉ 2700K + Đèn lồng & LED khe 3K) • P.Làm Việc Đôi duy nhất 5000K • Góc Đọc Sách D7A (4K) • Hành lang 03 OSRAM 65° & Cầu Thang T3 lên Tum • WC Chung T3 (5 bóng 380mm) & Giếng Trời • P.Ngủ 3 & P.Ngủ 4 (4K) + BC Đông',
       dims: { w: 14.8, d: 8.6, h: 3.15 },
       defaultTilt: 24,
       defaultBeam: 24,
-      targetLuxLabel: '320 Lux (P.Thờ 3K) | 530 Lux (P.LV 5K) | 380 Lux (WC-T3) | 350–390 Lux (PN3 & PN4 4K)',
-      optionLabel: 'Chế độ Cửa Lùa 4 Cánh Trục B: Đóng Kính Mờ (Tách 3000K Thờ ↔ 5000K Làm Việc) ↔ Mở Thông Toàn Tầng 3',
+      targetLuxLabel: '320 Lux (P.Thờ 4K + W7 2700K) | 530 Lux (P.LV 5K) | 380 Lux (WC-T3) | 350–390 Lux (PN3 & PN4 4K)',
+      optionLabel: 'Chế độ Cửa Lùa 4 Cánh Trục B: Đóng Kính Mờ (Tách Không Gian P.Thờ ↔ P.Làm Việc 5000K) ↔ Mở Thông Toàn Tầng 3',
       cameras: {
         iso:      { pos: [-1.0, 10.6, 13.4], target: [0.0, 0.9, 0.1], name: '🎥 1. Toàn Cảnh 100% Tầng 3 (3K·4K·5K)' },
         top:      { pos: [0.0, 17.8, 0.01], target: [0.0, 0, 0.0], name: '🗺️ 2. Mặt Bằng CAD Tầng 3 (Top-Down)' },
@@ -171,14 +171,14 @@
         pn4:      { pos: [1.85, 2.55, 6.25], target: [4.45, 1.15, 2.15], name: '🛏️ 7. P.Ngủ 4 (A–B · BC Đông)' }
       },
       circuits: [
-        { id: 'W14A', code: 'P.Thờ — Lộ 14a (04 Bóng 65° 3K)', name: '04 Downlight OSRAM 65° Đen (10W · 3000K) Hàng Bắc & Tây — Chiếu Nền Êm Dịu 0°', watt: 40, cct: 3000, luxContrib: 120, on: true, aimable: false, beamFixed: 65 },
-        { id: 'W14B', code: 'P.Thờ — Lộ 14b (04 Bóng 65° 3K)', name: '04 Downlight OSRAM 65° Đen (10W · 3000K) Hàng Nam & Đông — 0% Rọi Gắt!', watt: 40, cct: 3000, luxContrib: 120, on: true, aimable: false, beamFixed: 65 },
+        { id: 'W14A', code: 'P.Thờ — Lộ 14a (04 Bóng 65° 4K)', name: '04 Downlight OSRAM 65° Đen (10W · 4000K đồng bộ) Hàng Bắc & Tây — Chiếu Nền Êm Dịu 0°', watt: 40, cct: 4000, luxContrib: 120, on: true, aimable: false, beamFixed: 65 },
+        { id: 'W14B', code: 'P.Thờ — Lộ 14b (04 Bóng 65° 4K)', name: '04 Downlight OSRAM 65° Đen (10W · 4000K đồng bộ) Hàng Nam & Đông — 0% Rọi Gắt!', watt: 40, cct: 4000, luxContrib: 120, on: true, aimable: false, beamFixed: 65 },
         { id: 'W16_W7', code: 'P.Thờ — Trúc Chỉ W7 & Đèn Lồng', name: 'Vách W7 Đá Kem + LED Viền 2700K + Tranh Trúc Chỉ + Đèn Lồng L16 + Khe Hắt L15 (3000K)', watt: 88, cct: 2700, luxContrib: 115, on: true, aimable: false },
         { id: 'LOGIA_T3', code: 'Logia 02 Tây P.Thờ (L26 · 3 Bóng)', name: '03 Ống Bơ Nổi OPPLE US Pro SM 9W 3000K Lắp Trần Bê Tông Logia 02', watt: 27, cct: 3000, luxContrib: 45, on: true, aimable: false, beamFixed: 36 },
         { id: 'S1', code: 'P.LV Đôi — Bàn Tây S1 (5000K)', name: '03 Downlight OSRAM 65° Đen (10W · 5000K) Cách Tường Tây 450mm, 3 Hàng Thẳng Đều Bước 1.425-1.425mm (Bỏ Ray 48V)', watt: 30, cct: 5000, luxContrib: 310, on: true, aimable: false, beamFixed: 65 },
         { id: 'S3', code: 'P.LV Đôi — Nền & Sofa S3 (5000K)', name: '04 Downlight OSRAM 65° Đen (10W · 5000K) Lưới Thẳng 3 Hàng (Hàng Bắc 1.185-1.185 · Cột Đông 550 · Bước 1.425-1.425) Trần Phẳng +3.130m', watt: 40, cct: 5000, luxContrib: 215, on: true, aimable: false, beamFixed: 65 },
         { id: 'S2', code: 'P.LV Đôi — Tủ Sách S2 (5000K 24°)', name: '02 Spotlight OSRAM Đen (8W · 5000K · 24°) Thẳng Hàng Nam 4 Bóng Bước Đều 790-790-790 (Cách Tủ Sách 350mm · Bẻ 24° + LED Kệ 3K)', watt: 28, cct: 5000, luxContrib: 145, on: true, aimable: true, defaultTilt: 24, defaultYaw: 0, beam: 24 },
-        { id: 'D7A_READ', code: 'Góc Đọc Sách D7A (T3-02 · 3000K)', name: '01 Downlight OSRAM 65° Đen (10W · 3000K) Trần Phẳng Window Seat +3.000m', watt: 10, cct: 3000, luxContrib: 155, on: true, aimable: false, beamFixed: 65 },
+        { id: 'D7A_READ', code: 'Góc Đọc Sách D7A (T3-02 · 4000K)', name: '01 Downlight OSRAM 65° Đen (10W · 4000K đồng bộ) Trần Phẳng Window Seat +3.000m', watt: 10, cct: 4000, luxContrib: 155, on: true, aimable: false, beamFixed: 65 },
         { id: 'HL_STAIR_T3', code: 'Hành Lang T3 (HL) & Hắt Tường Thang T2 (+1.9m)', name: '03 OSRAM Downlight 65° 10W Lòng Đen 4000K Hành Lang (HL) + LED Khe Hắt HL (1+2 · 3K) + 01 Đèn Hắt Tường Chiếu Nghỉ T2 (+1.9m · CB)', watt: 78, cct: 4000, luxContrib: 195, on: true, aimable: false, beamFixed: 65 },
         { id: 'WC3_CHUNG', code: 'WC Chung T3 (T3-03 · 05 Bóng 380mm)', name: '02 Lavabo 65° Dịch Gương 380mm + 01 Sảnh + 01 Tắm 36° IP44 + 01 Bồn Cầu 36° IP44 + LED Gương IP68', watt: 68, cct: 4000, luxContrib: 380, on: true, aimable: false, beamFixed: 65 },
         { id: 'PN3_ALL', code: 'Phòng Ngủ 3 — Trục B–D (4000K)', name: '3 CT Đồng Bộ 4000K: CT1 (02 Đầu Giường) + CT2 (05 Nền/Bàn Học) + CT3 (02 Mini Φ45) + LED 3K', watt: 128, cct: 4000, luxContrib: 390, on: true, aimable: false, beamFixed: 65 },
@@ -186,10 +186,10 @@
         { id: 'BC_DONG_T3', code: 'Ban Công Đông T3 (03 Ống Bơ 3K)', name: '03 Ống Bơ Nổi OPPLE US Pro SM 9W 3000K Trần Bê Tông: 01 Ban Công PN3 + 02 Ban Công PN4', watt: 27, cct: 3000, luxContrib: 45, on: true, aimable: false, beamFixed: 36 }
       ],
       scenes: [
-        { id: 't3_all_3cct', name: '🌈 1. Bật 100% Đèn Toàn Tầng 3 (51 Đèn gồm Thang T2 & PN4 L9 • 3K·4K·5K)', desc: 'Mặc định bật đủ toàn bộ 13 lộ Tầng 3: P.Thờ 3K + Logia, P.Làm Việc 5K, Đọc Sách D7A 3K, Hành lang & Hắt tường Thang T2 (+1.9m), WC-T3, PN3 & PN4 (+ bàn phấn ĐB L9)', activeCircuits: ['W14A', 'W14B', 'W16_W7', 'LOGIA_T3', 'S1', 'S3', 'S2', 'D7A_READ', 'HL_STAIR_T3', 'WC3_CHUNG', 'PN3_ALL', 'PN4_ALL', 'BC_DONG_T3'], presetTilt: 24, targetLux: 530, ugr: '13.8 (Chuẩn 3 tầng màu)' },
-        { id: 't3_altar_fest', name: '🙏 2. Phòng Thờ Cúng Giỗ Trang Nghiêm (08 Bóng 65° 3K + Trúc Chỉ W7)', desc: 'Bấm Camera 3! Bật đủ L14a + L14b + Vách W7 Trúc Chỉ 2700K + Đèn lồng L16 + Logia 02 + Hành lang/Thang', activeCircuits: ['W14A', 'W14B', 'W16_W7', 'LOGIA_T3', 'HL_STAIR_T3'], presetTilt: 24, targetLux: 345, ugr: '12.6 (Êm dịu không loá)' },
+        { id: 't3_all_3cct', name: '🌈 1. Bật 100% Đèn Toàn Tầng 3 (51 Đèn gồm Thang T2 & PN4 L9 • 4K Đồng Bộ + P.LV 5K)', desc: 'Mặc định bật đủ toàn bộ 13 lộ Tầng 3: P.Thờ 4K + Trúc Chỉ W7 2700K & LED khe 3K, P.Làm Việc 5K, Đọc Sách D7A 4K, Hành lang & Hắt tường Thang T2 (+1.9m), WC-T3, PN3 & PN4 (+ bàn phấn ĐB L9)', activeCircuits: ['W14A', 'W14B', 'W16_W7', 'LOGIA_T3', 'S1', 'S3', 'S2', 'D7A_READ', 'HL_STAIR_T3', 'WC3_CHUNG', 'PN3_ALL', 'PN4_ALL', 'BC_DONG_T3'], presetTilt: 24, targetLux: 530, ugr: '13.8 (Đồng bộ 4K toàn nhà)' },
+        { id: 't3_altar_fest', name: '🙏 2. Phòng Thờ Cúng Giỗ Trang Nghiêm (08 Bóng 65° 4K + Trúc Chỉ W7 2700K)', desc: 'Bấm Camera 3! Bật đủ L14a + L14b (4K) + Vách W7 Trúc Chỉ 2700K + Đèn lồng L16 + Khe LED 3K + Logia 02 + Hành lang/Thang', activeCircuits: ['W14A', 'W14B', 'W16_W7', 'LOGIA_T3', 'HL_STAIR_T3'], presetTilt: 24, targetLux: 345, ugr: '12.6 (Sáng rõ · Không loá)' },
         { id: 't3_study_focus', name: '💻 3. Làm Việc Đôi Tập Trung Cao Độ (Duy Nhất 5000K · 530 Lux)', desc: 'Bấm Camera 4! Bật S1 + S3 + S2 (5000K sắc nét) + Hành lang/Thang + WC-T3', activeCircuits: ['S1', 'S3', 'S2', 'HL_STAIR_T3', 'WC3_CHUNG'], presetTilt: 24, targetLux: 530, ugr: '14.0 (Chóa đen UGR < 16)' },
-        { id: 't3_stair_wc', name: '🪜 4. Soi Cầu Thang T3 • Hành Lang • WC-T3 (380mm) & Đọc Sách D7A', desc: 'Bấm Camera 5! Kiểm tra sáng Cầu Thang T3 lên Tum, Hành Lang OSRAM 65°, WC-T3 5 bóng (380mm) & Góc Đọc Sách D7A (3K)', activeCircuits: ['HL_STAIR_T3', 'WC3_CHUNG', 'D7A_READ', 'W16_W7'], presetTilt: 24, targetLux: 380, ugr: '12.8 (Êm dịu giao thông T3)' },
+        { id: 't3_stair_wc', name: '🪜 4. Soi Cầu Thang T3 • Hành Lang • WC-T3 (380mm) & Đọc Sách D7A', desc: 'Bấm Camera 5! Kiểm tra sáng Cầu Thang T3 lên Tum, Hành Lang OSRAM 65°, WC-T3 5 bóng (380mm) & Góc Đọc Sách D7A (4K)', activeCircuits: ['HL_STAIR_T3', 'WC3_CHUNG', 'D7A_READ', 'W16_W7'], presetTilt: 24, targetLux: 380, ugr: '12.8 (Êm dịu giao thông T3)' },
         { id: 't3_bedrooms', name: '🛏️ 5. Khu Ngủ Đông (PN3 & PN4 — 4000K) + Ban Công Đông', desc: 'Bấm Camera 6 hoặc 7! Bật P.Ngủ 3 (B–D) + P.Ngủ 4 (A–B) + Ban Công Đông + Hành lang/Thang + WC-T3', activeCircuits: ['PN3_ALL', 'PN4_ALL', 'BC_DONG_T3', 'HL_STAIR_T3', 'WC3_CHUNG'], presetTilt: 24, targetLux: 390, ugr: '13.0 (Chuẩn 6 P.Ngủ 4K)' }
       ]
     },
@@ -1951,13 +1951,13 @@
       addFourSidedCoffer(-4.21, h, -2.25, 2.05, 1.80, 'W16_W7', cctToHex(3000));
       createAltarLantern({ x: -4.21, y: h, z: -2.25, circuitId: 'W16_W7', colorHex: cctToHex(2700) });
 
-      // 08 bóng 65° 3000K êm dịu (L14a: 4 bóng, L14b: 4 bóng)
+      // 08 bóng 65° 4000K đồng bộ cả nhà (L14a: 4 bóng, L14b: 4 bóng; ấm cúng nhờ Trúc Chỉ 2700K & LED khe/Đèn lồng 3K!)
       [-5.45, -4.21, -2.98].forEach((xp) => {
-        createFixtureLight({ x: xp, y: h - 0.15, z: -3.55, circuitId: 'W14A', colorHex: cctToHex(3000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
-        createFixtureLight({ x: xp, y: h - 0.15, z: -0.95, circuitId: 'W14B', colorHex: cctToHex(3000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+        createFixtureLight({ x: xp, y: h - 0.15, z: -3.55, circuitId: 'W14A', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+        createFixtureLight({ x: xp, y: h - 0.15, z: -0.95, circuitId: 'W14B', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
       });
-      createFixtureLight({ x: -5.45, y: h - 0.15, z: -2.25, circuitId: 'W14A', colorHex: cctToHex(3000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
-      createFixtureLight({ x: -2.98, y: h - 0.15, z: -2.25, circuitId: 'W14B', colorHex: cctToHex(3000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+      createFixtureLight({ x: -5.45, y: h - 0.15, z: -2.25, circuitId: 'W14A', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+      createFixtureLight({ x: -2.98, y: h - 0.15, z: -2.25, circuitId: 'W14B', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
 
       // --- C. PHÒNG LÀM VIỆC ĐÔI DUY NHẤT 5000K (SW, Grid 1–2: x = -6.00 .. -2.42, z = -0.39 .. +4.10) ---
       addLinearACSlot(-4.21, h - 0.02, 0.05, 1.25, 0.16);
@@ -1991,8 +1991,8 @@
       readCeil.rotation.x = Math.PI / 2;
       readCeil.position.set(rx, 3.00, rz);
       rootGroup.add(readCeil);
-      createFixtureLight({ x: rx, y: 3.00, z: rz, circuitId: 'D7A_READ', colorHex: cctToHex(3000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
-      addFloorLabel(rx, 0.07, rz + 0.35, 1.40, 0.38, 'ĐỌC SÁCH D7A', '+3.0m · 1×65° 3K', '#3b0764', '#a855f7');
+      createFixtureLight({ x: rx, y: 3.00, z: rz, circuitId: 'D7A_READ', colorHex: cctToHex(4000), watt: 10, beamDeg: 65, fixtureKind: 'dl65' });
+      addFloorLabel(rx, 0.07, rz + 0.35, 1.40, 0.38, 'ĐỌC SÁCH D7A', '+3.0m · 1×65° 4K', '#3b0764', '#a855f7');
 
       // Hành Lang Giữa Tầng 3 + Cầu Thang T3 Lên Tum + WC Chung T3 (5 bóng 380mm)
       addBox(0.18, 0.015, 0.23, 5.20, 0.025, 1.24, 0x263548);
@@ -2016,9 +2016,9 @@
       createHeatmapPatch(rx, 0.62, rz - 0.35, 0.78, 240, 'D7A_READ');
 
       labelAnchors = [
-        { pos: new THREE.Vector3(-3.85, 2.65, -2.55), text: 'P.Thờ PA1+W7: 8 Bóng 65° 3K + Trúc Chỉ 2700K', cls: 'amber', cams: ['iso', 'top', 'altar'] },
+        { pos: new THREE.Vector3(-3.85, 2.65, -2.55), text: 'P.Thờ PA1+W7: 8 Bóng 65° 4K + Trúc Chỉ 2700K', cls: 'amber', cams: ['iso', 'top', 'altar'] },
         { pos: new THREE.Vector3(-4.55, 1.65, 1.65), text: 'P.LV Đôi (Duy Nhất 5000K · Phẳng +3.13m)', cls: 'sky', cams: ['iso', 'top', 'study'] },
-        { pos: new THREE.Vector3(rx, 2.55, rz), text: 'Đọc Sách D7A (+3.0m · 65° 3K)', cls: 'purple', cams: ['iso', 'top', 'stair_wc'] },
+        { pos: new THREE.Vector3(rx, 2.55, rz), text: 'Đọc Sách D7A (+3.0m · 65° 4K)', cls: 'purple', cams: ['iso', 'top', 'stair_wc'] },
         { pos: new THREE.Vector3(-1.22, 2.65, 2.85), text: 'Cầu Thang T3 & Hành Lang (03 OSRAM 65° + LED L2)', cls: 'amber', cams: ['iso', 'top', 'stair_wc'] },
         { pos: new THREE.Vector3(1.15, 2.35, 2.15), text: 'WC Chung T3: 05 Bóng (Lavabo 380mm + Bồn Cầu)', cls: 'sky', cams: ['iso', 'top', 'stair_wc'] },
         { pos: new THREE.Vector3(3.55, 2.75, -2.25), text: 'P.Ngủ 3 (B–D): 3 CT 4K + Mini Φ45', cls: 'sky', cams: ['iso', 'top', 'pn3'] },
