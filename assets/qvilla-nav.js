@@ -24,6 +24,7 @@
           items: [
             { href: "index.html", icon: "🏠", title: "Trang Chính — Chọn Nhanh Nội Thất Plywood KARMA & Option Mặt Cánh", badge: "TRANG CHỦ" },
             { href: "bo-suu-tap-mat-canh-noi-that.html", icon: "🎨", title: "Bộ Sưu Tập Mặt Cánh & Cửa WC-02 Giấu Khuôn F1 (0% Kính Tủ Áo)", badge: "⭐ CHỐT F1" },
+            { href: "so-sanh-ban-an-da-nung-ket.html", icon: "🍽️", title: "Bàn Ăn Đá Nung Kết Armani Grey Matt (4 Mix Chân & Đảo)", badge: "⭐ 4 MIX" },
             { href: "noi-that-karma-kes-s9.html", icon: "⚡", title: "Bản 1 — Hybrid KARMA × KES S9 (Chống Bẩn • Vượt Khổ 3050mm • Tiết Kiệm 15–22%)", badge: "HYBRID S9" },
             { href: "noi-that-full-karma-van-vai-da.html", icon: "🪵", title: "Bản 2 — Full 100% Plywood KARMA ENF (Chống Bẩn • LINEN × TERRA × KMC-06)", badge: "FULL 100%" },
             { href: "noi-that-karma-kes-s9.html#sec-compare", icon: "⚖️", title: "Bảng So Sánh 2 Bản Chống Bẩn (Gửi Xưởng Báo Giá 2 Cột)" }
