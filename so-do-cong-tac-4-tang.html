@@ -853,7 +853,7 @@
       }
       header, .pdf-bar, .map-toolbar, .inspector-panel, .no-print,
       .hero h2, .hero-sub, .pa-switcher, .verified-strip, .pa2-subbar, .quick-jump-bar,
-      .shopee-toolbar, .shopee-extra-block,
+      .shopee-toolbar, .shopee-extra-block, .price-col, .budget-summary-bar, .cfg-select-bar,
       #sec-critical,
       #sec-floorplans .sec-head, #sec-wiring .sec-head,
       .floor-mini-table {
@@ -1163,6 +1163,255 @@
       color: #fde68a;
       margin-bottom: 14px;
     }
+
+    /* Schneider Pricing, Config Bar & Panel Real-Photo Gallery (4D) */
+    .cfg-select-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(249, 115, 22, 0.35);
+    }
+
+    .cfg-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .cfg-group label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #fdba74;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .cfg-select {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cfg-select:focus { outline: 2px solid #f97316; border-color: #f97316; }
+
+    .disc-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .disc-input {
+      width: 66px;
+      background: #0f172a;
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .disc-pill {
+      background: var(--surface-2);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .disc-pill.active, .disc-pill:hover {
+      background: #10b981;
+      color: #022c22;
+      border-color: #10b981;
+    }
+
+    .budget-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .budget-kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .budget-kpi.total {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.18), rgba(15, 23, 42, 0.95));
+      border-color: rgba(16, 185, 129, 0.6);
+    }
+
+    .budget-kpi-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .budget-kpi-val {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: #f8fafc;
+    }
+
+    .budget-kpi.total .budget-kpi-val { color: #34d399; font-size: 1.16rem; }
+
+    .budget-kpi-sub {
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+
+    .price-col {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .panel-gallery-wrap {
+      padding: 14px 16px;
+      background: #0b1120;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .panel-card.selected-panel {
+      border-color: #10b981;
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.4);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.10), rgba(15, 23, 42, 0.96));
+    }
+
+    .panel-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .panel-card h4 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .panel-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .panel-img-main {
+      display: block;
+      width: 100%;
+      height: 165px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .panel-img-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .panel-img-main.cover img { object-fit: cover; }
+
+    .panel-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .panel-thumbs a {
+      display: block;
+      height: 58px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      position: relative;
+    }
+
+    .panel-thumbs img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .panel-meta {
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      line-height: 1.48;
+      flex: 1;
+    }
+
+    .panel-price-tag {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #34d399;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.25);
+    }
+
+    .btn-pick-panel {
+      background: var(--surface-2);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .panel-card.selected-panel .btn-pick-panel {
+      background: #10b981;
+      color: #022c22;
+      border-color: #10b981;
+    }
   </style>
 </head>
 <body>
@@ -1263,6 +1512,7 @@
         </div>
         <div class="pdf-bar-links">
           <a class="pdf-btn recommended" href="So_Do_Chia_Lo_Cong_Tac_4_Tang_QVilla_Final.pdf" target="_blank" style="background:linear-gradient(135deg,#9333ea,#7c3aed);border-color:#c084fc;color:#fff;">⚡ PDF Chia Lộ Đèn 4 Tầng (A3 Mới)</a>
+          <a class="pdf-btn" href="Ban_Ve_De_Xuat_Vi_Tri_Tu_Dien_4_Tang_QVilla.pdf" target="_blank" style="border-color:rgba(16,185,129,0.55);color:#6ee7b7;">🧰 PDF Vị Trí 4 Tủ Điện</a>
           <a class="pdf-btn recommended" href="Bo_So_Do_Lap_Dat_Cong_Tac_4_Tang_PA2_Hybrid_Tinh_Gon.pdf" download>⬇️ PDF PA 2: Hybrid Tinh Gọn</a>
           <a class="pdf-btn" href="Bo_So_Do_Lap_Dat_Cong_Tac_4_Tang_PA1_100_Co_XHOME.pdf" download>⬇️ PDF PA 1: 100% Cơ XHOME</a>
           <a class="pdf-btn" href="Bo_So_Do_Lap_Dat_Cong_Tac_4_Tang_PA3_Hybrid_Day_Du.pdf" download>⬇️ PDF PA 3: Hybrid Đầy Đủ</a>
@@ -1270,7 +1520,8 @@
       </div>
 
       <div class="quick-jump-bar no-print">
-        <a class="jump-pill shopee" href="#sec-boq">🛒 Nhảy nhanh: Giỏ Hàng Chuẩn Săn Sale Shopee (Công tắc • Ổ cắm • Aqara)</a>
+        <a class="jump-pill shopee" href="#sec-boq">🛒 Giỏ Săn Sale &amp; Báo Giá CK 40%</a>
+        <a class="jump-pill" href="#sec-tu-dien-cb" style="background:rgba(16,185,129,0.14);border-color:rgba(16,185,129,0.55);color:#6ee7b7;">🧰 4D. Tủ Điện Âm Tường &amp; CB (Ảnh Thật)</a>
         <a class="jump-pill" href="#sec-critical">⚠️ 1. Lưu Ý Kéo Dây &amp; Đế Đã Chôn</a>
         <a class="jump-pill" href="#sec-floorplans">🗺️ 2. Mặt Bằng 4 Tầng</a>
         <a class="jump-pill" href="#sec-switch-circuit-maps" style="border-color:rgba(192,132,252,0.6);color:#e9d5ff;">⚡ 2B. 4 Tờ Chia Lộ Đèn Theo Nút</a>
@@ -1980,10 +2231,10 @@
 
       <div class="shopee-toolbar no-print">
         <div class="shopee-toolbar-top">
-          <div style="font-size:0.86rem;font-weight:800;color:#fff;">🛒 Tùy chọn nhanh giỏ hàng săn sale Shopee (tự nhảy số lượng chuẩn từng cái):</div>
+          <div style="font-size:0.86rem;font-weight:800;color:#fff;">🛒 Tùy chọn giỏ hàng săn sale &amp; dự toán đại lý Schneider (Catalog 07-2026 — Đã VAT, ẩn khi in PDF giao thợ):</div>
           <div class="shopee-actions">
             <span class="shop-progress-pill" id="shop-progress-pill">Đã săn: 0 / 0 mã</span>
-            <button type="button" class="btn-copy-shopee" id="btn-copy-shopee" onclick="copyShopeeList()">📋 Copy Danh Sách Săn Sale</button>
+            <button type="button" class="btn-copy-shopee" id="btn-copy-shopee" onclick="copyShopeeList()">📋 Copy Danh Sách Gửi Đại Lý / Săn Sale</button>
             <button type="button" class="btn-reset-shopee" onclick="resetBoughtChecks()">↺ Bỏ tick đã mua</button>
           </div>
         </div>
@@ -1997,31 +2248,82 @@
             <span>Cảm biến cầu thang dùng <code>FP1E</code> chạy điện 220V trần (không pin, thay cho <code>P1</code> pin)</span>
           </label>
           <label class="shop-opt-lbl">
-            <input type="checkbox" id="opt-all4-heaters" onchange="renderShopeeCart()">
-            <span>Săn gom đủ cả <strong>04 Máy sưởi T1</strong> ngay đợt này (bỏ tick = mua trước <strong>02 bộ</strong> WC T1 &amp; Master T2)</span>
+            <span>🔥 Máy sưởi nhà tắm <code>Heater T1</code>:</span>
+            <select id="opt-heater-qty" class="cfg-select" style="padding:4px 8px;font-size:0.78rem;" onchange="renderShopeeCart()">
+              <option value="2" selected>02 bộ — Chốt lắp WC Ông Bà T1 &amp; WC Master T2 (2 WC phụ chờ sau)</option>
+              <option value="0">0 bộ — Chờ lắp sau cả 4 WC</option>
+              <option value="1">01 bộ — Chỉ lắp trước WC Ông Bà T1</option>
+              <option value="4">04 bộ — Đủ cả 4 buồng tắm kính</option>
+            </select>
           </label>
+        </div>
+
+        <div class="cfg-select-bar">
+          <div class="cfg-group">
+            <label for="cfg-sch-series">1. Dòng Công Tắc &amp; Ổ Cắm Schneider</label>
+            <select id="cfg-sch-series" class="cfg-select" onchange="saveCfgAndRender()">
+              <option value="hybrid_ve" selected>⭐ Chốt: CT AvatarOn + Ổ/LAN Vivace E (Tiết kiệm 13,4tr)</option>
+              <option value="avataron">Full AvatarOn (_WE_G19 — Cao cấp, có LED)</option>
+              <option value="vivace_e">Full Vivace E (Tràn viền trắng — Tiết kiệm ~18tr)</option>
+            </select>
+          </div>
+          <div class="cfg-group">
+            <label for="cfg-cabinet">2. Dòng Tủ Điện Âm Tường (4 Tủ)</label>
+            <select id="cfg-cabinet" class="cfg-select" onchange="saveCfgAndRender()">
+              <option value="resi9_white">Schneider Resi9 MP — Cửa Trắng (MIP22...)</option>
+              <option value="resi9_smoke">Schneider Resi9 MP — Cửa Mờ Khói (MIP22...T)</option>
+              <option value="hawee">Hawee — Đế thép + Nắp khói PRESS (Thợ điện khuyên)</option>
+              <option value="pana_bqdx">Panasonic Level Art BQDX (Đế thép, cửa đen)</option>
+              <option value="nanoco_ndp">Nanoco NDP (Phổ thông, mặt tôn lộ 4 ốc)</option>
+            </select>
+          </div>
+          <div class="cfg-group">
+            <label for="cfg-cb">3. Dòng Aptomat (~36 CB) &amp; Chống Sét SPD</label>
+            <select id="cfg-cb" class="cfg-select" onchange="saveCfgAndRender()">
+              <option value="easy9">Schneider Easy9 (4.5kA + Slim RCBO 1 mod + SPD)</option>
+              <option value="acti9_mix">⭐ Phối: MCB Acti9 iK60N (6kA) + Easy9 Slim RCBO/SPD</option>
+              <option value="pana_cb">Panasonic 6kA (MCB BBD + RCBO BBDE) + SPD Easy9</option>
+              <option value="acti9_full">Full Schneider Acti9 cao cấp (iC60N + RCBO Acti9)</option>
+            </select>
+          </div>
+          <div class="cfg-group">
+            <label for="cfg-discount">4. Chiết Khấu Đại Lý Schneider (%)</label>
+            <div class="disc-row">
+              <input type="number" id="cfg-discount" class="disc-input" value="40" min="0" max="60" step="1" onchange="saveCfgAndRender()">
+              <button type="button" class="disc-pill" data-disc="35" onclick="setDiscount(35)">35%</button>
+              <button type="button" class="disc-pill active" data-disc="40" onclick="setDiscount(40)">40%</button>
+              <button type="button" class="disc-pill" data-disc="45" onclick="setDiscount(45)">45%</button>
+            </div>
+          </div>
         </div>
       </div>
 
+      <div class="budget-summary-bar no-print" id="budget-summary-bar">
+        <!-- Auto-populated live Schneider & Panel/CB totals -->
+      </div>
+
       <div class="shopee-note-banner no-print">
-        <strong>⚠️ Lưu ý vàng khi săn sale Shopee:</strong>
-        (1) <strong>Schneider AvatarOn</strong> chọn đúng đuôi mã <strong><code>_WE_G19</code> (Màu Trắng)</strong> để trùng màu mặt vuông <code>86×86mm</code> với Aqara;
-        (2) <strong>Aqara</strong> bắt buộc chọn <strong>Bản Quốc Tế (Global / EU-VN, Có dây Nguội N)</strong> — <strong>KHÔNG</strong> mua bản Nội địa Trung (CN) vì khác Server &amp; dễ không khớp mặt/đế!
+        <strong>⚠️ Lưu ý vàng khi chốt đại lý Schneider &amp; săn sale Shopee:</strong>
+        (1) <strong>Giá Catalog Schneider 07-2026 đã gồm VAT</strong> — nhớ hỏi đại lý mức chiết khấu <strong id="note-disc-pct">40%</strong> có áp dụng chung cho cả <strong>Tủ <code>Resi9 MP</code> &amp; CB <code>Easy9 / Acti9</code></strong> không;
+        (2) <strong>Hộp che chống nước 15 ổ khu ẩm:</strong> Tránh mua <code>E223R_TR</code> chính hãng Schneider (CK 40% vẫn tới <code>371.580đ/cái</code> ≈ <code>5,57tr</code>) → mua hộp vuông <code>86×86 IP55</code> phổ thông tiết kiệm ~5 triệu;
+        (3) <strong>Aqara</strong> bắt buộc chọn <strong>Bản Quốc Tế (Global / EU-VN, Có dây Nguội N)</strong>!
       </div>
 
       <!-- TABLE 4A: SWITCHES -->
       <details class="rule-details boq-collapse" open>
-        <summary>🔌 4A. Giỏ Công Tắc Tường — Schneider AvatarOn &amp; Aqara (Khớp 100% Đế Âm Đã Chôn)</summary>
+        <summary id="sum-4a">🔌 4A. Giỏ Công Tắc Tường — Schneider &amp; Aqara (Khớp 100% Đế Âm Đã Chôn)</summary>
         <div class="table-wrap" style="margin:0;border:none;border-radius:0;">
           <table>
             <thead>
               <tr>
                 <th style="width:48px;text-align:center;">Đã mua</th>
-                <th style="width:44px;">TT</th>
-                <th style="width:110px;">Hãng</th>
-                <th style="width:205px;">Mã Chuẩn (Tìm Shopee)</th>
+                <th style="width:40px;">TT</th>
+                <th style="width:98px;">Hãng</th>
+                <th style="width:185px;">Mã Chuẩn (Tìm Shopee)</th>
                 <th>Tên Thiết Bị &amp; Quy Cách</th>
-                <th style="width:100px;">Số Lượng</th>
+                <th style="width:80px;">Số Lượng</th>
+                <th class="price-col" style="width:105px;">Đơn Giá CK</th>
+                <th class="price-col" style="width:118px;">Thành Tiền CK</th>
                 <th>Khu Vực Lắp Đặt</th>
               </tr>
             </thead>
@@ -2032,17 +2334,19 @@
 
       <!-- TABLE 4B: SCHNEIDER OUTLETS, LAN & ACCESSORIES (CAD CĐ-03..06 & CĐ-08..10) -->
       <details class="rule-details boq-collapse shopee-extra-block" open style="margin-top:12px;">
-        <summary>⚡ 4B. Giỏ Ổ Cắm Điện, Ổ Mạng LAN Cat6 &amp; Phụ Kiện Schneider AvatarOn (Đếm Chuẩn 100% Từ CĐ-03..10)</summary>
+        <summary id="sum-4b">⚡ 4B. Giỏ Ổ Cắm Điện, Ổ Mạng LAN Cat6 &amp; Phụ Kiện Schneider (Đếm Chuẩn 100% Từ CĐ-03..10)</summary>
         <div class="table-wrap" style="margin:0;border:none;border-radius:0;">
           <table>
             <thead>
               <tr>
                 <th style="width:48px;text-align:center;">Đã mua</th>
-                <th style="width:44px;">TT</th>
-                <th style="width:110px;">Hãng</th>
-                <th style="width:205px;">Mã Chuẩn (Tìm Shopee)</th>
+                <th style="width:40px;">TT</th>
+                <th style="width:98px;">Hãng</th>
+                <th style="width:185px;">Mã Chuẩn (Tìm Shopee)</th>
                 <th>Tên Thiết Bị &amp; Quy Cách</th>
-                <th style="width:100px;">Số Lượng</th>
+                <th style="width:80px;">Số Lượng</th>
+                <th class="price-col" style="width:105px;">Đơn Giá CK</th>
+                <th class="price-col" style="width:118px;">Thành Tiền CK</th>
                 <th>Phân Bổ Theo Bản Vẽ CAD (T1 • T2 • T3 • Tum)</th>
               </tr>
             </thead>
@@ -2068,6 +2372,136 @@
               </tr>
             </thead>
             <tbody id="shopee-aqara-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- SECTION 4D: RECESSED DISTRIBUTION PANELS (REAL PHOTOS) + CB / RCBO / SPD -->
+      <details id="sec-tu-dien-cb" class="rule-details boq-collapse shopee-extra-block" open style="margin-top:12px;">
+        <summary id="sum-4d">🧰 4D. Tủ Điện Âm Tường 4 Tầng (Ảnh Chụp Thật So Sánh 5 Mẫu) &amp; Aptomat MCB / RCBO / Chống Sét SPD</summary>
+
+        <div class="panel-gallery-wrap">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <div style="font-size:0.86rem;font-weight:900;color:#6ee7b7;">📸 SO SÁNH ẢNH CHỤP THỰC TẾ 5 MẪU TỦ ĐIỆN ÂM TƯỜNG PHỔ BIẾN NHẤT (Bấm ảnh để phóng to)</div>
+              <div style="font-size:0.77rem;color:#94a3b8;margin-top:2px;">Tất cả 5 mẫu đều dùng chuẩn thanh cài DIN — gắn vừa 100% CB Schneider hoặc Panasonic. Bấm nút <strong>"Chọn loại này"</strong> để nhảy thẳng giá vào bảng tổng bên dưới.</div>
+            </div>
+            <a href="Ban_Ve_De_Xuat_Vi_Tri_Tu_Dien_4_Tang_QVilla.pdf" target="_blank" class="pdf-btn" style="border-color:rgba(16,185,129,0.55);color:#6ee7b7;font-size:0.76rem;">📄 Xem PDF Vị Trí 4 Tủ Điện Q Villa</a>
+          </div>
+
+          <div class="panel-gallery-grid" id="panel-gallery-grid">
+            <!-- Card 1: Schneider Resi9 MP -->
+            <div class="panel-card" data-panel-opt="resi9_white">
+              <div class="panel-card-head">
+                <h4>1. Schneider Resi9 MP (Cửa Trắng / Mờ)</h4>
+                <span class="panel-badge" style="background:rgba(16,185,129,0.2);color:#6ee7b7;">⭐ Khuyên dùng</span>
+              </div>
+              <a class="panel-img-main cover" href="assets/tu_dien/tu_schneider_resi9_mo_cua.jpg" target="_blank" title="Xem ảnh chụp thật mở cửa Resi9 MP">
+                <img src="assets/tu_dien/tu_schneider_resi9_mo_cua.jpg" alt="Ảnh chụp thật tủ Schneider Resi9 MP mở cửa lắp CB" loading="lazy">
+              </a>
+              <div class="panel-thumbs">
+                <a href="assets/tu_dien/tu_schneider_mip22212_trang.jpg" target="_blank" title="MIP22212 Cửa trắng 24 mod"><img src="assets/tu_dien/tu_schneider_mip22212_trang.jpg" alt="MIP22212 Cửa trắng" loading="lazy"></a>
+                <a href="assets/tu_dien/tu_schneider_mip22118t_mo.jpg" target="_blank" title="MIP22118T Cửa mờ khói 18 mod"><img src="assets/tu_dien/tu_schneider_mip22118t_mo.jpg" alt="MIP22118T Cửa mờ khói" loading="lazy"></a>
+                <a href="assets/tu_dien/tu_schneider_resi9_ruot_trong.jpg" target="_blank" title="Ruột đế xanh kèm 2 thanh đồng N/PE"><img src="assets/tu_dien/tu_schneider_resi9_ruot_trong.jpg" alt="Ruột đế xanh Resi9 MP" loading="lazy"></a>
+              </div>
+              <div class="panel-meta">
+                • <strong>Mã:</strong> <code>MIP22112</code> (12m), <code>MIP22118</code> (18m), <code>MIP22212</code> (24m) — thêm đuôi <code>T</code> là cửa mờ khói (cùng giá).<br>
+                • <strong>Ưu điểm:</strong> Mặt vuông phẳng lì giấu kín 100% ốc, mở cửa ngang 180° không cần đỡ nắp, đế nhựa chống cháy 650°C không gỉ, sẵn 2 thanh đồng N/PE.<br>
+                • <strong>Lưu ý:</strong> Sâu <code>98mm</code> — vách tường 110mm cần đóng lưới mắt cáo trát lưng.
+              </div>
+              <div class="panel-price-tag">
+                <span id="card-price-resi9">4 tủ: ~3,60tr (CK 40%)</span>
+                <div style="display:flex;gap:4px;">
+                  <button type="button" class="btn-pick-panel" onclick="pickCabinet('resi9_white')">Trắng</button>
+                  <button type="button" class="btn-pick-panel" onclick="pickCabinet('resi9_smoke')">Mờ T</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Hawee (Thợ điện nước khuyên dùng) -->
+            <div class="panel-card" data-panel-opt="hawee">
+              <div class="panel-card-head">
+                <h4>2. Hawee — Ảnh Thực Tế Thợ Khuyên Dùng</h4>
+                <span class="panel-badge" style="background:rgba(56,189,248,0.2);color:#7dd3fc;">Đế thép cứng</span>
+              </div>
+              <a class="panel-img-main cover" href="assets/tu_dien/tu_hawee_thuc_te.jpg" target="_blank" title="Xem ảnh chụp thực tế tủ Hawee">
+                <img src="assets/tu_dien/tu_hawee_thuc_te.jpg" alt="Ảnh thực tế tủ điện âm tường Hawee nắp khói PRESS" loading="lazy">
+              </a>
+              <div class="panel-meta">
+                • <strong>Cấu tạo:</strong> <strong>Đế tôn sơn tĩnh điện cực cứng</strong> (chôn vữa không méo) + mặt nhựa PC chống cháy giấu ốc + cửa khói nhấn nhả <code>PRESS</code> mở lật lên, có sẵn thước thủy nivo cân bằng.<br>
+                • <strong>Đánh giá:</strong> Hàng dự án rất bền &amp; rẻ hơn Resi9 MP ~700k cho 4 tủ; chỉ khác là mặt vát nổi nhẹ hơn và nắp mở lật lên (giống form <code>Easy9 Box</code> cũ của Schneider).
+              </div>
+              <div class="panel-price-tag">
+                <span>4 tủ: ~2,75 – 3,0tr</span>
+                <button type="button" class="btn-pick-panel" onclick="pickCabinet('hawee')">Chọn Hawee</button>
+              </div>
+            </div>
+
+            <!-- Card 3: Panasonic Level Art BQDX -->
+            <div class="panel-card" data-panel-opt="pana_bqdx">
+              <div class="panel-card-head">
+                <h4>3. Panasonic Level Art BQDX (Trắng)</h4>
+                <span class="panel-badge" style="background:rgba(168,85,247,0.2);color:#e9d5ff;">Giống form Hawee</span>
+              </div>
+              <a class="panel-img-main cover" href="assets/tu_dien/tu_panasonic_bqdx24t_showroom.jpg" target="_blank" title="Xem ảnh showroom Panasonic BQDX24T11AV">
+                <img src="assets/tu_dien/tu_panasonic_bqdx24t_showroom.jpg" alt="Ảnh chụp thực tế tủ điện Panasonic BQDX24T11AV" loading="lazy">
+              </a>
+              <div class="panel-thumbs" style="grid-template-columns:1fr 1fr;">
+                <a href="assets/tu_dien/tu_panasonic_bqdx16t.png" target="_blank" title="BQDX16T11AV mở lật"><img src="assets/tu_dien/tu_panasonic_bqdx16t.png" alt="BQDX16T11AV" style="object-fit:contain;" loading="lazy"></a>
+                <a href="assets/tu_dien/tu_panasonic_bqdx24t_showroom.jpg" target="_blank" title="BQDX24T11AV chụp thật"><img src="assets/tu_dien/tu_panasonic_bqdx24t_showroom.jpg" alt="BQDX24T11AV" loading="lazy"></a>
+              </div>
+              <div class="panel-meta">
+                • <strong>Mã:</strong> <code>BQDX12T11AV</code>, <code>BQDX16T11AV</code>, <code>BQDX24T11AV</code>.<br>
+                • <strong>Đặc điểm:</strong> Đế thép + mặt trắng phẳng + cửa đen bóng mở lật lên. Rất sắc nét nhưng có mảng cửa đen nổi rõ trên tường và <strong>đắt hơn Resi9 MP ~1 – 1,4tr</strong>.
+              </div>
+              <div class="panel-price-tag">
+                <span>4 tủ: ~4,6 – 5,0tr</span>
+                <button type="button" class="btn-pick-panel" onclick="pickCabinet('pana_bqdx')">Chọn Pana</button>
+              </div>
+            </div>
+
+            <!-- Card 4: Nanoco NDP & Acti9 Metal -->
+            <div class="panel-card" data-panel-opt="nanoco_ndp">
+              <div class="panel-card-head">
+                <h4>4. Nanoco NDP (Rẻ nhất) &amp; Acti9 Thép</h4>
+                <span class="panel-badge" style="background:rgba(245,158,11,0.2);color:#fde68a;">Tham khảo thêm</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <a class="panel-img-main" style="height:165px;" href="assets/tu_dien/tu_nanoco_ndp120.jpg" target="_blank" title="Nanoco NDP120 lộ 4 ốc">
+                  <img src="assets/tu_dien/tu_nanoco_ndp120.jpg" alt="Tủ âm tường Nanoco NDP120" loading="lazy">
+                </a>
+                <a class="panel-img-main" style="height:165px;" href="assets/tu_dien/tu_schneider_acti9_a9hesn12.jpg" target="_blank" title="Schneider Acti9 kim loại A9HESN12">
+                  <img src="assets/tu_dien/tu_schneider_acti9_a9hesn12.jpg" alt="Tủ kim loại Schneider Acti9 A9HESN12" loading="lazy">
+                </a>
+              </div>
+              <div class="panel-meta">
+                • <strong>Trái — Nanoco <code>NDP114 / 120 / 126</code>:</strong> Thợ hay gọi nhầm là "tủ Pana". Rẻ nhất (~<code>1,6tr</code>/4 tủ) &amp; đế sắt mỏng <code>58mm</code>, nhưng <strong>lộ 4 ốc vít</strong> trên mặt tôn.<br>
+                • <strong>Phải — Schneider <code>Acti9 A9HESN</code>:</strong> Vỏ thép tay khóa chắc chắn nhưng tối đa chỉ <code>16 module</code> (hơi chật cho TĐ1/TĐ2).
+              </div>
+              <div class="panel-price-tag">
+                <span>Nanoco 4 tủ: ~1,65tr</span>
+                <button type="button" class="btn-pick-panel" onclick="pickCabinet('nanoco_ndp')">Chọn Nanoco</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin:0;border:none;border-radius:0;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:48px;text-align:center;">Đã mua</th>
+                <th style="width:40px;">TT</th>
+                <th style="width:98px;">Nhóm</th>
+                <th style="width:185px;">Mã Chuẩn (Catalog 07-2026)</th>
+                <th>Tên Thiết Bị &amp; Thông Số</th>
+                <th style="width:80px;">Số Lượng</th>
+                <th class="price-col" style="width:105px;">Đơn Giá CK</th>
+                <th class="price-col" style="width:118px;">Thành Tiền CK</th>
+                <th>Vị Trí Lắp &amp; Lưu Ý Kỹ Thuật</th>
+              </tr>
+            </thead>
+            <tbody id="shopee-panel-cb-tbody"></tbody>
           </table>
         </div>
       </details>
@@ -2163,7 +2597,7 @@
         'T1-02': { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-2N (khớp 1 đế)', full: 'Aqara H1-2N (Nút 1: Đảo chiều ảo lộ 3 • Nút 2: Đèn thang T1)', note: 'Khớp đúng 1 đế âm XHOME đã chôn! Đấu L, N + tải đèn thang T1 vào L2; Nút 1 liên kết không dây với Aq H1-1N cửa chính.' },
         'T2-01': { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-3N (Sảnh T2)', full: 'Aqara H1-3N (L1: Đảo chiều ảo Thang T1 • L2: Trần HL T2 • L3: LED 1+2)', note: 'Gom gọn vào 1 đế (đế phụ cạnh bên lắp Ổ cắm đơn hành lang hoặc đậy Mặt che trơn E8330X_WE_G19). Hỏng cảm biến vẫn bấm tay từ cả 2 đầu!' },
         'T2-01B': { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-2N (2 chiều T2)', full: 'Aqara H1-2N (L1: Đèn thang T2 • L2: Đảo chiều ảo HL T2)', note: 'Tận dụng luôn đế XHOME đã chôn! Cấp điện L+N 220V (không dùng pin) — bấm tắt/bật 2 chiều đèn thang T2 & hành lang ngay cạnh cửa Master.' },
-        'T2-04': { cat: 'mixed', boxes: '2M', short: '2M: Sch 3N1C + Aq H1-3N', full: 'Sch 3N-1C (L17 Vòm Ø1.2m + 02 bóng Lối Đông/O1 né RAG, L18 05 Thay Đồ = đủ 07 bóng né 04 cửa gió CĐ-16, L19 LED tủ & hốc tranh) + Aqara H1-3N (L14 LED Ngủ +3.08, CT2 05 bóng chữ U chuẩn KT-4.07 né SAG/RAG, CT3 Mini Φ45)', note: '2 đế âm đã chôn. Nâng mặt 2 lên Aq H1-3N để tách đủ CT2 (05 bóng chữ U chuẩn KT-4.07 né 273mm SAG/RAG) + CT3 Mini Φ45 + LED L14, đảo chiều ảo về Z1 Pro 4N đầu giường Master!' },
+        'T2-04': { cat: 'mixed', boxes: '2M', short: '2M: Sch 3N1C + Aq H1-3N', full: 'Sch 3N-1C (L17 Vòm thu gọn Ø800 lọt lòng + LED khe hộp XHOME 3K, L18 06 bóng 2×3 khớp 0mm XHOME giữ lối WC, L19 01 bóng Bàn phấn Tây 275mm + Gương LED 4K + LED tủ) + Aqara H1-3N (L14 LED Ngủ +3.08, CT2 05 bóng chữ U chuẩn KT-4.07 né SAG/RAG, CT3 Mini Φ45)', note: '2 đế âm đã chôn. Dùng chung 100% cả 4 PA (PA 1/2 có Vòm Ø800 · PA 3/4 bỏ Vòm)! Nâng mặt 2 lên Aq H1-3N để tách đủ CT2 + CT3 Mini Φ45 + LED L14, đảo chiều ảo về Z1 Pro 4N đầu giường Master!' },
         'T2-05': { cat: 'aqara', boxes: '1M', short: '1M: Aq Z1 Pro 4N (Rèm)', full: 'Aqara Z1 Pro 4 Nút + Thanh Trượt (L1: CT1 02 Đầu giường 400mm thoát dầm • Nút 2: Đảo chiều ảo CT2/CT3/L14 • Nút 3: Rèm Vải • Nút 4: Rèm Voan)', note: 'Khớp đúng 1 đế âm đầu giường! Thanh trượt vuốt % Rèm 2 lớp Master; bấm riêng CT1 Đầu giường (thoát dầm D3.8 200mm) hoặc tắt/bật Khu Ngủ (CT2/CT3/L14).' },
         'T3-01': { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-3N (Sảnh T3)', full: 'Aqara H1-3N (L1: Đảo chiều ảo Thang T2 • L2: Trần HL T3 • L3: LED 1+2)', note: '1 đế chính (đế phụ cạnh bên lắp Ổ cắm hành lang hoặc Mặt che trơn). Đồng bộ 2 chiều không dây với T2-01B & T3-01B.' },
         'T3-01B': { cat: 'aqara', boxes: '1M', short: '1M: Aq H1-2N (2 chiều T3)', full: 'Aqara H1-2N (L1: Đèn thang T3 • L2: Đảo chiều ảo HL T3)', note: 'Tận dụng luôn đế XHOME đã chôn! Cấp L+N 220V làm công tắc 2 chiều đầu thang lên Tum.' },
@@ -2509,7 +2943,7 @@
         { brand: 'Schneider', code: 'E8331D20N_WE_G19', name: 'Công tắc đơn 2 cực 20A (Bình nóng lạnh)', qty: 4, loc: 'Cửa 04 Phòng WC (WC T1, WC Chung T2, WC Master T2, WC T3)' }
       ],
       PA2_2way_aqara: [
-        { brand: 'Aqara', code: 'MagicPad S1E (Global)', name: 'Màn hình cảm ứng 4" (3 rơ-le đèn + 6 nút ngữ cảnh/Rèm)', qty: 1, loc: 'Cửa chính P.Khách T1 (lộ 3A, 4A, 1+2 + Nút Rèm 2 lớp & Mở cổng/Ra khỏi nhà)' },
+        { brand: 'Aqara', code: 'MagicPad S1E (Global)', name: 'Màn hình cảm ứng 4" (3 rơ-le đèn + 6 nút ngữ cảnh/Rèm)', qty: 1, loc: 'Cửa chính P.Khách T1 (lộ 3A, 4A, L1 + Nút Rèm 2 lớp & Ra khỏi nhà/Tiếp khách)' },
         { brand: 'Aqara', code: 'Aqara Z1 Pro 4 Nút (Global)', name: 'Công tắc 4 nút + Thanh trượt cảm ứng (Màu Trắng — Bản Quốc tế)', qty: 1, loc: 'Đầu giường Master T2 (T2-05: Đèn ngủ 16, Đảo chiều 14/15, Rèm Vải, Rèm Voan + Vuốt % rèm)' },
         { brand: 'Aqara', code: 'Aqara H1 1 Nút Có N', name: 'Công tắc thông minh 1 nút (Bản Quốc tế — Có N)', qty: 1, loc: 'Cửa chính P.Khách T1 (lộ 3 — đảo chiều ảo với Chân thang T1)' },
         { brand: 'Aqara', code: 'Aqara H1 2 Nút Có N', name: 'Công tắc thông minh 2 nút (Bản Quốc tế — Có N)', qty: 3, loc: 'Chân thang T1 (T1-02) • Đầu thang lên T3 cạnh Master (T2-01B) • Đầu thang lên Tum cạnh P.LV (T3-01B)' },
@@ -2522,7 +2956,7 @@
         { brand: 'Schneider', code: 'E8333L2LED_WE_G19', name: 'Công tắc ba 2 chiều 16AX (Gộp đầu giường)', qty: 5, loc: 'Đầu giường 5 Phòng ngủ phụ: Ông Bà T1 • PN1, PN2 (T2) • PN3, PN4 (T3)' }
       ],
       PA2_1way_aqara: [
-        { brand: 'Aqara', code: 'MagicPad S1E (Global)', name: 'Màn hình cảm ứng 4" (3 rơ-le đèn + 6 nút ngữ cảnh/Rèm)', qty: 1, loc: 'Cửa chính P.Khách T1 (lộ 3A, 4A, L1 + Nút Rèm 2 lớp & Mở cổng/Ra khỏi nhà)' },
+        { brand: 'Aqara', code: 'MagicPad S1E (Global)', name: 'Màn hình cảm ứng 4" (3 rơ-le đèn + 6 nút ngữ cảnh/Rèm)', qty: 1, loc: 'Cửa chính P.Khách T1 (lộ 3A, 4A, L1 + Nút Rèm 2 lớp & Ra khỏi nhà/Tiếp khách)' },
         { brand: 'Aqara', code: 'Aqara Z1 Pro 4 Nút (Global)', name: 'Công tắc 4 nút + Thanh trượt cảm ứng (Màu Trắng — Bản Quốc tế)', qty: 1, loc: 'Đầu giường Master T2 (T2-05: CT1 Đầu giường, Đảo chiều CT2/CT3/L14, Rèm Vải, Rèm Voan + Vuốt % rèm)' },
         { brand: 'Aqara', code: 'Aqara H1 1 Nút Có N', name: 'Công tắc thông minh 1 nút (Bản Quốc tế — Có N)', qty: 1, loc: 'Cửa chính P.Khách T1 (lộ 3 — đảo chiều ảo với Chân thang T1)' },
         { brand: 'Aqara', code: 'Aqara H1 2 Nút Có N', name: 'Công tắc thông minh 2 nút (Bản Quốc tế — Có N)', qty: 2, loc: 'Chân cầu thang T1 (T1-02) • Sảnh thang Tầng Tum (TUM-01)' },
@@ -2535,7 +2969,7 @@
         { brand: 'Schneider', code: 'E8333L2LED_WE_G19', name: 'Công tắc ba 2 chiều 16AX (Gộp đầu giường)', qty: 5, loc: 'Đầu giường 5 Phòng ngủ phụ: Ông Bà T1 • PN1, PN2 (T2) • PN3, PN4 (T3)' }
       ],
       PA2_mech_sch: [
-        { brand: 'Aqara', code: 'MagicPad S1E (Global)', name: 'Màn hình cảm ứng 4" (3 rơ-le đèn + 6 nút ngữ cảnh/Rèm)', qty: 1, loc: 'Cửa chính P.Khách T1 (lộ 3A, 4A, L1 + Nút Rèm 2 lớp & Mở cổng/Ra khỏi nhà)' },
+        { brand: 'Aqara', code: 'MagicPad S1E (Global)', name: 'Màn hình cảm ứng 4" (3 rơ-le đèn + 6 nút ngữ cảnh/Rèm)', qty: 1, loc: 'Cửa chính P.Khách T1 (lộ 3A, 4A, L1 + Nút Rèm 2 lớp & Ra khỏi nhà/Tiếp khách)' },
         { brand: 'Aqara', code: 'Aqara Z1 Pro 4 Nút (Global)', name: 'Công tắc 4 nút + Thanh trượt cảm ứng (Màu Trắng — Bản Quốc tế)', qty: 1, loc: 'Đầu giường Master T2 (T2-05: CT1 Đầu giường, Đảo chiều CT2/CT3/L14, Rèm Vải, Rèm Voan + Vuốt % rèm)' },
         { brand: 'Aqara', code: 'Aqara H1 3 Nút Có N', name: 'Công tắc thông minh 3 nút (Bản Quốc tế — Có N)', qty: 5, loc: 'Cửa 04 Phòng WC (T1, Chung T2, Master T2, T3) • Cửa PN Master T2 Đế 2 (T2-04: CT2/CT3/L14)' },
         { brand: 'Aqara', code: 'Aqara H1 20A (Global)', name: 'Công tắc thông minh 20A cắt 2 cực Bình nóng lạnh', qty: 4, loc: 'Cửa 04 Phòng WC (T1, Chung T2, Master T2, T3)' },
@@ -2792,6 +3226,121 @@
       }).join('');
     }
 
+    // Verified Catalog Schneider 07-2026 prices (VND, incl. VAT)
+    const SCH_CATALOG_072026 = {
+      // AvatarOn White (_WE_G19)
+      'E8331L1LED_WE_G19': 236500,
+      'E8332L1LED_WE_G19': 345400,
+      'E8333L1LED_WE_G19': 471900,
+      'E8334L1LED_WE_G19': 720500,
+      'E8331L2LED_WE_G19': 269500,
+      'E8332L2LED_WE_G19': 408100,
+      'E8333L2LED_WE_G19': 568700,
+      'E8334L2LED_WE_G19': 873400,
+      'E8331D20N_WE_G19':  548900,
+      'E83426UES2_WE_G19': 446600,
+      'E83426U2_WE_G19':   269500,
+      'E8331RJS6_WE_G19':  503800,
+      // Vivace E White (86x86 borderless)
+      'KBN3116_1_WE':       75900,
+      'KBN3216_1_WE':      110000,
+      'KBN3316_1_WE':      144100,
+      'KBN3416_1_WE':      215600,
+      'KBN3116_2_WE':       85800,
+      'KBN3216_2_WE':      133100,
+      'KBN3316_2_WE':      184800,
+      'KBN3416_2_WE':      271700,
+      'KBN31D20N_WE':      216700,
+      'KBNT426UEST_WE_G19': 231000,
+      'KBN31RJ6_WE':       183700,
+      // Cabinets Resi9 MP (Page 25)
+      'MIP22112':  1043900, 'MIP22112T': 1043900,
+      'MIP22118':  1597200, 'MIP22118T': 1597200,
+      'MIP22212':  1761100, 'MIP22212T': 1761100,
+      'MIP22312':  2052600, 'MIP22312T': 2052600,
+      // Easy9 CB & SPD (Pages 27-28)
+      'EZ9F34110..132': 112200,
+      'EZ9F34240':      316800,
+      'EZ9F34263':      524700,
+      'EZ9D33620':      900900,
+      'EZ9D33632':     1057100,
+      'EZ9L33620':     1454200,
+      // Acti9 CB & SPD (Pages 29 & 32)
+      'A9K27110..132':  213400,
+      'A9K24240':       716100,
+      'A9K24263':      1002100,
+      'A9F74110..125':  257400,
+      'A9F74240':       843700,
+      'A9F74263':      1243000,
+      'A9D31620':      2667500,
+      'A9D31632':      2923800,
+      'A9L15692':      4301000
+    };
+
+    const VIVACE_E_SW_MAP = {
+      'E8331L1LED_WE_G19': { code: 'KBN3116_1_WE', name: 'Công tắc đơn 1 chiều 16AX Vivace E (Trắng tràn viền)' },
+      'E8332L1LED_WE_G19': { code: 'KBN3216_1_WE', name: 'Công tắc đôi 1 chiều 16AX Vivace E (Trắng tràn viền)' },
+      'E8333L1LED_WE_G19': { code: 'KBN3316_1_WE', name: 'Công tắc ba 1 chiều 16AX Vivace E (Trắng tràn viền)' },
+      'E8334L1LED_WE_G19': { code: 'KBN3416_1_WE', name: 'Công tắc bốn 1 chiều 16AX Vivace E (Trắng tràn viền)' },
+      'E8331L2LED_WE_G19': { code: 'KBN3116_2_WE', name: 'Công tắc đơn 2 chiều 16AX Vivace E (Trắng tràn viền)' },
+      'E8332L2LED_WE_G19': { code: 'KBN3216_2_WE', name: 'Công tắc đôi 2 chiều 16AX Vivace E (Trắng tràn viền)' },
+      'E8333L2LED_WE_G19': { code: 'KBN3316_2_WE', name: 'Công tắc ba 2 chiều 16AX Vivace E (Trắng tràn viền)' },
+      'E8331D20N_WE_G19':  { code: 'KBN31D20N_WE', name: 'Công tắc đơn 2 cực 20A có LED Vivace E (BNL)' }
+    };
+
+    const CFG_KEY = 'qvilla_schneider_cfg_v1';
+    function loadCfg() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CFG_KEY) || '{}') || {};
+        if (saved.series && document.getElementById('cfg-sch-series')) document.getElementById('cfg-sch-series').value = saved.series;
+        if (saved.cabinet && document.getElementById('cfg-cabinet')) document.getElementById('cfg-cabinet').value = saved.cabinet;
+        if (saved.cb && document.getElementById('cfg-cb')) document.getElementById('cfg-cb').value = saved.cb;
+        if (typeof saved.disc === 'number' && document.getElementById('cfg-discount')) document.getElementById('cfg-discount').value = saved.disc;
+      } catch (_) {}
+    }
+
+    function getCfg() {
+      const series = document.getElementById('cfg-sch-series')?.value || 'hybrid_ve';
+      const cabinet = document.getElementById('cfg-cabinet')?.value || 'resi9_white';
+      const cb = document.getElementById('cfg-cb')?.value || 'easy9';
+      let disc = parseFloat(document.getElementById('cfg-discount')?.value);
+      if (isNaN(disc) || disc < 0) disc = 40;
+      if (disc > 60) disc = 60;
+      return { series, cabinet, cb, disc };
+    }
+
+    function saveCfgAndRender() {
+      const cfg = getCfg();
+      try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (_) {}
+      document.querySelectorAll('.disc-pill').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.disc) === cfg.disc);
+      });
+      renderShopeeCart();
+    }
+
+    function setDiscount(pct) {
+      const el = document.getElementById('cfg-discount');
+      if (el) el.value = pct;
+      saveCfgAndRender();
+    }
+
+    function pickCabinet(opt) {
+      const el = document.getElementById('cfg-cabinet');
+      if (el) el.value = opt;
+      saveCfgAndRender();
+      const tbl = document.getElementById('shopee-panel-cb-tbody');
+      if (tbl) tbl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function fmtVnd(n) {
+      if (n == null || isNaN(n)) return '—';
+      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' đ';
+    }
+
+    function fmtTr(n) {
+      return (n / 1000000).toFixed(2).replace('.', ',') + ' tr';
+    }
+
     function toggleBought(itemKey, checked) {
       if (checked) boughtMap[itemKey] = true; else delete boughtMap[itemKey];
       try { localStorage.setItem(BOUGHT_KEY, JSON.stringify(boughtMap)); } catch (_) {}
@@ -2804,10 +3353,27 @@
       renderShopeeCart();
     }
 
-    function getShopeeOutletsItems() {
+    function getDisplaySwitchItems(cfg) {
+      const base = getActiveBoqItems();
+      return base.map(it => {
+        if (it.brand === 'Schneider' && cfg.series === 'vivace_e' && VIVACE_E_SW_MAP[it.code]) {
+          const v = VIVACE_E_SW_MAP[it.code];
+          const listPrice = SCH_CATALOG_072026[v.code] || null;
+          const unitNet = listPrice ? Math.round(listPrice * (1 - cfg.disc / 100)) : null;
+          return { ...it, origCode: it.code, code: v.code, name: v.name, listPrice, unitNet };
+        }
+        const listPrice = it.brand === 'Schneider' ? (SCH_CATALOG_072026[it.code] || null) : null;
+        const unitNet = listPrice ? Math.round(listPrice * (1 - cfg.disc / 100)) : null;
+        return { ...it, origCode: it.code, listPrice, unitNet };
+      });
+    }
+
+    function getShopeeOutletsItems(cfg) {
       const addLavabo = document.getElementById('opt-lavabo-socket')?.checked || false;
       const stairFp1e = document.getElementById('opt-stair-fp1e')?.checked || false;
       const hasSmartStair = (currentPA === 'PA3') || (currentPA === 'PA2' && stairMode !== 'mech_sch');
+      const useVivaceOut = cfg && (cfg.series === 'hybrid_ve' || cfg.series === 'vivace_e');
+      const factor = cfg ? (1 - cfg.disc / 100) : 0.6;
 
       const wetQty = 15 + (addLavabo ? 3 : 0);
       const totalSockets = 74 + wetQty;
@@ -2816,29 +3382,43 @@
       else if (currentPA === 'PA3') blankQty = 6;
       const ceilingOutlets = 7 + ((hasSmartStair && stairFp1e) ? 4 : 0);
 
+      const sockCode = useVivaceOut ? 'KBNT426UEST_WE_G19' : 'E83426UES2_WE_G19';
+      const sockName = useVivaceOut
+        ? 'Bộ ổ cắm đôi 3 chấu 16A Vivace E (Trắng 86×86 tràn viền — rẻ gần nửa AvatarOn!)'
+        : 'Bộ ổ cắm đôi 3 chấu 16A AvatarOn có màn che (Màu Trắng)';
+      const sockList = SCH_CATALOG_072026[sockCode];
+
+      const lanCode = useVivaceOut ? 'KBN31RJ6_WE' : 'E8331RJS6_WE_G19';
+      const lanName = useVivaceOut
+        ? 'Bộ ổ cắm mạng LAN Cat6 đơn RJ45 Vivace E (Trắng 86×86 tràn viền)'
+        : 'Bộ ổ cắm mạng LAN Cat6 đơn RJ45 AvatarOn (Màu Trắng)';
+      const lanList = SCH_CATALOG_072026[lanCode];
+
       const list = [
         {
-          key: 'out-ues2', brand: 'Schneider', code: 'E83426UES2_WE_G19',
-          name: 'Bộ ổ cắm đôi 3 chấu 16A có màn che (Màu Trắng)',
+          key: 'out-ues2', brand: 'Schneider', code: sockCode,
+          name: sockName,
           qty: totalSockets, unit: 'cái',
+          listPrice: sockList, unitNet: Math.round(sockList * factor),
           loc: `Đếm chuẩn từ CĐ-03..06: <strong>74 cái khô</strong> (T1: 25 • T2: 23 • T3: 25 • Tum: 1) + <strong>${wetQty} cái khu ẩm/ngoài trời</strong> (T1: 6 • T2: 4 • T3: 2 • Tum: 3${addLavabo ? ' + 3 Lavabo WC' : ''}). <em>Mẹo: nên mua dư +2 cái dự phòng.</em>`
         },
         {
           key: 'out-wpbox', brand: 'Phụ kiện', code: 'Hộp chống nước 86×86 IP55',
-          name: 'Hộp nắp che chống nước vuông chuẩn 86×86mm (Trắng/Trong)',
-          qty: wetQty, unit: 'cái',
+          name: 'Hộp nắp che chống nước vuông chuẩn 86×86mm (Mua phổ thông — tránh E223R_TR 371k/cái)',
+          qty: wetQty, unit: 'cái', listPrice: null, unitNet: null,
           loc: `Bọc ngoài ổ cắm khu ẩm: 4 WC (8 ổ${addLavabo ? ' + 3 ổ Lavabo' : ''}) • Mặt tiền T1 (1) • Máy giặt & Sân sau bếp ướt/bơm SH T1 (3) • Sân thượng Tum (3).`
         },
         {
-          key: 'out-lan', brand: 'Schneider', code: 'E8331RJS6_WE_G19',
-          name: 'Bộ ổ cắm mạng LAN Cat6 đơn RJ45 (Màu Trắng)',
+          key: 'out-lan', brand: 'Schneider', code: lanCode,
+          name: lanName,
           qty: 10, unit: 'cái',
-          loc: 'Đếm chuẩn từ CĐ-08..10: T1 (2: TV Khách, PN Ông Bà) • T2 (4: Bàn phấn Master, TV Master, PN1, PN2) • T3 (4: 2 Bàn LV đôi, PN3, PN2).'
+          listPrice: lanList, unitNet: Math.round(lanList * factor),
+          loc: 'Đếm chuẩn từ CĐ-08..10: T1 (2: TV Khách, PN Ông Bà) • T2 (4: Bàn phấn Master, TV Master, PN1, PN2) • T3 (4: 2 Bàn LV đôi, PN3, PN4).'
         },
         {
           key: 'out-floor', brand: 'Âm sàn', code: 'Ổ cắm âm sàn đôi Inox',
           name: 'Bộ ổ cắm âm sàn đôi 3 chấu chống nước (SinoAmigo / Schneider)',
-          qty: 1, unit: 'bộ',
+          qty: 1, unit: 'bộ', listPrice: null, unitNet: null,
           loc: 'Giữa bàn ăn Tầng 1 (ký hiệu S1 +0.0M trên CĐ-03 — ăn lẩu/nướng tại bàn).'
         }
       ];
@@ -2846,16 +3426,16 @@
       if (blankQty > 0) {
         list.push({
           key: 'out-blank', brand: 'Schneider', code: 'E8330X_WE_G19',
-          name: 'Mặt che trơn vuông 86×86mm AvatarOn (Màu Trắng)',
-          qty: blankQty, unit: 'cái',
-          loc: `Đậy kín ${blankQty} đế âm phụ dư so với XHOME (cụm sảnh thang / ngoài cửa WC Master) — hoặc thay bằng ổ cắm đơn E83426UES2 nếu cần cắm máy hút bụi.`
+          name: 'Mặt che trơn vuông 86×86mm (Đặt đại lý hoặc dùng Vivace KB30_WE ~63k)',
+          qty: blankQty, unit: 'cái', listPrice: null, unitNet: null,
+          loc: `Đậy kín ${blankQty} đế âm phụ dư so với XHOME (cụm sảnh thang / ngoài cửa WC Master) — hoặc thay bằng ổ cắm đôi để cắm máy hút bụi.`
         });
       }
 
       list.push({
         key: 'out-ceil', brand: 'Ổ nổi trần', code: 'Ổ cắm nổi 220V Sino/Pana',
         name: 'Ổ cắm nổi 220V lắp ẩn trên trần thạch cao & hốc rèm',
-        qty: ceilingOutlets, unit: 'cái',
+        qty: ceilingOutlets, unit: 'cái', listPrice: null, unitNet: null,
         loc: `04 ổ đơn trần 4 WC (cắm củ sạc FP1E) + 02 ổ đôi hốc rèm 2 lớp (P.Khách T1 & Master T2) + 01 ổ đơn rèm cuốn T3${(hasSmartStair && stairFp1e) ? ' + 04 ổ đơn trần 4 sảnh thang (FP1E chạy điện)' : ''}.`
       });
 
@@ -2865,23 +3445,28 @@
     function getShopeeAqaraItems() {
       if (currentPA === 'PA1') return [];
       const stairFp1e = document.getElementById('opt-stair-fp1e')?.checked || false;
-      const all4Heaters = document.getElementById('opt-all4-heaters')?.checked || false;
+      const heaterQty = parseInt(document.getElementById('opt-heater-qty')?.value ?? '2', 10) || 0;
       const hasSmartStair = (currentPA === 'PA3') || (currentPA === 'PA2' && stairMode !== 'mech_sch');
 
-      const heaterQty = all4Heaters ? 4 : 2;
       const fp1eQty = 4 + ((hasSmartStair && stairFp1e) ? 4 : 0);
       const p1Qty = 1 + ((hasSmartStair && !stairFp1e) ? 5 : 0);
 
-      const list = [
-        {
+      const list = [];
+      if (heaterQty > 0) {
+        const heaterNotes = {
+          1: 'Mua trước 01 bộ cho WC T1 (Ông Bà); 3 WC còn lại chừa sẵn ô xương 305×605mm + dây 2×2.5mm² + ống Φ100 bịt kín đầu.',
+          2: 'Mua trước 02 bộ lắp cho WC T1 & WC Master T2 (2 WC phụ Chung T2 & T3 đã chừa sẵn dây 2.5mm² + ống Φ100 + ô trần 305×605mm để lắp sau).',
+          4: 'Đủ cả 4 buồng tắm kính (WC T1, WC Chung T2, WC Master T2, WC T3). Hỏi kỹ shop bản Quốc tế đã kèm khung trần 300×600mm!'
+        };
+        list.push({
           key: 'aq-heater', batch: 'Đợt 1 (Thô)', brand: 'Aqara',
           code: 'Aqara Heater T1 (Global)',
           name: 'Máy sưởi nhà tắm âm trần 2800W (kèm khung 300×600mm + BĐK không dây)',
           qty: heaterQty, unit: 'bộ',
-          loc: all4Heaters
-            ? 'Đủ cả 4 buồng tắm kính (WC T1, WC Chung T2, WC Master T2, WC T3). Hỏi kỹ shop bản Quốc tế đã kèm khung trần 300×600mm!'
-            : 'Mua trước 02 bộ lắp ngay cho WC T1 & WC Master T2 (2 WC phụ Chung T2 & T3 đã chừa sẵn dây 2.5mm² + ống Φ100 + ô trần 305×605mm để mua lắp sau).'
-        },
+          loc: heaterNotes[heaterQty] || ''
+        });
+      }
+      list.push(
         {
           key: 'aq-hub', batch: 'Đợt 2 (HT)', brand: 'Aqara',
           code: 'Aqara Hub M3 PoE (Global)',
@@ -2934,32 +3519,121 @@
           name: 'Cảm biến rò rỉ nước WL-S02D (Bản Quốc tế)',
           qty: 1, unit: 'cái',
           loc: 'Đặt dưới gầm chậu rửa / máy rửa bát Khu Bếp T1 báo rò nước qua điện thoại.'
-        },
-        {
-          key: 'aq-t2', batch: 'Đợt 2 (HT)', brand: 'Aqara',
-          code: 'Aqara Dual Relay T2 (Global)',
-          name: 'Module rơ-le 2 kênh Aqara T2 (Tiếp điểm khô — Bản Quốc tế)',
-          qty: 1, unit: 'bộ',
-          loc: 'Tích hợp đóng/mở Cổng tự động T1 trên điện thoại (nếu chọn Cầu thang cơ Schneider muốn nâng cấp cảm biến sau này thì mua thêm +03 bộ T2).'
         }
-      ];
+      );
       return list;
+    }
+
+    function getCabinetAndCbItems(cfg) {
+      const f = 1 - cfg.disc / 100;
+      const cabItems = [];
+      const cbItems = [];
+
+      // 1) 4 Cabinets
+      if (cfg.cabinet === 'resi9_white' || cfg.cabinet === 'resi9_smoke') {
+        const suf = cfg.cabinet === 'resi9_smoke' ? 'T' : '';
+        const doorLbl = cfg.cabinet === 'resi9_smoke' ? 'Cửa mờ khói' : 'Cửa trắng phẳng';
+        cabItems.push(
+          { key: 'cab-t1', group: 'Tủ điện', isSch: true, code: 'MIP22212' + suf, name: `Tủ âm tường Resi9 MP 24 module (2 hàng, ${doorLbl})`, qty: 1, unit: 'tủ', listPrice: 1761100, unitNet: Math.round(1761100 * f), loc: 'TĐ1 Tầng 1 — Vách khô sảnh đệm Bếp (294×377×98mm). Nếu gộp Tủ Tổng + TĐ1 nhiều át thì lên MIP22312 (36 mod).' },
+          { key: 'cab-t23', group: 'Tủ điện', isSch: true, code: 'MIP22118' + suf, name: `Tủ âm tường Resi9 MP 18 module (1 hàng, ${doorLbl})`, qty: 2, unit: 'tủ', listPrice: 1597200, unitNet: Math.round(1597200 * f), loc: 'TĐ2 Tầng 2 & TĐ3 Tầng 3 — Vách khô cuối Hành lang Đông (402×252×98mm, dư 4–6 cực). Lưu ý đóng lưới trát lưng tường 110mm!' },
+          { key: 'cab-tum', group: 'Tủ điện', isSch: true, code: 'MIP22112' + suf, name: `Tủ âm tường Resi9 MP 12 module (1 hàng, ${doorLbl})`, qty: 1, unit: 'tủ', listPrice: 1043900, unitNet: Math.round(1043900 * f), loc: 'TĐ4 Tầng Tum — Trong Phòng Kho cạnh cụm Tủ Solar (294×252×98mm).' }
+        );
+      } else if (cfg.cabinet === 'hawee') {
+        cabItems.push(
+          { key: 'cab-t1', group: 'Tủ điện', isSch: false, code: 'Hawee 24M (Đế thép)', name: 'Tủ âm tường Hawee 24 module 2 hàng (Đế tôn + Nắp khói PRESS)', qty: 1, unit: 'tủ', listPrice: null, unitNet: 1080000, isEst: true, loc: 'TĐ1 Tầng 1 — Mẫu thợ điện khuyên dùng (ước tính giá thực tế ~1,03–1,15tr, đế thép cực cứng, gắn vừa 100% CB Schneider/Pana).' },
+          { key: 'cab-t23', group: 'Tủ điện', isSch: false, code: 'Hawee 18M (Đế thép)', name: 'Tủ âm tường Hawee 18 module 1 hàng (Đế tôn + Nắp khói PRESS)', qty: 2, unit: 'tủ', listPrice: null, unitNet: 635000, isEst: true, loc: 'TĐ2 Tầng 2 & TĐ3 Tầng 3 — Có sẵn thước thủy nivo cân bằng & 2 thanh đồng N/PE (~600k–680k/tủ).' },
+          { key: 'cab-tum', group: 'Tủ điện', isSch: false, code: 'Hawee 12M (Đế thép)', name: 'Tủ âm tường Hawee 12 module 1 hàng (Đế tôn + Nắp khói PRESS)', qty: 1, unit: 'tủ', listPrice: null, unitNet: 410000, isEst: true, loc: 'TĐ4 Tầng Tum — Trong Phòng Kho cạnh Tủ Solar (~375k–450k/tủ).' }
+        );
+      } else if (cfg.cabinet === 'pana_bqdx') {
+        cabItems.push(
+          { key: 'cab-t1', group: 'Tủ điện', isSch: false, code: 'BQDX24T11AV', name: 'Tủ âm tường Panasonic Level Art 24 đường (Mặt trắng, cửa đen bóng)', qty: 1, unit: 'tủ', listPrice: 2589000, unitNet: 1810000, isEst: true, loc: 'TĐ1 Tầng 1 — Đế thép sâu 95mm (ước tính sau CK Panasonic ~30%).' },
+          { key: 'cab-t23', group: 'Tủ điện', isSch: false, code: 'BQDX16T11AV', name: 'Tủ âm tường Panasonic Level Art 16 đường (Mặt trắng, cửa đen bóng)', qty: 2, unit: 'tủ', listPrice: 1450000, unitNet: 1050000, isEst: true, loc: 'TĐ2 & TĐ3 — Lưu ý chỉ có cỡ 16 đường (1 hàng); nếu nhiều át cần lên 24 đường.' },
+          { key: 'cab-tum', group: 'Tủ điện', isSch: false, code: 'BQDX12T11AV', name: 'Tủ âm tường Panasonic Level Art 12 đường (Mặt trắng, cửa đen bóng)', qty: 1, unit: 'tủ', listPrice: 1280000, unitNet: 920000, isEst: true, loc: 'TĐ4 Tầng Tum — Trong Phòng Kho.' }
+        );
+      } else {
+        cabItems.push(
+          { key: 'cab-t1', group: 'Tủ điện', isSch: false, code: 'NDP126', name: 'Tủ âm tường Nanoco 18–26 đường (Mặt tôn lộ 4 ốc, đế thép 58mm)', qty: 1, unit: 'tủ', listPrice: 790000, unitNet: 570000, isEst: true, loc: 'TĐ1 Tầng 1 — Dòng bình dân rẻ nhất (ước tính sau CK ~28%).' },
+          { key: 'cab-t23', group: 'Tủ điện', isSch: false, code: 'NDP120', name: 'Tủ âm tường Nanoco 12–20 đường (Mặt tôn lộ 4 ốc, đế thép 58mm)', qty: 2, unit: 'tủ', listPrice: 550000, unitNet: 400000, isEst: true, loc: 'TĐ2 Tầng 2 & TĐ3 Tầng 3 — Đế mỏng 58mm, nắp nhựa khói lật lên.' },
+          { key: 'cab-tum', group: 'Tủ điện', isSch: false, code: 'NDP114', name: 'Tủ âm tường Nanoco 10–14 đường (Mặt tôn lộ 4 ốc, đế thép 58mm)', qty: 1, unit: 'tủ', listPrice: 330000, unitNet: 240000, isEst: true, loc: 'TĐ4 Tầng Tum — Trong Phòng Kho.' }
+        );
+      }
+
+      // 2) Estimated ~36 CB + 1 SPD (matching CĐ-29 & Q Villa 1-phase 220V specs)
+      if (cfg.cb === 'easy9') {
+        cbItems.push(
+          { key: 'cb-main', group: 'CB Easy9', isSch: true, code: 'EZ9F34263', name: 'MCB 2P 63A 4.5kA Easy9 (Át tổng nhà)', qty: 1, unit: 'cái', listPrice: 524700, unitNet: Math.round(524700 * f), loc: 'Tủ Tổng Tầng 1 (nguồn 1 pha 220V, cáp 2×16mm²).' },
+          { key: 'cb-flr', group: 'CB Easy9', isSch: true, code: 'EZ9F34240', name: 'MCB 2P 40A 4.5kA Easy9 (Át tổng từng tầng T2, T3, Tum)', qty: 3, unit: 'cái', listPrice: 316800, unitNet: Math.round(316800 * f), loc: 'Đầu vào TĐ2, TĐ3, TĐ4 (chia từ Tủ Tổng).' },
+          { key: 'cb-1p', group: 'CB Easy9', isSch: true, code: 'EZ9F34110..132', name: 'MCB 1P 4.5kA Easy9 (10A Đèn • 16A/20A Ổ & ĐH & Sưởi T1 • 32A Bếp)', qty: 24, unit: 'cái', listPrice: 112200, unitNet: Math.round(112200 * f), loc: 'Phân bổ nhánh 4 tầng (đồng giá 10A/16A/20A/25A/32A — chốt SL chính xác theo tờ CĐ-22..24).' },
+          { key: 'cb-rcbo20', group: 'CB Easy9', isSch: true, code: 'EZ9D33620', name: 'Easy9 Slim RCBO 1P+N 20A 30mA (Rộng đúng 1 module 18mm!)', qty: 6, unit: 'cái', listPrice: 900900, unitNet: Math.round(900900 * f), loc: '04 Bình nóng lạnh 4 WC + 02 lộ ổ cắm chống ẩm (WC / Sân thượng Tum) — cực gọn tủ!' },
+          { key: 'cb-rcbo32', group: 'CB Easy9', isSch: true, code: 'EZ9D33632', name: 'Easy9 Slim RCBO 1P+N 32A 30mA (Rộng đúng 1 module 18mm!)', qty: 2, unit: 'cái', listPrice: 1057100, unitNet: Math.round(1057100 * f), loc: '01 lộ Giặt sấy & Bếp phụ Sân sau T1 + 01 lộ Ổ cắm Bếp T1.' },
+          { key: 'cb-spd', group: 'SPD', isSch: true, code: 'EZ9L33620', name: 'Chống sét lan truyền SPD Easy9 1P+N 20kA (Loại 2)', qty: 1, unit: 'bộ', listPrice: 1454200, unitNet: Math.round(1454200 * f), loc: 'Lắp ngay cạnh Át tổng 63A Tầng 1, nối dây tiếp địa PE ≥ 4mm² xuống cọc tiếp địa.' }
+        );
+      } else if (cfg.cb === 'acti9_mix') {
+        cbItems.push(
+          { key: 'cb-main', group: 'CB Acti9', isSch: true, code: 'A9K24263', name: 'MCB 2P 63A 6kA Acti9 iK60N (Át tổng 6kA siêu bền)', qty: 1, unit: 'cái', listPrice: 1002100, unitNet: Math.round(1002100 * f), loc: 'Tủ Tổng Tầng 1 — Dòng cắt 6kA bảo vệ trục chính.' },
+          { key: 'cb-flr', group: 'CB Acti9', isSch: true, code: 'A9K24240', name: 'MCB 2P 40A 6kA Acti9 iK60N (Át tổng từng tầng T2, T3, Tum)', qty: 3, unit: 'cái', listPrice: 716100, unitNet: Math.round(716100 * f), loc: 'Đầu vào TĐ2, TĐ3, TĐ4 — Dòng cắt 6kA.' },
+          { key: 'cb-1p', group: 'CB Acti9', isSch: true, code: 'A9K27110..132', name: 'MCB 1P 6kA Acti9 iK60N (10A / 16A / 20A / 25A / 32A)', qty: 24, unit: 'cái', listPrice: 213400, unitNet: Math.round(213400 * f), loc: 'Toàn bộ nhánh Đèn, Ổ cắm, Điều hòa, Bếp, Máy sưởi T1 trên 4 tầng (đạt chuẩn 6kA).' },
+          { key: 'cb-rcbo20', group: 'CB Easy9', isSch: true, code: 'EZ9D33620', name: 'Easy9 Slim RCBO 1P+N 20A 30mA (1 module — tránh tốn 1,6tr/cái Acti9)', qty: 6, unit: 'cái', listPrice: 900900, unitNet: Math.round(900900 * f), loc: '04 Bình nóng lạnh 4 WC + 02 lộ ổ cắm khu ẩm.' },
+          { key: 'cb-rcbo32', group: 'CB Easy9', isSch: true, code: 'EZ9D33632', name: 'Easy9 Slim RCBO 1P+N 32A 30mA (1 module)', qty: 2, unit: 'cái', listPrice: 1057100, unitNet: Math.round(1057100 * f), loc: '01 lộ Giặt sấy & Bếp phụ Sân sau + 01 lộ Bếp T1.' },
+          { key: 'cb-spd', group: 'SPD', isSch: true, code: 'EZ9L33620', name: 'Chống sét lan truyền SPD Easy9 1P+N 20kA (Loại 2)', qty: 1, unit: 'bộ', listPrice: 1454200, unitNet: Math.round(1454200 * f), loc: 'Lắp cạnh Át tổng 63A Tầng 1.' }
+        );
+      } else if (cfg.cb === 'pana_cb') {
+        cbItems.push(
+          { key: 'cb-main', group: 'CB Pana', isSch: false, code: 'BBD2632CNV', name: 'MCB 2P 63A 6kA Panasonic BBD (Át tổng 6kA)', qty: 1, unit: 'cái', listPrice: 438000, unitNet: 306600, isEst: true, loc: 'Tủ Tổng Tầng 1 (ước tính sau CK Panasonic ~30%, cài chuẩn thanh DIN).' },
+          { key: 'cb-flr', group: 'CB Pana', isSch: false, code: 'BBD2402CNV', name: 'MCB 2P 40A 6kA Panasonic BBD (Át tổng các tầng)', qty: 3, unit: 'cái', listPrice: 265000, unitNet: 185500, isEst: true, loc: 'Đầu vào TĐ2, TĐ3, TĐ4 (6kA chuẩn Nhật).' },
+          { key: 'cb-1p', group: 'CB Pana', isSch: false, code: 'BBD1101..1321CNV', name: 'MCB 1P 6kA Panasonic BBD (10A / 16A / 20A / 32A)', qty: 24, unit: 'cái', listPrice: 92500, unitNet: 64750, isEst: true, loc: 'Toàn bộ nhánh 4 tầng — giá ngang Easy9 nhưng đạt sẵn dòng cắt 6kA!' },
+          { key: 'cb-rcbo20', group: 'CB Pana', isSch: false, code: 'BBDE22031CNV', name: 'RCBO 2P 20A 6kA 30mA Panasonic BBDE (Chiếm 2 module)', qty: 6, unit: 'cái', listPrice: 740000, unitNet: 520000, isEst: true, loc: '04 Bình nóng lạnh + 02 ổ khu ẩm (lưu ý chiếm 2 mod nên tủ phải rộng).' },
+          { key: 'cb-rcbo32', group: 'CB Pana', isSch: false, code: 'BBDE23231CNV', name: 'RCBO 2P 32A 6kA 30mA Panasonic BBDE (Chiếm 2 module)', qty: 2, unit: 'cái', listPrice: 780000, unitNet: 545000, isEst: true, loc: '01 Giặt sấy Sân sau + 01 Ổ cắm Bếp T1.' },
+          { key: 'cb-spd', group: 'SPD', isSch: true, code: 'EZ9L33620', name: 'Chống sét lan truyền SPD Schneider Easy9 1P+N 20kA', qty: 1, unit: 'bộ', listPrice: 1454200, unitNet: Math.round(1454200 * f), loc: 'Vẫn nên dùng SPD của Schneider lắp cạnh Át tổng T1.' }
+        );
+      } else {
+        cbItems.push(
+          { key: 'cb-main', group: 'CB Acti9', isSch: true, code: 'A9F74263', name: 'MCB 2P 63A 6kA Acti9 iC60N (VisiTrip báo đỏ sự cố)', qty: 1, unit: 'cái', listPrice: 1243000, unitNet: Math.round(1243000 * f), loc: 'Tủ Tổng Tầng 1 — Cao cấp nhất.' },
+          { key: 'cb-flr', group: 'CB Acti9', isSch: true, code: 'A9F74240', name: 'MCB 2P 40A 6kA Acti9 iC60N (VisiTrip)', qty: 3, unit: 'cái', listPrice: 843700, unitNet: Math.round(843700 * f), loc: 'Đầu vào TĐ2, TĐ3, TĐ4.' },
+          { key: 'cb-1p', group: 'CB Acti9', isSch: true, code: 'A9F74110..125', name: 'MCB 1P 6kA Acti9 iC60N (VisiTrip — 10A/16A/20A/25A)', qty: 24, unit: 'cái', listPrice: 257400, unitNet: Math.round(257400 * f), loc: 'Toàn bộ nhánh 4 tầng (32A giá NY 308k).' },
+          { key: 'cb-rcbo20', group: 'CB Acti9', isSch: true, code: 'A9D31620', name: 'RCBO 1P+N 20A 6kA 30mA Acti9', qty: 6, unit: 'cái', listPrice: 2667500, unitNet: Math.round(2667500 * f), loc: '04 BNL + 02 khu ẩm (đắt gấp 3 lần Easy9/Pana!).' },
+          { key: 'cb-rcbo32', group: 'CB Acti9', isSch: true, code: 'A9D31632', name: 'RCBO 1P+N 32A 6kA 30mA Acti9', qty: 2, unit: 'cái', listPrice: 2923800, unitNet: Math.round(2923800 * f), loc: 'Sân sau & Bếp T1.' },
+          { key: 'cb-spd', group: 'SPD Acti9', isSch: true, code: 'A9L15692', name: 'Chống sét lan truyền SPD Acti9 iPF K 1P+N 20kA', qty: 1, unit: 'bộ', listPrice: 4301000, unitNet: Math.round(4301000 * f), loc: 'Lắp cạnh Át tổng T1.' }
+        );
+      }
+
+      return { cabItems, cbItems };
     }
 
     function renderShopeeCart() {
       const m = getActiveMeta();
-      const swItems = getActiveBoqItems();
-      const outItems = getShopeeOutletsItems();
+      const cfg = getCfg();
+      const swItems = getDisplaySwitchItems(cfg);
+      const origSwItems = getActiveBoqItems();
+      const outItems = getShopeeOutletsItems(cfg);
       const aqItems = getShopeeAqaraItems();
+      const { cabItems, cbItems } = getCabinetAndCbItems(cfg);
+
+      const noteDisc = document.getElementById('note-disc-pct');
+      if (noteDisc) noteDisc.textContent = cfg.disc + '%';
+
+      // Highlight selected panel card in 4D gallery
+      const resi9Total4 = Math.round((1761100 + 2 * 1597200 + 1043900) * (1 - cfg.disc / 100));
+      const resi9CardPrice = document.getElementById('card-price-resi9');
+      if (resi9CardPrice) resi9CardPrice.textContent = `4 tủ: ${fmtTr(resi9Total4)} (CK ${cfg.disc}%)`;
+      document.querySelectorAll('.panel-card').forEach(card => {
+        const opt = card.dataset.panelOpt;
+        const isSel = (opt === cfg.cabinet) || (opt === 'resi9_white' && cfg.cabinet === 'resi9_smoke');
+        card.classList.toggle('selected-panel', isSel);
+      });
 
       let totalTracked = 0, totalBought = 0;
 
-      // 4A. Switches table (Web with checkboxes + Print-clean without checkboxes)
-      let aqTotal = 0, schTotal = 0;
+      // 4A. Switches table (Web with checkboxes & Schneider CK pricing; Print stays price-free!)
+      let aqTotal = 0, schTotal = 0, schSwNet = 0, schSwList = 0;
       const webSwRows = swItems.map((it, idx) => {
         if (it.brand === 'Aqara') aqTotal += it.qty; else schTotal += it.qty;
+        if (it.unitNet) {
+          schSwNet += it.unitNet * it.qty;
+          schSwList += (it.listPrice || 0) * it.qty;
+        }
         const bCls = it.brand === 'Aqara' ? 'bg-aqara' : 'bg-sch1';
-        const key = 'sw-' + it.code;
+        const key = 'sw-' + it.origCode;
         const isBought = !!boughtMap[key];
         totalTracked++; if (isBought) totalBought++;
         return `<tr class="${isBought ? 'bought-row' : ''}">
@@ -2969,20 +3643,25 @@
           <td><code>${it.code}</code></td>
           <td><strong>${it.name}</strong></td>
           <td style="font-weight:900;font-size:0.95rem;color:${it.brand === 'Aqara' ? '#34d399' : '#93c5fd'};">${String(it.qty).padStart(2, '0')} cái</td>
+          <td class="price-col" style="color:#cbd5e1;">${it.unitNet ? fmtVnd(it.unitNet) : '<span style="color:#64748b;">Săn Shopee</span>'}</td>
+          <td class="price-col" style="font-weight:800;color:${it.unitNet ? '#93c5fd' : '#64748b'};">${it.unitNet ? fmtVnd(it.unitNet * it.qty) : '—'}</td>
           <td>${it.loc}</td>
         </tr>`;
       }).join('');
 
+      const seriesLbl = cfg.series === 'vivace_e' ? 'Schneider Vivace E' : 'Schneider AvatarOn';
       document.getElementById('boq-tbody').innerHTML = webSwRows + `
         <tr class="summary-row">
-          <td colspan="5">TỔNG CỘNG CÔNG TẮC 4 TẦNG (${m.short})</td>
+          <td colspan="5">TỔNG CÔNG TẮC 4 TẦNG (${m.short})</td>
           <td>${aqTotal + schTotal} mặt</td>
-          <td>Gồm <strong>${aqTotal} mặt Aqara</strong> + <strong>${schTotal} mặt Schneider AvatarOn</strong> (khớp 100% đế vuông 86×86mm sâu ≥ 50mm đã chôn)</td>
+          <td class="price-col" style="font-size:0.74rem;color:#94a3b8;">CK ${cfg.disc}%</td>
+          <td class="price-col" style="color:#34d399;font-size:0.92rem;">${fmtVnd(schSwNet)}</td>
+          <td><strong>${aqTotal} Aqara</strong> + <strong>${schTotal} ${seriesLbl}</strong> (Riêng phần Schneider: NY ${fmtVnd(schSwList)} → sau CK ${cfg.disc}% = <strong>${fmtVnd(schSwNet)}</strong>)</td>
         </tr>
       `;
 
-      // Print-safe Page 1 BOQ (no checkboxes, no Apple color emojis!)
-      const printSwRows = swItems.map((it, idx) => {
+      // Print-safe Page 1 BOQ (no checkboxes, NO PRICES, no Apple color emojis!)
+      const printSwRows = origSwItems.map((it, idx) => {
         const bCls = it.brand === 'Aqara' ? 'bg-aqara' : 'bg-sch1';
         return `<tr>
           <td><strong>${idx + 1}</strong></td>
@@ -3025,11 +3704,16 @@
       `;
 
       // 4B. Schneider Outlets & LAN table
+      let schOutNet = 0, schOutList = 0;
       const outEl = document.getElementById('shopee-outlets-tbody');
       if (outEl) {
-        outEl.innerHTML = outItems.map((it, idx) => {
+        const outRows = outItems.map((it, idx) => {
           const isBought = !!boughtMap[it.key];
           totalTracked++; if (isBought) totalBought++;
+          if (it.unitNet) {
+            schOutNet += it.unitNet * it.qty;
+            schOutList += (it.listPrice || 0) * it.qty;
+          }
           const bCls = it.brand === 'Schneider' ? 'bg-sch1' : 'bg-sch2';
           return `<tr class="${isBought ? 'bought-row' : ''}">
             <td style="text-align:center;"><input type="checkbox" class="buy-chk" ${isBought ? 'checked' : ''} onchange="toggleBought('${it.key}', this.checked)" aria-label="Đã mua ${it.code}"></td>
@@ -3038,9 +3722,20 @@
             <td><code>${it.code}</code></td>
             <td><strong>${it.name}</strong></td>
             <td style="font-weight:900;font-size:0.95rem;color:#93c5fd;">${String(it.qty).padStart(2, '0')} ${it.unit}</td>
+            <td class="price-col" style="color:#cbd5e1;">${it.unitNet ? fmtVnd(it.unitNet) : '<span style="color:#64748b;">Mua lẻ</span>'}</td>
+            <td class="price-col" style="font-weight:800;color:${it.unitNet ? '#93c5fd' : '#64748b'};">${it.unitNet ? fmtVnd(it.unitNet * it.qty) : '—'}</td>
             <td>${it.loc}</td>
           </tr>`;
         }).join('');
+        const outSeriesLbl = (cfg.series === 'hybrid_ve' || cfg.series === 'vivace_e') ? 'Vivace E (86×86 tràn viền)' : 'AvatarOn (_WE_G19)';
+        outEl.innerHTML = outRows + `
+          <tr class="summary-row">
+            <td colspan="6">TỔNG Ổ CẮM + LAN SCHNEIDER (${outSeriesLbl})</td>
+            <td class="price-col" style="font-size:0.74rem;color:#94a3b8;">CK ${cfg.disc}%</td>
+            <td class="price-col" style="color:#34d399;font-size:0.92rem;">${fmtVnd(schOutNet)}</td>
+            <td>Niêm yết Catalog 07-2026: ${fmtVnd(schOutList)} → sau CK ${cfg.disc}%: <strong>${fmtVnd(schOutNet)}</strong> (tiết kiệm ${fmtVnd(schOutList - schOutNet)})</td>
+          </tr>
+        `;
       }
 
       // 4C. Aqara Ecosystem table
@@ -3067,31 +3762,127 @@
         }
       }
 
+      // 4D. 4 Recessed Cabinets + ~36 CB + 1 SPD table
+      let cabTotalNet = 0, cbTotalNet = 0;
+      const panelCbEl = document.getElementById('shopee-panel-cb-tbody');
+      const allPanelCb = [...cabItems, ...cbItems];
+      if (panelCbEl) {
+        let html4d = `<tr class="floor-divider"><td colspan="9">PHẦN 1 — 04 TỦ ĐIỆN ÂM TƯỜNG (TĐ1: 24M • TĐ2: 18M • TĐ3: 18M • TĐ4: 12M)</td></tr>`;
+        cabItems.forEach((it, idx) => {
+          const isBought = !!boughtMap[it.key];
+          totalTracked++; if (isBought) totalBought++;
+          const sub = it.unitNet * it.qty;
+          cabTotalNet += sub;
+          html4d += `<tr class="${isBought ? 'bought-row' : ''}">
+            <td style="text-align:center;"><input type="checkbox" class="buy-chk" ${isBought ? 'checked' : ''} onchange="toggleBought('${it.key}', this.checked)"></td>
+            <td><strong>${idx + 1}</strong></td>
+            <td><span class="mini-badge ${it.isSch ? 'bg-sch1' : 'bg-mixed'}">${it.group}</span></td>
+            <td><code>${it.code}</code></td>
+            <td><strong>${it.name}</strong></td>
+            <td style="font-weight:900;color:#6ee7b7;">${String(it.qty).padStart(2, '0')} ${it.unit}</td>
+            <td class="price-col" style="color:#cbd5e1;">${it.isEst ? '~' : ''}${fmtVnd(it.unitNet)}</td>
+            <td class="price-col" style="font-weight:800;color:#6ee7b7;">${it.isEst ? '~' : ''}${fmtVnd(sub)}</td>
+            <td>${it.loc}</td>
+          </tr>`;
+        });
+        html4d += `<tr class="floor-divider"><td colspan="9">PHẦN 2 — BỘ APTOMAT (ƯỚC TÍNH ~36 CB THEO CĐ-29) &amp; CHỐNG SÉT LAN TRUYỀN SPD 1P+N</td></tr>`;
+        cbItems.forEach((it, idx) => {
+          const isBought = !!boughtMap[it.key];
+          totalTracked++; if (isBought) totalBought++;
+          const sub = it.unitNet * it.qty;
+          cbTotalNet += sub;
+          html4d += `<tr class="${isBought ? 'bought-row' : ''}">
+            <td style="text-align:center;"><input type="checkbox" class="buy-chk" ${isBought ? 'checked' : ''} onchange="toggleBought('${it.key}', this.checked)"></td>
+            <td><strong>${cabItems.length + idx + 1}</strong></td>
+            <td><span class="mini-badge ${it.isSch ? 'bg-aqara' : 'bg-sch2'}">${it.group}</span></td>
+            <td><code>${it.code}</code></td>
+            <td><strong>${it.name}</strong></td>
+            <td style="font-weight:900;color:#93c5fd;">${String(it.qty).padStart(2, '0')} ${it.unit}</td>
+            <td class="price-col" style="color:#cbd5e1;">${it.isEst ? '~' : ''}${fmtVnd(it.unitNet)}</td>
+            <td class="price-col" style="font-weight:800;color:#93c5fd;">${it.isEst ? '~' : ''}${fmtVnd(sub)}</td>
+            <td>${it.loc}</td>
+          </tr>`;
+        });
+        html4d += `<tr class="summary-row">
+          <td colspan="6">TỔNG 04 TỦ ĐIỆN ÂM TƯỜNG + ~36 CB + 01 SPD</td>
+          <td class="price-col" style="font-size:0.74rem;color:#94a3b8;">4 tủ: ${fmtTr(cabTotalNet)}</td>
+          <td class="price-col" style="color:#34d399;font-size:0.94rem;">${fmtVnd(cabTotalNet + cbTotalNet)}</td>
+          <td>Gồm <strong>4 tủ (${fmtVnd(cabTotalNet)})</strong> + <strong>CB &amp; SPD (${fmtVnd(cbTotalNet)})</strong>. <em>Kiểm tra lại số lượng từng nhánh trên tờ CĐ-22..24 trước khi xuất kho!</em></td>
+        </tr>`;
+        panelCbEl.innerHTML = html4d;
+      }
+
+      // Live Budget Summary Bar (on-screen only)
+      const grandTotal = schSwNet + schOutNet + cabTotalNet + cbTotalNet;
+      const bar = document.getElementById('budget-summary-bar');
+      if (bar) {
+        const seriesShort = cfg.series === 'avataron' ? 'Full AvatarOn' : (cfg.series === 'hybrid_ve' ? 'CT AvatarOn + Ổ Vivace E' : 'Full Vivace E');
+        const cabNames = { resi9_white: 'Resi9 MP Trắng', resi9_smoke: 'Resi9 MP Mờ T', hawee: 'Hawee Đế thép', pana_bqdx: 'Pana BQDX', nanoco_ndp: 'Nanoco NDP' };
+        const cbNames = { easy9: 'Easy9 Slim RCBO', acti9_mix: 'MCB Acti9 + Easy9 RCBO', pana_cb: 'Panasonic 6kA + SPD', acti9_full: 'Full Acti9 cao cấp' };
+        bar.innerHTML = `
+          <div class="budget-kpi">
+            <span class="budget-kpi-lbl">1. Công Tắc Schneider (${schTotal} mặt)</span>
+            <span class="budget-kpi-val">${fmtVnd(schSwNet)}</span>
+            <span class="budget-kpi-sub">${cfg.series === 'vivace_e' ? 'Vivace E' : 'AvatarOn'} • CK ${cfg.disc}% (đã VAT)</span>
+          </div>
+          <div class="budget-kpi">
+            <span class="budget-kpi-lbl">2. Ổ Cắm &amp; LAN Schneider</span>
+            <span class="budget-kpi-val">${fmtVnd(schOutNet)}</span>
+            <span class="budget-kpi-sub">${cfg.series === 'avataron' ? 'AvatarOn' : 'Vivace E (-13,4tr!)'} • CK ${cfg.disc}%</span>
+          </div>
+          <div class="budget-kpi">
+            <span class="budget-kpi-lbl">3. 04 Tủ Điện Âm Tường</span>
+            <span class="budget-kpi-val">${fmtVnd(cabTotalNet)}</span>
+            <span class="budget-kpi-sub">${cabNames[cfg.cabinet]} (24+18+18+12M)</span>
+          </div>
+          <div class="budget-kpi">
+            <span class="budget-kpi-lbl">4. ~36 CB + 01 SPD Chống Sét</span>
+            <span class="budget-kpi-val">${fmtVnd(cbTotalNet)}</span>
+            <span class="budget-kpi-sub">${cbNames[cfg.cb]}</span>
+          </div>
+          <div class="budget-kpi total">
+            <span class="budget-kpi-lbl">👉 TỔNG DỰ TOÁN ĐIỆN SCHNEIDER / TỦ &amp; CB</span>
+            <span class="budget-kpi-val">${fmtVnd(grandTotal)}</span>
+            <span class="budget-kpi-sub">${seriesShort} • Chưa gồm Aqara &amp; phụ kiện lẻ</span>
+          </div>
+        `;
+      }
+
       const prog = document.getElementById('shop-progress-pill');
       if (prog) prog.textContent = `Đã săn: ${totalBought} / ${totalTracked} mã`;
     }
 
     function copyShopeeList() {
       const m = getActiveMeta();
-      const swItems = getActiveBoqItems();
-      const outItems = getShopeeOutletsItems();
+      const cfg = getCfg();
+      const swItems = getDisplaySwitchItems(cfg);
+      const outItems = getShopeeOutletsItems(cfg);
       const aqItems = getShopeeAqaraItems();
+      const { cabItems, cbItems } = getCabinetAndCbItems(cfg);
 
       const lines = [
-        `GIỎ HÀNG SĂN SALE SHOPEE — BIỆT THỰ Q VILLA (${m.short})`,
-        `==================================================`,
+        `DANH SÁCH VẬT TƯ ĐIỆN & SMARTHOME — BIỆT THỰ Q VILLA (${m.short})`,
+        `Áp dụng Bảng giá Schneider 07-2026 (Đã VAT) • Chiết khấu đại lý: ${cfg.disc}%`,
+        `====================================================================`,
         ``,
-        `1. CÔNG TẮC TƯỜNG (SCHNEIDER AVATARON TRẮNG _WE_G19 + AQARA GLOBAL CÓ N):`
+        `1. CÔNG TẮC TƯỜNG (SCHNEIDER TRẮNG + AQARA GLOBAL CÓ N):`
       ];
       swItems.forEach(it => {
-        lines.push(`- ${String(it.qty).padStart(2, '0')} cái | ${it.brand} | ${it.code} (${it.name})`);
+        const pStr = it.unitNet ? ` | ~${fmtVnd(it.unitNet * it.qty)} (CK ${cfg.disc}%)` : '';
+        lines.push(`- ${String(it.qty).padStart(2, '0')} cái | ${it.brand} | ${it.code} (${it.name})${pStr}`);
       });
-      lines.push(``, `2. Ổ CẮM, Ổ MẠNG LAN CAT6 & PHỤ KIỆN SCHNEIDER (ĐẾM CHUẨN CĐ-03..10):`);
+      lines.push(``, `2. Ổ CẮM, Ổ MẠNG LAN CAT6 & PHỤ KIỆN (ĐẾM CHUẨN CĐ-03..10):`);
       outItems.forEach(it => {
-        lines.push(`- ${String(it.qty).padStart(2, '0')} ${it.unit} | ${it.code} — ${it.name}`);
+        const pStr = it.unitNet ? ` | ~${fmtVnd(it.unitNet * it.qty)} (CK ${cfg.disc}%)` : '';
+        lines.push(`- ${String(it.qty).padStart(2, '0')} ${it.unit} | ${it.code} — ${it.name}${pStr}`);
+      });
+      lines.push(``, `3. 04 TỦ ĐIỆN ÂM TƯỜNG & APTOMAT (~36 CB + 01 SPD):`);
+      [...cabItems, ...cbItems].forEach(it => {
+        const pStr = it.unitNet ? ` | ${it.isEst ? '~' : ''}${fmtVnd(it.unitNet * it.qty)}` : '';
+        lines.push(`- ${String(it.qty).padStart(2, '0')} ${it.unit} | ${it.code} — ${it.name}${pStr}`);
       });
       if (aqItems.length > 0) {
-        lines.push(``, `3. HỆ SINH THÁI AQARA QUỐC TẾ (GLOBAL):`);
+        lines.push(``, `4. HỆ SINH THÁI AQARA QUỐC TẾ (GLOBAL):`);
         aqItems.forEach(it => {
           lines.push(`- [${it.batch}] ${String(it.qty).padStart(2, '0')} ${it.unit} | ${it.code} — ${it.name}`);
         });
@@ -3100,13 +3891,13 @@
       const btn = document.getElementById('btn-copy-shopee');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(() => {
-          if (btn) { btn.textContent = '✅ Đã copy danh sách!'; setTimeout(() => { btn.textContent = '📋 Copy Danh Sách Săn Sale'; }, 2200); }
+          if (btn) { btn.textContent = '✅ Đã copy danh sách!'; setTimeout(() => { btn.textContent = '📋 Copy Danh Sách Gửi Đại Lý / Săn Sale'; }, 2200); }
         });
       } else {
         const ta = document.createElement('textarea');
         ta.value = txt; document.body.appendChild(ta); ta.select();
         document.execCommand('copy'); document.body.removeChild(ta);
-        if (btn) { btn.textContent = '✅ Đã copy danh sách!'; setTimeout(() => { btn.textContent = '📋 Copy Danh Sách Săn Sale'; }, 2200); }
+        if (btn) { btn.textContent = '✅ Đã copy danh sách!'; setTimeout(() => { btn.textContent = '📋 Copy Danh Sách Gửi Đại Lý / Săn Sale'; }, 2200); }
       }
     }
 
@@ -3133,7 +3924,7 @@
     function renderAll() {
       const m = getActiveMeta();
       document.getElementById('floorplan-heading').textContent = 'Mặt Bằng Bố Trí Công Tắc & Đế Âm — ' + m.name;
-      document.getElementById('boq-heading').textContent = 'Giỏ Hàng Săn Sale Shopee (Công Tắc • Ổ Cắm • Aqara) — ' + m.short;
+      document.getElementById('boq-heading').textContent = 'Giỏ Hàng Săn Sale & Báo Giá CK 40% (Công Tắc • Ổ Cắm • Tủ Điện • CB • Aqara) — ' + m.short;
       document.getElementById('sched-pa-label').textContent = m.short;
       const spPrint = document.getElementById('sched-pa-label-print');
       if (spPrint) spPrint.textContent = m.short;
@@ -3184,6 +3975,7 @@
         document.body.classList.add('print-mode');
         currentFloor = 'ALL';
       }
+      loadCfg();
       selectStairMode(stairMode, true);
       selectPA(currentPA);
     })();
