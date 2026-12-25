@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chi Tiết Đảo Khuôn 180° &amp; Vá Hèm Soi Chỉ Âm V 2mm (Zoom Cận Cảnh) | Cửa D1 Q Villa</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.45;
+  }
+
+  /* Sticky Top Bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 900;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 10px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { font-size: 14px; font-weight: 900; color: #fde68a; letter-spacing: 0.2px; }
+  .brand span { color: #94a3b8; font-weight: 600; margin-left: 6px; font-size: 12.5px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .btn {
+    font-size: 11.5px; font-weight: 700; text-decoration: none; cursor: pointer;
+    padding: 6px 11px; border-radius: 7px; border: 1px solid rgba(148,163,184,0.35);
+    background: rgba(255,255,255,0.06); color: #e2e8f0; transition: all 0.15s ease;
+  }
+  .btn:hover { background: rgba(255,255,255,0.16); color: #fff; }
+  .btn.active { background: #10b981; color: #04130e; border-color: #34d399; }
+  .btn.amber { background: #f59e0b; color: #1a0f00; border-color: #fbbf24; }
+  .btn.sky { background: #0284c7; color: #fff; border-color: #38bdf8; }
+
+  .container {
+    max-width: 1560px;
+    margin: 0 auto;
+    padding: 18px 20px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* White Drafting Sheet Card (looks awesome for screenshot + print) */
+  .sheet {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+  }
+  .sheet-hdr {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 12px 18px;
+    background: #f8fafc;
+    border-bottom: 2px solid #0f172a;
+  }
+  .sheet-kicker {
+    font-size: 10px; font-weight: 900; color: #059669; text-transform: uppercase; letter-spacing: 0.6px;
+  }
+  .sheet-title {
+    font-size: 17px; font-weight: 900; color: #0f172a; margin-top: 2px;
+  }
+  .sheet-badge {
+    background: #0f172a; color: #fde68a; padding: 6px 12px; border-radius: 7px;
+    font-size: 11px; font-weight: 900; text-align: right; line-height: 1.3;
+  }
+  .sheet-body { padding: 14px 18px 18px; }
+
+  /* Zoom viewport for vector SVG diagrams */
+  .zoom-viewport {
+    overflow: auto;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 10px;
+    max-height: 82vh;
+  }
+  .zoom-inner {
+    transform-origin: top left;
+    transition: width 0.2s ease;
+    width: 100%;
+  }
+
+  .section-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .sec-title {
+    font-size: 13px; font-weight: 900; color: #0f172a;
+    border-left: 4px solid #059669; padding-left: 8px; text-transform: uppercase;
+  }
+  .zoom-pills { display: flex; align-items: center; gap: 5px; }
+  .zoom-pills span { font-size: 11px; color: #475569; font-weight: 700; margin-right: 4px; }
+  .zbtn {
+    padding: 4px 10px; border-radius: 6px; border: 1px solid #cbd5e1;
+    background: #f1f5f9; color: #0f172a; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .zbtn:hover { background: #e2e8f0; }
+  .zbtn.active { background: #0f172a; color: #fde68a; border-color: #0f172a; }
+
+  /* Photo Grid */
+  .photo-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+  }
+  @media (max-width: 900px) { .photo-grid { grid-template-columns: 1fr; } }
+  .photo-card {
+    border: 2px solid #0f172a; border-radius: 10px; overflow: hidden;
+    background: #0f172a; display: flex; flex-direction: column; position: relative;
+  }
+  .photo-badge {
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 900;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+  }
+  .photo-card img {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; cursor: zoom-in;
+    transition: transform 0.25s ease;
+  }
+  .photo-card img:hover { transform: scale(1.015); }
+  .photo-cap {
+    padding: 10px 14px; color: #f1f5f9; font-size: 12.2px; line-height: 1.45;
+    border-top: 3px solid #10b981; background: #0f172a;
+  }
+  .photo-cap strong { color: #fde68a; }
+
+  /* Checklist Grid */
+  .check-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  }
+  @media (max-width: 1000px) { .check-grid { grid-template-columns: repeat(2, 1fr); } }
+  .check-card {
+    border: 1.6px solid #cbd5e1; border-radius: 8px; padding: 11px 13px; background: #f8fafc;
+  }
+  .check-card.em { background: #ecfdf5; border-color: #10b981; }
+  .check-card.am { background: #fffbeb; border-color: #f59e0b; }
+  .check-card.sk { background: #f0f9ff; border-color: #0284c7; }
+  .check-num {
+    display: inline-block; width: 22px; height: 22px; border-radius: 99px;
+    background: #0f172a; color: #fde68a; font-size: 11.5px; font-weight: 900;
+    text-align: center; line-height: 22px; margin-bottom: 6px;
+  }
+  .check-card h3 { font-size: 12.5px; font-weight: 900; color: #0f172a; margin-bottom: 4px; }
+  .check-card p { font-size: 11.5px; color: #334155; line-height: 1.42; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #fef3c7; color: #92400e; padding: 1px 4px; border-radius: 4px; font-weight: 800; font-size: 11px;
+  }
+
+  /* Lightbox */
+  #lb-modal {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: rgba(2, 6, 23, 0.94); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; flex-direction: column; gap: 10px; padding: 20px; cursor: zoom-out;
+  }
+  #lb-modal img {
+    max-width: 95vw; max-height: 85vh; border-radius: 10px;
+    border: 2px solid rgba(255,255,255,0.22); object-fit: contain;
+  }
+  #lb-cap {
+    color: #f8fafc; font-size: 13px; background: rgba(15,23,42,0.9);
+    padding: 7px 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); text-align: center; max-width: 90vw;
+  }
+
+  @media print {
+    body { background: #fff !important; }
+    .no-print { display: none !important; }
+    .container { padding: 0; max-width: none; }
+    .sheet { box-shadow: none; border-radius: 0; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- STICKY TOOLBAR -->
+  <div class="topbar no-print">
+    <div class="brand">
+      🔍 Q VILLA — CỬA CHÍNH D1
+      <span>Minh Họa Cận Cảnh: Đảo Khuôn 180° + Đóng Nẹp Vá Hèm + Soi Chỉ Âm V 2×2 mm</span>
+    </div>
+    <div class="controls">
+      <a class="btn" href="#so-do">📐 Mặt Cắt 3 Bước &amp; Zoom 5×</a>
+      <a class="btn" href="#anh-thuc-te">📸 Ảnh Cận Cảnh Thực Tế</a>
+      <a class="btn" href="#checklist">✅ Yêu Cầu Giao Thợ Mộc</a>
+      <a class="btn sky" href="chot-cua-d1-2000mm.html">📄 Hồ Sơ Chốt Cửa D1 (6 Tờ)</a>
+      <button class="btn amber" onclick="window.print()">🖨️ In / Lưu PDF</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- =============================================================== -->
+    <!-- SECTION 1: 3-STEP CAD CROSS-SECTION + 5X ZOOM LOUPE             -->
+    <!-- =============================================================== -->
+    <section class="sheet" id="so-do">
+      <div class="sheet-hdr">
+        <div>
+          <div class="sheet-kicker">BẢN VẼ MẶT CẮT NGANG KHUÔN ĐỨNG GỖ LIM ĐẶC 70 × 250 MM • TỶ LỆ CHÍNH XÁC • BẤM ZOOM ĐỂ SOI KỸ</div>
+          <div class="sheet-title">QUY TRÌNH ĐẢO KHUÔN 180° + VÁ HÈM MẶT TRONG &amp; SOI CHỈ ÂM V 2×2 MM (GIỮ ĐỦ 70 MM)</div>
+        </div>
+        <div class="sheet-badge">
+          HÈM CŨ: 15 × 60 MM<br>
+          <span style="color:#6ee7b7;">LÕI GIỮA: 130 MM (DÀY 70)</span>
+        </div>
+      </div>
+
+      <div class="sheet-body">
+        <div class="section-bar no-print">
+          <div class="sec-title">1. Sơ Đồ Mặt Cắt Ngang 3 Bước &amp; Kính Lúp Zoom 5× Vị Trí Đường Ghép (Kéo thanh cuộn ngang khi phóng to)</div>
+          <div class="zoom-pills">
+            <span>Mức Zoom Sơ Đồ:</span>
+            <button class="zbtn active" onclick="setZoom('diag-inner', 100, this)">1× Vừa màn</button>
+            <button class="zbtn" onclick="setZoom('diag-inner', 150, this)">1.5× Phóng to</button>
+            <button class="zbtn" onclick="setZoom('diag-inner', 220, this)">2.2× Siêu nét</button>
+          </div>
+        </div>
+
+        <div class="zoom-viewport">
+          <div class="zoom-inner" id="diag-inner">
+            <!-- Master Vector SVG: 1520 x 870 -->
+            <svg viewBox="0 0 1520 870" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block; background:#ffffff;">
+              <defs>
+                <!-- Wood grain pattern main Lim frame -->
+                <pattern id="limMain" width="60" height="24" patternUnits="userSpaceOnUse">
+                  <rect width="60" height="24" fill="#8b5a3c"/>
+                  <path d="M0 4 Q15 2 30 5 T60 4 M0 12 Q20 14 40 11 T60 12 M0 20 Q15 18 35 21 T60 20" fill="none" stroke="#6f4328" stroke-width="0.9" opacity="0.55"/>
+                </pattern>
+                <!-- Wood grain pattern infill strip (slightly warmer tint so user sees clearly) -->
+                <pattern id="limPatch" width="40" height="18" patternUnits="userSpaceOnUse">
+                  <rect width="40" height="18" fill="#b7794f"/>
+                  <path d="M0 4 Q10 6 20 3 T40 5 M0 12 Q12 10 24 13 T40 12" fill="none" stroke="#854d2a" stroke-width="0.9" opacity="0.55"/>
+                </pattern>
+                <!-- Masonry wall hatch -->
+                <pattern id="wallHatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="14" height="14" fill="#e2e8f0"/>
+                  <line x1="0" y1="0" x2="0" y2="14" stroke="#94a3b8" stroke-width="2"/>
+                </pattern>
+                <!-- Marker arrows -->
+                <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0 1 L10 5 L0 9 z" fill="#0f172a"/>
+                </marker>
+                <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0 1 L10 5 L0 9 z" fill="#059669"/>
+                </marker>
+                <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/>
+                </marker>
+                <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0 1 L10 5 L0 9 z" fill="#0284c7"/>
+                </marker>
+              </defs>
+
+              <!-- ================= ROW 1: STEP 1 (LEFT) + STEP 2 (RIGHT) ================= -->
+              <!-- Card 1 Background -->
+              <rect x="14" y="14" width="734" height="398" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
+              <rect x="14" y="14" width="734" height="38" rx="10" fill="#0f172a"/>
+              <rect x="14" y="38" width="734" height="14" fill="#0f172a"/>
+              <text x="32" y="39" font-size="14.5" font-weight="900" fill="#fde68a">BƯỚC 1: SAU KHI ĐẢO KHUÔN 180° (HIỆN TRẠNG HÈM CŨ NẰM MẶT TRONG)</text>
+
+              <!-- Scale note: 250mm = 500px (2 px/mm!), 70mm = 140px (2 px/mm!) — TRUE 1:1 PROPORTION -->
+              <!-- Left = TRONG NHÀ (x=120), Right = NGOÀI SẢNH (x=620) -->
+              <!-- Top = Tường gạch/đá (y=120..176), Bottom = Lọt lòng cửa đi -->
+              <text x="120" y="76" font-size="12.5" font-weight="900" text-anchor="middle" fill="#1e293b">← TRONG NHÀ</text>
+              <text x="120" y="92" font-size="10.5" font-weight="700" text-anchor="middle" fill="#64748b">(Tiền sảnh / Tủ F11)</text>
+              <text x="620" y="76" font-size="12.5" font-weight="900" text-anchor="middle" fill="#b45309">NGOÀI SẢNH →</text>
+              <text x="620" y="92" font-size="10.5" font-weight="700" text-anchor="middle" fill="#92400e">(Hiên đá Travertine)</text>
+
+              <!-- Masonry Wall backing (behind jamb) -->
+              <rect x="120" y="114" width="500" height="44" fill="url(#wallHatch)" stroke="#64748b" stroke-width="1.5"/>
+              <text x="370" y="141" font-size="12" font-weight="900" text-anchor="middle" fill="#334155">TƯỜNG TRỤ GẠCH / BÊ TÔNG + ỐP ĐÁ (SÂU 250 MM)</text>
+
+              <!-- Main Lim Jamb Polygon (250mm=500px wide, 70mm=140px tall; notch at top-left? No, door faces DOWN, notch is at BOTTOM-LEFT 60mm=120px wide, 15mm=30px deep!) -->
+              <polygon points="120,158 620,158 620,298 240,298 240,268 120,268" fill="url(#limMain)" stroke="#3b1d0c" stroke-width="2.2"/>
+
+              <!-- Highlight empty old rabbet cavity (60mm x 15mm = 120x30px) -->
+              <rect x="120" y="268" width="120" height="30" fill="#fee2e2" fill-opacity="0.88" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+              <text x="180" y="287" font-size="9.2" font-weight="900" text-anchor="middle" fill="#991b1b">HÈM CŨ 15×60 MM</text>
+
+              <!-- Zone divider guides -->
+              <line x1="240" y1="158" x2="240" y2="338" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,3"/>
+              <line x1="500" y1="158" x2="500" y2="338" stroke="#059669" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+              <!-- Zone labels inside wood -->
+              <text x="180" y="213" font-size="12" font-weight="900" text-anchor="middle" fill="#fef3c7">CÒN 55 MM</text>
+              <text x="180" y="230" font-size="10" font-weight="700" text-anchor="middle" fill="#fde68a">(Vùng 60 mm)</text>
+
+              <text x="370" y="215" font-size="14" font-weight="900" text-anchor="middle" fill="#ffffff">LÕI GỖ LIM ĐẶC NGUYÊN KHỐI</text>
+              <text x="370" y="236" font-size="13" font-weight="900" text-anchor="middle" fill="#a7f3d0">DÀY ĐỦ 70 MM (KHÔNG BỊ PHAY!)</text>
+
+              <text x="560" y="213" font-size="12" font-weight="900" text-anchor="middle" fill="#fef3c7">NGUYÊN 70 MM</text>
+              <text x="560" y="230" font-size="10" font-weight="700" text-anchor="middle" fill="#fde68a">(Vùng 60 mm)</text>
+
+              <!-- Dimension lines bottom -->
+              <line x1="120" y1="322" x2="240" y2="322" stroke="#dc2626" stroke-width="1.4" marker-start="url(#arrRed)" marker-end="url(#arrRed)"/>
+              <text x="180" y="338" font-size="11.5" font-weight="900" text-anchor="middle" fill="#dc2626">60 mm (hèm cũ)</text>
+
+              <line x1="240" y1="322" x2="500" y2="322" stroke="#059669" stroke-width="1.4" marker-start="url(#arrGreen)" marker-end="url(#arrGreen)"/>
+              <text x="370" y="338" font-size="11.5" font-weight="900" text-anchor="middle" fill="#047857">130 mm (lõi đặc 70 mm!)</text>
+
+              <line x1="500" y1="322" x2="620" y2="322" stroke="#0284c7" stroke-width="1.4" marker-start="url(#arrBlue)" marker-end="url(#arrBlue)"/>
+              <text x="560" y="338" font-size="11.5" font-weight="900" text-anchor="middle" fill="#0369a1">60 mm (ngoài)</text>
+
+              <!-- Total depth 250mm -->
+              <line x1="120" y1="358" x2="620" y2="358" stroke="#0f172a" stroke-width="1.5" marker-start="url(#arrDark)" marker-end="url(#arrDark)"/>
+              <text x="370" y="375" font-size="12" font-weight="900" text-anchor="middle" fill="#0f172a">TỔNG CHIỀU SÂU KHUÔN KÉP = 250 MM</text>
+
+              <!-- Left thickness dim 70mm & right 70mm -->
+              <line x1="88" y1="158" x2="88" y2="298" stroke="#0f172a" stroke-width="1.3" marker-start="url(#arrDark)" marker-end="url(#arrDark)"/>
+              <text x="76" y="228" font-size="11.5" font-weight="900" text-anchor="middle" fill="#0f172a" transform="rotate(-90 76 228)">70 mm</text>
+              <line x1="650" y1="158" x2="650" y2="298" stroke="#0f172a" stroke-width="1.3" marker-start="url(#arrDark)" marker-end="url(#arrDark)"/>
+              <text x="665" y="228" font-size="11.5" font-weight="900" text-anchor="middle" fill="#0f172a" transform="rotate(90 665 228)">70 mm nguyên khối</text>
+
+              <!-- Key insight pill -->
+              <rect x="44" y="386" width="674" height="20" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.1"/>
+              <text x="381" y="400" font-size="11" font-weight="800" text-anchor="middle" fill="#065f46">✅ Phát hiện quan trọng: Hèm cũ (trái) và vùng hèm mới (phải) CÁCH NHAU 130 MM — không hề ăn chồng lên nhau!</text>
+
+              <!-- ================= CARD 2: STEP 2 (INFILL + V-GROOVE + CASING) ================= -->
+              <rect x="772" y="14" width="734" height="398" rx="10" fill="#f8fafc" stroke="#10b981" stroke-width="2.2"/>
+              <rect x="772" y="14" width="734" height="38" rx="10" fill="#065f46"/>
+              <rect x="772" y="38" width="734" height="14" fill="#065f46"/>
+              <text x="790" y="39" font-size="14.5" font-weight="900" fill="#a7f3d0">BƯỚC 2: VÁ NẸP LIM 15×60 + SOI CHỈ ÂM V 2×2 MM + NẸP CHỈ KHUÔN TRONG</text>
+
+              <text x="890" y="76" font-size="12.5" font-weight="900" text-anchor="middle" fill="#1e293b">← TRONG NHÀ</text>
+              <text x="1390" y="76" font-size="12.5" font-weight="900" text-anchor="middle" fill="#b45309">NGOÀI SẢNH →</text>
+
+              <!-- Masonry Wall backing -->
+              <rect x="890" y="114" width="500" height="44" fill="url(#wallHatch)" stroke="#64748b" stroke-width="1.5"/>
+              <!-- Plaster wall vertical return on interior left side -->
+              <rect x="820" y="114" width="70" height="158" fill="#fef3c7" fill-opacity="0.55" stroke="#94a3b8" stroke-width="1.3"/>
+              <text x="855" y="185" font-size="10.2" font-weight="800" text-anchor="middle" fill="#475569" transform="rotate(-90 855 185)">Tường trát sơn kem</text>
+
+              <!-- Main Lim Jamb (now filled completely flush!) -->
+              <polygon points="890,158 1390,158 1390,298 1010,298 1010,268 890,268" fill="url(#limMain)" stroke="#3b1d0c" stroke-width="2.2"/>
+
+              <!-- Infill Lim strip 15x60 (x=890..1010, y=268..298) -->
+              <rect x="890" y="268" width="120" height="30" fill="url(#limPatch)" stroke="#7c2d12" stroke-width="1.6"/>
+              <!-- Hidden wood dowels Ø8 (2 dowels) + PUR/AB glue line -->
+              <rect x="920" y="254" width="12" height="21" rx="2" fill="#fde68a" stroke="#92400e" stroke-width="1.2"/>
+              <rect x="970" y="254" width="12" height="21" rx="2" fill="#fde68a" stroke="#92400e" stroke-width="1.2"/>
+              <line x1="890" y1="268" x2="1010" y2="268" stroke="#10b981" stroke-width="2.4"/>
+
+              <!-- Interior Casing Trim (Nẹp chỉ khuôn 15×50 mm covering cut end of infill strip!) -->
+              <rect x="866" y="250" width="24" height="58" rx="2" fill="#5c3317" stroke="#fde68a" stroke-width="1.8"/>
+
+              <!-- RAZOR-SHARP V-GROOVE 2×2 mm at x=1010, y=298! (exaggerated slightly for clear 1:1 drafting visibility) -->
+              <polygon points="1003,298 1010,287 1017,298" fill="#0f172a" stroke="#fde68a" stroke-width="0.9"/>
+              <circle cx="1010" cy="296" r="18" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="4,3"/>
+
+              <!-- Callout: Interior casing trim -->
+              <line x1="878" y1="308" x2="848" y2="342" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrDark)"/>
+              <rect x="786" y="342" width="150" height="40" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+              <text x="861" y="357" font-size="10.2" font-weight="900" text-anchor="middle" fill="#78350f">NẸP CHỈ KHUÔN TRONG</text>
+              <text x="861" y="372" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">Che kín mặt cắt 15 mm!</text>
+
+              <!-- Callout: V-Groove 2×2mm -->
+              <line x1="1010" y1="314" x2="1055" y2="342" stroke="#059669" stroke-width="1.6" marker-start="url(#arrGreen)"/>
+              <rect x="970" y="342" width="222" height="40" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+              <text x="1081" y="357" font-size="10.4" font-weight="900" text-anchor="middle" fill="#065f46">SOI CHỈ ÂM CHỮ V (2 × 2 MM)</text>
+              <text x="1081" y="372" font-size="9.6" font-weight="700" text-anchor="middle" fill="#047857">Che vết ghép • Chạy suốt 3 cạnh khuôn</text>
+
+              <!-- Callout: Glue + Dowel -->
+              <line x1="950" y1="268" x2="950" y2="196" stroke="#047857" stroke-width="1.3" marker-start="url(#arrGreen)"/>
+              <rect x="896" y="166" width="166" height="32" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.2"/>
+              <text x="979" y="180" font-size="9.5" font-weight="900" text-anchor="middle" fill="#065f46">Keo AB/PUR + Chốt gỗ âm Ø8</text>
+              <text x="979" y="193" font-size="9" font-weight="700" text-anchor="middle" fill="#065f46">KHÔNG bắn đinh lộ mặt!</text>
+
+              <!-- Callout: Outer side intact -->
+              <rect x="1210" y="205" width="162" height="44" rx="5" fill="rgba(15,23,42,0.75)"/>
+              <text x="1291" y="223" font-size="10.8" font-weight="900" text-anchor="middle" fill="#a7f3d0">MẶT NGOÀI SẢNH</text>
+              <text x="1291" y="240" font-size="10.2" font-weight="700" text-anchor="middle" fill="#ffffff">100% nguyên khối 70 mm!</text>
+
+              <!-- Label inside infill -->
+              <text x="950" y="290" font-size="9.4" font-weight="900" text-anchor="middle" fill="#fff">Nẹp vá 15×60</text>
+              <!-- Arrow to Step 3 -->
+              <rect x="1220" y="342" width="268" height="40" rx="5" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.3"/>
+              <text x="1354" y="357" font-size="10.2" font-weight="900" text-anchor="middle" fill="#075985">CÁC NẸP CÙNG LÔ GỖ LIM</text>
+              <text x="1354" y="372" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0369a1">Đúng chiều vân dọc • Phun PU liền 1 lượt</text>
+
+              <!-- ================= ROW 2: ZOOM 5X COMPARISON (LEFT) + PA 2 & PA 1 (RIGHT) ================= -->
+              <!-- Card 3: ZOOM 5X COMPARISON -->
+              <rect x="14" y="432" width="600" height="424" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2.2"/>
+              <rect x="14" y="432" width="600" height="38" rx="10" fill="#b45309"/>
+              <rect x="14" y="456" width="600" height="14" fill="#b45309"/>
+              <text x="32" y="457" font-size="14" font-weight="900" fill="#fef3c7">🔍 KÍNH LÚP ZOOM 5×: SO SÁNH 2 CÁCH XỬ LÝ ĐƯỜNG GHÉP</text>
+
+              <!-- BAD CASE: Putty flat -->
+              <rect x="34" y="488" width="560" height="162" rx="8" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.6"/>
+              <text x="50" y="512" font-size="12.5" font-weight="900" fill="#be123c">❌ CÁCH THỢ HAY LÀM TẮT: Đóng đinh + Trét bột bả phẳng (KHÔNG NÊN)</text>
+              <!-- Wood blocks touching flat -->
+              <rect x="52" y="528" width="160" height="62" fill="url(#limPatch)" stroke="#7c2d12" stroke-width="1.5"/>
+              <rect x="212" y="528" width="160" height="62" fill="url(#limMain)" stroke="#3b1d0c" stroke-width="1.5"/>
+              <!-- Nail + Crack jagged line in PU coat -->
+              <line x1="120" y1="530" x2="120" y2="574" stroke="#475569" stroke-width="2.5"/>
+              <circle cx="120" cy="590" r="3" fill="#1e293b"/>
+              <polyline points="212,590 214,580 210,572 213,562 211,552" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+              <rect x="52" y="590" width="320" height="7" fill="#7c2d12" opacity="0.75"/>
+              <!-- PU peeling crack -->
+              <polygon points="205,597 212,589 219,597" fill="#dc2626"/>
+              <text x="390" y="544" font-size="11" font-weight="900" fill="#9f1239">Sau 1–2 mùa nồm/hanh:</text>
+              <text x="390" y="562" font-size="10.4" font-weight="700" fill="#881337">• 2 thớ gỗ nở lệch nhịp</text>
+              <text x="390" y="578" font-size="10.4" font-weight="700" fill="#881337">• Sơn PU nứt chân chim dọc</text>
+              <text x="390" y="594" font-size="10.4" font-weight="700" fill="#881337">• Lộ vệt bả bột rất xấu!</text>
+              <text x="212" y="618" font-size="10" font-weight="900" text-anchor="middle" fill="#dc2626">↑ Vết nứt sơn PU dài suốt 2,93 m</text>
+              <text x="120" y="636" font-size="9.5" font-weight="700" text-anchor="middle" fill="#7f1d1d">Đinh sắt dễ rỉ / lộ đầu</text>
+
+              <!-- GOOD CASE: V-Groove 2x2mm -->
+              <rect x="34" y="668" width="560" height="170" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+              <text x="50" y="692" font-size="12.5" font-weight="900" fill="#065f46">✅ CÁCH CHUẨN ĐẸP 9,5/10: Keo AB/PUR + Chốt gỗ + Soi chỉ âm V 2×2 mm</text>
+              <rect x="52" y="710" width="160" height="68" fill="url(#limPatch)" stroke="#7c2d12" stroke-width="1.5"/>
+              <rect x="212" y="710" width="160" height="68" fill="url(#limMain)" stroke="#3b1d0c" stroke-width="1.5"/>
+              <!-- Glue line -->
+              <line x1="52" y1="710" x2="212" y2="710" stroke="#059669" stroke-width="4"/>
+              <!-- Crisp 2x2mm V-Groove -->
+              <polygon points="196,778 212,756 228,778" fill="#0f172a" stroke="#fde68a" stroke-width="1.5"/>
+              <!-- PU continuous wrap inside V -->
+              <polyline points="52,778 196,778 212,756 228,778 372,778" fill="none" stroke="#10b981" stroke-width="2.5"/>
+              <!-- V-Groove dimension -->
+              <line x1="196" y1="794" x2="228" y2="794" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrDark)" marker-end="url(#arrDark)"/>
+              <text x="212" y="810" font-size="10.2" font-weight="900" text-anchor="middle" fill="#0f172a">Rộng 2 mm × Sâu 2 mm</text>
+              <text x="212" y="825" font-size="9.6" font-weight="800" text-anchor="middle" fill="#047857">(Cắt góc 45° tại đỉnh khuôn)</text>
+
+              <text x="390" y="728" font-size="11" font-weight="900" fill="#065f46">Ưu điểm vượt trội 10+ năm:</text>
+              <text x="390" y="746" font-size="10.4" font-weight="700" fill="#064e3b">• Nhìn như đường chỉ thiết kế</text>
+              <text x="390" y="762" font-size="10.4" font-weight="700" fill="#064e3b">• Gỗ co giãn ẩn trọn trong rãnh</text>
+              <text x="390" y="778" font-size="10.4" font-weight="700" fill="#064e3b">• Sơn PU bám kín không bao giờ nứt</text>
+              <text x="390" y="794" font-size="10.4" font-weight="700" fill="#064e3b">• Không đinh lộ, không bả bột</text>
+
+              <!-- ================= CARD 4: STEP 3 (PA 2 & PA 1 FINISHED) ================= -->
+              <rect x="634" y="432" width="872" height="424" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2.2"/>
+              <rect x="634" y="432" width="872" height="38" rx="10" fill="#075985"/>
+              <rect x="634" y="456" width="872" height="14" fill="#075985"/>
+              <text x="652" y="457" font-size="14" font-weight="900" fill="#bae6fd">BƯỚC 3: HOÀN THIỆN MẶT NGOÀI SẢNH — SO SÁNH PA 2 (BL ÂM) vs. PA 1 (PIVOT)</text>
+
+              <!-- SUB-PANEL A: PA 2 (TECTUS TE 640) -->
+              <rect x="654" y="486" width="832" height="174" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+              <text x="670" y="509" font-size="12.5" font-weight="900" fill="#075985">A. NẾU CHỌN PA 2 — 04 BẢN LỀ ÂM ĐỨC TECTUS TE 640 (LỌT LÒNG GIỮ ĐÚNG 1.300 MM ĐỎ 2 THƯỚC)</text>
+
+              <!-- Wall backing + anchor bolt -->
+              <rect x="740" y="520" width="460" height="22" fill="url(#wallHatch)" stroke="#64748b" stroke-width="1.2"/>
+              <!-- Jamb 250mm scaled 1.84px/mm -> 460px wide (x=740..1200), 70mm -> 84px (1.2px/mm height for clarity) -->
+              <polygon points="740,542 1200,542 1200,606 1090,606 1090,626 740,626" fill="url(#limMain)" stroke="#3b1d0c" stroke-width="1.8"/>
+              <!-- Infill strip + V-groove on interior left -->
+              <rect x="740" y="608" width="110" height="18" fill="url(#limPatch)" stroke="#7c2d12" stroke-width="1.2"/>
+              <polygon points="845,626 850,618 855,626" fill="#0f172a"/>
+              <rect x="722" y="598" width="18" height="36" fill="#5c3317" stroke="#fde68a" stroke-width="1.2"/>
+              <!-- TECTUS pocket 35mm deep (42px from y=606 upward -> y=564..606), width 32mm (59px) -->
+              <rect x="1106" y="564" width="58" height="42" fill="#334155" stroke="#10b981" stroke-width="2"/>
+              <text x="1135" y="582" font-size="8.6" font-weight="900" text-anchor="middle" fill="#a7f3d0">TECTUS</text>
+              <text x="1135" y="594" font-size="8" font-weight="700" text-anchor="middle" fill="#6ee7b7">Sâu 35</text>
+              <!-- Steel anchor screw through remaining 20mm wood into masonry wall! -->
+              <line x1="1135" y1="564" x2="1135" y2="524" stroke="#f59e0b" stroke-width="4"/>
+              <circle cx="1135" cy="524" r="3.5" fill="#d97706"/>
+              <text x="1142" y="556" font-size="8.2" font-weight="900" fill="#fde68a">Còn 20</text>
+              <!-- EPDM Gasket -->
+              <circle cx="1090" cy="606" r="4.5" fill="#0f172a" stroke="#10b981" stroke-width="1.3"/>
+              <!-- Door Leaf 60mm thick (flush exterior) -->
+              <rect x="1094" y="608" width="106" height="34" fill="#6b3d24" stroke="#0f172a" stroke-width="1.4"/>
+              <text x="1147" y="629" font-size="9.5" font-weight="900" text-anchor="middle" fill="#fef3c7">CÁNH 60 MM</text>
+              <!-- Core 130mm label -->
+              <text x="970" y="588" font-size="11" font-weight="900" text-anchor="middle" fill="#a7f3d0">Lõi 130 mm dày đủ 70!</text>
+              <text x="795" y="646" font-size="9.6" font-weight="800" text-anchor="middle" fill="#065f46">Chỉ V 2mm (mặt trong)</text>
+              <!-- Specs box right -->
+              <text x="1220" y="544" font-size="10.4" font-weight="900" fill="#065f46">✅ Kết cấu rất khỏe:</text>
+              <text x="1220" y="562" font-size="9.8" font-weight="700" fill="#0f172a">• Hèm mới 15×62 ngoài</text>
+              <text x="1220" y="578" font-size="9.8" font-weight="700" fill="#0f172a">• 100% nguyên khối + EPDM</text>
+              <text x="1220" y="594" font-size="9.8" font-weight="700" fill="#0f172a">• Sau BL còn <tspan font-weight="900" fill="#059669">20 mm Lim</tspan></text>
+              <text x="1220" y="610" font-size="9.8" font-weight="700" fill="#0f172a">• Tựa liền lõi <tspan font-weight="900">130 mm (dày 70)</tspan></text>
+              <text x="1220" y="626" font-size="9.8" font-weight="700" fill="#b45309">• Vít nở Ø10 ăn sâu trụ tường</text>
+              <text x="1220" y="642" font-size="9.8" font-weight="700" fill="#0369a1">• Mở thoát ~108° (áp tường)</text>
+
+              <!-- SUB-PANEL B: PA 1 (PIVOT 170 MM) -->
+              <rect x="654" y="674" width="832" height="164" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+              <text x="670" y="697" font-size="12.5" font-weight="900" fill="#065f46">B. NẾU CHỌN PA 1 — TRỤC PIVOT PHẢI LÙI 170 MM (KHÔNG PHAY HÈM MỚI • GIỮ 1.300 MM)</text>
+
+              <!-- Wall backing -->
+              <rect x="740" y="708" width="460" height="22" fill="url(#wallHatch)" stroke="#64748b" stroke-width="1.2"/>
+              <!-- Full flat 70mm jamb (250mm deep) -->
+              <rect x="740" y="730" width="460" height="68" fill="url(#limMain)" stroke="#3b1d0c" stroke-width="1.8"/>
+              <!-- Infill strip + V-groove on interior left -->
+              <rect x="740" y="780" width="110" height="18" fill="url(#limPatch)" stroke="#7c2d12" stroke-width="1.2"/>
+              <polygon points="845,798 850,790 855,798" fill="#0f172a"/>
+              <rect x="722" y="772" width="18" height="36" fill="#5c3317" stroke="#fde68a" stroke-width="1.2"/>
+              <!-- Door leaf 60mm in cross-section rotating on pivot inside frame -->
+              <rect x="1082" y="798" width="90" height="22" fill="#6b3d24" stroke="#0f172a" stroke-width="1.4"/>
+              <circle cx="1127" cy="809" r="6" fill="#06b6d4" stroke="#fff" stroke-width="1.6"/>
+              <text x="970" y="766" font-size="11" font-weight="900" text-anchor="middle" fill="#a7f3d0">KHÔNG khoét bản lề cạnh — GIỮ NGUYÊN 70 MM!</text>
+              <text x="795" y="818" font-size="9.6" font-weight="800" text-anchor="middle" fill="#065f46">Chỉ V 2mm (mặt trong)</text>
+              <text x="1127" y="831" font-size="8.8" font-weight="900" text-anchor="middle" fill="#0369a1">Trục Pivot + Dual Fin-Seal</text>
+
+              <!-- Specs box right -->
+              <text x="1220" y="730" font-size="10.4" font-weight="900" fill="#065f46">✅ Nhẹ công &amp; bền vĩnh viễn:</text>
+              <text x="1220" y="748" font-size="9.8" font-weight="700" fill="#0f172a">• Khỏi bào 15 mm suốt 3 m</text>
+              <text x="1220" y="764" font-size="9.8" font-weight="700" fill="#0f172a">• Lọt lòng chuẩn <tspan font-weight="900">1.300 mm</tspan></text>
+              <text x="1220" y="780" font-size="9.8" font-weight="700" fill="#0f172a">• Tâm Pivot <tspan font-weight="900" fill="#059669">lùi 170 mm</tspan></text>
+              <text x="1220" y="796" font-size="9.8" font-weight="700" fill="#0f172a">• Lối đi 90° = <tspan font-weight="900" fill="#059669">1.100 mm (Đỏ)</tspan></text>
+              <text x="1220" y="812" font-size="9.8" font-weight="700" fill="#0f172a">• Tải ~210 kg nén thẳng sàn</text>
+              <text x="1220" y="828" font-size="9.8" font-weight="700" fill="#0369a1">• Rẻ hơn PA 2 khoảng ~10 Tr</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- SECTION 2: 2 PHOTOREALISTIC CLOSE-UP VIEWS                      -->
+    <!-- =============================================================== -->
+    <section class="sheet" id="anh-thuc-te">
+      <div class="sheet-hdr">
+        <div>
+          <div class="sheet-kicker">ẢNH MÔ PHỎNG THỰC TẾ CẬN CẢNH TRÊN GỖ LIM MÀU ÓC CHÓ TRẦM • BẤM VÀO ẢNH ĐỂ PHÓNG TO TOÀN MÀN HÌNH</div>
+          <div class="sheet-title">THẨM MỸ THỰC TẾ SAU KHI ĐẢO KHUÔN 180° + ĐÓNG NẸP VÁ HÈM &amp; SOI CHỈ ÂM CHỮ V 2 MM</div>
+        </div>
+        <div class="sheet-badge" style="background:#065f46; color:#a7f3d0;">
+          MẶT NGOÀI: 10/10<br>
+          MẶT TRONG: 9.5/10
+        </div>
+      </div>
+
+      <div class="sheet-body">
+        <div class="photo-grid">
+          <div class="photo-card">
+            <span class="photo-badge" style="background:#10b981; color:#04130e;">1. ZOOM CẬN CẢNH LÒNG KHUÔN 25 CM &amp; RÃNH CHỈ V 2 MM</span>
+            <img src="assets/d1_va_hem_1_zoom_chi_v.jpg" alt="Zoom cận cảnh lòng khuôn gỗ Lim 250 mm sau khi vá hèm 15×60 mm mặt trong, soi rãnh chỉ âm chữ V 2×2 mm cực sắc nét và nẹp chỉ khuôn che kín mặt cắt">
+            <div class="photo-cap">
+              <strong>Nhìn sát cự ly gần:</strong> Thanh nẹp vá <code>15×60 mm</code> nằm sát <strong>nẹp chỉ khuôn mặt trong</strong> (bên trái), ngăn cách với thân khuôn bằng <strong>đường chỉ âm chữ V <code>2×2 mm</code></strong> sắc nét — nhìn như chi tiết phay CNC cao cấp chứ không hề giống vá gỗ! Phía ngoài cùng (bên phải) là hèm mới nguyên khối + gioăng EPDM + bản lề âm Đức <code>TECTUS</code>.
+            </div>
+          </div>
+
+          <div class="photo-card">
+            <span class="photo-badge" style="background:#38bdf8; color:#041b2d;">2. GÓC NHÌN TỪ TRONG TIỀN SẢNH (NỐI GÓC 45° ĐỈNH KHUÔN)</span>
+            <img src="assets/d1_va_hem_2_goc_nhin_trong_nha.jpg" alt="Góc nhìn từ trong Tiền sảnh Q Villa lên góc trên của khuôn kép gỗ Lim 250 mm: đường chỉ âm chữ V 2 mm chạy dọc khuôn đứng rồi cắt góc 45° liền lạc qua thanh đỉnh">
+            <div class="photo-cap" style="border-top-color:#38bdf8;">
+              <strong>Hiệu ứng thẩm mỹ tổng thể trong nhà:</strong> Khi soi đồng bộ đường chỉ V <code>2×2 mm</code> ở cả 2 thanh đứng + thanh đỉnh và <strong>cắt chéo góc 45°</strong>, mắt người sẽ đọc đó là <strong>"đường chỉ nhấn kiến trúc"</strong> sang trọng của biệt thự — 10 năm sau gỗ có thở theo mùa cũng không lộ nứt sơn PU!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- SECTION 3: 4 MANDATORY CARPENTER CHECKLIST ITEMS                -->
+    <!-- =============================================================== -->
+    <section class="sheet" id="checklist">
+      <div class="sheet-hdr">
+        <div>
+          <div class="sheet-kicker">GỬI THẲNG CHO XƯỞNG MỘC • CHỤP MÀN HÌNH ẢNH NÀY KÈM 2 ẢNH TRÊN LÀ THỢ HIỂU NGAY</div>
+          <div class="sheet-title">04 YÊU CẦU BẮT BUỘC KHI ĐẢO KHUÔN 180° &amp; ĐÓNG NẸP VÁ HÈM MẶT TRONG</div>
+        </div>
+        <div class="sheet-badge" style="background:#b45309; color:#fef3c7;">
+          MUA VẬT TƯ CHUẨN<br>
+          BỀN ĐẸP 10+ NĂM
+        </div>
+      </div>
+
+      <div class="sheet-body">
+        <div class="check-grid">
+          <div class="check-card em">
+            <div class="check-num">1</div>
+            <h3>Chọn nẹp Lim cùng lô, cùng thớ</h3>
+            <p>Cắt thanh nẹp vá đúng <code>15 × 60 mm</code> từ <strong>cùng lô gỗ Lim</strong> với khuôn, xếp <strong>cùng chiều vân dọc</strong> để sau khi phun PU màu óc chó trầm không bị loang lệch tông.</p>
+          </div>
+
+          <div class="check-card am">
+            <div class="check-num">2</div>
+            <h3>Ép keo AB/PUR + Chốt gỗ âm</h3>
+            <p><strong>Cấm bắn đinh hơi lộ mặt rồi trét bột!</strong> Bắt buộc khoan cấy <strong>chốt gỗ âm Ø8</strong> (cách 30–40 cm) + bôi keo <strong>AB 2 thành phần / keo PUR</strong> + ép cảo chặt tới khi khô hẳn.</p>
+          </div>
+
+          <div class="check-card sk">
+            <div class="check-num">3</div>
+            <h3>Soi rãnh chỉ âm chữ V 2×2 mm</h3>
+            <p>Ngay đúng đường ghép cách mép trong <code>60 mm</code>, dùng mũi phay soi <strong>chỉ âm chữ V rộng 2 × sâu 2 mm</strong> chạy đều 2 thanh đứng &amp; thanh đỉnh (cắt gặp góc <strong>45°</strong>).</p>
+          </div>
+
+          <div class="check-card">
+            <div class="check-num">4</div>
+            <h3>Nẹp chỉ khuôn che đầu 15 mm</h3>
+            <p>Đầu mặt cắt <code>15 mm</code> của thanh vá quay về phía mặt tường trong nhà — bắt <strong>nẹp chỉ khuôn gỗ Lim</strong> ôm sát tường trát kem là che kín <strong>100% đầu gỗ</strong> không lộ mối nối.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lb-modal" class="no-print" onclick="this.style.display='none'">
+    <img id="lb-img" src="" alt="">
+    <div id="lb-cap"></div>
+  </div>
+
+  <script>
+    function setZoom(id, pct, btn) {
+      const el = document.getElementById(id);
+      if (el) el.style.width = pct + '%';
+      btn.parentElement.querySelectorAll('.zbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('lb-modal');
+      const modalImg = document.getElementById('lb-img');
+      const modalCap = document.getElementById('lb-cap');
+      document.querySelectorAll('.photo-card img').forEach(img => {
+        img.title = 'Bấm để phóng to ảnh';
+        img.addEventListener('click', () => {
+          modalImg.src = img.src;
+          modalCap.textContent = img.alt || '';
+          modal.style.display = 'flex';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

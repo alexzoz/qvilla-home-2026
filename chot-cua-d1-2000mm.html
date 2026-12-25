@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hồ Sơ Cửa Chính Gỗ Lim D1 — Ưu Tiên Bản Lề Âm (PA 1) &amp; Dự Phòng Pivot (PA 2) | Q Villa</title>
+<style>
+  @page { size: A3 landscape; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #0f172a;
+    background: #1e293b;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Web Toolbar (hidden on PDF/print) */
+  .web-bar {
+    position: sticky; top: 0; z-index: 900;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 8px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    color: #f8fafc;
+  }
+  .web-bar-brand { font-size: 12.5px; font-weight: 800; color: #fde68a; display: flex; align-items: center; gap: 8px; }
+  .web-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .web-nav a, .web-nav button {
+    font-size: 11px; font-weight: 700; text-decoration: none; cursor: pointer;
+    padding: 5px 9px; border-radius: 7px; border: 1px solid rgba(148,163,184,0.3);
+    background: rgba(255,255,255,0.06); color: #e2e8f0; transition: all 0.15s ease;
+  }
+  .web-nav a:hover, .web-nav button:hover { background: rgba(255,255,255,0.16); color: #fff; }
+  .web-nav .btn-pdf { background: #10b981; color: #04130e; border-color: #34d399; }
+  .web-nav .btn-pdf:hover { background: #34d399; }
+  .web-nav .btn-print { background: #f59e0b; color: #1a0f00; border-color: #fbbf24; }
+  .web-nav .btn-print:hover { background: #fbbf24; }
+
+  .sheets-wrap {
+    padding: 16px 0 36px;
+    display: flex; flex-direction: column; gap: 16px; align-items: center;
+  }
+
+  /* A3 Landscape Sheet: 420mm x 297mm */
+  .a3-page {
+    width: 420mm; height: 297mm;
+    padding: 7.5mm 9.5mm;
+    background: #ffffff;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+  .a3-page.last { page-break-after: auto; break-after: auto; }
+
+  /* Header & Footer Titleblock */
+  .tb-hdr {
+    display: flex; justify-content: space-between; align-items: stretch;
+    border: 1.8px solid #0f172a; border-radius: 6px; overflow: hidden;
+    background: #f8fafc; height: 17.5mm; flex-shrink: 0;
+  }
+  .tb-left { padding: 2mm 4mm; display: flex; flex-direction: column; justify-content: center; flex: 1; }
+  .tb-proj { font-size: 7.8px; font-weight: 900; color: #b45309; letter-spacing: 0.5px; text-transform: uppercase; }
+  .tb-title { font-size: 13.8px; font-weight: 900; color: #0f172a; margin-top: 2px; line-height: 1.2; }
+  .tb-right { display: flex; border-left: 1.8px solid #0f172a; }
+  .tb-meta {
+    padding: 1.8mm 3.1mm; border-right: 1px solid #cbd5e1;
+    display: flex; flex-direction: column; justify-content: center; font-size: 8px;
+  }
+  .tb-meta span { color: #64748b; font-weight: 700; font-size: 6.8px; text-transform: uppercase; }
+  .tb-meta strong { color: #0f172a; font-weight: 900; margin-top: 1px; }
+  .tb-code {
+    width: 26mm; background: #0f172a; color: #fde68a;
+    font-size: 13.8px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+  }
+  .tb-ftr {
+    display: flex; justify-content: space-between; font-size: 7.5px; font-weight: 700;
+    color: #475569; border-top: 1.2px solid #cbd5e1; padding-top: 1.6mm; height: 5.2mm; flex-shrink: 0;
+  }
+
+  .sheet-body {
+    flex: 1; margin: 2.5mm 0; display: flex; flex-direction: column; gap: 2.5mm; min-height: 0;
+  }
+
+  .sec-h {
+    font-size: 9.5px; font-weight: 900; color: #0f172a;
+    border-left: 3.5px solid #b45309; padding-left: 6px; margin-bottom: 1.5mm;
+    text-transform: uppercase; letter-spacing: 0.2px;
+  }
+  .sec-h.em { border-left-color: #059669; }
+  .sec-h.sk { border-left-color: #0284c7; }
+  .sec-h.rs { border-left-color: #e11d48; }
+  .sec-h.vi { border-left-color: #7c3aed; }
+
+  /* Tables */
+  table.std { width: 100%; border-collapse: collapse; font-size: 7.9px; }
+  table.std th, table.std td { border: 1px solid #cbd5e1; padding: 1.3mm 2mm; line-height: 1.3; vertical-align: middle; }
+  table.std th { background: #0f172a; color: #fde68a; font-weight: 900; text-align: center; font-size: 7.6px; text-transform: uppercase; }
+  table.std tr:nth-child(even) td { background: #f8fafc; }
+  .tc { text-align: center; }
+  .fw7 { font-weight: 700; }
+  .fw9 { font-weight: 900; }
+  code.k {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #fef3c7; color: #92400e; padding: 0.3px 3px; border-radius: 3px; font-weight: 800; font-size: 7.4px;
+  }
+  code.g {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #d1fae5; color: #065f46; padding: 0.3px 3px; border-radius: 3px; font-weight: 800; font-size: 7.4px;
+  }
+  code.b {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #e0f2fe; color: #075985; padding: 0.3px 3px; border-radius: 3px; font-weight: 800; font-size: 7.4px;
+  }
+  code.r {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #ffe4e6; color: #9f1239; padding: 0.3px 3px; border-radius: 3px; font-weight: 800; font-size: 7.4px;
+  }
+
+  /* Photo Cards */
+  .photo-card {
+    border: 1.6px solid #0f172a; border-radius: 6px; overflow: hidden;
+    background: #0f172a; display: flex; flex-direction: column; position: relative; min-height: 0;
+  }
+  .photo-card img { width: 100%; flex: 1; min-height: 0; object-fit: cover; display: block; cursor: zoom-in; }
+  .photo-badge {
+    position: absolute; top: 6px; left: 6px;
+    padding: 2.5px 7px; border-radius: 99px; font-size: 7.3px; font-weight: 900;
+    letter-spacing: 0.2px; box-shadow: 0 3px 8px rgba(0,0,0,0.45);
+  }
+  .photo-cap {
+    background: #0f172a; color: #f1f5f9; padding: 1.6mm 2.3mm;
+    font-size: 7.4px; line-height: 1.28; border-top: 2px solid #f59e0b; flex-shrink: 0;
+  }
+  .photo-cap strong { color: #fde68a; }
+  .photo-cap.em { border-top-color: #10b981; }
+  .photo-cap.sk { border-top-color: #38bdf8; }
+  .photo-cap.vi { border-top-color: #a855f7; }
+
+  .box {
+    border: 1.4px solid #cbd5e1; border-radius: 6px; background: #f8fafc; padding: 2.4mm 3mm;
+  }
+  .box.amber { background: #fffbeb; border-color: #f59e0b; }
+  .box.emerald { background: #ecfdf5; border-color: #10b981; }
+  .box.sky { background: #f0f9ff; border-color: #0284c7; }
+  .box.rose { background: #fff1f2; border-color: #f43f5e; }
+  .box.violet { background: #faf5ff; border-color: #7c3aed; }
+
+  .kv-list { list-style: none; display: flex; flex-direction: column; gap: 1.4mm; font-size: 7.9px; line-height: 1.33; }
+  .kv-list li { padding-left: 3.4mm; position: relative; }
+  .kv-list li::before { content: "•"; position: absolute; left: 0; color: #b45309; font-weight: 900; }
+
+  .sig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; margin-top: 1.8mm; }
+  .sig-box {
+    border: 1.2px dashed #64748b; border-radius: 5px; background: #fff;
+    padding: 2mm 2.5mm; text-align: center; height: 22mm;
+    display: flex; flex-direction: column; justify-content: space-between; font-size: 7.8px;
+  }
+  .sig-box strong { color: #0f172a; font-size: 8.2px; }
+  .sig-box span { color: #64748b; font-size: 7.1px; font-style: italic; }
+
+  /* Lightbox */
+  #lb-modal {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: rgba(2, 6, 23, 0.92); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
+    flex-direction: column; gap: 10px;
+  }
+  #lb-modal img { max-width: 94vw; max-height: 85vh; border-radius: 10px; border: 2px solid rgba(255,255,255,0.2); object-fit: contain; }
+  #lb-cap { color: #f1f5f9; font-size: 13px; background: rgba(15,23,42,0.85); padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); text-align: center; }
+
+  @media print {
+    body { background: #ffffff !important; }
+    .no-print { display: none !important; }
+    .sheets-wrap { padding: 0; gap: 0; }
+    .a3-page { box-shadow: none; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- WEB NAVIGATION BAR (HIDDEN ON PRINT / PDF) -->
+  <div class="web-bar no-print">
+    <div class="web-bar-brand">
+      <span>🚪 Q VILLA</span>
+      <span style="color:#94a3b8;">|</span>
+      <span>Cửa Chính Gỗ Lim D1 — ⭐ Ưu Tiên #1: Bản Lề Âm Đức (PA 1) • 🔄 Dự Phòng: Pivot (PA 2)</span>
+    </div>
+    <div class="web-nav">
+      <a href="#d2m-01">D2M-01: Tổng Quan</a>
+      <a href="#d2m-02" style="background:#059669; color:#fff; border-color:#34d399;">⭐ D2M-02: PA 1 (BL Âm)</a>
+      <a href="#d2m-03">D2M-03: PA 2 (Pivot Dự Phòng)</a>
+      <a href="#d2m-04">D2M-04: Chia Cân Mấu Phải</a>
+      <a href="#d2m-05" style="background:#0284c7; color:#fff; border-color:#38bdf8;">🔄 D2M-05: Mặt Trước/Sau</a>
+      <a href="#d2m-06">D2M-06: CAD &amp; Chốt Ký</a>
+      <a href="chi-tiet-dao-khuon-va-hem.html">🔍 Vá Hèm Chỉ V 2mm</a>
+      <a href="index.html">🏠 Trang Chủ</a>
+      <a class="btn-pdf" href="Ho_So_Chot_Cua_Chinh_D1_Gui_Tho_Moc.pdf" download>⬇️ Tải PDF (6 Tờ A3)</a>
+      <button class="btn-print" onclick="window.print()">🖨️ In Khổ A3</button>
+    </div>
+  </div>
+
+  <div class="sheets-wrap">
+
+    <section class="a3-page" id="d2m-01">
+      <header class="tb-hdr">
+        <div class="tb-left">
+          <div class="tb-proj" style="color:#059669;">CÔNG TRÌNH: BIỆT THỰ Q VILLA • ⭐ ƯU TIÊN #1: BẢN LỀ ÂM ĐỨC (PA 1) • 🔄 DỰ PHÒNG: PIVOT (PA 2) • ĐÃ BỎ VẾ KÍNH PHẢI</div>
+          <div class="tb-title">CỬA CHÍNH GỖ LIM D1 (Ô KÍNH TRÁI 35 CM • CỬA 1,30 M GIỮA • TAY NẮM GỖ LIM): ƯU TIÊN PA 1 (BẢN LỀ ÂM) &amp; DỰ PHÒNG PA 2 (PIVOT)</div>
+        </div>
+        <div class="tb-right">
+          <div class="tb-meta"><span>Thân / Tai đỉnh</span><strong style="color:#b45309;">1.860 / 2.000 × 3.000</strong></div>
+          <div class="tb-meta"><span>Lọt lòng cửa</span><strong style="color:#059669;">1.300 mm (Chính giữa)</strong></div>
+          <div class="tb-meta"><span>Kính (+2 đố 70)</span><strong style="color:#0284c7;">350 mm (cụm 490)</strong></div>
+          <div class="tb-meta"><span>Tay nắm cửa</span><strong style="color:#92400e;">Gỗ Lim đặc đồng bộ</strong></div>
+          <div class="tb-code" style="background:#065f46; color:#a7f3d0;">D2M-01</div>
+        </div>
+      </header>
+
+      <div class="sheet-body" style="display:grid; grid-template-columns: 0.96fr 1.18fr; gap: 3.2mm; min-height:0;">
+        <!-- LEFT COLUMN: SITE FRAME + FIELD MEASUREMENTS + INWARD COLLISION WARNING -->
+        <div style="display:flex; flex-direction:column; gap:2.4mm; min-height:0;">
+          <div class="photo-card" style="height: 102mm;">
+            <span class="photo-badge" style="background:#f59e0b; color:#1a0f00;">BỘ KHUÔN THỰC TẾ VỪA ĐO: PHỦ BÌ 2.000 MM</span>
+            <img src="assets/d1_khuon_thuc_te_cong_truong.jpg" alt="Bộ khuôn kép gỗ Lim D1 thực tế tại công trường vừa đo rộng 2.000 mm, lọt lòng cửa 1.300 mm, ô kính 360 mm">
+            <div class="photo-cap">
+              <strong>Hiện trạng khuôn nằm đất (mặt hèm ngửa lên trời):</strong> Lật ngược <strong>180°</strong> để đưa ô kính <code>350 mm</code> sang Trái, <strong>đóng nẹp vá hèm mặt trong <code>15×60 mm</code> (soi chỉ V <code>2 mm</code>)</strong> giữ đủ độ dày <code>70 mm</code> và đưa <strong>ô cửa 1,30 m vào chính giữa sảnh</strong>.
+            </div>
+          </div>
+
+          <div class="box amber" style="padding:2.2mm 2.8mm;">
+            <div class="sec-h">Bảng Số Đo Thực Tế &amp; Chia Trụ Cân Cửa Chính Giữa</div>
+            <table class="std" style="font-size:7.55px;">
+              <thead><tr><th>Hạng mục</th><th>Kích thước chuẩn (mm)</th><th>Ghi chú kỹ thuật &amp; Lỗ Ban</th></tr></thead>
+              <tbody>
+                <tr><td class="fw7">Thân khuôn / Tai đỉnh</td><td class="tc fw9"><code class="k">1.860 / 2.000 × 3.000</code></td><td><code>70+350+70+1.300+70 = 1.860</code> (tai đỉnh <code>2×70</code> → <code>2.000</code>).</td></tr>
+                <tr><td class="fw7">Lọt lòng cửa đi</td><td class="tc fw9"><code class="g">1.300 × 2.925</code></td><td><strong>Chính giữa sảnh</strong> • Đỏ 2 thước: <em>Thiên Tài</em> &amp; <em>Tài</em>.</td></tr>
+                <tr><td class="fw7">Lọt lòng ô kính</td><td class="tc fw9"><code class="b">350 × 2.925</code></td><td>Cộng 2 đố đứng <code>70 mm</code> → <strong>cụm kính = 490 mm</strong>.</td></tr>
+                <tr><td class="fw7">03 đố đứng &amp; hèm</td><td class="tc fw9"><strong>70 × 250 mm</strong> (×3)</td><td>Hèm cũ <code>15×60</code> (vá nẹp soi chỉ V <code>2 mm</code> giữ đủ <code>70 mm</code>).</td></tr>
+                <tr><td class="fw7">Tay nắm cửa chính</td><td class="tc fw9"><code class="k">Gỗ Lim 45×55×2.050</code></td><td><strong>Gỗ Lim đặc đồng bộ cánh</strong> (hoặc <code>1.350</code>) — không dùng kim loại!</td></tr>
+                <tr><td class="fw7">Chia trụ (2,45–2,50m)</td><td class="tc fw9">Trái <strong>170–220</strong> | Phải <strong>420</strong></td><td>Chốt <strong>Mấu Phải 420</strong> hít cánh <strong>-108° (7 cm)</strong> &amp; che F11 <strong>49 cm</strong>!</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="box rose" style="flex:1; padding:2.2mm 2.8mm;">
+            <div class="sec-h rs">⛔ Cảnh Báo: Nếu Đảo Khuôn 180° Để MỞ VÀO TRONG Sẽ Bị Gì?</div>
+            <ul class="kv-list" style="font-size:7.7px; gap:1.2mm;">
+              <li><strong>Vướng lối Tủ giày F11 &amp; ghế thay giày:</strong> Dù đã chốt <strong>Mấu Phải <code>420 mm</code> (+đố <code>70</code> = <code>49 cm</code>)</strong> che phẳng Tủ giày F11, khi mở cửa <strong>vào trong</strong> cánh <code>1,32 m</code> vẫn quét trúng vùng đứng lấy giày &amp; chắn mất lối đi vào nhà.</li>
+              <li><strong>Kẹt sinh hoạt với tay nắm gỗ dày:</strong> Nếu tủ giày sâu <code>55–57 cm</code> sát mép hốc, tay nắm gỗ trong nhô thêm <code>~7 cm</code> khiến cửa mở vào trong cấn sớm, mất độ thoáng sảnh.</li>
+              <li><strong>Nếu mở vào về bên Trái (gắn đố giữa):</strong> Né được tủ giày nhưng tấm cánh <code>1,32 m</code> chắn giữa lối rẽ sang Phòng Khách, lại gánh <strong>~210 kg</strong> lên đố giữa — rất dễ xệ.</li>
+              <li><strong>Bất tiện sinh hoạt &amp; thời tiết:</strong> Quét mất <code>1,37 m²</code> sàn Tiền sảnh; gió bão ép hở cánh khỏi hèm &amp; mưa dễ tạt ngược khe đáy.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: 3-OPTION MATRIX + 3 HERO THUMBNAILS -->
+        <div style="display:flex; flex-direction:column; gap:2.4mm; min-height:0;">
+          <div class="box" style="padding:2.2mm 2.8mm;">
+            <div class="sec-h em">Ma Trận 02 Phương Án Chốt (⭐ Ưu Tiên Bản Lề Âm Trước — Chỉ Chuyển Pivot Nếu Không Làm Được)</div>
+            <table class="std" style="font-size:7.6px;">
+              <thead>
+                <tr>
+                  <th style="width:22%;">Tiêu chí</th>
+                  <th style="width:39%; background:#065f46; color:#a7f3d0;">⭐ PA 1 (ƯU TIÊN SỐ 1 — CHỐT CHÍNH)<br>Đảo 180° + Vá Hèm + 04 BL Âm Đức TECTUS</th>
+                  <th style="width:39%; background:#1e3a8a; color:#bfdbfe;">🔄 PA 2 (PHƯƠNG ÁN DỰ PHÒNG)<br>Đảo 180° + Pivot Phải 170mm (Nếu Không Dùng BL Âm)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="fw7">Chia trụ (sảnh 2,45–2,50m)</td><td><strong>Trụ Trái 170–220 • Kính 350 | Cửa 1.300 | Mấu Phải 420 (-108°)</strong></td><td><strong>Trụ Trái 170–220 • Kính 350 | Cửa 1.300 | Mấu Phải 420</strong></td></tr>
+                <tr><td class="fw7">Chiều mở &amp; Góc mở</td><td><strong>Mở RA NGOÀI (~108° áp tường Phải)</strong></td><td>Mở RA NGOÀI / 2 CHIỀU</td></tr>
+                <tr><td class="fw7">Tủ giày F11 (tường Nam)</td><td><strong style="color:#059669;">Che kín 49 cm (100%)</strong> — phẳng tắp</td><td><strong style="color:#059669;">Che kín 49 cm (100%)</strong> — phẳng tắp</td></tr>
+                <tr><td class="fw7">Xử lý khuôn &amp; hèm</td><td>Vá hèm cũ mặt trong (chỉ V <code>2 mm</code>) + <strong>phay hèm ngoài <code>15×62</code> có EPDM</strong></td><td>Vá hèm cũ mặt trong (chỉ V <code>2 mm</code>) + gioăng chổi <em>Dual Fin-Seal</em></td></tr>
+                <tr><td class="fw7">Độ kín khít &amp; thẩm mỹ</td><td><strong style="color:#059669;">Kín gió/sáng 100% tuyệt đối nhờ gờ hèm</strong> • 0% đuôi cánh</td><td>Kín 98–100% khi đủ gioăng/nẹp • Đuôi cánh <code>140 mm</code></td></tr>
+                <tr><td class="fw7">Lối đi thông thủy</td><td><strong style="color:#059669;">Trọn 1.300 mm (Đỏ 2 thước)</strong> — rộng nhất</td><td><strong>1.100 mm (Đỏ 2 thước)</strong> • Đuôi 140</td></tr>
+                <tr><td class="fw7">Chịu tải cánh ~210 kg</td><td><strong>04 BL Đức <em>TECTUS TE 640</em></strong> (sâu 35mm + vít nở Ø10 neo mấu Phải)</td><td>★★★★★ — 100% tải nén thẳng xuống sàn bê tông</td></tr>
+                <tr><td class="fw7">Tay nắm cửa chính</td><td><strong>Gỗ Lim đặc <code>45×55×2.050</code> đồng màu cánh</strong></td><td><strong>Gỗ Lim đặc <code>45×55×2.050</code> đồng màu cánh</strong></td></tr>
+                <tr><td class="fw7">Mã phụ kiện / Giá TK</td><td>04 <em>TECTUS TE 640</em> Đức (<code class="k">924.17.425</code>) (~16–18 Tr) + Hít sàn</td><td><em>Dormakaba BTS 80</em> / <em>Häfele Pivot 300 kg</em> (~6.5–8.5 Tr)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 3 HERO PREVIEW CARDS (BL ÂM #1 FIRST, PIVOT #2 FALLBACK) -->
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 2.8mm; flex:1; min-height:0;">
+            <div class="photo-card" style="border-color:#0f172a; border-width:2px;">
+              <span class="photo-badge" style="background:#f59e0b; color:#1a0f00;">1. ĐÓNG KÍN 0° (CỬA CHÍNH GIỮA • TAY GỖ)</span>
+              <img src="assets/d1_can_giua_1_dong_0do.jpg" alt="Cân tâm sảnh — Đóng kín 0°: Trụ Trái 80mm, kính 350mm, cửa 1.30m chính giữa, tay nắm gỗ Lim đồng bộ, mấu Phải 410-500mm">
+              <div class="photo-cap"><strong>Cân đối đẹp (2,45–2,50 m):</strong> <strong>Trụ Trái <code>170–220 mm</code></strong> (chuẩn <code>195</code>) thoáng đều + <strong>Mấu Phải <code>420 mm</code></strong> khóa góc <code>-108°</code> vừa hít giữ cánh!</div>
+            </div>
+            <div class="photo-card" style="border-color:#059669; border-width:2.4px;">
+              <span class="photo-badge" style="background:#10b981; color:#04130e;">2. ⭐ PA 1 (ƯU TIÊN #1) • 04 BL ÂM (~108°)</span>
+              <img src="assets/d1_can_giua_4_pa2_blam_108do.jpg" alt="PA 1 Ưu tiên #1: 04 bản lề âm Đức TECTUS TE 640 mở thoát ~108°, tay nắm gỗ Lim đồng bộ">
+              <div class="photo-cap em"><strong>Xem chi tiết → Tờ D2M-02:</strong> Mấu Phải <code>420</code> → mở <strong><code>-108°</code> cách đá <code>7 cm</code></strong> (vừa hít cánh!), tay nắm gỗ cách đá <code>3,6 cm</code>!</div>
+            </div>
+            <div class="photo-card" style="border-color:#0284c7; border-width:2px;">
+              <span class="photo-badge" style="background:#38bdf8; color:#041b2d;">3. 🔄 PA 2 (DỰ PHÒNG) • PIVOT PHẢI (-90°)</span>
+              <img src="assets/d1_can_giua_2_pa1_pivot_90do.jpg" alt="PA 2 Dự phòng: Trục Pivot thủy lực phải lùi 170mm mở -90°, tay nắm gỗ Lim đồng bộ">
+              <div class="photo-cap sk"><strong>Xem chi tiết → Tờ D2M-03:</strong> Chỉ dùng nếu thợ không lắp được BL âm; tải 210 kg không xệ, lối đi <code>1.100 mm</code> Đỏ!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <footer class="tb-ftr">
+        <span>Q VILLA • HỒ SƠ RIÊNG CỬA CHÍNH D1 — CHỈ Ô KÍNH BÊN TRÁI (CÂN TÂM • TAY NẮM GỖ LIM)</span>
+        <span>HƯỚNG NHÌN CHUẨN: ĐỨNG TỪ NGOÀI SẢNH NHÌN VÀO NHÀ (TRÁI = BẮC / P.KHÁCH • PHẢI = NAM / TỦ GIÀY F11)</span>
+        <span>TỜ 01 / 06 (D2M-01)</span>
+      </footer>
+    </section>
+
+    <section class="a3-page" id="d2m-02">
+      <header class="tb-hdr" style="border-color:#059669;">
+        <div class="tb-left">
+          <div class="tb-proj" style="color:#059669;">CÔNG TRÌNH: BIỆT THỰ Q VILLA • ⭐ PHƯƠNG ÁN 1 (ƯU TIÊN SỐ 1 — CHỐT THI CÔNG TRƯỚC TIÊN)</div>
+          <div class="tb-title">PA 1 (ƯU TIÊN #1): MẤU PHẢI 420 (HÍT -108°: 7 CM) • TRỤ TRÁI 170–220 • 04 BL ÂM TECTUS • TAY NẮM GỖ LIM</div>
+        </div>
+        <div class="tb-right" style="border-left-color:#059669;">
+          <div class="tb-meta"><span>Góc mở hết</span><strong style="color:#0284c7;">~108° (mấu Phải rộng)</strong></div>
+          <div class="tb-meta"><span>Bản lề bắt buộc</span><strong style="color:#be123c;">TECTUS TE 640 (≥200kg)</strong></div>
+          <div class="tb-meta"><span>Khe hít / Tay (-108°)</span><strong style="color:#059669;">7,0 cm / 3,6 cm</strong></div>
+          <div class="tb-code" style="background:#065f46; color:#a7f3d0;">D2M-02</div>
+        </div>
+      </header>
+
+      <div class="sheet-body">
+        <!-- TOP ROW: 3 PHOTOS (0°, -90°, -102°) + CAD FLOOR PLAN SVG -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1.04fr; gap: 2.6mm; height: 156mm;">
+          <div class="photo-card" style="border-color:#059669;">
+            <span class="photo-badge" style="background:#10b981; color:#04130e; font-size:7.1px; padding:2.5px 6px;">1. ĐÓNG KÍN (0° • KÍNH TRÁI)</span>
+            <img src="assets/d1_can_giua_1_dong_0do.jpg" alt="PA 2 (Cân tâm sảnh) — Đóng kín 0°: Trụ Trái 80mm, kính 350mm, cửa 1.30m chính giữa, tay nắm gỗ Lim đồng bộ, mấu Phải 410-500mm">
+            <div class="photo-cap em" style="font-size:7.1px; padding:1.4mm 2mm;">
+              <strong>Đóng kín (0°):</strong> <strong>Trụ Trái <code>170–220 mm</code></strong> (chuẩn <code>195</code>) thoáng đều, <strong>kính <code>350 mm</code></strong>, <strong>Mấu Phải <code>420 mm</code></strong> che kín F11 <code>49 cm</code>!
+            </div>
+          </div>
+
+          <div class="photo-card" style="border-color:#0284c7;">
+            <span class="photo-badge" style="background:#38bdf8; color:#041b2d; font-size:7.1px; padding:2.5px 6px;">2. MỞ 90° (4 BL ÂM PHẢI)</span>
+            <img src="assets/d1_can_giua_3_pa2_blam_90do.jpg" alt="PA 2 (Cân tâm sảnh) — Mở vuông góc 90°, lộ rõ 04 bản lề âm 3D TECTUS, tay nắm gỗ Lim đồng bộ">
+            <div class="photo-cap sk" style="font-size:7.1px; padding:1.4mm 2mm;">
+              <strong>Mở vuông góc (-90°):</strong> Lộ rõ <strong>04 bản lề âm 3D <code>TECTUS</code></strong> sát mép ngoài đố Phải <code>70 mm</code> (không có đuôi xoay). <strong>Tay nắm gỗ Lim đồng màu</strong>.
+            </div>
+          </div>
+
+          <div class="photo-card" style="border-color:#1d4ed8;">
+            <span class="photo-badge" style="background:#60a5fa; color:#041b2d; font-size:7.1px; padding:2.5px 6px;">3. ÁP TƯỜNG PHẢI (~108°)</span>
+            <img src="assets/d1_can_giua_4_pa2_blam_108do.jpg" alt="PA 2 (Cân tâm sảnh) — Mở thoát ~108° nhờ mấu Phải rộng 410-500mm, tay nắm gỗ Lim đồng bộ">
+            <div class="photo-cap sk" style="font-size:7.1px; padding:1.4mm 2mm; border-top-color:#60a5fa;">
+              <strong>Mở hết (-108°):</strong> Với <strong>Mấu Phải <code>420 mm</code></strong>, mép cánh dừng <strong>cách đá <code>7 cm</code></strong> (vừa cục hít!), <strong>tay nắm gỗ cách đá <code>3,6 cm</code></strong> cực gọn!
+            </div>
+          </div>
+
+          <!-- CAD Floor Plan SVG PA 1 -->
+          <div class="box" style="background:#0f172a; border:1.8px solid #0284c7; padding:2.2mm; display:flex; flex-direction:column; color:#f8fafc;">
+            <div style="font-size:7.4px; font-weight:900; color:#a7f3d0; border-left:3px solid #10b981; padding-left:5px; margin-bottom:1.2mm;">
+              MẶT BẰNG ⭐ PA 1 (HÍT -108° • 420 MM)
+            </div>
+            <svg viewBox="0 0 360 390" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="flex:1;">
+              <rect width="360" height="390" fill="#0f172a"/>
+              <text x="180" y="18" font-size="8.2" font-weight="800" text-anchor="middle" fill="#94a3b8">TRONG NHÀ • TỦ F11 SÂU 49 CM PHẲNG TẮP</text>
+              <text x="180" y="381" font-size="8.2" font-weight="800" text-anchor="middle" fill="#fbbf24">NGOÀI HIÊN SẢNH (SẢNH 2,45–2,50 M)</text>
+
+              <!-- F11 49cm behind Right jamb 70 + Mấu Phải 420 (x=263..320) -->
+              <rect x="263" y="28" width="57" height="102" fill="#065f46" fill-opacity="0.6" stroke="#34d399" stroke-width="1.5"/>
+              <text x="291" y="72" font-size="7.2" font-weight="900" text-anchor="middle" fill="#a7f3d0">TỦ F11</text>
+              <text x="291" y="83" font-size="6.5" fill="#6ee7b7" text-anchor="middle">49 cm (100%)</text>
+
+              <rect x="10" y="130" width="22" height="186" fill="#475569" stroke="#94a3b8" stroke-width="1.2"/>
+              <text x="21" y="226" font-size="6.6" font-weight="800" text-anchor="middle" fill="#e2e8f0" transform="rotate(-90 21 226)">TƯỜNG HỐC TRÁI</text>
+              <rect x="320" y="28" width="22" height="288" fill="#475569" stroke="#94a3b8" stroke-width="1.2"/>
+              <text x="331" y="226" font-size="6.6" font-weight="800" text-anchor="middle" fill="#e2e8f0" transform="rotate(-90 331 226)">TƯỜNG HỐC PHẢI</text>
+
+              <!-- 2475mm = 288px (x=32..320, 0.1164 px/mm): L195=23(32..55) | P70=8(55..63) | G350=41(63..104) | M70=8(104..112) | D1300=151(112..263) | P70=8(263..271) | R420=49(271..320) -->
+              <rect x="32" y="130" width="23" height="32" fill="#64748b" stroke="#cbd5e1" stroke-width="1.2"/>
+              <text x="43.5" y="149" font-size="5.6" font-weight="900" text-anchor="middle" fill="#fff">195</text>
+              <text x="43.5" y="122" font-size="5.4" font-weight="800" text-anchor="middle" fill="#cbd5e1">170–220</text>
+              <rect x="271" y="130" width="49" height="32" fill="#64748b" stroke="#34d399" stroke-width="1.5"/>
+              <text x="295.5" y="149" font-size="6.2" font-weight="900" text-anchor="middle" fill="#a7f3d0">MẤU 420</text>
+
+              <rect x="55" y="130" width="8" height="32" fill="#78350f" stroke="#fde68a" stroke-width="0.9"/>
+              <rect x="104" y="130" width="8" height="32" fill="#78350f" stroke="#fde68a" stroke-width="0.9"/>
+              <rect x="263" y="130" width="8" height="32" fill="#78350f" stroke="#fde68a" stroke-width="0.9"/>
+              <rect x="63" y="143" width="41" height="5" fill="#38bdf8" stroke="#0284c7" stroke-width="0.8"/>
+              <text x="83.5" y="122" font-size="6" font-weight="900" text-anchor="middle" fill="#7dd3fc">Kính 350</text>
+
+              <!-- Alcove centerline (x=176) right between FrameCtr (163) & DoorCtr (187.5) -->
+              <line x1="176" y1="68" x2="176" y2="174" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,2"/>
+              <text x="176" y="61" font-size="6.2" font-weight="900" text-anchor="middle" fill="#fbbf24">TIM SẢNH CÂN GIỮA KHUNG &amp; CÁNH (±10 CM)</text>
+              <line x1="112" y1="100" x2="263" y2="100" stroke="#34d399" stroke-width="1.1"/>
+              <text x="187.5" y="94" font-size="6.8" font-weight="900" text-anchor="middle" fill="#34d399">THÔNG THỦY 1.300 MM</text>
+
+              <rect x="112" y="155" width="151" height="7" fill="#92400e" opacity="0.5" stroke="#fbbf24" stroke-dasharray="3,2" stroke-width="0.9"/>
+              <rect x="122" y="162" width="7" height="4.5" fill="#a1623b" stroke="#fde68a" stroke-width="0.7"/>
+              <line x1="10" y1="316" x2="342" y2="316" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,3"/>
+
+              <!-- Swing arc centered at hinge (x=264, y=160), r=154px (1320mm) -> at -108°: tip=(264+47.5, 160+146 = 311.5, 306) => 8.5px (70mm!) from wall x=320 -->
+              <path d="M 112 160 A 154 154 0 0 0 311.5 306" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4,3"/>
+              <rect x="260.5" y="160" width="7" height="151" fill="#38bdf8" opacity="0.45" stroke="#e0f2fe" stroke-width="0.9"/>
+              <text x="252" y="236" font-size="6.7" font-weight="900" text-anchor="end" fill="#bae6fd">-90°</text>
+              <line x1="264" y1="160" x2="311.5" y2="306" stroke="#10b981" stroke-width="7.5" stroke-linecap="square"/>
+              <!-- Wood handle projection (~3.6cm gap from wall) -->
+              <rect x="307" y="276" width="7" height="18" rx="1.5" transform="rotate(-18 310 285)" fill="#b7794f" stroke="#fde68a" stroke-width="0.8"/>
+              <!-- Magnetic wall/floor catch bridging 7cm (x=312..320) -->
+              <rect x="311.5" y="302" width="8.5" height="7" fill="#fbbf24" stroke="#0f172a" stroke-width="0.9"/>
+              <circle cx="264" cy="159" r="5" fill="#10b981" stroke="#ecfdf5" stroke-width="1.2"/>
+              <text x="247" y="177" font-size="6.1" font-weight="900" text-anchor="end" fill="#34d399">4 BL Âm Phải</text>
+              <text x="291" y="330" font-size="6.3" font-weight="900" text-anchor="middle" fill="#fde047">Hít giữ cánh 7cm (-108°)</text>
+              <text x="176" y="352" font-size="6.4" font-weight="800" text-anchor="middle" fill="#a7f3d0">● Mấu Phải 420 → Cánh cách đá 7cm • Tay gỗ cách đá 3,6cm</text>
+              <text x="176" y="365" font-size="6.4" font-weight="800" text-anchor="middle" fill="#7dd3fc">● Trụ Trái 170–220 mm cân đối đẹp cho sảnh 2,45–2,50 m</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- BOTTOM ROW: CROSS-SECTION A-A PA 1 + 4 MANDATORY SPECS -->
+        <div style="display:grid; grid-template-columns: 1.25fr 1fr; gap: 3mm; flex:1; min-height:0;">
+          <div class="box" style="background:#fff; border:1.5px solid #0284c7; padding:2.2mm 2.8mm; display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="sec-h sk" style="margin-bottom:1mm;">1. MẶT CẮT NGANG A-A (⭐ PA 1 ƯU TIÊN — TRỤ TRÁI 170–220 • KÍNH 350 • CỬA 1.300 • MẤU PHẢI 420 HÍT -108°)</div>
+            <svg viewBox="0 0 700 130" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <text x="350" y="12" font-size="8.2" font-weight="800" text-anchor="middle" fill="#075985">VÁ HÈM CŨ MẶT TRONG (CHỈ V 2 MM) • LÕI 130 MM ĐỦ 70 MM • PHAY HÈM NGOÀI 15×62 MM + 04 BL ÂM TECTUS (CÒN 20 MM)</text>
+              <!-- 2475mm across x=12..688 (676px -> 0.273 px/mm): L195=53(12..65) | P70=19(65..84) | G350=96(84..180) | M70=19(180..199) | D1300=355(199..554) | P70=19(554..573) | R420=115(573..688) -->
+              <rect x="12" y="24" width="53" height="76" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/>
+              <text x="38.5" y="59" font-size="6.8" font-weight="900" text-anchor="middle" fill="#0f172a">TRỤ TRÁI</text>
+              <text x="38.5" y="72" font-size="6.6" font-weight="900" text-anchor="middle" fill="#334155">170–220</text>
+              <rect x="65" y="24" width="19" height="76" fill="#3f2314" stroke="#0f172a" stroke-width="1.1"/>
+              <text x="74.5" y="65" font-size="6.2" font-weight="800" text-anchor="middle" fill="#fde68a">70</text>
+              <rect x="84" y="56" width="96" height="12" fill="#bae6fd" stroke="#0284c7" stroke-width="1.3"/>
+              <text x="132" y="48" font-size="7.3" font-weight="900" text-anchor="middle" fill="#0369a1">Kính 11.52 (350)</text>
+              <text x="132" y="82" font-size="6.4" font-weight="700" text-anchor="middle" fill="#0369a1">1 tấm suốt • Silicone</text>
+              <rect x="180" y="24" width="19" height="76" fill="#3f2314" stroke="#0f172a" stroke-width="1.2"/>
+              <rect x="193" y="74" width="6" height="14" fill="#e11d48"/>
+              <circle cx="189.5" cy="52" r="4.6" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1"/>
+              <text x="189.5" y="38" font-size="6.1" font-weight="900" text-anchor="middle" fill="#fde68a">70</text>
+              <rect x="202" y="69" width="349" height="30" fill="#7c472b" stroke="#0f172a" stroke-width="1.4"/>
+              <text x="376.5" y="87" font-size="8.4" font-weight="900" text-anchor="middle" fill="#fef3c7">CÁNH GỖ LIM 1.320 × 60 MM (MỞ -108°)</text>
+              <rect x="211" y="100" width="14" height="8" rx="2" fill="#9a5b32" stroke="#fde68a" stroke-width="0.9"/>
+              <text x="230" y="107" font-size="6.1" font-weight="800" fill="#92400e">Tay nắm Gỗ Lim đặc</text>
+              <circle cx="202" cy="68" r="3.4" fill="#10b981"/>
+              <text x="262" y="55" font-size="7" font-weight="800" fill="#047857" text-anchor="middle">Gioăng EPDM âm góc hèm</text>
+              <rect x="543" y="80" width="17" height="12" fill="#10b981" stroke="#064e3b" stroke-width="1"/>
+              <text x="462" y="45" font-size="7.1" font-weight="900" fill="#047857" text-anchor="middle">04 BL Âm TECTUS (sâu 35, còn 20 Lim) →</text>
+              <line x1="535" y1="45" x2="551" y2="80" stroke="#10b981" stroke-width="1"/>
+              <rect x="554" y="24" width="19" height="76" fill="#3f2314" stroke="#0f172a" stroke-width="1.1"/>
+              <text x="563.5" y="65" font-size="6.2" font-weight="800" text-anchor="middle" fill="#fde68a">70</text>
+              <rect x="573" y="24" width="115" height="76" fill="#cbd5e1" stroke="#059669" stroke-width="1.6"/>
+              <text x="630.5" y="56" font-size="8.2" font-weight="900" text-anchor="middle" fill="#065f46">MẤU ĐÁ PHẢI</text>
+              <text x="630.5" y="70" font-size="8" font-weight="900" text-anchor="middle" fill="#0f172a">CHỐT 420 MM</text>
+              <text x="630.5" y="84" font-size="6.2" font-weight="700" text-anchor="middle" fill="#047857">Hít -108° (7cm) • Che F11 49cm</text>
+              <text x="350" y="121" font-size="7.4" font-weight="800" text-anchor="middle" fill="#1d4ed8">Tim BL cách tường đá 478 mm → Ở -108°: mép cánh cách đá 70 mm (vừa cục hít!) • Tay nắm gỗ cách đá 36 mm (không va!)</text>
+            </svg>
+            <div style="font-size:7.6px; color:#334155; line-height:1.3;">
+              <strong>Vì sao chốt ⭐ PA 1 (Bản lề âm Đức) làm ưu tiên số 1?</strong> Giữ cảm giác cửa gỗ Lim truyền thống (hèm đóng <strong>1 chiều ép chặt gioăng EPDM kín gió mưa tuyệt đối</strong>), mở toàn bộ <code>1.300 mm</code> không vướng trục Pivot, và vẫn đưa được kính sang Trái + che kín <strong>Tủ giày F11 sâu 49 cm</strong>.
+            </div>
+          </div>
+
+          <div class="box sky" style="padding:2.2mm 3mm;">
+            <div class="sec-h sk">2. 04 Yêu Cầu Bắt Buộc Khi Thi Công PA 1 (Bản Lề Âm Đức — Cánh ~210 kg)</div>
+            <ul class="kv-list" style="font-size:7.9px; gap:1.5mm;">
+              <li><strong>1. Vá hèm cũ trong &amp; phay hèm mới ngoài:</strong> Đóng nẹp Lim <code>15×60 mm</code> mặt trong (keo AB/PUR + chốt gỗ + <strong>soi chỉ V <code>2 mm</code></strong>), phay hèm mới <code>15×62 mm</code> mặt ngoài (lõi giữa <code>130 mm</code> vẫn đủ <code>70 mm</code>!).</li>
+              <li><strong>2. CHỈ dùng bản lề âm tải nặng Đức:</strong> Cánh nặng <code>~210 kg</code> nên bắt buộc dùng <strong>04 bộ <em>TECTUS TE 640 3D</em> (<code class="k">924.17.425</code>)</strong> gom tải trọng đỉnh ở cao độ <strong><code>200 – 480 – 1780 – 2680 mm</code></strong> (không dùng loại rẻ dễ xệ).</li>
+              <li><strong>3. Neo chặt đố đứng Phải vào mấu đá:</strong> Khoan <strong>06 vít nở sắt Ø10–Ø12</strong> xuyên qua đố <code>70×250 mm</code> (thịt sau hốc bản lề <code>20 mm</code>) ăn sâu vào <strong>Mấu Phải <code>420 mm</code></strong>. Mặt ngoài phẳng đá!</li>
+              <li><strong>4. Cục hít giữ cánh chuẩn -108° (dài 65–75 mm):</strong> Gắn hít nam châm sàn/tường ở đúng góc <strong><code>-108°</code></strong> — mép cánh dừng <strong>cách đá <code>70 mm</code></strong> (hít chặt chống gió), <strong>tay nắm gỗ dừng cách đá <code>36 mm</code></strong>!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="tb-ftr">
+        <span>Q VILLA • ⭐ PA 1 (ƯU TIÊN #1): ĐẢO KHUÔN 180° • KÍNH TRÁI 350 MM • VÁ HÈM • 04 BẢN LỀ ÂM ĐỨC PHẢI</span>
+        <span>CHỈ CHUYỂN SANG PA 2 (PIVOT — TỜ D2M-03) NẾU XƯỞNG KHÔNG PHAY ĐỦ CHUẨN 08 HỐC ÂM TECTUS TE 640</span>
+        <span>TỜ 02 / 06 (D2M-02)</span>
+      </footer>
+    </section>
+
+    <section class="a3-page" id="d2m-03">
+      <header class="tb-hdr" style="border-color:#0284c7;">
+        <div class="tb-left">
+          <div class="tb-proj" style="color:#0284c7;">CÔNG TRÌNH: BIỆT THỰ Q VILLA • 🔄 PHƯƠNG ÁN 2 (DỰ PHÒNG KHI XƯỞNG KHÔNG THI CÔNG ĐƯỢC BẢN LỀ ÂM TẢI NẶNG)</div>
+          <div class="tb-title">PA 2 (DỰ PHÒNG): ĐẢO 180° (VÁ HÈM CHỈ V 2 MM) • PIVOT THỦY LỰC PHẢI LÙI 170 MM (MỞ 2 CHIỀU) • TAY NẮM GỖ LIM</div>
+        </div>
+        <div class="tb-right" style="border-left-color:#0284c7;">
+          <div class="tb-meta"><span>Trục Pivot</span><strong style="color:#059669;">Lùi 170 mm (Đuôi 140)</strong></div>
+          <div class="tb-meta"><span>Lối đi mở 90°</span><strong style="color:#059669;">1.100 mm (Đỏ 2 thước)</strong></div>
+          <div class="tb-meta"><span>Che kín F11</span><strong>49,0 cm (Mấu 420)</strong></div>
+          <div class="tb-code" style="background:#075985; color:#bae6fd;">D2M-03</div>
+        </div>
+      </header>
+
+      <div class="sheet-body">
+        <!-- TOP ROW: 2 PHOTOREALISTIC 3D PHOTOS + VECTOR CAD FLOOR PLAN SVG -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1.08fr; gap: 3.2mm; height: 158mm;">
+          <div class="photo-card" style="border-color:#059669;">
+            <span class="photo-badge" style="background:#10b981; color:#04130e;">1. ĐÓNG KÍN (0° • CỬA CHÍNH GIỮA • TAY GỖ)</span>
+            <img src="assets/d1_can_giua_1_dong_0do.jpg" alt="PA 1/2 (Cân tâm sảnh) — Đóng kín 0°: Trụ Trái 80mm đóng nẹp, ô kính 350mm, cửa gỗ Lim 1.30m chính giữa, tay nắm gỗ Lim đồng bộ, mấu Phải 410-500mm">
+            <div class="photo-cap em">
+              <strong>Đóng kín (0°):</strong> <strong>Trụ Trái <code>170–220 mm</code></strong> (chuẩn <code>195</code>) thoáng đều + <strong>Mấu Phải <code>420 mm</code></strong> che kín F11 <code>49 cm</code>, <strong>tay nắm gỗ Lim đặc đồng bộ</strong>.
+            </div>
+          </div>
+
+          <div class="photo-card" style="border-color:#0284c7;">
+            <span class="photo-badge" style="background:#38bdf8; color:#041b2d;">2. MỞ 90° • PIVOT PHẢI LÙI 170 MM</span>
+            <img src="assets/d1_can_giua_2_pa1_pivot_90do.jpg" alt="PA 1 (Cân tâm sảnh) — Mở vuông góc 90° bằng trục Pivot phải lùi 170mm, tay nắm gỗ Lim đồng bộ, đuôi cánh 140mm gọn trong khuôn 250mm">
+            <div class="photo-cap sk">
+              <strong>Mở vuông góc (-90°):</strong> Không lộ bản lề cạnh! Pivot lùi <code>170 mm</code>, đuôi <code>140 mm</code> lọt khuôn <code>250 mm</code>; <strong>tay nắm gỗ Lim đồng màu</strong> hai mặt, <strong>Tủ F11 sâu 49 cm</strong> ẩn kín sau Mấu Phải!
+            </div>
+          </div>
+
+          <!-- CAD Floor Plan SVG PA 2 -->
+          <div class="box" style="background:#0f172a; border:1.8px solid #059669; padding:2.2mm; display:flex; flex-direction:column; color:#f8fafc;">
+            <div style="font-size:7.6px; font-weight:900; color:#a7f3d0; border-left:3px solid #10b981; padding-left:5px; margin-bottom:1.2mm;">
+              MẶT BẰNG 🔄 PA 2 (PIVOT • 2,45–2,50 M)
+            </div>
+            <svg viewBox="0 0 360 390" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="flex:1;">
+              <rect width="360" height="390" fill="#0f172a"/>
+              <text x="180" y="18" font-size="8.2" font-weight="800" text-anchor="middle" fill="#94a3b8">TRONG NHÀ • TỦ F11 49 CM ẨN 100%</text>
+              <text x="180" y="381" font-size="8.2" font-weight="800" text-anchor="middle" fill="#fbbf24">NGOÀI HIÊN SẢNH (SẢNH 2,45–2,50 M)</text>
+              <rect x="263" y="28" width="57" height="102" fill="#065f46" fill-opacity="0.6" stroke="#34d399" stroke-width="1.5"/>
+              <text x="291" y="72" font-size="7.2" font-weight="900" text-anchor="middle" fill="#a7f3d0">TỦ F11</text>
+              <text x="291" y="83" font-size="6.5" fill="#6ee7b7" text-anchor="middle">49 cm (100%)</text>
+              <rect x="10" y="130" width="22" height="186" fill="#475569" stroke="#94a3b8" stroke-width="1.2"/>
+              <text x="21" y="226" font-size="6.6" font-weight="800" text-anchor="middle" fill="#e2e8f0" transform="rotate(-90 21 226)">TƯỜNG HỐC TRÁI</text>
+              <rect x="320" y="28" width="22" height="288" fill="#475569" stroke="#94a3b8" stroke-width="1.2"/>
+              <text x="331" y="226" font-size="6.6" font-weight="800" text-anchor="middle" fill="#e2e8f0" transform="rotate(-90 331 226)">TƯỜNG HỐC PHẢI</text>
+              <rect x="32" y="130" width="23" height="32" fill="#64748b" stroke="#cbd5e1" stroke-width="1.2"/>
+              <text x="43.5" y="149" font-size="5.6" font-weight="900" text-anchor="middle" fill="#fff">195</text>
+              <text x="43.5" y="122" font-size="5.4" font-weight="800" text-anchor="middle" fill="#cbd5e1">170–220</text>
+              <rect x="271" y="130" width="49" height="32" fill="#64748b" stroke="#34d399" stroke-width="1.5"/>
+              <text x="295.5" y="149" font-size="6.2" font-weight="900" text-anchor="middle" fill="#a7f3d0">MẤU 420</text>
+              <rect x="55" y="130" width="8" height="32" fill="#78350f" stroke="#fde68a" stroke-width="0.9"/>
+              <rect x="104" y="130" width="8" height="32" fill="#78350f" stroke="#fde68a" stroke-width="0.9"/>
+              <rect x="263" y="130" width="8" height="32" fill="#78350f" stroke="#fde68a" stroke-width="0.9"/>
+              <rect x="63" y="143" width="41" height="5" fill="#38bdf8" stroke="#0284c7" stroke-width="0.8"/>
+              <text x="83.5" y="122" font-size="6" font-weight="900" text-anchor="middle" fill="#7dd3fc">Kính 350</text>
+              <line x1="176" y1="68" x2="176" y2="178" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,2"/>
+              <text x="176" y="61" font-size="6.2" font-weight="900" text-anchor="middle" fill="#fbbf24">TIM SẢNH CÂN GIỮA KHUNG &amp; CÁNH (±10 CM)</text>
+              <line x1="112" y1="100" x2="243" y2="100" stroke="#34d399" stroke-width="1.1"/>
+              <text x="177.5" y="94" font-size="6.8" font-weight="900" text-anchor="middle" fill="#34d399">LỐI ĐI PIVOT 1.100 (ĐỎ)</text>
+              <rect x="112" y="142" width="151" height="7" fill="#92400e" opacity="0.55" stroke="#fbbf24" stroke-dasharray="3,2" stroke-width="0.9"/>
+              <rect x="122" y="149" width="7" height="5" fill="#a1623b" stroke="#fde68a" stroke-width="0.7"/>
+              <line x1="10" y1="316" x2="342" y2="316" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,3"/>
+              <rect x="239.5" y="129.5" width="7" height="151" fill="#22d3ee" stroke="#ecfeff" stroke-width="1"/>
+              <circle cx="243" cy="146" r="5" fill="#06b6d4" stroke="#fff" stroke-width="1.3"/>
+              <path d="M 112 146 A 131 131 0 0 0 243 277" fill="none" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="4,3"/>
+              <path d="M 112 146 A 131 131 0 0 1 193 40" fill="none" stroke="#34d399" stroke-width="1" stroke-dasharray="3,3" opacity="0.7"/>
+              <text x="231" y="232" font-size="7" font-weight="900" text-anchor="end" fill="#67e8f9">Cánh mở -90°</text>
+              <text x="231" y="242" font-size="6.1" text-anchor="end" fill="#cbd5e1">(Tay nắm gỗ Lim)</text>
+              <text x="229" y="138" font-size="5.9" font-weight="900" text-anchor="end" fill="#fde047">Đuôi 140mm gọn khuôn 250</text>
+              <text x="176" y="352" font-size="6.4" font-weight="800" text-anchor="middle" fill="#67e8f9">● Trụ Trái 170–220 • Khuôn 1.860 • Mấu Phải 420</text>
+              <text x="176" y="365" font-size="6.4" font-weight="800" text-anchor="middle" fill="#a7f3d0">✅ F11 sâu 49 cm ẩn kín 100% sau Mấu Phải</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- BOTTOM ROW: CROSS-SECTION A-A PA 2 + 4 STEP SPECS -->
+        <div style="display:grid; grid-template-columns: 1.25fr 1fr; gap: 3mm; flex:1; min-height:0;">
+          <div class="box" style="background:#fff; border:1.5px solid #059669; padding:2.2mm 2.8mm; display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="sec-h em" style="margin-bottom:1mm;">1. MẶT CẮT NGANG A-A (🔄 PA 2 DỰ PHÒNG — TRỤ TRÁI 170–220 • KÍNH 350 • CỬA 1.300 • MẤU PHẢI 420)</div>
+            <svg viewBox="0 0 700 135" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <text x="350" y="12" font-size="8.4" font-weight="800" text-anchor="middle" fill="#0369a1">ĐẢO KHUÔN 180° + VÁ HÈM MẶT TRONG (CHỈ V 2 MM) • GIỮ ĐỦ ĐỐ 70 MM • GIOĂNG KÉP DUAL FIN-SEAL KÍN SÁNG</text>
+              <rect x="12" y="24" width="53" height="78" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/>
+              <text x="38.5" y="60" font-size="6.8" font-weight="900" text-anchor="middle" fill="#0f172a">TRỤ TRÁI</text>
+              <text x="38.5" y="73" font-size="6.6" font-weight="900" text-anchor="middle" fill="#334155">170–220</text>
+              <rect x="65" y="24" width="19" height="78" fill="#3f2314" stroke="#0f172a" stroke-width="1.1"/>
+              <text x="74.5" y="66" font-size="6.2" font-weight="800" text-anchor="middle" fill="#fde68a">70</text>
+              <rect x="84" y="57" width="96" height="12" fill="#bae6fd" stroke="#0284c7" stroke-width="1.3"/>
+              <text x="132" y="49" font-size="7.3" font-weight="900" text-anchor="middle" fill="#0369a1">Kính 11.52 (350)</text>
+              <text x="132" y="83" font-size="6.4" font-weight="700" text-anchor="middle" fill="#0369a1">1 tấm suốt • Silicone</text>
+              <rect x="180" y="24" width="19" height="78" fill="#3f2314" stroke="#0f172a" stroke-width="1.2"/>
+              <circle cx="189.5" cy="63" r="4.8" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1"/>
+              <text x="189.5" y="38" font-size="6.1" font-weight="900" text-anchor="middle" fill="#fde68a">70</text>
+              <text x="189.5" y="50" font-size="5.6" font-weight="800" text-anchor="middle" fill="#bae6fd">Ø16</text>
+              <rect x="202" y="48" width="349" height="30" fill="#7c472b" stroke="#0f172a" stroke-width="1.4"/>
+              <text x="358" y="66" font-size="8.4" font-weight="900" text-anchor="middle" fill="#fef3c7">LỐI ĐI THỰC TẾ = 1.100 MM (ĐỎ: QUÝ NHÂN &amp; QUAN)</text>
+              <rect x="210" y="79" width="12" height="10" rx="2" fill="#9a5b32" stroke="#fde68a" stroke-width="0.9"/>
+              <text x="226" y="88" font-size="6.4" font-weight="800" fill="#92400e">Tay nắm Gỗ Lim đặc</text>
+              <rect x="199" y="51" width="3" height="8" fill="#10b981"/>
+              <rect x="199" y="67" width="3" height="8" fill="#10b981"/>
+              <rect x="551" y="51" width="3" height="8" fill="#10b981"/>
+              <rect x="551" y="67" width="3" height="8" fill="#10b981"/>
+              <circle cx="507" cy="63" r="8.5" fill="#06b6d4" fill-opacity="0.35" stroke="#0284c7" stroke-width="2"/>
+              <circle cx="507" cy="63" r="3" fill="#0c4a6e"/>
+              <text x="507" y="41" font-size="7" font-weight="900" text-anchor="middle" fill="#0369a1">TÂM PIVOT LÙI 170</text>
+              <rect x="430" y="88" width="120" height="14" rx="2" fill="#fffbeb" stroke="#d97706" stroke-width="0.9"/>
+              <text x="490" y="98" font-size="6.6" font-weight="900" text-anchor="middle" fill="#92400e">Đuôi 140 lọt khuôn 250</text>
+              <rect x="554" y="24" width="19" height="78" fill="#3f2314" stroke="#0f172a" stroke-width="1.1"/>
+              <text x="563.5" y="66" font-size="6.2" font-weight="800" text-anchor="middle" fill="#fde68a">70</text>
+              <rect x="573" y="24" width="115" height="78" fill="#cbd5e1" stroke="#059669" stroke-width="1.5"/>
+              <text x="630.5" y="57" font-size="8.2" font-weight="900" text-anchor="middle" fill="#065f46">MẤU ĐÁ PHẢI</text>
+              <text x="630.5" y="71" font-size="8" font-weight="900" text-anchor="middle" fill="#0f172a">CHỐT 420 MM</text>
+              <text x="630.5" y="85" font-size="6.3" font-weight="700" text-anchor="middle" fill="#047857">(Che kín F11: 49 cm!)</text>
+              <text x="350" y="124" font-size="7.5" font-weight="800" text-anchor="middle" fill="#047857">↕ Sảnh 2,45–2,50 m: Trụ Trái 170–220 mm • Thân khuôn 1.860 mm • Mấu Phải 420 mm (dùng chung vị trí trụ với PA 1!)</text>
+            </svg>
+            <div style="font-size:7.6px; color:#334155; line-height:1.3;">
+              <strong>Khi nào chuyển sang 🔄 PA 2 (Dự phòng Pivot)?</strong> Chỉ dùng khi xưởng mộc <strong>không đủ cữ router phay chuẩn 08 hốc <em>TECTUS TE 640</em></strong> hoặc chủ nhà muốn có <strong>thủy lực tự khép êm 1 ngón tay</strong>. Khi đó lùi trục <code>170 mm</code> (hoặc <code>200 mm</code> + vát cạnh) + <em>Dual Fin-Seal</em> + <em>Drop-seal</em> vẫn cực kín!
+            </div>
+          </div>
+
+          <div class="box emerald" style="padding:2.2mm 3mm;">
+            <div class="sec-h em">2. 04 Bước Thi Công Chuẩn Nếu Chuyển Sang PA 2 (Pivot Dự Phòng)</div>
+            <ul class="kv-list" style="font-size:7.9px; gap:1.5mm;">
+              <li><strong>Bước 1 — Lật khuôn 180° &amp; vá hèm soi chỉ V 2 mm:</strong> Đưa <strong>ô kính <code>350 mm</code> sang TRÁI</strong>. Đóng nẹp vá hèm cũ <code>15×60 mm</code> mặt trong bằng keo AB/PUR + chốt gỗ + <strong>soi chỉ V <code>2×2 mm</code></strong> để giữ đủ đố <strong><code>70×250 mm</code></strong> và lọt lòng chuẩn <code>1.300 mm</code>.</li>
+              <li><strong>Bước 2 — Cấy đế thủy lực âm sàn (lùi 170 mm):</strong> Chọn bộ <em>Dormakaba BTS 80</em> (Đức) hoặc <em>Häfele Heavy-Duty Pivot 250–300 kg</em>. Đục hộp sàn thẳng tâm trục đỉnh, cách mép trong khuôn đứng Phải <strong>đúng 170 mm</strong> (lối đi đạt <code>1.100 mm</code> Đỏ 2 thước).</li>
+              <li><strong>Bước 3 — Chống lọt sáng &amp; bụi tuyệt đối:</strong> Phay <strong>02 rãnh song song</strong> dọc cả 2 cạnh đứng cánh + đỉnh để cài gioăng lông nỉ kép <em>Dual Fin-Seal (5×8 mm)</em>. Phay rãnh đáy cánh lắp thanh <strong>Drop-seal 1.320 mm</strong> tự sập khi đóng.</li>
+              <li><strong>Bước 4 — Ô kính Trái &amp; Khóa cửa:</strong> Có thể cắt bỏ 2 đố ngang (cấy chốt thép <strong>Ø16–Ø18</strong> dưới chân đố giữa + dán kính <code>11.52 mm</code> Silicone kết cấu). Chọn khóa Face ID <strong>chốt bi lăn</strong> để mở đẩy/kéo 2 chiều mượt mà.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="tb-ftr">
+        <span>Q VILLA • 🔄 PA 2 (DỰ PHÒNG): ĐẢO KHUÔN 180° • KÍNH TRÁI 350 MM • PIVOT THỦY LỰC PHẢI 170 MM</span>
+        <span>PHỤ KIỆN BẮT BUỘC TẢI ≥250 KG: DORMAKABA BTS 80 / HÄFELE HEAVY-DUTY PIVOT • KÍN SÁNG BẰNG DUAL FIN-SEAL</span>
+        <span>TỜ 03 / 06 (D2M-03)</span>
+      </footer>
+    </section>
+
+    <section class="a3-page" id="d2m-04">
+      <header class="tb-hdr" style="border-color:#065f46;">
+        <div class="tb-left">
+          <div class="tb-proj" style="color:#059669;">CÔNG TRÌNH: BIỆT THỰ Q VILLA • ⭐ CHỐT CỨNG MẤU PHẢI 420 MM CHO GÓC MỞ -108° HÍT CÁNH (SẢNH THỰC TẾ 2,45–2,50 M)</div>
+          <div class="tb-title">MẤU PHẢI 420 MM (MỞ -108° CÁCH ĐÁ 7 CM VỪA HÍT CÁNH) &amp; TRỤ TRÁI 170–220 MM CÂN ĐỐI ĐẸP • CHE KÍN F11 49 CM</div>
+        </div>
+        <div class="tb-right" style="border-left-color:#065f46;">
+          <div class="tb-meta"><span>Trụ Trái / Phải</span><strong style="color:#059669;">170–220 / 420 mm</strong></div>
+          <div class="tb-meta"><span>Khe hít / Tay (-108°)</span><strong style="color:#059669;">7,0 cm / 3,6 cm</strong></div>
+          <div class="tb-meta"><span>Che kín F11</span><strong style="color:#059669;">49,0 cm (100%)</strong></div>
+          <div class="tb-code" style="background:#064e3b; color:#6ee7b7;">D2M-04</div>
+        </div>
+      </header>
+
+      <div class="sheet-body">
+        <!-- TOP ROW: 3 ASYMMETRIC 3D PHOTOS + VECTOR CAD FLOOR PLAN SVG -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1.04fr; gap: 2.6mm; height: 156mm;">
+          <div class="photo-card" style="border-color:#059669; border-width:2px;">
+            <span class="photo-badge" style="background:#10b981; color:#04130e; font-size:7px; padding:2.5px 6px;">1. ĐÓNG 0° (TRÁI 195 • PHẢI 420 • TAY GỖ)</span>
+            <img src="assets/d1_can_giua_1_dong_0do.jpg" alt="Sảnh 2.475m — Đóng kín 0°: Trụ trái 195mm cân đối, ô kính 350mm, cửa 1.30m tay nắm gỗ Lim, mấu phải 420mm khóa góc hít -108°">
+            <div class="photo-cap em" style="font-size:7.1px; padding:1.4mm 2mm;">
+              <strong>Cân bằng kép (0°):</strong> <strong>Trụ Trái <code>170–220 mm</code></strong> (hết bị ép sát góc trái!) + <strong>Mấu Phải <code>420 mm</code></strong> → tim sảnh cân đều giữa tâm khung &amp; tâm cánh!
+            </div>
+          </div>
+
+          <div class="photo-card" style="border-color:#059669; border-width:2px;">
+            <span class="photo-badge" style="background:#10b981; color:#04130e; font-size:7px; padding:2.5px 6px;">2. ⭐ PA 1 (ƯU TIÊN) • 4 BL ÂM (~108°)</span>
+            <img src="assets/d1_can_giua_4_pa2_blam_108do.jpg" alt="Chia cân mấu Phải &amp; kính Trái — PA 1 Ưu tiên 04 bản lề âm Đức mở ~108°, tay nắm gỗ Lim đặc đồng bộ">
+            <div class="photo-cap em" style="font-size:7.1px; padding:1.4mm 2mm;">
+              <strong>PA 1 BL Âm (-108°):</strong> <strong>Mấu Phải <code>420 mm</code></strong> → mép cánh dừng <strong>cách đá <code>7,0 cm</code></strong> (vừa cục hít giữ cánh!), <strong>tay nắm gỗ cách đá <code>3,6 cm</code></strong>!
+            </div>
+          </div>
+
+          <div class="photo-card" style="border-color:#0284c7;">
+            <span class="photo-badge" style="background:#38bdf8; color:#041b2d; font-size:7px; padding:2.5px 6px;">3. 🔄 PA 2 (DỰ PHÒNG) • PIVOT (-90°)</span>
+            <img src="assets/d1_can_giua_2_pa1_pivot_90do.jpg" alt="Chia cân mấu Phải &amp; kính Trái — PA 2 Dự phòng Pivot phải 170mm mở -90°, tay nắm gỗ Lim đặc đồng bộ">
+            <div class="photo-cap sk" style="font-size:7.1px; padding:1.4mm 2mm;">
+              <strong>PA 2 Pivot (-90°):</strong> Dự phòng (dùng chung 2 trụ này!) — <strong>F11 sâu <code>49 cm</code> phẳng tắp</strong> sau Mấu Phải, lối đi <code>1.100 mm</code> (Đỏ 2 thước)!
+            </div>
+          </div>
+
+          <!-- CAD Floor Plan SVG Balanced Center -->
+          <div class="box" style="background:#0f172a; border:1.8px solid #059669; padding:2.2mm; display:flex; flex-direction:column; color:#f8fafc;">
+            <div style="font-size:7.3px; font-weight:900; color:#a7f3d0; border-left:3px solid #10b981; padding-left:5px; margin-bottom:1.2mm;">
+              MẶT BẰNG 2,45–2,50 M • HÍT -108°
+            </div>
+            <svg viewBox="0 0 360 390" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="flex:1;">
+              <rect width="360" height="390" fill="#0f172a"/>
+              <text x="180" y="18" font-size="8.1" font-weight="800" text-anchor="middle" fill="#94a3b8">TRONG NHÀ • F11 SÂU 49 CM PHẲNG TẮP</text>
+              <text x="180" y="381" font-size="8.1" font-weight="800" text-anchor="middle" fill="#fbbf24">NGOÀI HIÊN SẢNH (SẢNH 2,45–2,50 M)</text>
+              <rect x="263" y="28" width="57" height="102" fill="#065f46" fill-opacity="0.6" stroke="#34d399" stroke-width="1.5"/>
+              <text x="291" y="70" font-size="7.3" font-weight="900" text-anchor="middle" fill="#a7f3d0">TỦ F11</text>
+              <text x="291" y="81" font-size="6.6" font-weight="800" text-anchor="middle" fill="#6ee7b7">49 CM</text>
+              <text x="291" y="92" font-size="5.9" fill="#d1fae5" text-anchor="middle">(Ẩn 100%!)</text>
+              <rect x="10" y="130" width="22" height="186" fill="#475569" stroke="#94a3b8" stroke-width="1.2"/>
+              <text x="21" y="226" font-size="6.6" font-weight="800" text-anchor="middle" fill="#e2e8f0" transform="rotate(-90 21 226)">TƯỜNG TRÁI</text>
+              <rect x="320" y="28" width="22" height="288" fill="#475569" stroke="#94a3b8" stroke-width="1.2"/>
+              <text x="331" y="226" font-size="6.6" font-weight="800" text-anchor="middle" fill="#e2e8f0" transform="rotate(-90 331 226)">TƯỜNG PHẢI</text>
+              <rect x="32" y="130" width="23" height="32" fill="#64748b" stroke="#cbd5e1" stroke-width="1.2"/>
+              <text x="43.5" y="149" font-size="5.6" font-weight="900" text-anchor="middle" fill="#fff">195</text>
+              <text x="43.5" y="122" font-size="5.4" font-weight="800" text-anchor="middle" fill="#cbd5e1">170–220</text>
+              <rect x="271" y="130" width="49" height="32" fill="#64748b" stroke="#34d399" stroke-width="1.5"/>
+              <text x="295.5" y="149" font-size="6.2" font-weight="900" text-anchor="middle" fill="#a7f3d0">MẤU 420</text>
+              <rect x="55" y="130" width="8" height="32" fill="#78350f" stroke="#fde68a" stroke-width="0.9"/>
+              <rect x="104" y="130" width="8" height="32" fill="#78350f" stroke="#fde68a" stroke-width="0.9"/>
+              <rect x="263" y="130" width="8" height="32" fill="#78350f" stroke="#fde68a" stroke-width="0.9"/>
+              <rect x="63" y="143" width="41" height="5" fill="#38bdf8" stroke="#0284c7" stroke-width="0.8"/>
+              <text x="83.5" y="122" font-size="6" font-weight="900" text-anchor="middle" fill="#7dd3fc">Kính 350</text>
+              <!-- Center balance line -->
+              <line x1="176" y1="78" x2="176" y2="174" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,2"/>
+              <text x="176" y="71" font-size="6.1" font-weight="900" text-anchor="middle" fill="#fbbf24">Tâm khung -11cm | Tâm cánh +10cm</text>
+              <line x1="32" y1="106" x2="112" y2="106" stroke="#38bdf8" stroke-width="1.2"/>
+              <text x="72" y="100" font-size="5.6" font-weight="900" text-anchor="middle" fill="#7dd3fc">Trụ 195 + Kính</text>
+              <line x1="263" y1="106" x2="320" y2="106" stroke="#34d399" stroke-width="1.2"/>
+              <text x="291" y="100" font-size="5.6" font-weight="900" text-anchor="middle" fill="#6ee7b7">490 (F11)</text>
+              <line x1="10" y1="316" x2="342" y2="316" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,3"/>
+              <!-- PA 1 (-108° with magnetic catch 7cm) -->
+              <path d="M 112 160 A 154 154 0 0 0 311.5 306" fill="none" stroke="#10b981" stroke-width="1.1" stroke-dasharray="4,3"/>
+              <line x1="264" y1="160" x2="311.5" y2="306" stroke="#10b981" stroke-width="6.5" stroke-linecap="square"/>
+              <rect x="311.5" y="302" width="8.5" height="7" fill="#fbbf24" stroke="#0f172a" stroke-width="0.9"/>
+              <text x="288" y="330" font-size="6.1" font-weight="900" text-anchor="middle" fill="#fde047">Hít 7cm • Tay 3,6cm</text>
+              <!-- PA 2 Pivot (-90°) -->
+              <rect x="240" y="130" width="6.5" height="148" fill="#22d3ee" stroke="#ecfeff" stroke-width="0.9"/>
+              <circle cx="243" cy="146" r="4.5" fill="#06b6d4" stroke="#fff" stroke-width="1.2"/>
+              <text x="233" y="232" font-size="6.3" font-weight="900" text-anchor="end" fill="#67e8f9">PA 2: Pivot</text>
+              <text x="233" y="242" font-size="5.8" text-anchor="end" fill="#cbd5e1">(Lùi 170mm)</text>
+              <text x="176" y="352" font-size="6.3" font-weight="800" text-anchor="middle" fill="#a7f3d0">● Xây cứng Mấu Phải 420 trước → Đặt khuôn 1.860</text>
+              <text x="176" y="365" font-size="6.3" font-weight="800" text-anchor="middle" fill="#fde68a">● Còn lại 170–220 mm bên trái xây thành Trụ Trái!</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- BOTTOM ROW: LOOKUP TABLE + 1870 vs 2000 CHECK & MASONRY STEPS -->
+        <div style="display:grid; grid-template-columns: 1.25fr 1fr; gap: 3mm; flex:1; min-height:0;">
+          <div class="box" style="padding:2.2mm 2.8mm; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="sec-h em">1. Bảng Tra Xây 2 Trụ Cho Sảnh 2,45 – 2,50 m (Chốt Mấu Phải 420 mm Khóa Góc Hít -108°)</div>
+              <table class="std" style="font-size:7.55px;">
+                <thead>
+                  <tr>
+                    <th style="width:24%;">Lòng hốc sảnh thực tế</th>
+                    <th style="width:14%;">Mấu Phải<br>(chốt -108°)</th>
+                    <th style="width:14%;">Trụ Trái<br>(còn lại)</th>
+                    <th style="width:16%;">Khe hít / Tay gỗ<br>ở góc -108°</th>
+                    <th style="width:12%;">Che kín<br>Tủ F11</th>
+                    <th style="width:20%;">Cân đối tim sảnh<br>(Tâm Khung / Tâm Cánh)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw7">Sảnh <strong>2.450</strong> (Khuôn 1.860)</td>
+                    <td class="tc fw9" style="color:#059669;">420 mm</td>
+                    <td class="tc fw7"><strong>170 mm</strong></td>
+                    <td class="tc fw9" style="color:#059669;">7,0 cm / 3,6 cm</td>
+                    <td class="tc fw9">49,0 cm</td>
+                    <td class="tc">-12,5 cm / +8,5 cm</td>
+                  </tr>
+                  <tr style="background:#ecfdf5;">
+                    <td class="fw7" style="color:#065f46;">⭐ Sảnh <strong>2.475</strong> (Khuôn 1.860)</td>
+                    <td class="tc fw9" style="color:#059669;">420 mm</td>
+                    <td class="tc fw9" style="color:#059669;">195 mm</td>
+                    <td class="tc fw9" style="color:#059669;">7,0 cm / 3,6 cm</td>
+                    <td class="tc fw9">49,0 cm</td>
+                    <td class="tc fw9" style="color:#065f46;">-11,2 cm / +9,7 cm ⭐</td>
+                  </tr>
+                  <tr style="background:#ecfdf5;">
+                    <td class="fw7" style="color:#065f46;">⭐ Sảnh <strong>2.500</strong> (Khuôn 1.860)</td>
+                    <td class="tc fw9" style="color:#059669;">420 mm</td>
+                    <td class="tc fw9" style="color:#059669;">220 mm</td>
+                    <td class="tc fw9" style="color:#059669;">7,0 cm / 3,6 cm</td>
+                    <td class="tc fw9">49,0 cm</td>
+                    <td class="tc fw9" style="color:#065f46;">-10,0 cm / +11,0 cm ⭐</td>
+                  </tr>
+                  <tr>
+                    <td class="fw7">Dự phòng <strong>1.970</strong> | Sảnh 2.500</td>
+                    <td class="tc fw9" style="color:#059669;">420 mm</td>
+                    <td class="tc fw7"><strong>110 mm</strong></td>
+                    <td class="tc fw9" style="color:#059669;">7,0 cm / 3,6 cm</td>
+                    <td class="tc fw9">52,7 cm</td>
+                    <td class="tc">-15,5 cm / +10,2 cm</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="font-size:7.6px; color:#065f46; background:#ecfdf5; border:1px solid #10b981; border-radius:4px; padding:1.6mm 2.2mm;">
+              <strong>💡 Ghi chú thêm về độ sâu Tủ giày F11 (42–50 cm):</strong> Giày size 43 chỉ dài <code>29–30 cm</code>. Tủ sâu <strong><code>47–50 cm</code></strong> vừa xếp được 100% giày, vừa giấu gọn <strong>dock Robot hút bụi + ghế thay giày + áo khoác</strong>, lại khiến Tiền sảnh rộng thoáng hơn hẳn!
+            </div>
+          </div>
+
+          <div class="box amber" style="padding:2.2mm 3mm;">
+            <div class="sec-h">2. 📐 Toán Học Góc Mở -108° &amp; Cách Xây Từ Phải Sang Trái (Khỏi Lấn Cấn!)</div>
+            <ul class="kv-list" style="font-size:7.75px; gap:1.35mm;">
+              <li><strong>Tại sao khóa cứng <code>Mấu Phải = 420 mm</code>?</strong> Cánh <code>1.320 mm</code> mở <strong><code>-108°</code></strong> (lệch <code>18°</code>) quét ngang <code>1.320 × sin18° = 408 mm</code>; tay nắm gỗ nhô <code>75 mm</code> quét tới <strong><code>442 mm</code></strong>. Tim BL cách tường đá <code>420 + 58 = 478 mm</code> → <strong>mép cánh còn đúng <code>7,0 cm</code></strong> (vừa khít cục hít nam châm <code>6,5–7,5 cm</code>), <strong>tay nắm gỗ còn <code>3,6 cm</code></strong> (gần sát mà không bao giờ đập đá!).</li>
+              <li><strong>Vì sao nhìn cân đối hơn hẳn bản cũ?</strong> Với sảnh <code>2,45–2,50 m</code>, <strong>Trụ Trái còn tới <code>170–220 mm</code></strong> (không bị lép sát tường trái!). Trục tim hốc sảnh rơi đúng điểm cân bằng vàng giữa <strong>tâm cả bộ khung (<code>−10…−12,5 cm</code>)</strong> và <strong>tâm cánh cửa (<code>+8,5…+11 cm</code>)</strong>!</li>
+              <li><strong>Quy tắc 3 bước giao thợ xây (đo từ Phải sang Trái):</strong>
+                <br>1. <strong>Xây cứng <code>Mấu đá Phải = 420 mm</code></strong> (hoàn thiện đá Travertine; nới được <code>415–430 mm</code>).
+                <br>2. Kê bộ khuôn <code>1.860 mm</code> (vá hèm chỉ V <code>2 mm</code>) áp sát Mấu Phải, chừa <code>5 mm</code> bơm Foam PU.
+                <br>3. Khoảng còn lại bên trái (<strong><code>170–220 mm</code></strong>) xây kín thành <strong>Trụ đá Trái</strong>!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="tb-ftr">
+        <span>Q VILLA • CHỐT MẤU PHẢI 420 MM (HÍT GIỮ CÁNH -108°: 7 CM) &amp; TRỤ TRÁI 170–220 MM (SẢNH 2,45–2,50 M)</span>
+        <span>CỤC HÍT NAM CHÂM GIỮ CÁNH DÀI 65–75 MM • TAY NẮM GỖ CÁCH ĐÁ 36 MM Ở -108° • CHE KÍN F11 49 CM</span>
+        <span>TỜ 04 / 06 (D2M-04)</span>
+      </footer>
+    </section>
+
+    <section class="a3-page" id="d2m-05">
+      <header class="tb-hdr" style="border-color:#059669;">
+        <div class="tb-left">
+          <div class="tb-proj" style="color:#0284c7;">CÔNG TRÌNH: BIỆT THỰ Q VILLA • ĐỐI CHIẾU TRỰC QUAN 2 MẶT (NGOÀI VÀO &amp; TRONG RA) • BẢNG XẾP HẠNG ĐỘ KÍN KHE PIVOT</div>
+          <div class="tb-title">SO SÁNH MẶT TRƯỚC &amp; MẶT SAU KHI MỞ CỬA (⭐ PA 1 BẢN LỀ ÂM vs. 🔄 PA 2 PIVOT DỰ PHÒNG) &amp; ĐỘ KÍN KHE HỞ</div>
+        </div>
+        <div class="tb-right" style="border-left-color:#059669;">
+          <div class="tb-meta"><span>Tải cánh Lim</span><strong>~205–220 kg (60mm)</strong></div>
+          <div class="tb-meta"><span>Khe đứng Pivot 170</span><strong style="color:#059669;">3,5–4 mm (vồng 2,6mm)</strong></div>
+          <div class="tb-meta"><span>Khe sáng đóng kín</span><strong style="color:#059669;">0 mm (kèm gioăng/nẹp)</strong></div>
+          <div class="tb-code" style="background:#065f46; color:#a7f3d0;">D2M-05</div>
+        </div>
+      </header>
+
+      <div class="sheet-body">
+        <!-- TOP ROW: 4 EQUAL PORTRAIT OPEN-DOOR PHOTOS (⭐ PA 1 BL ÂM LEFT, 🔄 PA 2 PIVOT RIGHT) -->
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 2.8mm; height: 158mm;">
+          <div class="photo-card" style="border-color:#059669; border-width:2px;">
+            <span class="photo-badge" style="background:#10b981; color:#04130e; font-size:6.8px; padding:2.5px 6px;">1. ⭐ PA 1 BL ÂM • MẶT TRƯỚC (NGOÀI VÀO)</span>
+            <img src="assets/d1_can_giua_4_pa2_blam_108do.jpg" alt="PA 1 Ưu tiên: 04 bản lề âm Đức mở ~108° nhìn từ ngoài vào, tay nắm gỗ Lim đồng bộ">
+            <div class="photo-cap em" style="font-size:7.1px; padding:1.4mm 2mm;">
+              <strong>Mặt trước (⭐ PA 1 — Ngoài vào):</strong> <strong>Mấu Phải <code>420 mm</code></strong> → mở <strong><code>-108°</code></strong> cách đá <code>7 cm</code> vừa hít cánh, tay nắm gỗ cách đá <code>3,6 cm</code>; lối đi <code>1.300 mm</code>.
+            </div>
+          </div>
+
+          <div class="photo-card" style="border-color:#059669; border-width:2px;">
+            <span class="photo-badge" style="background:#34d399; color:#04130e; font-size:6.8px; padding:2.5px 6px;">2. ⭐ PA 1 BL ÂM • MẶT SAU (TRONG RA)</span>
+            <img src="assets/d1_matsau_pa2_blam_mo_108do.jpg" alt="PA 1 Ưu tiên: 04 bản lề âm Đức TECTUS TE 640 nhìn từ trong Tiền sảnh ra khi mở ~108°">
+            <div class="photo-cap em" style="font-size:7.1px; padding:1.4mm 2mm;">
+              <strong>Mặt sau (⭐ PA 1 — Trong ra):</strong> Thấy rõ <strong>04 bản lề âm 3D</strong> sát mép trái, <strong>tay nắm gỗ Lim</strong>, hèm ngoài EPDM &amp; chỉ V <code>2 mm</code> mặt trong — 0% đuôi cánh!
+            </div>
+          </div>
+
+          <div class="photo-card" style="border-color:#0284c7;">
+            <span class="photo-badge" style="background:#38bdf8; color:#041b2d; font-size:6.8px; padding:2.5px 6px;">3. 🔄 PA 2 PIVOT • MẶT TRƯỚC (NGOÀI VÀO)</span>
+            <img src="assets/d1_can_giua_2_pa1_pivot_90do.jpg" alt="PA 2 Dự phòng: Pivot lùi 170mm nhìn từ ngoài vào khi mở -90°, tay nắm gỗ Lim đồng bộ">
+            <div class="photo-cap sk" style="font-size:7.1px; padding:1.4mm 2mm;">
+              <strong>Mặt trước (🔄 PA 2 — Dự phòng):</strong> Cửa cân giữa, <strong>tay nắm gỗ Lim</strong>, Pivot lùi <code>170 mm</code>, đuôi <code>140 mm</code> gọn khuôn <code>250 mm</code>; F11 ẩn kín sau Mấu Phải.
+            </div>
+          </div>
+
+          <div class="photo-card" style="border-color:#1d4ed8;">
+            <span class="photo-badge" style="background:#60a5fa; color:#041b2d; font-size:6.8px; padding:2.5px 6px;">4. 🔄 PA 2 PIVOT • MẶT SAU (TRONG RA)</span>
+            <img src="assets/d1_matsau_pa1_pivot_mo_90do.jpg" alt="PA 2 Dự phòng: Pivot lùi 170mm nhìn từ trong Tiền sảnh ra khi mở -90°">
+            <div class="photo-cap sk" style="font-size:7.1px; padding:1.4mm 2mm; border-top-color:#60a5fa;">
+              <strong>Mặt sau (🔄 PA 2 — Trong ra):</strong> Tủ F11 bên Trái phẳng sau Mấu, <strong>tay nắm gỗ Lim đặc</strong> đồng màu, đuôi <code>140 mm</code> lọt gọn trong khuôn <code>250 mm</code> (0% bản lề cạnh).
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM ROW: PIVOT GAP RANKING TABLE + 3 ZERO-LIGHT-LEAK SECRETS -->
+        <div style="display:grid; grid-template-columns: 1.34fr 1fr; gap: 3mm; flex:1; min-height:0;">
+          <div class="box" style="padding:2.2mm 2.8mm; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="sec-h em">1. Bảng So Sánh Độ Kín Khe: ⭐ PA 1 (Bản Lề Âm Ưu Tiên #1) &amp; Các Dòng Pivot Dự Phòng PA 2</div>
+              <table class="std" style="font-size:7.45px;">
+                <thead>
+                  <tr>
+                    <th style="width:28%;">Cấu hình ưu tiên / Dự phòng</th>
+                    <th style="width:15%;">Khe đứng<br>cạnh trục</th>
+                    <th style="width:15%;">Khe đỉnh / đáy<br>(cơ học)</th>
+                    <th style="width:14%;">Kín ánh sáng<br>thực tế</th>
+                    <th style="width:28%;">Giá tham khảo &amp; Đánh giá</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="background:#ecfdf5;">
+                    <td class="fw7" style="color:#065f46;">⭐ Ưu tiên #1: 04 BL âm Đức TECTUS TE 640<br><span style="font-size:6.8px; color:#047857;">(<strong>PA 1 CHỐT CHÍNH</strong> • Mở 1 chiều ~108°)</span></td>
+                    <td class="tc fw9" style="color:#059669;">2,5 – 3 mm<br><span style="font-size:6.5px;">(che bởi hèm)</span></td>
+                    <td class="tc">2,5–3 mm / 0mm<br><span style="font-size:6.5px;">(Drop-seal)</span></td>
+                    <td class="tc fw9" style="color:#059669;">100% tuyệt đối</td>
+                    <td><strong>~16–18 Tr/bộ (ƯU TIÊN SỐ 1!).</strong> Kín sẵn nhờ gờ hèm EPDM; mở trọn <code>1,30 m</code>, 0% đuôi cánh.</td>
+                  </tr>
+                  <tr style="background:#f0f9ff;">
+                    <td class="fw7" style="color:#075985;">🔄 Dự phòng PA 2: FritsJurgens System M+<br><span style="font-size:6.8px; color:#475569;">(Hà Lan • Tải 500kg • Âm cánh)</span></td>
+                    <td class="tc fw9" style="color:#059669;">3,5 – 4 mm<br><span style="font-size:6.5px;">(lùi 170)</span></td>
+                    <td class="tc">4 mm / 4–5 mm<br><span style="font-size:6.5px;">(hoặc 0mm Drop-seal)</span></td>
+                    <td class="tc fw9" style="color:#059669;">99–100%</td>
+                    <td><strong>~35–48 Tr/bộ.</strong> Pivot kín &amp; đẳng cấp nhất; không cần đục sàn sâu.</td>
+                  </tr>
+                  <tr>
+                    <td class="fw7" style="color:#0369a1;">🔄 Dự phòng PA 2: Dormakaba BTS 80 / Häfele<br><span style="font-size:6.8px; color:#475569;">(Đức 300kg • <strong>LÙI TRỤC 170 mm</strong>)</span></td>
+                    <td class="tc fw9" style="color:#059669;">3,5 – 4 mm<br><span style="font-size:6.5px;">(vồng 2,63mm)</span></td>
+                    <td class="tc">4–5 mm / 7–8 mm<br><span style="font-size:6.5px;">(<strong>0mm + Drop-seal</strong>)</span></td>
+                    <td class="tc fw9" style="color:#059669;">98–100%<br><span style="font-size:6.4px;">(+Fin-Seal/nẹp)</span></td>
+                    <td><strong>~6,5–8,5 Tr/bộ (Dự phòng tối ưu!).</strong> Giá chỉ 1/5 FritsJurgens, kín tương đương khi đủ gioăng.</td>
+                  </tr>
+                  <tr>
+                    <td class="fw7">Pivot đặt sát mép (lùi 65–70 mm)<br><span style="font-size:6.8px; color:#64748b;">(Bất kỳ hãng nào)</span></td>
+                    <td class="tc fw9" style="color:#be123c;">7 – 8 mm<br><span style="font-size:6.5px;">(vồng 6,16–6,59!)</span></td>
+                    <td class="tc">5 mm / 8 mm</td>
+                    <td class="tc fw7" style="color:#b45309;">~80–85%<br><span style="font-size:6.4px;">(hở gấp 2,3×!)</span></td>
+                    <td><strong style="color:#be123c;">KHÔNG nên đặt sát mép:</strong> Cánh 60mm quay chéo góc phải khoét khe cực to mới không cọ khuôn!</td>
+                  </tr>
+                  <tr>
+                    <td class="fw7" style="color:#9f1239;">⛔ Tránh nhầm: Pivotica / Cối VVP</td>
+                    <td class="tc">—</td>
+                    <td class="tc">—</td>
+                    <td class="tc">—</td>
+                    <td><em>Argenta Pivotica Pro</em> &amp; cối kính <em>VVP</em> chỉ chịu <strong>100–150 kg</strong> → <strong>quá tải</strong> với cánh Lim <code>~210 kg</code>!</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="font-size:7.3px; color:#334155; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:4px; padding:1.3mm 2.1mm;">
+              <strong>Toán học khe hở cánh dày 60 mm:</strong> Công thức độ vồng chéo góc <code>Δ = √(d² + 30²) − d</code> → Lùi <code>d=70 mm</code>: hở <strong>6,16 mm</strong> | Lùi <code>d=120 mm</code>: hở <strong>3,69 mm</strong> | <strong>Lùi <code>d=170 mm</code>: chỉ còn 2,63 mm (bo cạnh R3 còn 2,13 mm!)</strong>.
+            </div>
+          </div>
+
+          <div class="box emerald" style="padding:2.2mm 3mm;">
+            <div class="sec-h sk">2. Ghi Chú Cho PA 2 Dự Phòng: 03 Bí Quyết Làm Trục Pivot Kín Sáng (Nếu Không Dùng BL Âm)</div>
+            <ul class="kv-list" style="font-size:7.85px; gap:1.6mm;">
+              <li><strong>1. Chốt trục lùi <code>170–185 mm</code> + bo nhẹ cạnh đuôi <code>R3</code>:</strong> Cắt ngay hơn một nửa khe hở đứng cạnh trục (từ <code>6,6 mm</code> xuống còn <strong><code>2,1–2,6 mm</code></strong>; thợ để khe <code>3,5 mm</code> là xoay cực êm, gió bụi khó lùa!).</li>
+              <li><strong>2. Mẹo "Pivot mở 1 chiều có nẹp hèm" (đỉnh cao nếu không cần đẩy vào nhà):</strong> Giữ nguyên <strong>nẹp chặn hèm <code>12 mm</code> + gioăng EPDM ở cạnh khóa &amp; đỉnh</strong>, chỉ bỏ nẹp ở đoạn đuôi <code>140 mm</code> (lắp 2 dải lông nỉ kép <em>Dual Fin-Seal</em> có lõi phim nhựa) → <strong>kín sáng <code>0 mm</code> tuyệt đối như bản lề âm</strong>, mà vẫn có trợ lực thủy lực &amp; chống xệ vĩnh viễn!</li>
+              <li><strong>3. Thanh chặn đáy tự sập <code>Drop-seal 1.320 mm</code> (nút bấm hông):</strong> Phay âm rãnh đáy cánh giúp bịt kín <strong>100% khe sàn 7–8 mm</strong> ngay khi cửa khép về 0° (ngăn bụi, kiến, gián, gió lùa &amp; giữ hơi điều hòa).</li>
+            </ul>
+            <div style="margin-top:2.2mm; padding:1.6mm 2.2mm; background:#fffbeb; border:1px solid #f59e0b; border-radius:4px; font-size:7.5px; color:#78350f; line-height:1.3;">
+              <strong>✅ Thứ tự ưu tiên chốt thi công:</strong> Ưu tiên <strong>⭐ PA 1 (04 BL âm Đức <em>TECTUS TE 640</em>)</strong> để kín hèm EPDM 100% &amp; mở trọn <code>1,30 m</code>. Chỉ khi xưởng không phay được BL âm tải nặng mới chuyển sang <strong>🔄 PA 2 (<em>Dormakaba BTS 80 / Häfele 300kg</em> lùi <code>170 mm</code>)</strong>!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="tb-ftr">
+        <span>Q VILLA • SO SÁNH MẶT TRƯỚC &amp; MẶT SAU (⭐ PA 1 BẢN LỀ ÂM vs. 🔄 PA 2 PIVOT DỰ PHÒNG) • XẾP HẠNG ĐỘ KÍN KHE</span>
+        <span>CHÚ Ý: LÙI TRỤC 170 MM GIÚP GIẢM ĐỘ VỒNG CẠNH ĐUÔI TỪ 6,2 MM XUỐNG CÒN 2,6 MM (BO R3 CÒN 2,1 MM)</span>
+        <span>TỜ 05 / 06 (D2M-05)</span>
+      </footer>
+    </section>
+
+    <section class="a3-page last" id="d2m-06">
+      <header class="tb-hdr">
+        <div class="tb-left">
+          <div class="tb-proj">CÔNG TRÌNH: BIỆT THỰ Q VILLA • BẢN VẼ TỔNG HỢP SẢN XUẤT &amp; PHIẾU KÝ CHỐT CỬA CHÍNH D1 THỰC TẾ 2.000 MM</div>
+          <div class="tb-title">MẶT ĐỨNG CÂN TÂM (THÂN 1.860 / TAI 2.000 MM • 1:20) • TAY NẮM GỖ LIM • PHA PHÔI &amp; PHIẾU KÝ CHỐT</div>
+        </div>
+        <div class="tb-right">
+          <div class="tb-meta"><span>Tỷ lệ</span><strong>1:20 / 1:2</strong></div>
+          <div class="tb-meta"><span>Thân / Tai đỉnh</span><strong style="color:#b45309;">1.860 / 2.000 × 3.000</strong></div>
+          <div class="tb-meta"><span>Độ ẩm gỗ sấy</span><strong>12% – 14%</strong></div>
+          <div class="tb-code">D2M-06</div>
+        </div>
+      </header>
+
+      <div class="sheet-body" style="display:grid; grid-template-columns: 0.98fr 1.12fr; gap: 3mm; min-height:0;">
+        <!-- LEFT: FULL VECTOR FRONT ELEVATION SVG (2000mm = 225 + 110 + 360 + 120 + 1300 + 110 + 225) -->
+        <div class="box" style="background:#fff; border:1.6px solid #0f172a; padding:2mm; display:flex; flex-direction:column;">
+          <div class="sec-h" style="margin-bottom:1mm;">1. MẶT ĐỨNG 2.475 MM (TRỤ TRÁI 170–220 | KHUÔN 1.860 | MẤU PHẢI 420 HÍT -108°) • TỶ LỆ 1:20</div>
+          <svg viewBox="0 0 540 605" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="flex:1;">
+            <defs>
+              <pattern id="stoneP2" width="18" height="14" patternUnits="userSpaceOnUse">
+                <rect width="18" height="14" fill="#e2e8f0"/>
+                <path d="M0 7 H18 M9 0 V7 M4 7 V14 M13 7 V14" stroke="#94a3b8" stroke-width="0.7"/>
+              </pattern>
+              <linearGradient id="glassG2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.58"/>
+                <stop offset="100%" stop-color="#fef08a" stop-opacity="0.35"/>
+              </linearGradient>
+              <linearGradient id="woodHandleG" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#6b3d24"/>
+                <stop offset="45%" stop-color="#a8683d"/>
+                <stop offset="100%" stop-color="#5c3317"/>
+              </linearGradient>
+            </defs>
+
+            <!-- True 0.158 px/mm scale over 2475mm = 391.05px (x=74..465.05) -->
+            <!-- Left Pier 195 = 30.8 (74..104.8) | Post 70 = 11.1 (104.8..115.9) | Glass 350 = 55.3 (115.9..171.2) | Mullion 70 = 11.1 (171.2..182.3) -->
+            <!-- Door 1300 = 205.4 (182.3..387.7) | Right Post 70 = 11.1 (387.7..398.8) | Right Pier 420 = 66.3 (398.8..465.1) -->
+            <line x1="74" y1="22" x2="465.1" y2="22" stroke="#0f172a" stroke-width="1"/>
+            <line x1="74" y1="16" x2="74" y2="28" stroke="#0f172a" stroke-width="1"/>
+            <line x1="465.1" y1="16" x2="465.1" y2="28" stroke="#0f172a" stroke-width="1"/>
+            <text x="269.5" y="16" font-size="9.5" font-weight="900" text-anchor="middle" fill="#0f172a">TỔNG LÒNG HỐC SẢNH = 2.450 – 2.500 mm (VẼ CHUẨN 2.475)</text>
+
+            <line x1="74" y1="40" x2="104.8" y2="40" stroke="#0284c7" stroke-width="1.3"/>
+            <line x1="74" y1="35" x2="74" y2="45" stroke="#0284c7" stroke-width="1.2"/>
+            <line x1="104.8" y1="35" x2="104.8" y2="45" stroke="#0284c7" stroke-width="1.2"/>
+            <text x="89.4" y="35" font-size="6.4" font-weight="900" text-anchor="middle" fill="#0369a1">170–220</text>
+
+            <line x1="104.8" y1="40" x2="398.8" y2="40" stroke="#b45309" stroke-width="1.5"/>
+            <line x1="398.8" y1="35" x2="398.8" y2="45" stroke="#b45309" stroke-width="1.2"/>
+            <text x="251.8" y="35" font-size="8" font-weight="900" text-anchor="middle" fill="#b45309">THÂN KHUÔN 1.860 (TAI ĐỈNH 2.000)</text>
+
+            <line x1="398.8" y1="40" x2="465.1" y2="40" stroke="#059669" stroke-width="1.4"/>
+            <line x1="465.1" y1="35" x2="465.1" y2="45" stroke="#059669" stroke-width="1.2"/>
+            <text x="432.0" y="35" font-size="6.9" font-weight="900" text-anchor="middle" fill="#065f46">MẤU 420</text>
+
+            <text x="89.4" y="62" font-size="7.4" font-weight="900" text-anchor="middle" fill="#334155">195</text>
+            <text x="110.3" y="62" font-size="6.5" font-weight="800" text-anchor="middle" fill="#92400e">70</text>
+            <text x="143.5" y="62" font-size="8" font-weight="900" text-anchor="middle" fill="#0369a1">350</text>
+            <text x="176.7" y="62" font-size="6.5" font-weight="800" text-anchor="middle" fill="#92400e">70</text>
+            <text x="285.0" y="62" font-size="8.6" font-weight="900" text-anchor="middle" fill="#047857">CỬA 1.300 (ĐỎ)</text>
+            <text x="393.2" y="62" font-size="6.5" font-weight="800" text-anchor="middle" fill="#92400e">70</text>
+            <text x="432.0" y="62" font-size="7.8" font-weight="900" text-anchor="middle" fill="#065f46">420*</text>
+
+            <!-- Top header ear dashed extensions -->
+            <rect x="93.7" y="75" width="11.1" height="12" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <rect x="398.8" y="75" width="11.1" height="12" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+            <!-- Left Pier 195mm & Right Pier 420mm -->
+            <rect x="74" y="75" width="30.8" height="480" fill="url(#stoneP2)" stroke="#334155" stroke-width="1.3"/>
+            <text x="89.4" y="315" font-size="8.2" font-weight="900" text-anchor="middle" fill="#1e293b" transform="rotate(-90 89.4 315)">TRỤ TRÁI 170–220 MM (CHUẨN 195)</text>
+
+            <rect x="398.8" y="75" width="66.3" height="480" fill="url(#stoneP2)" stroke="#059669" stroke-width="1.6"/>
+            <text x="425.0" y="300" font-size="8.9" font-weight="900" text-anchor="middle" fill="#065f46" transform="rotate(-90 425.0 300)">MẤU PHẢI 420 MM (HÍT -108°: 7 CM)</text>
+            <text x="442.0" y="300" font-size="7.4" font-weight="800" text-anchor="middle" fill="#047857" transform="rotate(-90 442.0 300)">(TAY GỖ CÁCH ĐÁ 3,6 CM • CHE F11 49 CM)</text>
+
+            <rect x="104.8" y="75" width="294.0" height="480" fill="#3f2314" stroke="#0f172a" stroke-width="1.5"/>
+            <rect x="115.9" y="87" width="55.3" height="468" fill="url(#glassG2)" stroke="#0284c7" stroke-width="1.4"/>
+            <line x1="122" y1="150" x2="165" y2="112" stroke="#ffffff" stroke-width="1.4" opacity="0.7"/>
+            <line x1="122" y1="295" x2="165" y2="257" stroke="#ffffff" stroke-width="1.4" opacity="0.6"/>
+            <text x="143.5" y="315" font-size="8.2" font-weight="900" text-anchor="middle" fill="#0c4a6e" transform="rotate(-90 143.5 315)">KÍNH DÁN 11.52mm • LỌT SÁNG 350 × 2870</text>
+
+            <rect x="171.2" y="75" width="11.1" height="480" fill="#2d180e" stroke="#0f172a" stroke-width="1"/>
+            <rect x="173.7" y="543" width="6" height="16" fill="#0284c7"/>
+            <text x="176.7" y="572" font-size="6.8" font-weight="900" fill="#be123c" text-anchor="middle">Ø16</text>
+
+            <rect x="182.3" y="87" width="205.4" height="468" fill="#6b3d24" stroke="#0f172a" stroke-width="1.2"/>
+            <g stroke="#2a160c" stroke-width="1">
+              <line x1="202.8" y1="87" x2="202.8" y2="555"/><line x1="223.4" y1="87" x2="223.4" y2="555"/>
+              <line x1="243.9" y1="87" x2="243.9" y2="555"/><line x1="264.5" y1="87" x2="264.5" y2="555"/>
+              <line x1="285.0" y1="87" x2="285.0" y2="555"/><line x1="305.5" y1="87" x2="305.5" y2="555"/>
+              <line x1="326.1" y1="87" x2="326.1" y2="555"/><line x1="346.6" y1="87" x2="346.6" y2="555"/>
+              <line x1="367.2" y1="87" x2="367.2" y2="555"/>
+            </g>
+
+            <!-- Alcove Centerline x=269.5 -->
+            <line x1="269.5" y1="45" x2="269.5" y2="562" stroke="#f59e0b" stroke-width="1" stroke-dasharray="6,4" opacity="0.75"/>
+
+            <g stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="5,3">
+              <line x1="186" y1="145" x2="384" y2="145"/><line x1="186" y1="264" x2="384" y2="264"/>
+              <line x1="186" y1="384" x2="384" y2="384"/><line x1="186" y1="503" x2="384" y2="503"/>
+            </g>
+            <text x="285.0" y="139" font-size="7.5" font-weight="900" fill="#fef3c7" text-anchor="middle">04 TY REN THÉP M12 ÂM XUYÊN BỤNG</text>
+            <polyline points="387.7,87 182.3,321 387.7,555" fill="none" stroke="#f8fafc" stroke-width="1.1" stroke-dasharray="6,4" opacity="0.7"/>
+
+            <g fill="#10b981" stroke="#064e3b" stroke-width="0.9">
+              <rect x="384.0" y="113" width="8" height="16"/><rect x="384.0" y="158" width="8" height="16"/>
+              <rect x="384.0" y="366" width="8" height="16"/><rect x="384.0" y="510" width="8" height="16"/>
+            </g>
+            <text x="469" y="124" font-size="6.3" font-weight="900" fill="#047857">BL1 (200)</text>
+            <text x="469" y="169" font-size="6.3" font-weight="900" fill="#047857">BL2 (480)</text>
+            <text x="469" y="377" font-size="6.3" font-weight="900" fill="#047857">BL3 (1780)</text>
+            <text x="469" y="521" font-size="6.3" font-weight="900" fill="#047857">BL4 (2680)</text>
+
+            <line x1="360.8" y1="83" x2="360.8" y2="562" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,3"/>
+            <rect x="351" y="551" width="20" height="8" fill="#0284c7"/>
+            <text x="353" y="572" font-size="7.1" font-weight="900" fill="#0369a1" text-anchor="middle">PIVOT LÙI 170 (PA 2 DỰ PHÒNG)</text>
+
+            <rect x="203" y="163" width="9" height="328" rx="2" fill="url(#woodHandleG)" stroke="#fde68a" stroke-width="1"/>
+            <rect x="188" y="355" width="9" height="58" rx="2" fill="#18181b" stroke="#cbd5e1" stroke-width="0.8"/>
+            <text x="223" y="325" font-size="7.5" font-weight="900" fill="#fef3c7" text-anchor="middle" transform="rotate(-90 223 325)">TAY NẮM GỖ LIM ĐẶC 2050 MM (HOẶC 1350)</text>
+
+            <rect x="52" y="555" width="436" height="8" fill="#475569"/>
+            <line x1="510" y1="75" x2="510" y2="555" stroke="#b45309" stroke-width="1.2"/>
+            <line x1="504" y1="75" x2="516" y2="75" stroke="#b45309" stroke-width="1.2"/>
+            <line x1="504" y1="555" x2="516" y2="555" stroke="#b45309" stroke-width="1.2"/>
+            <text x="527" y="315" font-size="9.5" font-weight="900" text-anchor="middle" fill="#b45309" transform="rotate(90 527 315)">CAO PHỦ BÌ = 3.000 mm (Đỉnh 75 + Thông thủy 2.925 ĐỎ)</text>
+
+            <text x="269.5" y="587" font-size="7.2" font-weight="800" text-anchor="middle" fill="#334155">4 ô xanh lá = 04 BL âm TECTUS (⭐ PA 1 — Ưu tiên #1) • Nét đứt xanh = Pivot lùi 170 (🔄 PA 2 — Dự phòng)</text>
+            <text x="269.5" y="598" font-size="7" font-weight="800" text-anchor="middle" fill="#92400e">*Chốt Mấu Phải 420 mm (hít cánh -108°: 7 cm) • Sảnh 2.450→Trái 170 | 2.475→Trái 195 | 2.500→Trái 220</text>
+          </svg>
+        </div>
+
+        <!-- RIGHT COLUMN: UPDATED 2000MM BOM + 3-TEAM + SIGN-OFF -->
+        <div style="display:flex; flex-direction:column; gap:2.4mm; min-height:0;">
+          <div class="box" style="padding:2.2mm 2.8mm;">
+            <div class="sec-h">2. Bảng Pha Phôi Gỗ Lim – Kính – Phụ Kiện (Đố 70 mm • Kính 350 mm • Tay Nắm Gỗ Lim)</div>
+            <table class="std" style="font-size:7.6px;">
+              <thead><tr><th>Cấu kiện</th><th>Tiết diện × Dài chuẩn (mm)</th><th>SL</th><th>Ghi chú bắt buộc</th></tr></thead>
+              <tbody>
+                <tr><td class="fw7">Khuôn đứng Trái / Phải</td><td class="tc">70 × 250 × 3.000</td><td class="tc">02</td><td>Hèm cũ <code>15×60</code> vá nẹp + soi chỉ V <code>2 mm</code> mặt trong.</td></tr>
+                <tr><td class="fw7">Đố đứng giữa (+Ø16 sàn)</td><td class="tc">70 × 250 × 2.925</td><td class="tc">01</td><td>Cấy chốt thép đặc Ø16–Ø18 sâu 80 mm xuống sàn.</td></tr>
+                <tr><td class="fw7">Khuôn ngang đỉnh (+tai)</td><td class="tc">75 × 250 × 1.860 (+tai 2×70)</td><td class="tc">01</td><td>Chờ lọt lòng ô xây thân khuôn <code>1.866–1.870 mm</code>.</td></tr>
+                <tr><td class="fw7">Nan cánh gỗ Lim đặc</td><td class="tc">60 × 132(+15 mộng) × 2.930</td><td class="tc">10</td><td>Mộng âm dương, chỉ V 3mm, <strong>cấm đổ keo chết</strong>.</td></tr>
+                <tr><td class="fw7">Ty ren thép M12 + tán âm</td><td class="tc">Ø12 × 1.300</td><td class="tc">04</td><td>Gông ngang toàn bộ 10 thanh nan, bịt nút gỗ.</td></tr>
+                <tr><td class="fw7">Kính dán CL 2 lớp 11.52</td><td class="tc">350(+30 ngậm) × 2.900</td><td class="tc">01</td><td>Bơm Silicone kết cấu suốt 2,92m (hoặc 3 ô nếu giữ đố).</td></tr>
+                <tr><td class="fw7"><strong>Tay nắm chữ H Gỗ Lim đặc</strong></td><td class="tc"><strong>45 × 55 × 2.050 (hoặc 1.350)</strong></td><td class="tc">01 cặp</td><td><strong>Gỗ Lim đặc nguyên thanh đồng màu cánh</strong> (chân âm bu-lông).</td></tr>
+                <tr><td class="fw7">Chặn đáy Drop-seal</td><td class="tc">Dài 1.320 (phay âm đáy)</td><td class="tc">01</td><td>Kích hoạt hông, kín khe sàn 8 mm chống bụi/nước.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="box sky" style="padding:2.2mm 2.8mm;">
+            <div class="sec-h sk">3. Phối Hợp Bắt Buộc 03 Tổ Thợ Trước Khi Đóng Cánh &amp; Dựng Khuôn</div>
+            <ul class="kv-list" style="font-size:7.8px; gap:1.35mm;">
+              <li><strong>Đội Xây / Ốp Đá Mặt Tiền:</strong> <strong>Xây từ Phải sang Trái cho sảnh <code>2,45–2,50 m</code>:</strong> Chốt cứng <strong>Mấu Phải <code>420 mm</code></strong> (mở <code>-108°</code> vừa khít cục hít <code>7 cm</code> &amp; tay nắm gỗ cách đá <code>3,6 cm</code>), kê thân khuôn <code>1.860 mm</code>, phần còn lại <strong><code>170–220 mm</code></strong> xây thành <strong>Trụ Trái</strong> cân đối đẹp!</li>
+              <li><strong>Xưởng Nội Thất (Tủ Giày F11 — Tường Nam):</strong> Với <strong>Mấu Phải <code>420 mm</code> + Đố Phải <code>70 mm</code></strong>, che kín phẳng tắp Tủ F11 sâu <strong><code>49 cm</code></strong> chạy dài hết tường (xem bảng tra tờ <strong>D2M-04</strong>).</li>
+              <li><strong>Xưởng Mộc &amp; Sơn PU:</strong> Bắt buộc sơn mẫu 2 tấm Lim thừa (30×40 cm) tông <strong>Óc Chó Trầm</strong> &amp; <strong>Cánh Gián 3D</strong> duyệt dưới ánh sáng sảnh trước khi sơn PU 5 lớp mờ 75% (phủ kín cả 6 mặt cánh + lưỡi mộng).</li>
+            </ul>
+          </div>
+
+          <div class="box emerald" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:2.2mm 3mm;">
+            <div>
+              <div class="sec-h em">4. Phiếu Chốt &amp; Ký Xác Nhận Riêng Cửa Chính D1 (Kích Thước Thực Tế 2.000 mm)</div>
+              <div style="font-size:8px; line-height:1.58; color:#0f172a; margin-top:1mm;">
+                <strong>Phương án lắp đặt D1 chốt (chọn 01):</strong><br>
+                &nbsp;&nbsp;☐ <strong>⭐ PA 1 (ƯU TIÊN SỐ 1)</strong> — Đảo 180° • Kính Trái 35cm • <strong>Vá hèm chỉ V 2mm + Hèm ngoài 15×62 + 04 BL âm Đức TECTUS</strong> (Mở ~108° • F11 49cm)<br>
+                &nbsp;&nbsp;☐ <strong>🔄 PA 2 (DỰ PHÒNG)</strong> — Đảo 180° • Kính Trái 35cm • <strong>Vá hèm chỉ V 2mm + Pivot Phải 170mm</strong> (Chỉ dùng nếu không lắp được BL âm)<br>
+
+                <strong>Ô kính 350mm chốt:</strong> &nbsp;☐ 1 tấm kính suốt 11.52mm (+chốt Ø16 sàn) &nbsp;&nbsp;☐ Giữ 2 đố ngang (chia 3 ô)<br>
+                <strong>Xây trụ sảnh 2,45–2,50 m:</strong> &nbsp;☐ <strong>Chốt Mấu Phải 420 mm (mở -108° hít cánh 7cm) + Trụ Trái 170–220 mm (D2M-04)</strong><br>
+                <strong>Màu PU &amp; Tay nắm Gỗ Lim:</strong> &nbsp;☐ Óc Chó Trầm &nbsp;☐ Cánh Gián 3D &nbsp;☐ Nâu Khói &nbsp;|&nbsp; ☐ Gỗ dài 2.05m &nbsp;☐ Gỗ vừa 1.35m
+              </div>
+            </div>
+            <div class="sig-grid">
+              <div class="sig-box"><strong>Chủ Nhà Duyệt</strong><span>(Ký &amp; ghi rõ ngày)</span></div>
+              <div class="sig-box"><strong>Đại Diện Xưởng Mộc</strong><span>(Xác nhận đo thực 2.000 mm)</span></div>
+              <div class="sig-box"><strong>Ngày Giao Lắp</strong><span>....../....../2026</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="tb-ftr">
+        <span>Q VILLA • BẢN VẼ KỸ THUẬT CAD &amp; PHIẾU CHỐT CỬA CHÍNH GỖ LIM D1 (SỐ ĐO THỰC TẾ 2.000 × 3.000 × 250 MM)</span>
+        <span>BẮT BUỘC KIỂM TRA Ô XÂY CHỜ 2.006–2.010 MM &amp; CẤY CHỐT THÉP Ø16–18 SÀN DƯỚI ĐỐ GIỮA</span>
+        <span>TỜ 06 / 06 (D2M-06)</span>
+      </footer>
+    </section>
+
+  </div>
+
+  <!-- LIGHTBOX MODAL (WEB ONLY) -->
+  <div id="lb-modal" class="no-print" onclick="this.style.display='none'">
+    <img id="lb-img" src="" alt="">
+    <div id="lb-cap"></div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('lb-modal');
+      const modalImg = document.getElementById('lb-img');
+      const modalCap = document.getElementById('lb-cap');
+      document.querySelectorAll('.photo-card img').forEach(img => {
+        img.title = 'Bấm để phóng to ảnh';
+        img.addEventListener('click', () => {
+          modalImg.src = img.src;
+          modalCap.textContent = img.alt || '';
+          modal.style.display = 'flex';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
