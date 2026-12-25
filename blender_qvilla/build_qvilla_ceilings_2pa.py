@@ -445,8 +445,9 @@ def add_pa2_flush_floating_ceiling(
       2) Spotless pure-white recessed vertical moat rising moat_depth (150mm) — ZERO black trim in moat!
       3) Upper continuous slab closing the moat top (pure white indirect glowing band)
       4) Central coplanar floating panel (1-layer hollow center!) flush at exact z_ceil inside moat by moat_w (150-165mm)
-      5) Exact 15mm matte black reveal rectangle with sharp 90° mitered corners inlaid flush on the
-         flat underside of the central floating panel, inset reveal_inset (130-140mm) inward from rounded edge!
+      5) Exact 15mm matte black reveal band with SMOOTH CONCENTRIC rounded corners parallel to
+         the central floating panel rim (R_ron = R_tam - inset), maintaining a uniform 125-140mm
+         white border on both straight edges AND all 4 curved corners!
     """
     # 1) Outer flat ceiling slab
     add_slab_with_rounded_opening(
@@ -488,12 +489,19 @@ def add_pa2_flush_floating_ceiling(
         z_ceil + 0.028, z_ceil + 0.042, mats["LED_3000K_Cove"], col_name, n_arc=12
     )
 
-    # 5) EXACT @thachcaohn 15mm matte black sharp-90° mitered reveal rectangle inlaid flush on flat underside!
-    rev_w = pw - 2.0 * reveal_inset
-    rev_d = pd - 2.0 * reveal_inset
-    add_sharp_rect_reveal(
-        f"{name}_BlackReveal15", cx, cy, rev_w, rev_d, reveal_w, z_ceil, 0.014,
-        mats["Reveal_Matte_Black"], col_name
+    # 5) 15mm matte black reveal band with CONCENTRIC rounded corners parallel to floating panel rim!
+    rev_w_out = pw - 2.0 * reveal_inset
+    rev_d_out = pd - 2.0 * reveal_inset
+    rev_r_out = max(0.08, pr - reveal_inset)
+    rev_w_in = rev_w_out - 2.0 * reveal_w
+    rev_d_in = rev_d_out - 2.0 * reveal_w
+    rev_r_in = max(0.06, rev_r_out - reveal_w)
+    add_rounded_band(
+        f"{name}_BlackReveal15", cx, cy,
+        rev_w_in, rev_d_in, rev_r_in,
+        rev_w_out, rev_d_out, rev_r_out,
+        z_ceil - 0.002, z_ceil + 0.014,
+        mats["Reveal_Matte_Black"], col_name, n_arc=12
     )
 
     # Soft upward-facing glowing LED bounce inside moat for uniform spotless luminous band
