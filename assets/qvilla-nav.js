@@ -98,7 +98,7 @@
         {
           heading: "🚪 Hệ Cửa Gỗ Lim & Cửa Nhôm Kính",
           items: [
-            { href: "chot-cua-d1-2000mm.html", icon: "⭐", title: "Cửa Chính D1 Thực Tế — Ưu Tiên Bản Lề Âm (PA 1) & Dự Phòng Pivot (PA 2)", badge: "MỚI 2.0M" },
+            { href: "chot-cua-d1-2000mm.html", icon: "⭐", title: "Cửa Chính D1 Thực Tế — Ưu Tiên Bản Lề Âm (PA 1) & Dự Phòng Pivot (PA 2)", badge: "CHUẨN 1.9M" },
             { href: "chi-tiet-dao-khuon-va-hem.html", icon: "🔍", title: "Minh Họa Cận Cảnh Đảo Khuôn 180° & Đóng Nẹp Vá Hèm Chỉ V 2mm", badge: "VÁ HÈM" },
             { href: "cua-chinh-d1.html", icon: "🚪", title: "Cửa Chính Gỗ Lim D1 (PA 1B — 09 Mẫu & Pivot)" },
             { href: "mo-phong-3d-cua-d1.html", icon: "🧊", title: "Mô Phỏng 3D Tương Tác Đóng/Mở Cửa Chính D1" },
