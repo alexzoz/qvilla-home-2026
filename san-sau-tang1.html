@@ -948,10 +948,10 @@
         <div class="hero-main">
           <div class="hero-title-row">
             <span class="hero-kicker" id="hero-plan-kicker">⭐ PA 2 • ĐẤT CHÉO BẮC 2,4–2,7M</span>
-            <h2 id="hero-plan-title">Sân Sau Chữ L: So Sánh PA 1 (Lọc Nam • Đã Lưu) &amp; PA 2 (Thu Gọn 1,36×0,56m Góc Đông-Bắc • Vườn Nam 3,36m)</h2>
+            <h2 id="hero-plan-title">Sân Sau Chữ L: So Sánh PA 1 (Lọc Nam • Đã Lưu) &amp; PA 2 (Bơm Đỡ 2 Cột Cạnh Máy Giặt • Trống 1,36m Xây HG-1)</h2>
           </div>
           <div class="hero-pills" style="align-items:center;">
-            <button type="button" class="btn-cad" id="btn-hero-plan-pa2" aria-pressed="true" onclick="setMasterLayoutPlan('pa2')" style="padding:3px 9px; font-size:0.72rem; border-color:#10b981; color:#6ee7b7; background:rgba(16,185,129,0.16);">⭐ PA 2 (1,36×0,56m): Chồng 2 Cột + Bể Cao 80cm • Vườn 3,36m</button>
+            <button type="button" class="btn-cad" id="btn-hero-plan-pa2" aria-pressed="true" onclick="setMasterLayoutPlan('pa2')" style="padding:3px 9px; font-size:0.72rem; border-color:#10b981; color:#6ee7b7; background:rgba(16,185,129,0.16);">⭐ PA 2: Trống 1,36m Xây HG-1 • Bơm+2 Cột Cạnh Giặt • Vườn 3,00m</button>
             <button type="button" class="btn-cad" id="btn-hero-plan-pa1" aria-pressed="false" onclick="setMasterLayoutPlan('pa1')" style="padding:3px 9px; font-size:0.72rem;">📌 PA 1 (Đã lưu): Lọc + 2 Cột Tường Nam • Vườn 2,64m</button>
             <span class="hpill" style="color:#7dd3fc;">🔧 Chung: 01 Ống R1↔R2 (~50cm) ➔ CK1-D25</span>
             <span class="hpill" style="color:#fde68a;">🧱 Gạch đặc M75</span>
@@ -1024,8 +1024,8 @@
               <h4>0. Chọn Phương Án Mặt Bằng (PA 1 ↔ PA 2)</h4>
               <div class="opt-btn-group" role="group" aria-label="Chọn phương án bố trí cụm lọc PA 1 hoặc PA 2">
                 <button type="button" class="opt-btn active" id="btn-3d-plan-pa2" aria-pressed="true" onclick="setMasterLayoutPlan('pa2')">
-                  <strong>⭐ PA 2 (Thu Gọn 1,36×0,56m • Góc Đông-Bắc):</strong><br>
-                  <span style="color:#94a3b8;"><strong>Hộc 2 Bơm đỡ 2 Cột (56×55, đỉnh +2,08m) + Bể lọc cao (80×56, cao 2,10m)!</strong> Khe Đường luồng <code>0,90m</code> TRỐNG <code>100%</code>, lối rẽ rộng <code>85–92cm</code>, <strong>Vườn Nam 3,36m (0 dB!)</strong></span>
+                  <strong>⭐ PA 2 (Cách A — Bơm Đỡ 2 Cột Cạnh Máy Giặt):</strong><br>
+                  <span style="color:#94a3b8;"><strong>Tường Bắc trống <code>1,36m</code> xây HG-1 (phủ bì <code>77×77cm</code>)!</strong> Góc Đông-Bắc: Bể lọc <code>85×58</code>; dọc Tường Đông: <strong>Bơm đỡ 2 Cột (<code>56cm</code>)</strong> ➔ Giặt Sấy (<code>76cm</code>) ➔ Bếp <code>1,85m</code> ➔ <strong>Vườn <code>3,00m</code>!</strong></span>
                 </button>
                 <button type="button" class="opt-btn" id="btn-3d-plan-pa1" aria-pressed="false" onclick="setMasterLayoutPlan('pa1')">
                   <strong>📌 PA 1 (Đã Lưu — Cụm Lọc Tường Nam):</strong><br>
@@ -1035,7 +1035,7 @@
               <div id="north-width-wrap" class="slider-row" style="margin-top:9px; padding-top:8px; border-top:1px dashed var(--border);">
                 <div style="display:flex; justify-content:space-between; font-size:0.77rem;">
                   <span>Rộng phủ bì đầu Bắc thực tế:</span>
-                  <strong id="north-width-val" style="color:#fcd34d;">2,55 m (ngang 85 / chéo 92 cm)</strong>
+                  <strong id="north-width-val" style="color:#fcd34d;">2,55 m (trống HG-1: 136 cm)</strong>
                 </div>
                 <input type="range" id="north-width-slider" min="240" max="270" step="5" value="255" oninput="updateNorthWidth3D(this.value)">
               </div>
@@ -1132,7 +1132,7 @@
             📐 CANVAS KÉO THẢ MẶT BẰNG HÌNH THANG CHỮ L (PA 2: NAM 2,20M ➔ BẮC 2,40–2,70M CHÉO)
           </div>
           <div style="display:flex; gap:7px; flex-wrap:wrap;" role="group" aria-label="Chọn phương án mặt bằng 2D">
-            <button type="button" class="btn-cad" id="btn-2d-pa-b" aria-pressed="true" style="border-color:#10b981; color:#6ee7b7; background:rgba(16,185,129,0.16);">⭐ PA 2 (1,36×0,56m): Bơm Đỡ 2 Cột + Bể Cao 80cm (Vườn 3,36m)</button>
+            <button type="button" class="btn-cad" id="btn-2d-pa-b" aria-pressed="true" style="border-color:#10b981; color:#6ee7b7; background:rgba(16,185,129,0.16);">⭐ PA 2: Trống 1,36m Xây HG-1 • Bơm+2 Cột Cạnh Máy Giặt (Vườn 3,00m)</button>
             <button type="button" class="btn-cad" id="btn-2d-pa-a" aria-pressed="false" style="border-color:#38bdf8; color:#7dd3fc;">📌 PA 1 (Đã Lưu): Bể Lọc + 2 Cột Tường Nam (Vườn 2,64m)</button>
             <button type="button" class="btn-cad" id="btn-2d-add" style="border-color:#f59e0b; color:#fde68a;">+ Thêm Khối Phụ</button>
           </div>
@@ -1280,73 +1280,73 @@
         <div class="blueprint-card" style="border-color: rgba(16, 185, 129, 0.92); grid-column: 1 / -1;">
           <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(6,78,59,0.96), rgba(15,23,42,0.98));">
             <div style="font-size:0.86rem; font-weight:800; color:#fde047;">
-              ⭐ PHỐI CẢNH 3D PA 2 THU GỌN (1,36×0,56M GÓC ĐÔNG-BẮC): HỘC 2 BƠM ĐỠ 2 CỘT + BỂ LỌC CAO 80CM • ĐƯỜNG LUỒNG TRỐNG 100%
+              ⭐ PHỐI CẢNH 3D PA 2 MỚI (CÁCH A): TRỐNG 1,36M TƯỜNG BẮC XÂY HG-1 • BƠM ĐỠ 2 CỘT (56CM) CẠNH MÁY GIẶT • VƯỜN NAM 3,00M
             </div>
-            <button type="button" class="btn-cad" onclick="openLightbox('assets/phoi_canh_3d_pa2_loc_tuong_bac_dat_cheo.png', 'Phối cảnh 3D PA 2 thu gọn ngang 1,36 × 0,56m sát góc Đông-Bắc Tường Bắc: Hộc 2 Bơm đỡ 2 Cột Composite (56×55cm, đỉnh +2,08m) + Bể lọc chữ nhật cao gọn (80×56cm, cao +2,10m, bậc thăm 18cm). Khe Đường luồng 0,90m trống 100%, lối rẽ vào sân rộng 85cm ngang / 92cm chéo (78–106cm), Giặt thoáng 100% cửa D5 & Vườn Nam 3,36m!')">🔍 Phóng To 3D PA 2</button>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/phoi_canh_3d_pa2_loc_tuong_bac_dat_cheo.png', 'Phối cảnh 3D PA 2 mới (Cách A): Tường Bắc trống phẳng 1,36m xây Hố ga HG-1 (lọt lòng 55×55, phủ bì gạch đặc 77×77cm!) không cấn móng; Góc Đông-Bắc đặt Bể lọc 85×58×205cm; dọc Tường Đông xếp Bơm đỡ 2 Cột (56cm, +2,08m) → Giặt Sấy (76cm) → Bếp 1,85m (chính diện D5) → Ô rửa âm -3cm → Vườn Nam tròn 3,00m!')">🔍 Phóng To 3D PA 2</button>
           </div>
-          <div style="padding:12px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/phoi_canh_3d_pa2_loc_tuong_bac_dat_cheo.png', 'Phối cảnh 3D PA 2 thu gọn ngang 1,36 × 0,56m sát góc Đông-Bắc Tường Bắc: Hộc 2 Bơm đỡ 2 Cột Composite (56×55cm, đỉnh +2,08m) + Bể lọc chữ nhật cao gọn (80×56cm, cao +2,10m, bậc thăm 18cm). Khe Đường luồng 0,90m trống 100%, lối rẽ vào sân rộng 85cm ngang / 92cm chéo (78–106cm), Giặt thoáng 100% cửa D5 & Vườn Nam 3,36m!')">
-            <img src="assets/phoi_canh_3d_pa2_loc_tuong_bac_dat_cheo.png" alt="Phối cảnh 3D PA 2 thu gọn ngang 1,36x0,56m gồm hộc 2 bơm đỡ 2 cột Composite và bể lọc chữ nhật cao 80cm ép sát góc Đông-Bắc tường Bắc, giữ khe đường luồng 0,90m trống 100%" width="1860" height="1180" loading="lazy" style="width:100%; max-height:540px; height:auto; object-fit:contain; background:#f8fafc; border-radius:10px; display:block;" />
+          <div style="padding:12px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/phoi_canh_3d_pa2_loc_tuong_bac_dat_cheo.png', 'Phối cảnh 3D PA 2 mới (Cách A): Tường Bắc trống phẳng 1,36m xây Hố ga HG-1 (lọt lòng 55×55, phủ bì gạch đặc 77×77cm!) không cấn móng; Góc Đông-Bắc đặt Bể lọc 85×58×205cm; dọc Tường Đông xếp Bơm đỡ 2 Cột (56cm, +2,08m) → Giặt Sấy (76cm) → Bếp 1,85m (chính diện D5) → Ô rửa âm -3cm → Vườn Nam tròn 3,00m!')">
+            <img src="assets/phoi_canh_3d_pa2_loc_tuong_bac_dat_cheo.png" alt="Phối cảnh 3D PA 2 mới chuyển hộc 2 bơm đỡ 2 cột Composite 56cm sang dọc tường Đông giữa bể lọc và máy giặt, chừa trống 1,36m tường Bắc xây hố ga HG-1 và giữ vườn Nam 3,00m" width="1860" height="1180" loading="lazy" style="width:100%; max-height:540px; height:auto; object-fit:contain; background:#f8fafc; border-radius:10px; display:block;" />
           </div>
         </div>
 
-        <!-- PA 2 PHOTOREALISTIC 8K RENDER SET (4 ANGLES • 2x2 STACKED 1.36×0.56M) -->
+        <!-- PA 2 PHOTOREALISTIC 8K RENDER SET (4 ANGLES • 2x2 EAST-WALL STACKED) -->
         <div class="blueprint-card" style="border-color: rgba(16, 185, 129, 0.95);">
           <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(6,95,70,0.96), rgba(15,23,42,0.98));">
             <div style="font-size:0.84rem; font-weight:800; color:#6ee7b7;">
-              📸 PA 2 — GÓC 1 (CỤM 1,36×0,56M GÓC ĐÔNG-BẮC): HỘC 2 BƠM ĐỠ 2 CỘT + BỂ LỌC CAO 80CM
+              📸 PA 2 — GÓC 1 (TRỐNG 1,36M XÂY HG-1): BƠM ĐỠ 2 CỘT (56CM) CẠNH MÁY GIẶT DỌC TƯỜNG ĐÔNG
             </div>
-            <button type="button" class="btn-cad" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc1_hang_ngang_loc_tuong_bac.jpg', 'Ảnh thực tế PA 2 — Góc 1 (Thu gọn 1,36 × 0,56m góc Đông-Bắc): Hộc 2 Bơm song song (56×55×58cm, mở 2 cánh cửa chớp Inox) đổ đan BTCT + mặt đá đen đỡ 02 Cột Composite 1054 ở trên (đỉnh +2,08m) + BigBlue 20 inch, cạnh Bể lọc chữ nhật cao gọn (80×56×210cm, bậc trái 18–20cm + vòi xả lắng +28cm). Bên trái mở rộng lối rẽ 85–92cm vào Đường luồng 0,90m (HG-1 âm sàn 50×50cm)!')">🔍 Phóng To 8K</button>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc1_hang_ngang_loc_tuong_bac.jpg', 'Ảnh thực tế PA 2 — Góc 1 (Nhìn từ cửa D5 về Đông-Bắc): Tường Bắc trống phẳng 1,36m đặt nắp Hố ga HG-1 âm sàn (55×55cm, phủ bì gạch 77×77cm), cửa lùa D5 rẽ trái 90° vào Đường luồng 0,90m. Góc Đông-Bắc chỉ đặt Bể lọc 85×58×205cm (bậc trái 20cm + vòi xả lắng quay Tây). Dọc Tường Đông: Hộc 2 Bơm (56cm) đỡ 2 Cột Composite (+2,08m) + BigBlue 20 inch đứng sát cạnh Tháp Máy Giặt Sấy (76cm)!')">🔍 Phóng To 8K</button>
           </div>
-          <div style="padding:10px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc1_hang_ngang_loc_tuong_bac.jpg', 'Ảnh thực tế PA 2 — Góc 1 (Thu gọn 1,36 × 0,56m góc Đông-Bắc): Hộc 2 Bơm song song (56×55×58cm, mở 2 cánh cửa chớp Inox) đổ đan BTCT + mặt đá đen đỡ 02 Cột Composite 1054 ở trên (đỉnh +2,08m) + BigBlue 20 inch, cạnh Bể lọc chữ nhật cao gọn (80×56×210cm, bậc trái 18–20cm + vòi xả lắng +28cm). Bên trái mở rộng lối rẽ 85–92cm vào Đường luồng 0,90m (HG-1 âm sàn 50×50cm)!')">
-            <img src="assets/phoi_canh_thuc_te_pa2_goc1_hang_ngang_loc_tuong_bac.jpg" alt="Ảnh thực tế PA 2 góc 1 thu gọn 1,36x0,56m gồm hộc 2 bơm đỡ 2 cột Composite xanh, cốc lọc BigBlue 20 inch và bể lọc cao 80cm bậc trái mảnh ở góc Đông-Bắc tường Bắc" width="1920" height="1080" loading="lazy" style="width:100%; height:360px; object-fit:cover; border-radius:10px; display:block;" />
+          <div style="padding:10px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc1_hang_ngang_loc_tuong_bac.jpg', 'Ảnh thực tế PA 2 — Góc 1 (Nhìn từ cửa D5 về Đông-Bắc): Tường Bắc trống phẳng 1,36m đặt nắp Hố ga HG-1 âm sàn (55×55cm, phủ bì gạch 77×77cm), cửa lùa D5 rẽ trái 90° vào Đường luồng 0,90m. Góc Đông-Bắc chỉ đặt Bể lọc 85×58×205cm (bậc trái 20cm + vòi xả lắng quay Tây). Dọc Tường Đông: Hộc 2 Bơm (56cm) đỡ 2 Cột Composite (+2,08m) + BigBlue 20 inch đứng sát cạnh Tháp Máy Giặt Sấy (76cm)!')">
+            <img src="assets/phoi_canh_thuc_te_pa2_goc1_hang_ngang_loc_tuong_bac.jpg" alt="Ảnh thực tế PA 2 góc 1 trống 1,36m tường Bắc đặt hố ga HG-1 âm sàn và dời hộc 2 bơm đỡ 2 cột Composite 56cm sang dọc tường Đông giữa bể lọc và tháp giặt sấy" width="1920" height="1080" loading="lazy" style="width:100%; height:360px; object-fit:cover; border-radius:10px; display:block;" />
           </div>
           <div style="padding:10px 14px; font-size:0.82rem; color:#e2e8f0; border-top:1px solid var(--border);">
-            • <strong>Thu gọn còn <code>1,36 × 0,56 m</code>:</strong> <strong>Hộc 2 bơm song song (<code>56×55×58 cm</code>)</strong> đỡ <code>02</code> cột Composite (<code>+2,08 m</code>) + <code>BigBlue 20"</code> → <strong>Bể lọc cao (<code>80×56×210 cm</code>, bậc trái <code>18–20 cm</code>)</strong>. Lối rẽ vào đường luồng mở rộng <code>85/92 cm</code>!
+            • <strong>Tường Bắc trống <code>1,36 m</code> xây <code>HG-1</code>:</strong> Bể lọc <code>85×58×205 cm</code> (vòi xả lắng quay Tây ra <code>HG-1</code>) • Dọc Tường Đông: <strong>Hộc 2 bơm đỡ 2 cột (<code>56 cm</code>)</strong> + <code>BigBlue 20"</code> → <strong>Tháp Giặt Sấy (<code>76 cm</code>)</strong>!
           </div>
         </div>
 
         <div class="blueprint-card" style="border-color: rgba(56, 189, 248, 0.95);">
           <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(12,74,110,0.96), rgba(15,23,42,0.98));">
             <div style="font-size:0.84rem; font-weight:800; color:#7dd3fc;">
-              📸 PA 2 — GÓC 4 (ĐƯỜNG LUỒNG 0,90M TRỐNG 100%): GIẾNG KHOAN • S1A • LỐI RẼ 85–92CM
+              📸 PA 2 — GÓC 4 (ĐƯỜNG LUỒNG 0,90M TRỐNG 100%): GK • S1A • HỐ GA HG-1 • BƠM+2 CỘT TƯỜNG ĐÔNG
             </div>
-            <button type="button" class="btn-cad" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc4_nhin_tu_duong_luong_bac.jpg', 'Ảnh thực tế PA 2 — Góc 4 (Nhìn từ trong Đường luồng Bắc 0,90m hướng Đông): Toàn bộ khe đường luồng TRỐNG 100% (chỉ có cổ Giếng khoan GK & 01 ống hút PPR sát chân tường Bắc bên trái); bên phải là cửa sổ bếp ngang S1A ngoặt 90° sang phải tại cột D-4 + nắp HG-1 âm sàn 50×50cm. Cụm Hộc 2 Bơm đỡ 2 Cột + Bể lọc cao 80cm nằm ngang mặt Tường Bắc quay vào sân sau, đối diện Tháp Giặt Sấy trên Tường Đông!')">🔍 Phóng To 8K</button>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc4_nhin_tu_duong_luong_bac.jpg', 'Ảnh thực tế PA 2 — Góc 4 (Đứng trong Đường luồng Bắc 0,90m hướng Đông): Trái là Tường Bắc trống phẳng với cổ Giếng khoan GK + ống hút sát chân tường; phải là cửa sổ bếp ngang S1A ngoặt 90° sang phải tại cột D-4. Nền sàn sau D-4 trống rộng 1,36m đặt nắp Hố ga HG-1 âm sàn thẳng trục D200. Phía xa dọc Tường Đông đối diện: Bể lọc góc Đông-Bắc → Hộc 2 Bơm đỡ 2 Cột Composite + BigBlue 20 inch → Tháp Máy Giặt Sấy!')">🔍 Phóng To 8K</button>
           </div>
-          <div style="padding:10px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc4_nhin_tu_duong_luong_bac.jpg', 'Ảnh thực tế PA 2 — Góc 4 (Nhìn từ trong Đường luồng Bắc 0,90m hướng Đông): Toàn bộ khe đường luồng TRỐNG 100% (chỉ có cổ Giếng khoan GK & 01 ống hút PPR sát chân tường Bắc bên trái); bên phải là cửa sổ bếp ngang S1A ngoặt 90° sang phải tại cột D-4 + nắp HG-1 âm sàn 50×50cm. Cụm Hộc 2 Bơm đỡ 2 Cột + Bể lọc cao 80cm nằm ngang mặt Tường Bắc quay vào sân sau, đối diện Tháp Giặt Sấy trên Tường Đông!')">
-            <img src="assets/phoi_canh_thuc_te_pa2_goc4_nhin_tu_duong_luong_bac.jpg" alt="Ảnh thực tế PA 2 góc 4 nhìn từ trong đường luồng Bắc 0,90m trống thoáng hướng Đông qua cửa sổ S1A và cột D-4 tới cụm hộc 2 bơm đỡ 2 cột Composite và bể lọc cao 80cm trên tường Bắc" width="1920" height="1080" loading="lazy" style="width:100%; height:360px; object-fit:cover; border-radius:10px; display:block;" />
+          <div style="padding:10px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc4_nhin_tu_duong_luong_bac.jpg', 'Ảnh thực tế PA 2 — Góc 4 (Đứng trong Đường luồng Bắc 0,90m hướng Đông): Trái là Tường Bắc trống phẳng với cổ Giếng khoan GK + ống hút sát chân tường; phải là cửa sổ bếp ngang S1A ngoặt 90° sang phải tại cột D-4. Nền sàn sau D-4 trống rộng 1,36m đặt nắp Hố ga HG-1 âm sàn thẳng trục D200. Phía xa dọc Tường Đông đối diện: Bể lọc góc Đông-Bắc → Hộc 2 Bơm đỡ 2 Cột Composite + BigBlue 20 inch → Tháp Máy Giặt Sấy!')">
+            <img src="assets/phoi_canh_thuc_te_pa2_goc4_nhin_tu_duong_luong_bac.jpg" alt="Ảnh thực tế PA 2 góc 4 nhìn thẳng từ đường luồng Bắc 0,90m trống thoáng qua giếng khoan GK và cửa sổ S1A tới khu hố ga HG-1 rộng 1,36m và dãy bể lọc, bơm đỡ 2 cột, tháp giặt sấy dọc tường Đông" width="1920" height="1080" loading="lazy" style="width:100%; height:360px; object-fit:cover; border-radius:10px; display:block;" />
           </div>
           <div style="padding:10px 14px; font-size:0.82rem; color:#e2e8f0; border-top:1px solid var(--border);">
-            • <strong>Đường luồng <code>0,90 m</code> trống <code>100%</code>:</strong> Trái chỉ có <strong>Giếng khoan <code>GK</code></strong> + ống hút sát chân tường; cụm lọc <code>1,36×0,56 m</code> <strong>xếp ngang đúng mặt Tường Bắc</strong> phía sau <code>D-4</code>, Tháp Giặt Sấy nằm đối diện trên Tường Đông!
+            • <strong>Thông thoáng <code>100%</code> từ Đường luồng vào sân:</strong> Giếng khoan <code>GK</code> sát tường trái • Cửa sổ <code>S1A</code> rẽ phải <code>D-4</code> • <strong>Hố ga <code>HG-1</code></strong> phẳng giữa khoảng trống <code>1,36 m</code> → nhìn thẳng dãy <strong>Bể lọc • Bơm+2 Cột • Giặt Sấy</strong>!
           </div>
         </div>
 
         <div class="blueprint-card" style="border-color: rgba(34, 197, 94, 0.88);">
           <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(20,83,45,0.95), rgba(15,23,42,0.98));">
             <div style="font-size:0.84rem; font-weight:800; color:#86efac;">
-              📸 PA 2 — GÓC 2 (TỪ BẮC NHÌN VỀ NAM): SÂN CHÉO 2,55➔2,20M • GIẶT ➔ BẾP 4 Ô ➔ Ô RỬA ÂM -3CM ➔ VƯỜN NAM 3,36M
+              📸 PA 2 — GÓC 2 (TỪ BẮC NHÌN VỀ NAM): BƠM+2 CỘT ➔ GIẶT ➔ BẾP 1,85M ➔ RỬA ÂM -3CM ➔ VƯỜN 3,00M
             </div>
-            <button type="button" class="btn-cad" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc2_toan_canh_bac_nhin_nam_vuon_3m36.jpg', 'Ảnh thực tế PA 2 — Góc 2 (Đứng từ đầu Bắc rộng nhìn dọc về Tường Nam): Tường Đông bên trái chạy chéo nhẹ từ Bắc về Nam; Tháp Giặt Sấy → Bàn bếp phụ bê tông 4 ô (bếp từ đơn, bếp gas bán công nghiệp hạ cốt +75cm + chụp hút mùi xả qua Lam chớp Z, khoang chậu/thớt kệ nồi) ngay đối diện cửa kính lùa Bếp chính D5 → Ô sân rửa âm hạ cos -3cm phẳng mặt sàn (viền nẹp Inox chữ L không gờ nổi!) → Vườn cây nhiệt đới dài 3,36m ốp lam gỗ WPC + đèn LED hắt chân chạm hẳn Tường Nam, đối diện cửa sổ Phòng ngủ Ông Bà S1B (sạch 100% máy móc ở đầu Nam!).')">🔍 Phóng To 8K</button>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc2_toan_canh_bac_nhin_nam_vuon_3m36.jpg', 'Ảnh thực tế PA 2 — Góc 2 (Đứng từ khu HG-1 đầu Bắc nhìn về Tường Nam): Dọc Tường Đông chéo bên trái theo đúng dây chuyền: Hộc 2 Bơm đỡ 2 Cột Composite (+2,08m) + BigBlue 20 inch → Tháp Giặt Sấy → Bàn bếp phụ 1,85m (ống hút mùi bẻ ngang xuyên lam chớp Z!) đối diện cửa kính lùa D5 → Ô rửa âm -3cm không gờ nổi → Vườn cây nhiệt đới tròn 3,00m + LED ấm + lam gỗ WPC chạm Tường Nam (đối diện cửa sổ S1B)!')">🔍 Phóng To 8K</button>
           </div>
-          <div style="padding:10px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc2_toan_canh_bac_nhin_nam_vuon_3m36.jpg', 'Ảnh thực tế PA 2 — Góc 2 (Đứng từ đầu Bắc rộng nhìn dọc về Tường Nam): Tường Đông bên trái chạy chéo nhẹ từ Bắc về Nam; Tháp Giặt Sấy → Bàn bếp phụ bê tông 4 ô (bếp từ đơn, bếp gas bán công nghiệp hạ cốt +75cm + chụp hút mùi xả qua Lam chớp Z, khoang chậu/thớt kệ nồi) ngay đối diện cửa kính lùa Bếp chính D5 → Ô sân rửa âm hạ cos -3cm phẳng mặt sàn (viền nẹp Inox chữ L không gờ nổi!) → Vườn cây nhiệt đới dài 3,36m ốp lam gỗ WPC + đèn LED hắt chân chạm hẳn Tường Nam, đối diện cửa sổ Phòng ngủ Ông Bà S1B (sạch 100% máy móc ở đầu Nam!).')">
-            <img src="assets/phoi_canh_thuc_te_pa2_goc2_toan_canh_bac_nhin_nam_vuon_3m36.jpg" alt="Ảnh thực tế PA 2 góc 2 nhìn từ đầu Bắc về Nam dọc sân sau tường Đông chéo với tháp giặt sấy, bếp phụ 4 ô đối diện cửa D5, ô sân rửa âm cos -3cm và vườn cây 3,36m chạm tường Nam" width="1920" height="1080" loading="lazy" style="width:100%; height:360px; object-fit:cover; border-radius:10px; display:block;" />
+          <div style="padding:10px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc2_toan_canh_bac_nhin_nam_vuon_3m36.jpg', 'Ảnh thực tế PA 2 — Góc 2 (Đứng từ khu HG-1 đầu Bắc nhìn về Tường Nam): Dọc Tường Đông chéo bên trái theo đúng dây chuyền: Hộc 2 Bơm đỡ 2 Cột Composite (+2,08m) + BigBlue 20 inch → Tháp Giặt Sấy → Bàn bếp phụ 1,85m (ống hút mùi bẻ ngang xuyên lam chớp Z!) đối diện cửa kính lùa D5 → Ô rửa âm -3cm không gờ nổi → Vườn cây nhiệt đới tròn 3,00m + LED ấm + lam gỗ WPC chạm Tường Nam (đối diện cửa sổ S1B)!')">
+            <img src="assets/phoi_canh_thuc_te_pa2_goc2_toan_canh_bac_nhin_nam_vuon_3m36.jpg" alt="Ảnh thực tế PA 2 góc 2 nhìn từ đầu Bắc về Nam dọc tường Đông với hộc 2 bơm đỡ 2 cột Composite trước máy giặt, bếp phụ 1,85m đối diện cửa D5, ô rửa âm -3cm và vườn Nam 3,00m" width="1920" height="1080" loading="lazy" style="width:100%; height:360px; object-fit:cover; border-radius:10px; display:block;" />
           </div>
           <div style="padding:10px 14px; font-size:0.82rem; color:#e2e8f0; border-top:1px solid var(--border);">
-            • <strong>Đầu Nam sạch <code>100%</code> máy móc:</strong> Dải công năng dọc Tường Đông chạy chéo chuyển mượt từ Giặt Sấy → Bếp 4 ô (đối diện <code>D5</code>) → Ô rửa âm <code>-3 cm</code> không gờ nổi → <strong>Vườn cây nhiệt đới <code>3,36 m</code></strong> chạm kịch Tường Nam!
+            • <strong>Dây chuyền gọn 1 vế Tường Đông:</strong> <code>Bơm+2 Cột (56 cm)</code> → <code>Giặt Sấy (76 cm)</code> → <code>Bếp 1,85 m</code> (chính diện <code>D5</code>) → <code>Ô rửa âm -3 cm</code> → <strong>Vườn Nam tròn <code>3,00 m</code></strong> sạch <code>100%</code> máy móc!
           </div>
         </div>
 
         <div class="blueprint-card" style="border-color: rgba(245, 158, 11, 0.92);">
           <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(120,53,15,0.96), rgba(15,23,42,0.98));">
             <div style="font-size:0.84rem; font-weight:800; color:#fde68a;">
-              📸 PA 2 — GÓC 3 (CHUẨN CHỮ L + CỤM GỌN 1,36×0,56M): LỐI RẼ TRÁI RỘNG 85–92CM • VƯỜN NAM 3,36M
+              📸 PA 2 — GÓC 3 (CHUẨN CHỮ L): VƯỜN 3,00M ➔ RỬA ÂM ➔ BẾP D5 ➔ GIẶT ➔ BƠM+2 CỘT • TRỐNG 1,36M HG-1
             </div>
-            <button type="button" class="btn-cad" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc3_nam_nhin_bac_day_du_cong_nang.jpg', 'Ảnh thực tế PA 2 — Góc 3 (Chuẩn mặt bằng chữ L + cụm lọc thu gọn 1,36×0,56m): Nhìn từ Vườn Nam 3,36m về Tường Bắc đặc liền mạch 100%, lối rẽ trái 90° sau cột D-4 mở rộng tới 85cm ngang / 92cm chéo! Hộc 2 Bơm đỡ 2 Cột Composite (+2,08m) đứng cạnh Bể lọc chữ nhật cao gọn (80×56×210cm, bậc trái 18cm). Đối xứng chuẩn: S1B ↔ Vườn 3,36m • B-4 ↔ Ô rửa âm -3cm • D5 ↔ Bếp phụ 2,0m (ống hút mùi bẻ ngang xuyên lam chớp Z) • D-4 ↔ Tháp Giặt Sấy!')">🔍 Phóng To 8K</button>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc3_nam_nhin_bac_day_du_cong_nang.jpg', 'Ảnh thực tế PA 2 — Góc 3 (Chuẩn mặt bằng chữ L, nhìn từ Vườn Nam 3,00m về Tường Bắc): Toàn bộ khoảng 1,36m Tường Bắc bên trái Bể lọc trống phẳng để xây Hố ga HG-1 âm sàn, lối rẽ trái 90° sau cột D-4 vào Đường luồng 0,90m! Dọc Tường Đông từ xa về gần: Bể lọc góc Đông-Bắc → Hộc 2 Bơm đỡ 2 Cột Composite (+2,08m) → Tháp Giặt Sấy → Bàn bếp phụ 1,85m (ống hút mùi bẻ ngang xuyên lam Z) chính diện D5 → Ô rửa âm -3cm → Vườn Nam 3,00m đối diện S1B!')">🔍 Phóng To 8K</button>
           </div>
-          <div style="padding:10px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc3_nam_nhin_bac_day_du_cong_nang.jpg', 'Ảnh thực tế PA 2 — Góc 3 (Chuẩn mặt bằng chữ L + cụm lọc thu gọn 1,36×0,56m): Nhìn từ Vườn Nam 3,36m về Tường Bắc đặc liền mạch 100%, lối rẽ trái 90° sau cột D-4 mở rộng tới 85cm ngang / 92cm chéo! Hộc 2 Bơm đỡ 2 Cột Composite (+2,08m) đứng cạnh Bể lọc chữ nhật cao gọn (80×56×210cm, bậc trái 18cm). Đối xứng chuẩn: S1B ↔ Vườn 3,36m • B-4 ↔ Ô rửa âm -3cm • D5 ↔ Bếp phụ 2,0m (ống hút mùi bẻ ngang xuyên lam chớp Z) • D-4 ↔ Tháp Giặt Sấy!')">
-            <img src="assets/phoi_canh_thuc_te_pa2_goc3_nam_nhin_bac_day_du_cong_nang.jpg" alt="Ảnh thực tế PA 2 góc 3 chuẩn chữ L nhìn từ vườn Nam 3,36m về tường Bắc đặc liền mạch với cụm lọc thu gọn 1,36x0,56m chồng 2 cột trên hộc 2 bơm và bể lọc cao 80cm, mở rộng lối rẽ trái 90 độ sau cột D-4" width="1920" height="1080" loading="lazy" style="width:100%; height:360px; object-fit:cover; border-radius:10px; display:block;" />
+          <div style="padding:10px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/phoi_canh_thuc_te_pa2_goc3_nam_nhin_bac_day_du_cong_nang.jpg', 'Ảnh thực tế PA 2 — Góc 3 (Chuẩn mặt bằng chữ L, nhìn từ Vườn Nam 3,00m về Tường Bắc): Toàn bộ khoảng 1,36m Tường Bắc bên trái Bể lọc trống phẳng để xây Hố ga HG-1 âm sàn, lối rẽ trái 90° sau cột D-4 vào Đường luồng 0,90m! Dọc Tường Đông từ xa về gần: Bể lọc góc Đông-Bắc → Hộc 2 Bơm đỡ 2 Cột Composite (+2,08m) → Tháp Giặt Sấy → Bàn bếp phụ 1,85m (ống hút mùi bẻ ngang xuyên lam Z) chính diện D5 → Ô rửa âm -3cm → Vườn Nam 3,00m đối diện S1B!')">
+            <img src="assets/phoi_canh_thuc_te_pa2_goc3_nam_nhin_bac_day_du_cong_nang.jpg" alt="Ảnh thực tế PA 2 góc 3 nhìn từ vườn Nam 3,00m về tường Bắc trống 1,36m đặt hố ga HG-1 với hộc 2 bơm đỡ 2 cột Composite và tháp giặt sấy dọc tường Đông phía trước bể lọc" width="1920" height="1080" loading="lazy" style="width:100%; height:360px; object-fit:cover; border-radius:10px; display:block;" />
           </div>
           <div style="padding:10px 14px; font-size:0.82rem; color:#e2e8f0; border-top:1px solid var(--border);">
-            • <strong>Chuẩn chữ L + rộng lối rẽ:</strong> Cụm lọc ép gọn <code>1,36×0,56 m</code> góc Đông-Bắc mở rộng lối rẽ trái <code>90°</code> tới <strong><code>85 cm</code> ngang / <code>92 cm</code> chéo</strong>; giữ đúng đối xứng <code>S1B↔Vườn</code>, <code>D5↔Bếp</code> &amp; ống hút mùi bẻ ngang!
+            • <strong>Chuẩn đối xứng chữ L:</strong> Tường Bắc <strong>trống nguyên <code>1,36 m</code> xây <code>HG-1</code></strong>, rẽ trái <code>90°</code> sau cột <code>D-4</code>; cụm <code>Bơm+2 Cột</code> nằm gọn dọc Tường Đông giữa Bể lọc &amp; Máy giặt, <strong>Vườn Nam <code>3,00 m</code></strong>!
           </div>
         </div>
 
@@ -1384,27 +1384,27 @@
                 <tr>
                   <th scope="row">02 Máy bơm &amp; Độ ồn P.Ngủ</th>
                   <td>Tách đôi: <code>B1</code> Bắc • <code>B2</code> khe Tây hở <code>8 cm</code> tường P.Ngủ (tắt 20h30)</td>
-                  <td><strong style="color:#6ee7b7;">Hộc 2 Bơm song song (<code>56×55cm</code>) góc Đông-Bắc</strong> • xa P.Ngủ <code>&gt;7,2 m</code> (<code>0 dB</code>!)</td>
+                  <td><strong style="color:#6ee7b7;">Hộc 2 Bơm (<code>56×55cm</code>) dọc Tường Đông</strong> • xa P.Ngủ <code>&gt;6,5 m</code> (<code>0 dB</code>!)</td>
                 </tr>
                 <tr>
                   <th scope="row">Ống hút GK &amp; Ống đẩy Bể lọc</th>
                   <td>Hút <code>~4,2 m</code> + treo <code>8 m</code> ống <code>PPR D32</code> cao <code>+2,45 m</code></td>
-                  <td><strong style="color:#6ee7b7;">Hút <code>~2,8 m</code> • BỎ hẳn <code>8 m</code> ống treo</strong> • thu gọn <code>1,36×0,56m</code></td>
+                  <td><strong style="color:#6ee7b7;">Hút <code>~2,8 m</code> • BỎ hẳn <code>8 m</code> ống treo</strong> • sát vách Bể lọc</td>
                 </tr>
                 <tr>
                   <th scope="row">Xả rửa Bể lọc &amp; 2 Cột</th>
                   <td>Đi dọc <code>D110</code> ~<code>7,3 m</code> về <code>HG-1</code></td>
-                  <td><strong style="color:#6ee7b7;">2 Cột chồng trên Hộc bơm (<code>+2,08m</code>)</strong> • Bể cao <code>80×56×210cm</code> (bậc <code>18cm</code>)!</td>
+                  <td><strong style="color:#6ee7b7;">2 Cột chồng trên Hộc bơm (<code>+2,08m</code>) cạnh Máy giặt</strong> • Bể <code>85×58×205cm</code>!</td>
                 </tr>
                 <tr>
-                  <th scope="row">Khe luồng <code>0,90m</code> &amp; Lối rẽ vào sân</th>
-                  <td>Rộng ~<code>1,40 m</code> (cạnh <code>Bơm 1</code>)</td>
-                  <td><strong style="color:#6ee7b7;">Khe <code>0,90m</code> TRỐNG <code>100%</code></strong> • Cửa rẽ <code>70–100cm</code> ngang (<code>78–106cm</code> chéo)</td>
+                  <th scope="row">Tường Bắc &amp; Hố ga <code>HG-1</code></th>
+                  <td>Hộc đơn <code>B1</code> + <code>HG-1</code> (phủ bì <code>72×72</code>)</td>
+                  <td><strong style="color:#6ee7b7;">TRỐNG <code>1,36 m</code> xây <code>HG-1</code> (<code>77×77cm</code>)</strong> • Khe <code>0,90m</code> TRỐNG <code>100%</code>!</td>
                 </tr>
                 <tr>
                   <th scope="row">Vườn cây trước cửa sổ S1B</th>
                   <td><code>2,64 m</code> (<code>4,60–7,24 m</code>)</td>
-                  <td><strong style="color:#6ee7b7;"><code>3,36 m</code> (<code>4,74–8,10 m</code>)</strong> chạm Tường Nam • Giặt thoáng D5!</td>
+                  <td><strong style="color:#6ee7b7;"><code>3,00 m</code> (<code>5,10–8,10 m</code>)</strong> chạm Tường Nam • hơn PA 1 <code>+36 cm</code>!</td>
                 </tr>
                 <tr>
                   <th scope="row">Ống cấp Bể ngầm &amp; <code>CK1-D25</code></th>
@@ -1625,11 +1625,11 @@
         <div class="blueprint-card" style="border-color: rgba(16, 185, 129, 0.96); grid-column: 1 / -1;">
           <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(6,78,59,0.96), rgba(15,23,42,0.98));">
             <div style="font-size:0.87rem; font-weight:800; color:#fde047;">
-              ⭐ BẢN VẼ 2D PA 2 THU GỌN (1,36×0,56M GÓC ĐÔNG-BẮC • ĐƯỜNG LUỒNG 0,90M TRỐNG 100%) + SO SÁNH PA 1
+              ⭐ BẢN VẼ 2D PA 2 MỚI (CÁCH A): TRỐNG 1,36M TƯỜNG BẮC XÂY HG-1 • BƠM ĐỠ 2 CỘT (56CM) CẠNH MÁY GIẶT • VƯỜN 3,00M
             </div>
-            <button type="button" class="btn-cad" onclick="openLightbox('assets/so_do_mat_bang_pa2_tuong_bac_cheo_so_sanh_pa1.png', 'Bản vẽ 2D PA 2 thu gọn ngang 1,36 × 0,56m sát góc Đông-Bắc Tường Bắc: Hộc 2 Bơm đỡ 2 Cột Composite (56×55, đỉnh +2,08m) + Bể lọc chữ nhật cao gọn (80×56, cao 2,10m, bậc thăm 18cm). Khe Đường luồng 0,90m trống 100%, lối rẽ vào sân 85cm ngang (92cm chéo), Vườn Nam 3,36m & bảng so sánh PA 1!')">🔍 Phóng To Bản Vẽ PA 2</button>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/so_do_mat_bang_pa2_tuong_bac_cheo_so_sanh_pa1.png', 'Bản vẽ 2D PA 2 mới (Cách A): Tường Bắc trống phẳng 1,36m xây Hố ga HG-1 (phủ bì 77×77cm), Góc Đông-Bắc đặt Bể lọc 85×58×205cm, dọc Tường Đông xếp Bơm đỡ 2 Cột (56cm, +2,08m) → Giặt Sấy (76cm) → Bếp 1,85m (chính diện D5) → Ô rửa âm -3cm → Vườn Nam tròn 3,00m!')">🔍 Phóng To Bản Vẽ PA 2</button>
           </div>
-          <div style="padding:12px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/so_do_mat_bang_pa2_tuong_bac_cheo_so_sanh_pa1.png', 'Bản vẽ 2D PA 2 thu gọn ngang 1,36 × 0,56m sát góc Đông-Bắc Tường Bắc: Hộc 2 Bơm đỡ 2 Cột Composite (56×55, đỉnh +2,08m) + Bể lọc chữ nhật cao gọn (80×56, cao 2,10m, bậc thăm 18cm). Khe Đường luồng 0,90m trống 100%, lối rẽ vào sân 85cm ngang (92cm chéo), Vườn Nam 3,36m & bảng so sánh PA 1!')">
+          <div style="padding:12px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/so_do_mat_bang_pa2_tuong_bac_cheo_so_sanh_pa1.png', 'Bản vẽ 2D PA 2 mới (Cách A): Tường Bắc trống phẳng 1,36m xây Hố ga HG-1 (phủ bì 77×77cm), Góc Đông-Bắc đặt Bể lọc 85×58×205cm, dọc Tường Đông xếp Bơm đỡ 2 Cột (56cm, +2,08m) → Giặt Sấy (76cm) → Bếp 1,85m (chính diện D5) → Ô rửa âm -3cm → Vườn Nam tròn 3,00m!')">
             <img src="assets/so_do_mat_bang_pa2_tuong_bac_cheo_so_sanh_pa1.png" alt="Bản vẽ 2D PA 2 sân sau hình thang tường Đông chéo kèm mặt đứng cụm lọc tường Bắc và bảng so sánh với PA 1" width="1860" height="1220" loading="lazy" style="width:100%; max-height:580px; height:auto; object-fit:contain; background:#fff; border-radius:10px; display:block;" />
           </div>
         </div>
@@ -2127,11 +2127,10 @@
         const yS = ORIGIN_Y + TOTAL_H_CM * SCALE;
         const passH = PASSAGE_H_CM * SCALE;
         const northWLabel = plan2D === "pa2" ? (northW2D / 100).toFixed(2).replace(".", ",") : "2,20";
-        const alleyClearCm = plan2D === "pa2" ? Math.round(Math.hypot(Math.max(0, (northW2D - 34) - 136), 34)) : 140;
-        const alleyHorizCm = plan2D === "pa2" ? Math.max(0, (northW2D - 34) - 136) : 140;
+        const alleyHorizCm = plan2D === "pa2" ? Math.max(0, (northW2D - 34) - 85) : 140;
         if (plannerTitleEl) {
           plannerTitleEl.textContent = plan2D === "pa2"
-            ? `📐 CANVAS 2D PA 2 (1,36×0,56M • BẮC ${northWLabel}M ➔ NAM 2,20M • LỐI ${alleyHorizCm}/${alleyClearCm}CM)`
+            ? `📐 CANVAS 2D PA 2 (TRỐNG ${alleyHorizCm}CM XÂY HG-1 • BƠM+2 CỘT CẠNH GIẶT • VƯỜN 3,00M)`
             : "📐 CANVAS KÉO THẢ MẶT BẰNG CHỮ L (PA 1 ĐÃ LƯU: SÂN SAU 2,20×8,10M + ĐƯỜNG LUỒNG 0,90M)";
         }
         stageWallSvg.innerHTML = `
@@ -2151,13 +2150,13 @@
         const wClear = nOuterCm - 34; // 206..236cm
         const xN = PASSAGE_W_CM + wClear;
         return [
-          { id: "fd", name: "1. [GĐ1] Hố Ga HG-1 (50×50 • miệng đường luồng Bắc)", short: "HG-1 (BẮC)", x: 498, y: 18, w: 50, h: 50, bg: "#ea580c", border: "#fed7aa", custom: false },
-          { id: "pump", name: "2. [GĐ1] Tường Bắc: Hộc 2 Bơm đỡ 2 Cột (56×55 • đỉnh +2,08m • xa PN >7,2m!)", short: "2 BƠM+2 CỘT", x: xN - 136, y: 0, w: 56, h: 55, bg: "#059669", border: "#6ee7b7", custom: false },
-          { id: "filter", name: "3. [GĐ1] Tường Bắc: Bể lọc chữ nhật cao 80×56 (cao 2,10m • bậc trái 18cm)", short: "BỂ CAO 80×56", x: xN - 80, y: 0, w: 80, h: 56, bg: "#2563eb", border: "#93c5fd", custom: false },
-          { id: "laundry", name: "4. [GĐ2] Bệ Giặt+Sấy Livo 0° (0,62–1,42m • thoáng cửa D5!)", short: "GIẶT+SẤY", x: Math.round(eastOuterCm(102) - 65), y: 62, w: 65, h: 80, bg: "#7c3aed", border: "#c4b5fd", custom: false },
-          { id: "wetkitchen", name: "5. [GĐ2] Bếp 05 Trụ Gạch Đặc 2,0m (1,48–3,48m)", short: "BẾP 5 TRỤ", x: Math.round(eastOuterCm(248) - 60), y: 148, w: 60, h: 200, bg: "#b45309", border: "#fcd34d", custom: false },
-          { id: "planter", name: "6. [GĐ2] Ô Sân Rửa Âm -3cm (3,52–4,72m • 1,20×1,15m)", short: "RỬA ÂM -3CM", x: Math.round(eastOuterCm(412) - 115), y: 352, w: 115, h: 120, bg: "#0284c7", border: "#7dd3fc", custom: false },
-          { id: "garden", name: "7. [GĐ2] Vườn Cây + Lam WPC 3,36m (4,74–8,10m • 0 dB!)", short: "VƯỜN 3,36M", x: Math.round(eastOuterCm(642) - 45), y: 474, w: 45, h: 336, bg: "#15803d", border: "#86efac", custom: false }
+          { id: "fd", name: "1. [GĐ1] Hố Ga HG-1 (lọt lòng 55×55, phủ bì 77×77 • trống 1,36m!)", short: "HG-1 (55×55)", x: 523, y: 18, w: 55, h: 55, bg: "#ea580c", border: "#fed7aa", custom: false },
+          { id: "filter", name: "2. [GĐ1] Góc Đông-Bắc: Bể lọc 85×58 (cao 2,05m • bậc trái 20cm)", short: "BỂ LỌC 85×58", x: xN - 85, y: 0, w: 85, h: 58, bg: "#2563eb", border: "#93c5fd", custom: false },
+          { id: "pump", name: "3. [GĐ1] Tường Đông: Hộc 2 Bơm đỡ 2 Cột (55×56 • đỉnh +2,08m)", short: "BƠM+2 CỘT", x: Math.round(eastOuterCm(88) - 55), y: 60, w: 55, h: 56, bg: "#059669", border: "#6ee7b7", custom: false },
+          { id: "laundry", name: "4. [GĐ2] Bệ Giặt+Sấy Livo 0° (1,20–1,96m • 65×76)", short: "GIẶT+SẤY", x: Math.round(eastOuterCm(158) - 65), y: 120, w: 65, h: 76, bg: "#7c3aed", border: "#c4b5fd", custom: false },
+          { id: "wetkitchen", name: "5. [GĐ2] Bếp 05 Trụ Gạch Đặc 1,85m (2,00–3,85m • đối diện D5)", short: "BẾP 5 TRỤ", x: Math.round(eastOuterCm(292) - 60), y: 200, w: 60, h: 185, bg: "#b45309", border: "#fcd34d", custom: false },
+          { id: "planter", name: "6. [GĐ2] Ô Sân Rửa Âm -3cm (3,88–5,08m • 1,20×1,15m)", short: "RỬA ÂM -3CM", x: Math.round(eastOuterCm(448) - 115), y: 388, w: 115, h: 120, bg: "#0284c7", border: "#7dd3fc", custom: false },
+          { id: "garden", name: "7. [GĐ2] Vườn Cây + Lam WPC 3,00m (5,10–8,10m • 0 dB!)", short: "VƯỜN 3,00M", x: Math.round(eastOuterCm(660) - 45), y: 510, w: 45, h: 300, bg: "#15803d", border: "#86efac", custom: false }
         ];
       }
 
@@ -2307,7 +2306,7 @@
           if (passable < minClear) minClear = passable;
         });
         const elWalk = document.getElementById("check-2d-walkway");
-        const alleyNote = plan2D === "pa2" ? ` | Lối vào luồng Bắc: ${Math.max(0, (northW2D - 34) - 136)}cm ngang / ${Math.round(Math.hypot(Math.max(0, (northW2D - 34) - 136), 34))}cm chéo` : "";
+        const alleyNote = plan2D === "pa2" ? ` | Tường Bắc trống xây HG-1: ${Math.max(0, (northW2D - 34) - 85)}cm` : "";
         if (minClear >= 115) {
           elWalk.className = "check-alert check-ok";
           elWalk.textContent = `✅ Lối đi sân sau cực thoáng: Rộng tối thiểu ${(minClear / 100).toFixed(2)}m (${Math.round(minClear)}cm)${alleyNote}.`;
@@ -2829,10 +2828,8 @@
         const slantDx = xEastS - xEastN;
         const slantLen = Math.hypot(slantDx, 8.10);
         const slantRotY = Math.atan2(slantDx, 8.10);
-        const fW0 = xEastN - 1.36;
-        const bW0 = fW0 + 0.56;
-        const horizCm = Math.round(Math.max(0, fW0 - 5.10) * 100);
-        const throatCm = Math.round(Math.hypot(Math.max(0, fW0 - 5.10), 0.34) * 100);
+        const bW0 = xEastN - 0.85;
+        const northClearCm = Math.round(Math.max(0, bW0 - 5.10) * 100);
 
         // 1. Trapezoidal Floor & Perimeter Walls
         addBox(rootGroup, 0.0, 4.95, -0.07, 0.0, -0.90, 0.0, floorMatYard, false);
@@ -2895,95 +2892,93 @@
         rootGroup.add(wellFlange);
         addFloorSign(rootGroup, 0.20, 1.45, 0.015, -0.86, -0.06, "GIẾNG KHOAN (GK)", "Hút siêu ngắn ~2,8m!", "#1e3a8a", "#60a5fa");
 
-        // 3. ULTRA-COMPACT 1.36×0.56M HORIZONTAL CLUSTER IN NE CORNER (Z = -0.90..-0.34) — 0.90M ALLEY 100% EMPTY!
-        const hg1X = 5.23, hg1Z = -0.48;
-        addBox(rootGroup, hg1X - 0.25, hg1X + 0.25, 0.006, 0.016, hg1Z - 0.25, hg1Z + 0.25, mats.inox, true);
-        addBox(rootGroup, hg1X - 0.22, hg1X + 0.22, 0.014, 0.018, hg1Z - 0.22, hg1Z + 0.22, mats.graniteGrey, false);
+        // 3. NORTH WALL: 1.36M 100% CLEAR FOR HG-1 (77×77cm brick / 55×55cm lid!) + NE CORNER FILTER TANK (85×58×205cm)
+        const hg1X = 5.66, hg1Z = -0.45;
+        addBox(rootGroup, hg1X - 0.385, hg1X + 0.385, -0.35, -0.005, hg1Z - 0.385, hg1Z + 0.385, mats.glassCutaway, true);
+        addBox(rootGroup, hg1X - 0.275, hg1X + 0.275, 0.006, 0.016, hg1Z - 0.275, hg1Z + 0.275, mats.inox, true);
+        addBox(rootGroup, hg1X - 0.245, hg1X + 0.245, 0.014, 0.018, hg1Z - 0.245, hg1Z + 0.245, mats.graniteGrey, false);
 
-        // Khoang 1: Hộc 2 Bơm song song (560×550×580mm) ĐỠ 02 CỘT COMPOSITE 1054 Ở TRÊN (đỉnh +2,08m!)
-        addBox(rootGroup, fW0, bW0, 0.0, 0.10, -0.90, -0.35, mats.graniteBlack, true);
-        addBox(rootGroup, fW0, fW0 + 0.04, 0.10, 0.52, -0.90, -0.35, mats.graniteGrey, true);
-        addBox(rootGroup, bW0 - 0.04, bW0, 0.10, 0.52, -0.90, -0.35, mats.graniteGrey, true);
-        addBox(rootGroup, fW0 - 0.01, bW0 + 0.01, 0.52, 0.58, -0.90, -0.34, mats.graniteBlack, true);
+        // Bể lọc 2 tầng góc Đông-Bắc (850×580×2.050mm) — Bậc trái 20cm (+0,98m), Tầng 2 phải 65cm (+2,05m)!
+        addBox(rootGroup, bW0, xEastN, 0.0, 0.08, -0.90, -0.32, mats.graniteGrey, true);
+        addBox(rootGroup, bW0, xEastN, 0.08, 0.98, -0.90, -0.32, mats.waterClean, true);
+        addBox(rootGroup, bW0, xEastN, 0.08, 0.98, -0.90, -0.82, mats.graniteGrey, true);
+        addBox(rootGroup, xEastN - 0.08, xEastN, 0.08, 0.98, -0.90, -0.32, mats.graniteGrey, true);
+        addPipePolyline(rootGroup, [[bW0, 0.28, -0.61], [bW0 - 0.14, 0.28, -0.61], [bW0 - 0.14, 0.20, -0.61]], 0.016, mats.inox);
+        addBox(rootGroup, bW0, bW0 + 0.20, 0.95, 0.99, -0.90, -0.32, mats.graniteBlack, true);
+        const lid2 = new THREE.Group();
+        lid2.position.set(bW0 + 0.10, 0.995, -0.88);
+        lid2.rotation.x = -animPct * 1.15;
+        addBox(lid2, -0.085, 0.085, 0.0, 0.024, 0.0, 0.52, mats.inox, true);
+        rootGroup.add(lid2);
+        addBox(rootGroup, bW0 + 0.20, xEastN, 0.96, 1.04, -0.90, -0.32, mats.darkMetal, true);
+        addBox(rootGroup, bW0 + 0.20, xEastN, 1.04, 2.05, -0.90, -0.82, mats.graniteGrey, true);
+        addBox(rootGroup, xEastN - 0.08, xEastN, 1.04, 2.05, -0.90, -0.32, mats.graniteGrey, true);
+        addBox(rootGroup, bW0 + 0.20, bW0 + 0.26, 1.04, 2.05, -0.90, -0.32, mats.graniteGrey, true);
+        addBox(rootGroup, bW0 + 0.26, xEastN - 0.08, 1.04, 1.16, -0.82, -0.37, mats.layerGravel, false);
+        addBox(rootGroup, bW0 + 0.26, xEastN - 0.08, 1.16, 1.40, -0.82, -0.37, mats.layerCarbon, false);
+        addBox(rootGroup, bW0 + 0.26, xEastN - 0.08, 1.40, 1.75, -0.82, -0.37, mats.layerSand, false);
+        addBox(rootGroup, bW0 + 0.26, xEastN - 0.08, 1.75, 1.87, -0.82, -0.37, mats.waterClean, false);
+        const lid1 = new THREE.Group();
+        lid1.position.set(bW0 + 0.51, 2.055, -0.88);
+        lid1.rotation.x = -animPct * 1.25;
+        addBox(lid1, -0.31, 0.31, 0.0, 0.026, 0.0, 0.54, mats.inox, true);
+        rootGroup.add(lid1);
+
+        // 4. ALONG SLANTED EAST WALL: BƠM+2 CỘT (0.60–1.16) ➔ GIẶT+SẤY (1.20–1.96) ➔ BẾP 1,85M (2.00–3.85) ➔ RỬA ÂM (3.88–5.08) ➔ VƯỜN NAM 3,00M (5.10–8.10)!
+        addBox(eastSlantGroup, -0.55, 0.0, 0.0, 0.10, 0.60, 1.16, mats.graniteBlack, true);
+        addBox(eastSlantGroup, -0.55, 0.0, 0.10, 0.52, 0.60, 0.64, mats.graniteGrey, true);
+        addBox(eastSlantGroup, -0.55, 0.0, 0.10, 0.52, 1.12, 1.16, mats.graniteGrey, true);
+        addBox(eastSlantGroup, -0.56, 0.0, 0.52, 0.58, 0.59, 1.17, mats.graniteBlack, true);
         const pb1 = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.24, 18), mats.pipeRaw);
-        pb1.rotation.x = Math.PI / 2; pb1.position.set(fW0 + 0.16, 0.24, -0.62); rootGroup.add(pb1);
+        pb1.rotation.z = Math.PI / 2; pb1.position.set(-0.26, 0.24, 0.74); eastSlantGroup.add(pb1);
         const pb2 = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.24, 18), mats.pipeClean);
-        pb2.rotation.x = Math.PI / 2; pb2.position.set(fW0 + 0.40, 0.24, -0.62); rootGroup.add(pb2);
+        pb2.rotation.z = Math.PI / 2; pb2.position.set(-0.26, 0.24, 1.00); eastSlantGroup.add(pb2);
         const pDoor = new THREE.Group();
-        pDoor.position.set(fW0, 0.105, -0.35);
-        pDoor.rotation.y = -animPct * 1.35;
-        addBox(pDoor, 0.0, 0.55, 0.0, 0.41, -0.015, 0.015, mats.inox, true);
-        rootGroup.add(pDoor);
-
-        // 02 Cột Composite 1054 đứng trên mặt đá nóc Hộc bơm (+0.58 -> +2.02m) + BigBlue 20"
-        addCompositeColumn(rootGroup, fW0 + 0.16, -0.66, 0.58);
-        addCompositeColumn(rootGroup, fW0 + 0.41, -0.62, 0.58);
+        pDoor.position.set(-0.55, 0.105, 0.60);
+        pDoor.rotation.y = animPct * 1.35;
+        addBox(pDoor, -0.015, 0.015, 0.0, 0.41, 0.0, 0.55, mats.inox, true);
+        eastSlantGroup.add(pDoor);
+        addCompositeColumn(eastSlantGroup, -0.27, 0.74, 0.58);
+        addCompositeColumn(eastSlantGroup, -0.27, 1.02, 0.58);
         const bbGroup = new THREE.Group();
-        bbGroup.position.set(bW0 - 0.04, 0.90, -0.45);
+        bbGroup.position.set(-0.46, 0.90, 0.63);
         const bbBody = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.064, 0.40, 20), mats.bigBlueBody);
         bbBody.position.y = 0.20; bbGroup.add(bbBody);
         const bbCap = new THREE.Mesh(new THREE.CylinderGeometry(0.076, 0.076, 0.07, 20), mats.graniteBlack);
         bbCap.position.y = 0.42; bbGroup.add(bbCap);
-        rootGroup.add(bbGroup);
+        eastSlantGroup.add(bbGroup);
 
-        // Khoang 2: Bể lọc 2 tầng chữ nhật cao gọn (800×560×2.100mm) — Bậc trái 18cm (+1,02m), Tầng 2 phải 62cm (+2,10m)!
-        addBox(rootGroup, bW0, xEastN, 0.0, 0.08, -0.90, -0.34, mats.graniteGrey, true);
-        addBox(rootGroup, bW0, xEastN, 0.08, 1.02, -0.90, -0.34, mats.waterClean, true);
-        addBox(rootGroup, bW0, xEastN, 0.08, 1.02, -0.90, -0.82, mats.graniteGrey, true);
-        addBox(rootGroup, xEastN - 0.08, xEastN, 0.08, 1.02, -0.90, -0.34, mats.graniteGrey, true);
-        addPipePolyline(rootGroup, [[bW0 + 0.40, 0.28, -0.34], [bW0 + 0.40, 0.28, -0.18], [bW0 + 0.40, 0.20, -0.18]], 0.016, mats.inox);
-        addBox(rootGroup, bW0, bW0 + 0.18, 0.99, 1.03, -0.90, -0.34, mats.graniteBlack, true);
-        const lid2 = new THREE.Group();
-        lid2.position.set(bW0 + 0.09, 1.035, -0.88);
-        lid2.rotation.x = -animPct * 1.15;
-        addBox(lid2, -0.075, 0.075, 0.0, 0.024, 0.0, 0.50, mats.inox, true);
-        rootGroup.add(lid2);
-        addBox(rootGroup, bW0 + 0.18, xEastN, 1.00, 1.08, -0.90, -0.34, mats.darkMetal, true);
-        addBox(rootGroup, bW0 + 0.18, xEastN, 1.08, 2.10, -0.90, -0.82, mats.graniteGrey, true);
-        addBox(rootGroup, xEastN - 0.08, xEastN, 1.08, 2.10, -0.90, -0.34, mats.graniteGrey, true);
-        addBox(rootGroup, bW0 + 0.18, bW0 + 0.24, 1.08, 2.10, -0.90, -0.34, mats.graniteGrey, true);
-        addBox(rootGroup, bW0 + 0.24, xEastN - 0.08, 1.08, 1.20, -0.82, -0.39, mats.layerGravel, false);
-        addBox(rootGroup, bW0 + 0.24, xEastN - 0.08, 1.20, 1.45, -0.82, -0.39, mats.layerCarbon, false);
-        addBox(rootGroup, bW0 + 0.24, xEastN - 0.08, 1.45, 1.80, -0.82, -0.39, mats.layerSand, false);
-        addBox(rootGroup, bW0 + 0.24, xEastN - 0.08, 1.80, 1.92, -0.82, -0.39, mats.waterClean, false);
-        const lid1 = new THREE.Group();
-        lid1.position.set(bW0 + 0.49, 2.105, -0.88);
-        lid1.rotation.x = -animPct * 1.25;
-        addBox(lid1, -0.30, 0.30, 0.0, 0.026, 0.0, 0.52, mats.inox, true);
-        rootGroup.add(lid1);
-
-        // 4. ALONG SLANTED EAST WALL (shifted North +26cm -> Washer clears D5 100%, Garden hits 3.36m!)
-        addBox(eastSlantGroup, -0.65, 0.0, 0.0, 0.09, 0.62, 1.42, mats.graniteBlack, true);
-        addBox(eastSlantGroup, -0.64, -0.01, 0.09, 0.94, 0.65, 1.39, mats.applianceWhite, true);
-        addBox(eastSlantGroup, -0.64, -0.01, 0.96, 1.81, 0.65, 1.39, mats.applianceWhite, true);
+        addBox(eastSlantGroup, -0.65, 0.0, 0.0, 0.09, 1.20, 1.96, mats.graniteBlack, true);
+        addBox(eastSlantGroup, -0.64, -0.01, 0.09, 0.94, 1.23, 1.93, mats.applianceWhite, true);
+        addBox(eastSlantGroup, -0.64, -0.01, 0.96, 1.81, 1.23, 1.93, mats.applianceWhite, true);
         const drumGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.035, 24);
         drumGeo.rotateZ(Math.PI / 2);
-        const dw = new THREE.Mesh(drumGeo, mats.graniteBlack); dw.position.set(-0.65, 0.51, 1.02); eastSlantGroup.add(dw);
-        const dd = new THREE.Mesh(drumGeo, mats.graniteBlack); dd.position.set(-0.65, 1.38, 1.02); eastSlantGroup.add(dd);
-        addBox(eastSlantGroup, -0.55, 0.0, 0.0, 0.08, 1.48, 3.48, mats.graniteBlack, true);
-        [1.48, 1.825, 2.375, 2.875, 3.37].forEach((pz, i) => {
+        const dw = new THREE.Mesh(drumGeo, mats.graniteBlack); dw.position.set(-0.65, 0.51, 1.58); eastSlantGroup.add(dw);
+        const dd = new THREE.Mesh(drumGeo, mats.graniteBlack); dd.position.set(-0.65, 1.38, 1.58); eastSlantGroup.add(dd);
+        addBox(eastSlantGroup, -0.55, 0.0, 0.0, 0.08, 2.00, 3.85, mats.graniteBlack, true);
+        [2.00, 2.33, 2.85, 3.30, 3.74].forEach((pz, i) => {
           addBox(eastSlantGroup, -0.59, 0.0, 0.08, (i === 1 || i === 2) ? 0.67 : 0.75, pz, pz + 0.11, mats.applianceWhite, true);
         });
-        addBox(eastSlantGroup, -0.60, 0.0, 0.75, 0.83, 1.48, 1.88, mats.graniteBlack, true);
-        addBox(eastSlantGroup, -0.60, 0.0, 0.68, 0.75, 1.88, 2.43, mats.inox, true);
-        addBox(eastSlantGroup, -0.56, 0.0, 1.75, 1.89, 1.86, 2.45, mats.inox, true);
+        addBox(eastSlantGroup, -0.60, 0.0, 0.75, 0.83, 2.00, 2.38, mats.graniteBlack, true);
+        addBox(eastSlantGroup, -0.60, 0.0, 0.68, 0.75, 2.38, 2.90, mats.inox, true);
+        addBox(eastSlantGroup, -0.56, 0.0, 1.75, 1.89, 2.36, 2.92, mats.inox, true);
         const duct = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.88, 16), mats.inox);
-        duct.position.set(-0.24, 2.33, 2.15); eastSlantGroup.add(duct);
-        addBox(eastSlantGroup, -0.60, 0.0, 0.75, 0.83, 2.43, 3.48, mats.graniteBlack, true);
-        addBox(eastSlantGroup, -0.52, -0.08, 0.832, 0.85, 2.98, 3.42, mats.inox, true);
-        addBox(eastSlantGroup, -1.15, 0.0, 0.002, 0.012, 3.52, 4.72, mats.glassCutaway, true);
-        addBox(eastSlantGroup, -0.14, -0.02, 0.003, 0.016, 3.82, 4.42, mats.inox, true);
+        duct.position.set(-0.24, 2.33, 2.64); eastSlantGroup.add(duct);
+        addBox(eastSlantGroup, -0.60, 0.0, 0.75, 0.83, 2.90, 3.85, mats.graniteBlack, true);
+        addBox(eastSlantGroup, -0.52, -0.08, 0.832, 0.85, 3.40, 3.80, mats.inox, true);
+        addBox(eastSlantGroup, -1.15, 0.0, 0.002, 0.012, 3.88, 5.08, mats.glassCutaway, true);
+        addBox(eastSlantGroup, -0.14, -0.02, 0.003, 0.016, 4.18, 4.78, mats.inox, true);
         const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.16, 0.17, 22), mats.inox);
-        b1.position.set(-0.46, 0.085, 4.12); eastSlantGroup.add(b1);
+        b1.position.set(-0.46, 0.085, 4.48); eastSlantGroup.add(b1);
         const garLen = slantLen;
-        addBox(eastSlantGroup, -0.025, 0.0, 0.42, 2.38, 4.78, garLen - 0.04, mats.walnutSlats, false);
-        addBox(eastSlantGroup, -0.45, 0.0, 0.0, 0.38, 4.74, garLen, mats.graniteGrey, true);
-        addBox(eastSlantGroup, -0.46, 0.0, 0.36, 0.40, 4.73, garLen, mats.graniteBlack, true);
-        addBox(eastSlantGroup, -0.41, -0.04, 0.37, 0.405, 4.78, garLen - 0.04, mats.soil, false);
-        [4.98, 5.42, 5.86, 6.30, 6.74, 7.18, 7.60, 7.94].forEach((cz, idx) => {
+        addBox(eastSlantGroup, -0.025, 0.0, 0.42, 2.38, 5.14, garLen - 0.04, mats.walnutSlats, false);
+        addBox(eastSlantGroup, -0.45, 0.0, 0.0, 0.38, 5.10, garLen, mats.graniteGrey, true);
+        addBox(eastSlantGroup, -0.46, 0.0, 0.36, 0.40, 5.09, garLen, mats.graniteBlack, true);
+        addBox(eastSlantGroup, -0.41, -0.04, 0.37, 0.405, 5.14, garLen - 0.04, mats.soil, false);
+        [5.32, 5.76, 6.20, 6.64, 7.08, 7.52, 7.92].forEach((cz, idx) => {
           if (cz > garLen - 0.10) return;
-          const topY = [1.70, 1.48, 2.02, 1.56, 1.94, 1.64, 1.90, 1.68][idx];
-          const rad = [0.20, 0.21, 0.22, 0.22, 0.22, 0.21, 0.21, 0.18][idx];
+          const topY = [1.70, 1.48, 2.02, 1.56, 1.94, 1.64, 1.88][idx];
+          const rad = [0.20, 0.21, 0.22, 0.22, 0.22, 0.21, 0.19][idx];
           const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.028, topY - 0.42, 10), mats.walnutSlats);
           trunk.position.set(-0.22, 0.40 + (topY - 0.42) / 2, cz); eastSlantGroup.add(trunk);
           const lowBush = new THREE.Mesh(new THREE.SphereGeometry(rad * 0.92, 14, 12), idx % 2 === 0 ? mats.greenery : mats.greeneryLight);
@@ -2992,18 +2987,18 @@
           topCanopy.scale.set(0.82, 1.35, 1.0); topCanopy.position.set(-0.22, topY - 0.26, cz); eastSlantGroup.add(topCanopy);
         });
         rootGroup.add(eastSlantGroup);
-        addFloorSign(rootGroup, 5.22, 6.45, 0.014, 4.10, 6.80, "🌿 VƯỜN NAM 3,36M (PA 2)", "0 dB sau P.Ngủ Ông Bà!", "#064e3b", "#10b981");
+        addFloorSign(rootGroup, 5.22, 6.45, 0.014, 4.30, 6.80, "🌿 VƯỜN NAM 3,00M (PA 2)", "0 dB sau P.Ngủ Ông Bà!", "#064e3b", "#10b981");
 
-        // 5. PA 2 PIPING (All compact inside 1.36×0.56m NE corner!)
+        // 5. PA 2 PIPING (Pump sits right beside Tank!)
         if (layers.pipeRaw) {
           const gRaw = new THREE.Group();
-          addPipePolyline(gRaw, [[0.75, 0.24, -0.45], [fW0 + 0.16, 0.24, -0.62], [fW0 + 0.16, 2.30, -0.76], [bW0 + 0.50, 2.30, -0.76]], 0.021, mats.pipeRaw);
+          addPipePolyline(gRaw, [[0.75, 0.24, -0.45], [xEastN - 0.26, 0.22, -0.16], [xEastN - 0.26, 2.25, -0.64], [bW0 + 0.50, 2.25, -0.64]], 0.021, mats.pipeRaw);
           rootGroup.add(gRaw);
         }
         if (layers.pipeClean) {
           const gClean = new THREE.Group();
-          addPipePolyline(gClean, [[bW0, 0.24, -0.74], [fW0 + 0.40, 0.24, -0.74], [fW0 + 0.16, 2.08, -0.66], [fW0 + 0.41, 2.08, -0.62], [bW0 - 0.04, 1.36, -0.45]], 0.019, mats.pipeFilterFill);
-          addPipePolyline(gClean, [[bW0 - 0.04, 0.90, -0.45], [5.95, 0.08, -0.28], [5.14, -0.08, 0.50], [5.14, -0.16, 4.48], [2.02, -0.16, 4.48]], 0.022, mats.pipeClean);
+          addPipePolyline(gClean, [[xEastN - 0.20, 0.26, -0.32], [xEastN - 0.26, 0.26, 0.10], [xEastN - 0.27, 2.08, -0.16], [xEastN - 0.27, 2.08, 0.12], [xEastN - 0.46, 1.36, -0.27]], 0.019, mats.pipeFilterFill);
+          addPipePolyline(gClean, [[xEastN - 0.46, 0.90, -0.27], [6.10, 0.08, -0.05], [5.14, -0.08, 0.50], [5.14, -0.16, 4.48], [2.02, -0.16, 4.48]], 0.022, mats.pipeClean);
           addBox(gClean, 1.97, 2.07, -0.22, -0.10, 4.43, 4.53, mats.pipeElec, true);
           addBox(gClean, 2.30, 2.40, -0.22, -0.10, 4.70, 4.80, mats.pipeElec, true);
           addPipePolyline(gClean, [[2.35, -0.16, 4.75], [2.35, 3.48, 4.75]], 0.024, is3Pumps ? mats.pipeTapWater : mats.pipeClean);
@@ -3017,14 +3012,14 @@
         }
         if (layers.pipeDrain) {
           const gDrain = new THREE.Group();
-          addPipePolyline(gDrain, [[bW0, 0.10, -0.44], [hg1X, -0.22, hg1Z]], 0.022, mats.pipeDrain);
-          addPipePolyline(gDrain, [[fW0 + 0.28, 1.98, -0.64], [fW0 + 0.28, 0.06, -0.48], [hg1X, -0.24, hg1Z]], 0.019, mats.pipeDrain);
+          addPipePolyline(gDrain, [[bW0, 0.10, -0.45], [hg1X, -0.22, hg1Z]], 0.022, mats.pipeDrain);
+          addPipePolyline(gDrain, [[xEastN - 0.27, 1.98, -0.02], [xEastN - 0.27, 0.06, -0.02], [hg1X, -0.24, hg1Z]], 0.019, mats.pipeDrain);
           addPipePolyline(gDrain, [[xEastS - 0.14, -0.08, 6.95], [xEastN - 0.14, -0.26, -0.30], [hg1X, -0.29, hg1Z], [0.0, -0.38, hg1Z]], 0.036, mats.pipeDrain);
           rootGroup.add(gDrain);
         }
         if (layers.pipeElec) {
           const gElec = new THREE.Group();
-          addBox(gElec, fW0 + 0.04, fW0 + 0.32, 1.05, 1.38, -0.89, -0.80, mats.applianceWhite, true);
+          addBox(gElec, bW0 + 0.04, bW0 + 0.32, 1.05, 1.38, -0.89, -0.80, mats.applianceWhite, true);
           addBox(gElec, 5.09, 5.12, 1.20, 1.29, 0.62, 0.71, mats.applianceWhite, true);
           [[5.11, 2.25, 0.45], [5.11, 2.25, 3.45], [5.11, 2.25, 6.15], [2.45, 2.25, -0.02]].forEach(([lx, ly, lz]) => {
             addBox(gElec, lx - 0.05, lx + 0.05, ly - 0.07, ly + 0.07, lz - 0.11, lz + 0.11, mats.darkMetal, false);
@@ -3045,8 +3040,8 @@
 
         const hudWalk = document.getElementById("hud-walkway");
         const hudPump = document.getElementById("hud-pump-dist");
-        if (hudWalk) hudWalk.textContent = `Lối luồng Bắc: ${horizCm} ngang / ${throatCm} chéo | Vườn: 3,36 m`;
-        if (hudPump) hudPump.textContent = ">7,2 m (Kệ 2 Bơm Tường Bắc • 0 dB!)";
+        if (hudWalk) hudWalk.textContent = `Tường Bắc trống HG-1: ${northClearCm} cm | Vườn: 3,00 m`;
+        if (hudPump) hudPump.textContent = ">6,5 m (Tường Đông cạnh Máy giặt • 0 dB!)";
         renderOnce();
       }
 
@@ -3745,17 +3740,17 @@
         if (nwWrap) nwWrap.style.display = isPa2 ? "flex" : "none";
         const secTitle = document.getElementById("sec3d-main-title");
         if (secTitle) secTitle.textContent = isPa2
-          ? "🧊 1. Mô Hình 3D Tỷ Lệ 1:1 — PA 2 Thu Gọn: 1,36×0,56m Góc Đông-Bắc (Đường Luồng Trống 100%)"
+          ? "🧊 1. Mô Hình 3D Tỷ Lệ 1:1 — PA 2: Trống 1,36m Xây HG-1 • Bơm+2 Cột Cạnh Giặt • Vườn 3,00m"
           : "🧊 1. Mô Hình 3D Tỷ Lệ 1:1 — PA 1 (Đã Lưu): Bể Lọc 2 Tầng + 02 Cột Lọc Sát Tường Nam (7,26–8,10m)";
         const heroKicker = document.getElementById("hero-plan-kicker");
-        if (heroKicker) heroKicker.textContent = isPa2 ? "⭐ PA 2 • 1,36×0,56M GÓC ĐÔNG-BẮC" : "📌 PA 1 ĐÃ LƯU • TƯỜNG NAM";
+        if (heroKicker) heroKicker.textContent = isPa2 ? "⭐ PA 2 • TRỐNG 1,36M HG-1 & CẠNH GIẶT" : "📌 PA 1 ĐÃ LƯU • TƯỜNG NAM";
         const btnFilt = document.getElementById("btn-cam-filt");
-        if (btnFilt) btnFilt.textContent = isPa2 ? "💧 2. Cụm Gọn 1,36×0,56m Tường Bắc" : "💧 2. Bể Lọc + 2 Cột Lọc Tường Nam";
+        if (btnFilt) btnFilt.textContent = isPa2 ? "💧 2. HG-1 Bắc & Bơm+2 Cột Tường Đông" : "💧 2. Bể Lọc + 2 Cột Lọc Tường Nam";
         document.getElementById("hud3d-title").textContent = isPa2
-          ? `⭐ PA 2 (1,36×0,56m • Bắc ${(northWidthCm/100).toFixed(2).replace(".",",")}m): Hộc 2 Bơm đỡ 2 Cột (56) + Bể Cao 80`
+          ? `⭐ PA 2 (Bắc ${(northWidthCm/100).toFixed(2).replace(".",",")}m): Trống ${Math.max(0,(northWidthCm-34)-85)}cm Xây HG-1 • Bơm+2 Cột Cạnh Máy Giặt`
           : "📌 PA 1 (Đã Lưu): Khe Tây 90×82 (2 Cột +1,56m + Bơm 2) • Bể Lọc 96×82 Tường Nam";
         document.getElementById("hud3d-desc").textContent = isPa2
-          ? "Khe Đường luồng 0,90m TRỐNG 100%! Cửa rẽ 85cm ngang (92cm chéo), bỏ 8m ống treo, Giặt thoáng D5, Vườn Nam 3,36m (0 dB!)!"
+          ? "Bể lọc 85×58 góc Đông-Bắc; Bơm đỡ 2 Cột (56cm, +2,08m) cạnh Máy giặt; Bếp 1,85m chính diện D5; Vườn Nam tròn 3,00m!"
           : "Cả cụm lọc gói trọn trong 0,84m cuối sân (mở rộng Vườn 2,64m!). Vẫn giữ 01 ống R1↔R2 (~50cm) vọt thẳng CK1-D25!";
         if (typeof window.setPlannerPreset2D === "function") window.setPlannerPreset2D(layoutPlan);
         rebuildBackyardScene();
@@ -3764,10 +3759,9 @@
       window.updateNorthWidth3D = function(val) {
         northWidthCm = Number(val) || 255;
         const wClearN = (northWidthCm - 34) / 100;
-        const horizCm = Math.round(Math.max(0, wClearN - 1.36) * 100);
-        const throatCm = Math.round(Math.hypot(Math.max(0, wClearN - 1.36), 0.34) * 100);
+        const northClearCm = Math.round(Math.max(0, wClearN - 0.85) * 100);
         const lbl = document.getElementById("north-width-val");
-        if (lbl) lbl.textContent = `${(northWidthCm / 100).toFixed(2).replace(".", ",")} m (ngang ${horizCm} / chéo ${throatCm} cm)`;
+        if (lbl) lbl.textContent = `${(northWidthCm / 100).toFixed(2).replace(".", ",")} m (trống HG-1: ${northClearCm} cm)`;
         if (typeof window.updatePlannerNorthWidth2D === "function") window.updatePlannerNorthWidth2D(northWidthCm);
         rebuildBackyardScene();
       };
@@ -3842,9 +3836,9 @@
           rebuildBackyardScene();
           if (layoutPlan === "pa2") {
             const xE = 5.10 + (northWidthCm - 34) / 100;
-            animateOrbitTo(0.28, 1.06, 3.35, xE - 0.68, 0.98, -0.58,
-              `💧 PA 2 Thu Gọn 1,36×0,56m Góc Đông-Bắc (${(northWidthCm/100).toFixed(2).replace(".",",")}m): Bơm Đỡ 2 Cột + Bể Cao 80 (${optTag})`,
-              "Hộc 2 Bơm đỡ 2 Cột Composite (56×55cm, đỉnh +2,08m) + Bể lọc chữ nhật cao gọn (80×56cm, cao +2,10m, bậc thăm 18cm) — khe Đường luồng 0,90m trống 100%!");
+            animateOrbitTo(-0.35, 1.04, 3.65, xE - 0.65, 0.96, -0.15,
+              `💧 PA 2 (Bắc ${(northWidthCm/100).toFixed(2).replace(".",",")}m): Trống HG-1 • Bể Lọc Góc Đông-Bắc • Bơm+2 Cột Cạnh Giặt (${optTag})`,
+              "Tường Bắc trống 1,36m xây HG-1 (phủ bì 77×77cm); Bể lọc 85×58×205cm góc Đông-Bắc; Hộc 2 Bơm đỡ 2 Cột (56cm, +2,08m) đứng cạnh Máy giặt dọc Tường Đông!");
           } else {
             animateOrbitTo(-0.88, 1.02, 3.45, 6.08, 0.92, 6.68,
               `💧 PA 1 Cận Cảnh Tường Nam: Khe Tây 90×82 & Bể Lọc 96×82 (${optTag})`,
