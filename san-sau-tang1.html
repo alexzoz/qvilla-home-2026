@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chuyên Trang Sân Sau Chữ L (2,2×8,1m) — Sạch Bể Ngầm 100% &amp; Bơm Trực Tiếp Lên Mái (PA 2 Bơm &amp; PA 3 Bơm) — Biệt Thự Q Villa</title>
+  <title>Sân Sau Chữ L (2,2×8,1m) — Phương Án Bể Lọc + 02 Cột Lọc Sát Tường Nam (Trục A) — Biệt Thự Q Villa</title>
   <style>
     :root {
       --bg: #0b1017;
@@ -121,102 +121,130 @@
       border-color: rgba(16, 185, 129, 0.48);
     }
 
-    /* Hero Section */
-    .hero { padding: 30px 0 22px; }
+    /* Ultra-Compact Sticky Header (overrides qvilla-nav.js padding cleanly) */
+    body > header {
+      padding-block: 3px !important;
+    }
+
+    body > header .header-inner {
+      padding: 2px 0 !important;
+      gap: 8px !important;
+    }
+
+    body > header .brand-badge {
+      padding: 3px 8px !important;
+      font-size: 0.68rem !important;
+      border-radius: 7px !important;
+    }
+
+    body > header .brand-title h1 {
+      font-size: 0.88rem !important;
+      font-weight: 750 !important;
+    }
+
+    body > header .qv-nav-home,
+    body > header .qv-drop-btn,
+    body > header .qv-mob-trigger {
+      padding: 4px 9px !important;
+      font-size: 0.73rem !important;
+    }
+
+    /* Ultra-Compact Hero Strip */
+    .hero { padding: 8px 0 6px; }
 
     .hero-card {
       background: linear-gradient(145deg, rgba(19, 28, 38, 0.96), rgba(13, 21, 30, 0.98));
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px 28px;
-      box-shadow: var(--shadow);
+      border-radius: 13px;
+      padding: 10px 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
       position: relative;
       overflow: hidden;
     }
 
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      top: -90px;
-      right: -90px;
-      width: 320px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.18), transparent 70%);
-      pointer-events: none;
+    .hero-main {
+      flex: 1 1 560px;
+      min-width: 0;
     }
 
-    .eyebrow {
-      display: inline-flex;
+    .hero-title-row {
+      display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.77rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #6ee7b7;
-      background: var(--emerald-soft);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      flex-wrap: wrap;
+      margin-bottom: 5px;
     }
 
-    .hero h2 {
-      font-size: clamp(1.38rem, 2.3vw, 1.98rem);
-      line-height: 1.26;
-      margin-bottom: 10px;
-      color: #fff;
-    }
-
-    .hero-lead {
-      color: #cbd5e1;
-      font-size: 0.94rem;
-      max-width: 1120px;
-      margin-bottom: 20px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 14px;
-    }
-
-    .kpi-card {
-      background: rgba(25, 37, 51, 0.78);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px 17px;
-    }
-
-    .kpi-card .kpi-label {
-      font-size: 0.74rem;
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      font-weight: 700;
+      color: #6ee7b7;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .kpi-card .kpi-val {
-      font-size: 1.12rem;
+    .hero-card h2 {
+      font-size: clamp(0.95rem, 1.3vw, 1.12rem);
       font-weight: 800;
       color: #fff;
-      margin-bottom: 4px;
+      line-height: 1.25;
+      margin: 0;
     }
 
-    .kpi-card .kpi-sub {
-      font-size: 0.8rem;
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .hpill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.73rem;
+      font-weight: 650;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(25, 37, 51, 0.85);
+      border: 1px solid var(--border);
       color: #cbd5e1;
     }
 
     .quick-jump-bar {
-      margin-top: 18px;
-      padding-top: 15px;
-      border-top: 1px solid var(--border);
       display: flex;
-      gap: 8px;
+      gap: 5px;
       flex-wrap: wrap;
       align-items: center;
+    }
+
+    .quick-jump-bar .btn-cad {
+      padding: 4px 8px;
+      font-size: 0.73rem;
+      border-radius: 7px;
+    }
+
+    section#sec-3d { padding: 6px 0 20px; }
+
+    .sec3d-compact-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-bottom: 8px;
     }
 
     /* Sections & Deferred Offscreen Rendering */
@@ -895,10 +923,9 @@
   <header>
     <div class="container header-inner">
       <a href="index.html" class="brand" title="Về Trang Chủ — Tổng Hợp Hạng Mục &amp; Dự Toán Chi Phí Q Villa">
-        <span class="brand-badge">🏠 Q VILLA • TRANG CHỦ</span>
+        <span class="brand-badge">🏠 Q VILLA</span>
         <div class="brand-title">
-          <h1>Chuyên Trang Sân Sau Chữ L (2,2×8,1m) &amp; Đường Luồng (0,9m) — Lọc Giếng Bơm Thẳng Lên Mái • Bể Ngầm Chờ Nước Sạch + Bồn Nhỏ &amp; Van Chỉnh Cấp</h1>
-          <p>Nước giếng qua Bể lọc 2 tầng + 2 Composite phóng thẳng lên Bồn mái chính • Bể ngầm 3,5m³ giữ mới 100% chờ Nước sạch bơm lên Bồn nhỏ có Van chỉnh cấp</p>
+          <h1>Sân Sau T1 (2,2×8,1m) — Bể Lọc &amp; 02 Cột Lọc Tường Nam</h1>
         </div>
       </a>
       <nav class="nav-links" aria-label="Điều hướng hồ sơ Q Villa">
@@ -918,43 +945,25 @@
     <!-- HERO OVERVIEW -->
     <section class="hero">
       <div class="hero-card">
-        <span class="eyebrow">🌿 HỒ SƠ KỸ THUẬT CHỐT THI CÔNG &amp; MÔ HÌNH 3D • BƠM THẲNG NƯỚC GIẾNG LỌC LÊN MÁI &amp; DÀNH RIÊNG BỂ NGẦM CHỜ NƯỚC SẠCH</span>
-        <h2>Tổ Hợp Sân Sau Chữ L (2,20 × 8,10 m) &amp; Đường Luồng (0,90 × 4,95 m): Lọc Giếng Qua Bể 2 Tầng + 2 Composite Bơm Thẳng Lên Mái, Bể Ngầm 3,5m³ Chờ Nước Sạch (Bồn Nhỏ + Van Chỉnh Cấp) &amp; Bếp Phụ Bê Tông</h2>
-        <p class="hero-lead">
-          Thiết kế tối ưu cả <strong>công năng cỗ bàn lẫn tách bạch 2 nguồn nước (<code>0%</code> trộn lẫn)</strong> trên mặt bằng <strong><code>8,10 × 1,86 m</code> (phủ bì <code>2,20 m</code>)</strong>: <strong>(1) Xoay ngang Bể lọc 2 tầng ép sát tường Bắc (<code>1,05 × 0,68 m</code>)</strong> + <code>02 Cột Composite</code> + <code>Hộc 2 bơm</code> (<code>0,00 – 1,95 m</code>, ống hút chỉ <code>0,6 m</code>) cạnh <strong>Hố ga <code>HG-1 (500×500)</code></strong> thoáng đầu đường luồng; <strong>(2) Bàn Bếp Phụ Đổ Bê Tông (<code>2,00 – 4,40 m</code>)</strong> với ô <strong>Bếp Gas Bán Công Nghiệp giật cấp hạ cốt <code>75 cm</code> + Chụp hút mùi</strong>; <strong>(3) Mở rộng Sân Rửa Cỗ đa năng <code>2,80 × 1,86 m (≈ 5,20 m²)</code></strong> đối diện cửa sổ <code>S1B</code> Phòng ngủ Ông Bà; và <strong>(4) Đẩy Tháp Giặt + Sấy về góc chết Đông-Nam <code>Trục A</code> (<code>7,30 – 8,10 m</code>)</strong> có vách kính chắn nước!
-        </p>
-
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">1. Quy Hoạch Mới • Sân Rửa Cỗ 5,2 m²</div>
-            <div class="kpi-val" style="color: #6ee7b7;">Lọc 0–1,95m • Bếp 2–4,4m • Rửa 4,45–7,25m</div>
-            <div class="kpi-sub">Xoay ngang bể lọc ép tường Bắc + đẩy Tháp Giặt Sấy về góc chết <code>Trục A (7,3–8,1m)</code> → mở trống <strong>Sân rửa cỗ <code>2,80 × 1,86 m (5,2 m²)</code></strong> + lối đi bếp rộng <strong><code>1,26 m</code></strong>.</div>
+        <div class="hero-main">
+          <div class="hero-title-row">
+            <span class="hero-kicker">🌿 CHỐT TƯỜNG NAM (TRỤC A)</span>
+            <h2>Sân Sau Chữ L (2,2×8,1m): Bể Lọc 2 Tầng + 02 Cột Lọc Áp Tường Nam • Vườn 2,64m • Bếp Phụ 5 Trụ</h2>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">2. Lọc Giếng Bơm Thẳng Lên Mái (02 Bơm)</div>
-            <div class="kpi-val" style="color: #38bdf8;">Bể 2 Tầng → 2 Composite → Mái</div>
-            <div class="kpi-sub">Ống hút từ Tầng 1 vào <code>Bơm 2</code> chỉ dài <code>0,6 m</code> (<code>0%</code> e khí), đẩy xuyên 2 Composite + BigBlue 20" phóng thẳng lên Bồn Mái Chính (#1)!</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">3. Đổi Van Trên Mái • Đi Chung 01 Ống + 04 Hố Ga</div>
-            <div class="kpi-val" style="color: #fcd34d;">01 Trục D32/D40 • D200 (28m)</div>
-            <div class="kpi-sub">Đổi nguồn ngay dưới đáy 2 bồn mái (Cơ / Van điện Aqara); hệ thoát nước dùng <strong>tuyến chính <code>uPVC D200</code> &amp; <code>04 Hố Ga (HG-1 → HG-4)</code></strong> chạy thẳng ngoài <code>Trục C</code>.</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">4. Bếp Bê Tông Giật Cấp 75cm &amp; Lam Chớp Z</div>
-            <div class="kpi-val" style="color: #c084fc;">Bán Công Nghiệp + Từ • 0% Nứt Đá</div>
-            <div class="kpi-sub">Ô bếp bán công nghiệp hạ cốt <code>75 cm</code> lót khay Inox + Chụp hút mùi ra Lam chớp Z; ô Bếp từ + Khu băm chặt giữ nguyên <code>83 cm</code>.</div>
+          <div class="hero-pills">
+            <span class="hpill" style="color:#6ee7b7; border-color:rgba(16,185,129,0.38);">💧 Tường Nam (7,26–8,10m): Bể lọc 96×82 + 2 Cột (+1,56m) &amp; Bơm 2</span>
+            <span class="hpill" style="color:#86efac;">🌿 Vườn mở rộng 2,64m (trọn S1B)</span>
+            <span class="hpill" style="color:#7dd3fc;">🔧 01 Ống R1↔R2 (~50cm) ➔ CK1-D25</span>
+            <span class="hpill" style="color:#fde68a;">🧱 Gạch đặc M75 (~1.150–1.300 viên)</span>
           </div>
         </div>
-
         <div class="quick-jump-bar">
-          <span style="font-size:0.79rem; color:var(--text-muted); font-weight:700;">Nhảy nhanh tới phần:</span>
-          <a href="#sec-3d" class="btn-cad" style="border-color:rgba(16,185,129,0.5); color:#6ee7b7;">🧊 1. Mô Hình 3D WebGL &amp; Ống Điện Nước</a>
-          <a href="#sec-canvas-2d" class="btn-cad" style="border-color:rgba(56,189,248,0.5); color:#7dd3fc;">🧩 2. Canvas 2D Kéo Thả Tùy Biến</a>
-          <a href="#sec-renders" class="btn-cad" style="border-color:rgba(245,158,11,0.5); color:#fde68a;">📸 3. Ảnh Phối Cảnh Thực Tế 8K</a>
-          <a href="#sec-mep" class="btn-cad" style="border-color:rgba(168,85,247,0.5); color:#e9d5ff;">⚡💧 4. Sơ Đồ &amp; Bản Vẽ Điện Nước M&amp;E</a>
-          <a href="#sec-cos-laser" class="btn-cad" style="border-color:rgba(250,204,21,0.55); color:#fde047;">📐 5. Cốt Nền &amp; Bệ Đá (+8..10cm)</a>
-          <a href="#sec-specs" class="btn-cad">📋 6. Bảng Quy Cách Xây Lắp</a>
+          <a href="#sec-3d" class="btn-cad" style="border-color:rgba(16,185,129,0.5); color:#6ee7b7;">🧊 1. 3D</a>
+          <a href="#sec-canvas-2d" class="btn-cad" style="border-color:rgba(56,189,248,0.5); color:#7dd3fc;">🧩 2. Kéo Thả 2D</a>
+          <a href="#sec-renders" class="btn-cad" style="border-color:rgba(245,158,11,0.5); color:#fde68a;">📸 3. Phối Cảnh</a>
+          <a href="#sec-mep" class="btn-cad" style="border-color:rgba(168,85,247,0.5); color:#e9d5ff;">🧱 4. Xây Gạch &amp; M&amp;E</a>
+          <a href="#sec-cos-laser" class="btn-cad" style="border-color:rgba(250,204,21,0.55); color:#fde047;">📐 5. Cốt Nền</a>
+          <a href="#sec-specs" class="btn-cad">📋 6. Quy Cách</a>
         </div>
       </div>
     </section>
@@ -963,23 +972,20 @@
     <!-- SECTION 1: INTERACTIVE THREE.JS WEBGL 3D BACKYARD & MEP SIMULATOR   -->
     <!-- =================================================================== -->
     <section id="sec-3d">
-      <div class="section-header">
-        <span class="section-eyebrow">Phần Chuyên Sâu 1 • Mô Hình 3D Tương Tác Thời Gian Thực (Chuẩn Tỷ Lệ 1:1)</span>
-        <h2 class="section-title">🧊 Xoay 360° Sân Sau Chữ L: Lọc Giếng Bơm Thẳng Lên Mái &amp; Bể Ngầm Chờ Nước Sạch (Bồn Nhỏ + Van Chỉnh Cấp)</h2>
-        <p class="section-desc">
-          Giữ chuột trái xoay 360°, con lăn để phóng to/thu nhỏ, chuột phải (hoặc <code>Shift + Kéo</code>) để trượt khung nhìn. Bấm chuyển đổi giữa <strong>Chế độ 1 (Hiện tại — 02 Bơm: Lọc giếng qua Bể 2 tầng + 2 Composite đẩy thẳng lên Bồn Mái Chính)</strong> và <strong>Chế độ 2 (Khi có Nước sạch: Bơm Nước sạch từ Bể ngầm 3,5m³ lên Bồn Nhỏ trên mái + Cụm Van Chỉnh Cấp)</strong>!
-        </p>
+      <div class="sec3d-compact-head">
+        <h2 class="section-title" style="font-size:1.05rem;">🧊 1. Mô Hình 3D Tỷ Lệ 1:1 — Bể Lọc 2 Tầng + 02 Cột Lọc Sát Tường Nam (7,26–8,10m)</h2>
+        <span style="font-size:0.77rem; color:var(--text-muted);">Chuột trái xoay 360° • Con lăn thu phóng • Shift+Kéo trượt • Chọn GĐ1 ↔ GĐ2 ở cột phải</span>
       </div>
 
       <div class="viewer3d-card">
         <div class="viewer3d-topbar">
           <div class="viewer3d-cam-bar" role="group" aria-label="Chọn góc nhìn 3D Sân sau">
             <button type="button" class="cam-btn active" aria-pressed="true" onclick="setBackyardCam('overview', this)">1. Toàn Cảnh Chữ L (Bóc Mái)</button>
-            <button type="button" class="cam-btn emerald-active" aria-pressed="false" onclick="setBackyardCam('filtration', this)">💧 2. Bể Lọc 2 Tầng + 2 Composite → Thẳng Lên Mái</button>
-            <button type="button" class="cam-btn" aria-pressed="false" onclick="setBackyardCam('wetkitchen', this)">🍳 3. Bếp Phụ Đổ Bê Tông (Băm Chặt + Gas/Từ)</button>
+            <button type="button" class="cam-btn emerald-active" aria-pressed="false" onclick="setBackyardCam('filtration', this)">💧 2. Bể Lọc + 2 Cột Lọc Tường Nam</button>
+            <button type="button" class="cam-btn" aria-pressed="false" onclick="setBackyardCam('wetkitchen', this)">🍳 3. Bếp 5 Trụ + Ô Rửa -3cm &amp; Vườn 2,64m</button>
             <button type="button" class="cam-btn" aria-pressed="false" onclick="setBackyardCam('plinthlevel', this)">📐 4. Cốt Bệ Đá +8..10cm &amp; Ngạch D5</button>
             <button type="button" class="cam-btn" aria-pressed="false" onclick="setBackyardCam('louver', this)">🌧️ 5. Lam Chớp Chữ Z &amp; Mái Kính</button>
-            <button type="button" class="cam-btn amber-active" aria-pressed="false" onclick="setBackyardCam('mepxray', this)">⚡ 6. X-Ray Bể Ngầm Nước Sạch &amp; Van Chỉnh Cấp</button>
+            <button type="button" class="cam-btn amber-active" aria-pressed="false" onclick="setBackyardCam('mepxray', this)">⚡ 6. X-Ray Bể Ngầm &amp; 01 Ống 2 Rắc-co</button>
             <button type="button" class="cam-btn" aria-pressed="false" onclick="setBackyardCam('wellpassage', this)">🕳️ 7. Đường Luồng 0,9m &amp; Giếng Khoan</button>
             <button type="button" class="cam-btn" aria-pressed="false" onclick="setBackyardCam('top2d', this)">🗺️ 8. Mặt Bằng Từ Trên Cao</button>
           </div>
@@ -995,35 +1001,35 @@
 
             <div class="canvas3d-hud-top">
               <div class="hud-pill">
-                <strong id="hud3d-title">🌟 Toàn Cảnh Sân Sau Chữ L (2,2×8,1m) — Lọc Giếng Bơm Thẳng Lên Mái • Bể Ngầm Chờ Nước Sạch + Van Chỉnh Cấp</strong><br>
-                <span id="hud3d-desc">Nước giếng lọc qua Bể xây 2 tầng (Tầng trên Lọc – Tầng dưới Chứa ~330L) → Bơm 2 đẩy qua 02 Cột Composite + BigBlue 20" phóng thẳng lên Bồn Mái Chính; Bể ngầm 3,5m³ để chờ Nước sạch bơm lên Bồn nhỏ có Van chỉnh cấp!</span>
+                <strong id="hud3d-title">🚧 GĐ1 (Chốt Siêu Gọn): Khe Tây 90×82 (2 Cột +1,56m + Bơm 2) • Bể Lọc 96×82 • 01 Ống Bắc Cầu 2 Rắc-co</strong><br>
+                <span id="hud3d-desc">Cả cụm lọc gói trọn trong 0,84m cuối sân (mở rộng Vườn 2,64m!). GĐ1 bắc cầu tạm ~50cm từ Rắc-co #1 sang Rắc-co #2 vọt thẳng CK1-D25 lên Mái (0% nước vào bể bẩn, 0 chạy thêm ống!).</span>
               </div>
               <div class="hud-pill" style="text-align:right;">
-                Lối đi sân sau: <strong id="hud-walkway">1.270 – 1.350 mm</strong><br>
-                Khoảng cách Hộc Bơm → Cửa S3 P.Ngủ: <strong style="color:#fcd34d;" id="hud-pump-dist">6,15 m (Êm tuyệt đối)</strong>
+                Lối đi sân sau: <strong id="hud-walkway">1.260 mm (Bếp) | 1.410 mm (Vườn 2,64m)</strong><br>
+                Giặt đêm → Cửa S1B P.Ngủ: <strong style="color:#fcd34d;" id="hud-pump-dist">6,70 m (Bơm 2 cách tường 8cm, tắt 20h30)</strong>
               </div>
             </div>
 
             <div class="canvas3d-legend">
-              <span class="legend-badge"><span class="dot" style="background:#3b82f6;"></span>Giếng Khoan → Bơm 1 → Giàn mưa Tầng 2 (+2,12m)</span>
-              <span class="legend-badge"><span class="dot" style="background:#10b981;"></span>Tầng 1 → Bơm 2 → 2 Composite + BigBlue → Bơm Thẳng Lên Bồn Mái Chính (CK1-D25)</span>
-              <span class="legend-badge"><span class="dot" style="background:#06b6d4;"></span>Nước Sạch → Bể Ngầm 3,5m³ → Bơm Lên Bồn Nhỏ Trên Mái + Cụm Van Chỉnh Cấp</span>
-              <span class="legend-badge"><span class="dot" style="background:#f97316;"></span>Thoát Mưa, Xả Đáy 2 Tầng D90 &amp; Bếp Bê Tông D60</span>
+              <span class="legend-badge"><span class="dot" style="background:#3b82f6;"></span>PPR D32 GK → Bơm 1 (Bắc) → Ống Trên Cao +2,45m → Bể Lọc</span>
+              <span class="legend-badge"><span class="dot" style="background:#10b981;"></span>GĐ1: 01 Ống Duy Nhất → Rắc-co #1 ↔ Rắc-co #2 (~50cm) → CK1-D25</span>
+              <span class="legend-badge"><span class="dot" style="background:#06b6d4;"></span>GĐ2: Phao Cơ R1 + Bơm Chìm Inox (RCBO 10mA) → R2 → CK1-D25</span>
+              <span class="legend-badge"><span class="dot" style="background:#f97316;"></span>01 Trục Thoát Ngầm D110 Tường Đông (Y45°) → HG-1 → Thẳng D200</span>
             </div>
           </div>
 
           <!-- 3D Interactive Controls Sidebar -->
           <aside class="viewer3d-sidebar">
             <div class="ctrl-box">
-              <h4>1. Chọn Phương Án Đổi Van Trên Mái (Đi Chung 01 Ống Trục Đứng Xuống Nhà)</h4>
-              <div class="opt-btn-group" role="group" aria-label="Chọn phương án chuyển đổi nguồn nước 3D">
+              <h4>1. Chuyển Đổi GĐ1 (Bắc Cầu 2 Rắc-co) ↔ GĐ2 (Phao Cơ &amp; Bơm Chìm)</h4>
+              <div class="opt-btn-group" role="group" aria-label="Chọn giai đoạn đấu nối đường ống 3D">
                 <button type="button" class="opt-btn active" id="btn-3d-pumps2" aria-pressed="true" onclick="setBackyardPumpOption3D('pumps2')">
-                  <strong>🔧 PA 1 — Chỉnh Cơ Ngay Dưới Đáy 2 Bồn Trên Mái (Đi Chung 01 Ống D32/D40):</strong><br>
-                  <span style="color:#94a3b8;">Lắp Van 3 ngả chữ L Inox (hoặc 2 van gạt) + 02 Van 1 chiều đồng CV1, CV2 ngay dưới đáy 2 bồn mái → đi chung 01 trục ống cấp xuống Tầng 3, 2, 1 (0% trộn nước, không tốn ống thứ 2!).</span>
+                  <strong>🚧 GĐ 1 — Hiện Tại (Bắc Cầu Tạm 2 Rắc-co ~50 cm):</strong><br>
+                  <span style="color:#94a3b8;">Bể ngầm <strong>KHÔ TRỐNG 100%</strong> (chưa vệ sinh, chưa mua bơm chìm). Nước từ <code>2 Cột Composite</code> đi đúng <code>01</code> ống vào cổ bể ➔ băng qua khúc nối tạm <code>R1 ↔ R2</code> ➔ vọt thẳng <code>CK1-D25</code> lên Mái!</span>
                 </button>
                 <button type="button" class="opt-btn" id="btn-3d-pumps3" aria-pressed="false" onclick="setBackyardPumpOption3D('pumps3')">
-                  <strong>⚡ PA 2 — Van Điện Đặt Trên Mái (Đi Chung 01 Ống) + Điều Khiển Tầng 1 &amp; App Aqara:</strong><br>
-                  <span style="color:#94a3b8;">Đặt Cụm Van Bi Điện IP67 24V DC + 2 Van 1 chiều ngay dưới đáy 2 bồn mái (đi chung 01 ống xuống nhà) + kéo 1 sợi dây tín hiệu về Tủ Tầng 1 tự động đổi nguồn trong 6s &amp; bấm trên App Aqara!</span>
+                  <strong>✅ GĐ 2 — Sau Này (Tháo Khúc Nối • Phao Cơ + Bơm Chìm):</strong><br>
+                  <span style="color:#94a3b8;">Vặn tháo tay khúc nối <code>~50 cm</code> (2 phút): <code>R1</code> lắp <strong>Phao cơ</strong> đổ vào bể; <code>R2</code> nối <strong>Bơm chìm Inox + RCBO 10mA</strong> (hoặc bơm cạn siêu êm ngay cổ bể nếu muốn <code>0%</code> điện dưới nước)!</span>
                 </button>
               </div>
             </div>
@@ -1055,15 +1061,15 @@
                 </label>
                 <label class="toggle-item">
                   <input type="checkbox" id="chk-3d-raw" checked onchange="toggleBackyardLayer('pipeRaw', this.checked)">
-                  <span style="color:#93c5fd;">🔵 Ống hút Giếng khoan &amp; Giàn phun mưa (D32)</span>
+                  <span style="color:#93c5fd;">🔵 Ống Giếng GK → Bơm 1 (Bắc) → Ống Trên Cao +2,45m</span>
                 </label>
                 <label class="toggle-item">
                   <input type="checkbox" id="chk-3d-clean" checked onchange="toggleBackyardLayer('pipeClean', this.checked)">
-                  <span style="color:#86efac;">🟢🔵 Tuyến Bơm Thẳng Lên Mái + Tuyến Bể Ngầm Lên Bồn Nhỏ &amp; Van Chỉnh Cấp</span>
+                  <span style="color:#86efac;">🟢🩵 GĐ1: 01 Ống R1↔R2 (~50cm) → CK1-D25 / GĐ2: Phao + Bơm Chìm</span>
                 </label>
                 <label class="toggle-item">
                   <input type="checkbox" id="chk-3d-drain" checked onchange="toggleBackyardLayer('pipeDrain', this.checked)">
-                  <span style="color:#fdba74;">🟠 Thoát sàn FD-DN80, 2 Van xả đáy D90 &amp; Thoát bếp D60</span>
+                  <span style="color:#fdba74;">🟠 01 Trục Thoát Ngầm D110 Tường Đông (Y45°) → HG-1 → D200</span>
                 </label>
                 <label class="toggle-item">
                   <input type="checkbox" id="chk-3d-elec" checked onchange="toggleBackyardLayer('pipeElec', this.checked)">
@@ -1077,10 +1083,10 @@
             </div>
 
             <div class="ctrl-box" style="background: rgba(16, 185, 129, 0.09); border-color: rgba(16, 185, 129, 0.35); font-size: 0.79rem; color: #d1fae5;">
-              <strong style="color:#6ee7b7;">✅ 3 Lợi ích lớn của phương án Bơm thẳng lên Mái:</strong><br>
-              • <strong>Đơn giản &amp; Tự động 100%:</strong> Nước giếng qua Bể 2 tầng + 2 Composite phóng thẳng lên Bồn mái chính (chỉ cần 02 bơm, không bơm 2 lần).<br>
-              • <strong>Bể ngầm 3,5m³ sạch nguyên bản 100%:</strong> Để dành riêng chờ Nước sạch thành phố.<br>
-              • <strong>Bồn nhỏ + Van chỉnh cấp:</strong> Chủ động tách cấp ăn uống/tắm rửa và xả WC/giặt rửa!
+              <strong style="color:#6ee7b7;">✅ 3 Lợi ích lớn của Khe Tây 90×82 &amp; 01 Ống Bắc Cầu 2 Rắc-co:</strong><br>
+              • <strong>Mở rộng Vườn 2,64 m (+56 cm):</strong> Đẩy <code>2 Cột Composite</code> + <code>Hộc đơn Bơm 2</code> vào khe Tây <code>90×82 cm</code> khuất sau tường P.Ngủ, gói gọn cụm lọc trong <code>0,84 m</code>!<br>
+              • <strong><code>0</code> chạy thêm ống:</strong> Chỉ <code>01</code> ống duy nhất vào cổ bể (<code>R1 ↔ R2 ~50 cm</code>) đi thẳng <code>CK1-D25</code>; GĐ2 tháo tay 2 phút lắp Phao cơ + Bơm chìm Inox!<br>
+              • <strong>Êm tuyệt đối &amp; dễ lấy nước lắng:</strong> Bơm 2 cách tường P.Ngủ <code>80 mm</code> + tắt <code>20h30</code>; Bể lọc xoay bậc Bắc có <strong>Vòi xả lắng <code>DN20</code></strong>.
             </div>
           </aside>
         </div>
@@ -1095,7 +1101,7 @@
         <span class="section-eyebrow">Phần Chuyên Sâu 2 • Bàn Thiết Kế Mặt Bằng Kéo Thả Tương Tác (Tỷ Lệ Thực 1 Ô Lưới = 50cm)</span>
         <h2 class="section-title">🧩 Tự Tay Kéo Thả &amp; Kiểm Tra Khoảng Cách Các Khối Công Năng Sân Sau</h2>
         <p class="section-desc">
-          Dùng chuột/cảm ứng kéo trực tiếp từng khối (hoặc chọn khối rồi bấm phím mũi tên <code>↑↓←→</code>, bấm phím <code>R</code> để xoay 90°). Hệ thống tự động kiểm tra <strong>độ rộng lối đi</strong>, <strong>khoảng cách tiếng ồn máy bơm tới cửa sổ S3 Phòng ngủ Ông Bà</strong>, <strong>va chạm phễu thu sàn <code>FD-DN80</code></strong> và <strong>độ thoáng trước cửa lùa <code>D5</code></strong>.
+          Dùng chuột/cảm ứng kéo trực tiếp từng khối (hoặc chọn khối rồi bấm phím mũi tên <code>↑↓←→</code>, bấm phím <code>R</code> để xoay 90°). Hệ thống tự động kiểm tra <strong>độ rộng lối đi</strong>, <strong>cách âm Giặt đêm 22h–23h tới Phòng ngủ Ông Bà (`7,2 m`) + Hẹn giờ tắt bơm sau `20h30`</strong>, <strong>vị trí Hố ga `HG-1` trong Sân Rửa Cỗ</strong> và <strong>độ thoáng trước cửa lùa `D5`</strong>.
         </p>
       </div>
 
@@ -1105,8 +1111,8 @@
             📐 CANVAS KÉO THẢ MẶT BẰNG CHỮ L (SÂN SAU 2,20×8,10m + ĐƯỜNG LUỒNG 0,90×4,95m)
           </div>
           <div style="display:flex; gap:7px; flex-wrap:wrap;" role="group" aria-label="Chọn phương án mặt bằng 2D">
-            <button type="button" class="btn-cad" id="btn-2d-pa-a" aria-pressed="true" style="border-color:#10b981; color:#6ee7b7;">🟢 Chế Độ 1 (Hiện Tại — 02 Bơm): Lọc Giếng Đẩy Thẳng Lên Mái (Hộc 60×66cm)</button>
-            <button type="button" class="btn-cad" id="btn-2d-pa-b" aria-pressed="false" style="border-color:#06b6d4; color:#67e8f9;">🔵 Chế Độ 2 (Khi Có Nước Sạch): Thêm Bơm Bể Ngầm Lên Bồn Nhỏ + Van Chỉnh Cấp (Hộc 60×88cm)</button>
+            <button type="button" class="btn-cad" id="btn-2d-pa-a" aria-pressed="true" style="border-color:#10b981; color:#6ee7b7;">🚧 GĐ1 Chốt: Khe Tây 90×82 (2 Cột + Bơm 2) • Vườn 2,64m • 01 Ống R1↔R2</button>
+            <button type="button" class="btn-cad" id="btn-2d-pa-b" aria-pressed="false" style="border-color:#06b6d4; color:#67e8f9;">✅ GĐ2 Hoàn Thiện: Tháo Khúc Nối • Phao Cơ + Bơm Chìm Trong Bể</button>
             <button type="button" class="btn-cad" id="btn-2d-add" style="border-color:#f59e0b; color:#fde68a;">+ Thêm Khối Phụ</button>
           </div>
         </div>
@@ -1166,8 +1172,8 @@
 
                 <div style="border-top:1px dashed #475569; padding-top:8px;">
                   <div style="font-size:0.75rem; font-weight:800; color:#fcd34d;">🛌 PHÒNG NGỦ ÔNG BÀ (P. Ngủ 01)</div>
-                  <div style="font-size:0.71rem; color:#cbd5e1; margin-top:2px;">• Có cửa sổ S3 mở nhìn ra vườn Sân sau</div>
-                  <div style="font-size:0.71rem; color:#fda4af; font-weight:700;">• Tránh đặt máy bơm gần khu vực này!</div>
+                  <div style="font-size:0.71rem; color:#cbd5e1; margin-top:2px;">• Cửa sổ S1B mở thẳng ra Vườn Cây Xanh 2,30m + Lam đứng WPC!</div>
+                  <div style="font-size:0.71rem; color:#6ee7b7; font-weight:700;">• Giặt Tầng 1 góc Bắc xa 7,2m; Cụm Bơm góc Nam tắt sau 20h30 (0 dB)!</div>
                 </div>
               </div>
 
@@ -1266,6 +1272,66 @@
       </div>
 
       <div class="gallery-grid">
+        <div class="blueprint-card" style="border-color: rgba(16, 185, 129, 0.85); grid-column: 1 / -1;">
+          <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(6,78,59,0.94), rgba(15,23,42,0.98));">
+            <div style="font-size:0.86rem; font-weight:800; color:#6ee7b7;">
+              🧊 PHỐI CẢNH 3D CHỐT SIÊU GỌN: 2 COMPOSITE + BƠM 2 VÀO KHE 90×82 CM • VƯỜN 2,64M • ĐÚNG 01 ỐNG CẤP + 2 RẮC-CO
+            </div>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/phoi_canh_3d_san_sau_chong_tang_moi.png', 'Phối cảnh 3D trục đo Chốt Siêu Gọn Q Villa: Hộc đơn Bơm 1 Bắc đẩy ống xanh +2,45m + HG-1 thẳng D200 → Tháp Giặt Sấy → Bếp 05 trụ gạch 4 ô (2,0m) → Ô Sân Rửa âm -3cm → Vườn Cây mở rộng 2,64m → Bể lọc 96×82 (bậc quay Bắc + vòi xả lắng DN20) & Khe Tây 90×82 (2 Cột +1,56m + Bơm 2 cách tường P.Ngủ 80mm) → Đúng 01 ống vào cổ Bể Ngầm bắc cầu 2 Rắc-co lên CK1-D25!')">🔍 Phóng To Phối Cảnh 3D</button>
+          </div>
+          <div style="padding:12px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/phoi_canh_3d_san_sau_chong_tang_moi.png', 'Phối cảnh 3D trục đo Chốt Siêu Gọn Q Villa: Hộc đơn Bơm 1 Bắc đẩy ống xanh +2,45m + HG-1 thẳng D200 → Tháp Giặt Sấy → Bếp 05 trụ gạch 4 ô (2,0m) → Ô Sân Rửa âm -3cm → Vườn Cây mở rộng 2,64m → Bể lọc 96×82 (bậc quay Bắc + vòi xả lắng DN20) & Khe Tây 90×82 (2 Cột +1,56m + Bơm 2 cách tường P.Ngủ 80mm) → Đúng 01 ống vào cổ Bể Ngầm bắc cầu 2 Rắc-co lên CK1-D25!')">
+            <img src="assets/phoi_canh_3d_san_sau_chong_tang_moi.png" alt="Phối cảnh 3D sân sau chốt siêu gọn đưa 2 cột Composite và Bơm 2 vào khe 90x82cm cạnh bể lọc xoay bậc Bắc có vòi xả lắng và đúng 1 ống cấp nối bắc cầu 2 rắc-co vào cổ bể ngầm" width="1860" height="1180" loading="lazy" style="width:100%; max-height:540px; height:auto; object-fit:contain; background:#f8fafc; border-radius:10px; display:block;" />
+          </div>
+        </div>
+
+        <!-- Card 0B-1: Góc 1 — Looking North: Compact 1.80m Kitchen -> Flush -3cm Sunken Washing Pad -> NE Washer/Dryer & HG-1 North Mouth -->
+        <div class="blueprint-card" style="border-color: rgba(245, 158, 11, 0.82);">
+          <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(120,53,15,0.94), rgba(15,23,42,0.98));">
+            <div style="font-size:0.84rem; font-weight:800; color:#fde68a;">
+              📸 GÓC 1 (NHÌN VỀ BẮC): BẾP 1,8M ➔ Ô SÂN RỬA ÂM -3CM (KHÔNG GỜ NỔI!) ➔ GIẶT TẦNG 1 &amp; HG-1 GÓC BẮC
+            </div>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/phoi_canh_goc1_bep_phu_va_giat_say_bac.jpg', 'Góc nhìn thực tế 1 (Nhìn về hướng Bắc 0,00–4,05m): Bàn bếp gọn 1,80m (Băm chặt/Từ di động 60cm → Bếp Bán CN hạ cốt +75cm khay Inox + Hút mùi xuyên Lam Z → Chậu đại 60cm) nối liền Ô Sân Rửa ÂM HẠ COS -3cm KHÔNG GỜ NỔI (viền nẹp Inox chữ L bằng phẳng mặt sàn + rãnh thu Inox sát tường); cuối góc Bắc có vách kính mờ che Tháp Giặt Sấy Tầng 1 (xa PN 7,2m) và Nắp Hố Ga HG-1 (50×50) nằm đúng góc miệng Đường luồng 0,90m phóng thẳng tắp D200!')">🔍 Phóng To</button>
+          </div>
+          <div style="padding:10px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/phoi_canh_goc1_bep_phu_va_giat_say_bac.jpg', 'Góc nhìn thực tế 1 (Nhìn về hướng Bắc 0,00–4,05m): Bàn bếp gọn 1,80m (Băm chặt/Từ di động 60cm → Bếp Bán CN hạ cốt +75cm khay Inox + Hút mùi xuyên Lam Z → Chậu đại 60cm) nối liền Ô Sân Rửa ÂM HẠ COS -3cm KHÔNG GỜ NỔI (viền nẹp Inox chữ L bằng phẳng mặt sàn + rãnh thu Inox sát tường); cuối góc Bắc có vách kính mờ che Tháp Giặt Sấy Tầng 1 (xa PN 7,2m) và Nắp Hố Ga HG-1 (50×50) nằm đúng góc miệng Đường luồng 0,90m phóng thẳng tắp D200!')">
+            <img src="assets/phoi_canh_goc1_bep_phu_va_giat_say_bac.jpg" alt="Góc ảnh thực tế 1 nhìn về hướng Bắc gồm bếp gọn 1,8m, ô sân rửa âm cos -3cm không gờ nổi có rãnh Inox sát tường, tháp giặt sấy góc Bắc và hố ga HG-1 ngay miệng đường luồng 0,9m" loading="lazy" style="width:100%; height:360px; object-fit:cover; border-radius:10px; display:block;" />
+          </div>
+          <div style="padding:10px 14px; font-size:0.82rem; color:#e2e8f0; border-top:1px solid var(--border);">
+            • <strong>Góc Bắc chuẩn thủy lực 10/10:</strong> <code>HG-1</code> nằm đúng miệng Đường luồng <code>0,90 m</code> phóng <strong>thẳng tắp <code>D200</code> (`0` góc cua)</strong>; Giặt Sấy giữ ở Tầng 1 cho Ông Bà (xa P.Ngủ <code>7,2 m</code>) sau vách kính chắn nước!
+          </div>
+        </div>
+
+        <!-- Card 0B-2: Góc 2 — Looking South: Flush -3cm Sunken Washing Pad -> Compact 1.80m Kitchen -> Expanded 2.50m Tropical Garden opposite S1B -->
+        <div class="blueprint-card" style="border-color: rgba(34, 197, 94, 0.85);">
+          <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(20,83,45,0.94), rgba(15,23,42,0.98));">
+            <div style="font-size:0.84rem; font-weight:800; color:#86efac;">
+              📸 GÓC 2 (NHÌN VỀ NAM): Ô SÂN RỬA ÂM -3CM (KHÔNG GỜ NỔI!) ➔ BẾP 1,8M ➔ VƯỜN CÂY 2,50M TRỌN S1B
+            </div>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/phoi_canh_thuc_te_san_rua_va_vuon_cay_s1b.jpg', 'Góc nhìn thực tế 2 (Nhìn về hướng Nam 0,85–6,60m): Cận cảnh Ô Sân Rửa ÂM HẠ COS -3cm KHÔNG GỜ ĐÁ NỔI (viền chỉ Inox L bằng mặt sàn lối đi khô 66cm!), lòng ô dốc 1 mặt phẳng về Rãnh thu nước Inox 50×10cm sát chân tường Đông ngay dưới 02 vòi thấp +40cm đặt chậu đại/nồi luộc gà; tiếp nối là Bếp phụ gọn 1,80m ngay Cửa lùa D5 và Vườn Cây Xanh mở rộng tới 2,50m + Lam gỗ WPC chính diện Cửa sổ 3,0m S1B!')">🔍 Phóng To</button>
+          </div>
+          <div style="padding:10px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/phoi_canh_thuc_te_san_rua_va_vuon_cay_s1b.jpg', 'Góc nhìn thực tế 2 (Nhìn về hướng Nam 0,85–6,60m): Cận cảnh Ô Sân Rửa ÂM HẠ COS -3cm KHÔNG GỜ ĐÁ NỔI (viền chỉ Inox L bằng mặt sàn lối đi khô 66cm!), lòng ô dốc 1 mặt phẳng về Rãnh thu nước Inox 50×10cm sát chân tường Đông ngay dưới 02 vòi thấp +40cm đặt chậu đại/nồi luộc gà; tiếp nối là Bếp phụ gọn 1,80m ngay Cửa lùa D5 và Vườn Cây Xanh mở rộng tới 2,50m + Lam gỗ WPC chính diện Cửa sổ 3,0m S1B!')">
+            <img src="assets/phoi_canh_thuc_te_san_rua_va_vuon_cay_s1b.jpg" alt="Góc ảnh thực tế 2 nhìn về hướng Nam gồm ô Sân Rửa âm hạ cos -3cm không gờ nổi có 2 vòi thấp đặt chậu rửa xoong nồi và rãnh Inox sát tường, bếp gọn 1,8m và Vườn cây 2,5m + Lam WPC trước cửa sổ S1B" loading="lazy" style="width:100%; height:360px; object-fit:cover; border-radius:10px; display:block;" />
+          </div>
+          <div style="padding:10px 14px; font-size:0.82rem; color:#e2e8f0; border-top:1px solid var(--border);">
+            • <strong>Ô Rửa Âm Cos <code>-3 cm</code> Chuẩn Mực:</strong> Mép trên phẳng <code>100%</code> với lối đi (không gờ nổi vấp chân!), rãnh thu Inox sát tường dốc 1 mặt phẳng, tiếp nối thẳng ra Bếp <code>1,8 m</code> và <strong>Vườn Cây <code>2,50 m</code></strong>!
+          </div>
+        </div>
+
+        <!-- Card 0B-4: Góc 4 — Interior View FROM Grandparents' Bedroom through 3.0m Window S1B onto Tropical Garden -->
+        <div class="blueprint-card" style="border-color: rgba(16, 185, 129, 0.85);">
+          <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(6,78,59,0.94), rgba(15,23,42,0.98));">
+            <div style="font-size:0.84rem; font-weight:800; color:#6ee7b7;">
+              📸 GÓC 4 (TẦM NHÌN TỪ PHÒNG NGỦ ÔNG BÀ): MỞ CỬA SỔ S1B (3,0M) NGẮM TRỌN VƯỜN CÂY XANH &amp; LAM WPC!
+            </div>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/phoi_canh_goc4_view_tu_phong_ngu_ong_ba_s1b.jpg', 'Góc nhìn thực tế 4 (Đứng từ trong Phòng ngủ Ông Bà nhìn xuyên qua cửa sổ kính lớn 3,0m S1B): Trọn tầm mắt là Bồn cây mảnh 45cm có LED hắt chân, Trúc Mây, Cau Tiểu Trâm, Lan Ý hoa trắng, Dương Xỉ và Vườn đứng lam gỗ WPC dưới nắng sáng qua mái kính trong 10mm; bên trái khuất hoàn toàn Sân Rửa/Bếp phụ, bên phải vách kính mờ che kín 100% cụm lọc/bơm — yên tĩnh & xanh mát như resort!')">🔍 Phóng To</button>
+          </div>
+          <div style="padding:10px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/phoi_canh_goc4_view_tu_phong_ngu_ong_ba_s1b.jpg', 'Góc nhìn thực tế 4 (Đứng từ trong Phòng ngủ Ông Bà nhìn xuyên qua cửa sổ kính lớn 3,0m S1B): Trọn tầm mắt là Bồn cây mảnh 45cm có LED hắt chân, Trúc Mây, Cau Tiểu Trâm, Lan Ý hoa trắng, Dương Xỉ và Vườn đứng lam gỗ WPC dưới nắng sáng qua mái kính trong 10mm; bên trái khuất hoàn toàn Sân Rửa/Bếp phụ, bên phải vách kính mờ che kín 100% cụm lọc/bơm — yên tĩnh & xanh mát như resort!')">
+            <img src="assets/phoi_canh_goc4_view_tu_phong_ngu_ong_ba_s1b.jpg" alt="Góc ảnh thực tế 4 nhìn từ trong Phòng ngủ Ông Bà qua cửa sổ lớn S1B ra vườn cây nhiệt đới, lam gỗ WPC và mái kính trắng trong, hoàn toàn khuất khu rửa và cụm lọc bơm" loading="lazy" style="width:100%; height:360px; object-fit:cover; border-radius:10px; display:block;" />
+          </div>
+          <div style="padding:10px 14px; font-size:0.82rem; color:#e2e8f0; border-top:1px solid var(--border);">
+            • <strong>View Resort 5 Sao Từ Giường Ngủ Ông Bà:</strong> Trái khuất sạch Bếp/Sân rửa, phải vách kính mờ che 100% Cụm Lọc/Bơm — trọn khung cửa sổ <code>3,0 m</code> chỉ có <strong>cây xanh, lam gỗ ấm &amp; ánh nắng sáng dịu</strong>!
+          </div>
+        </div>
+
         <!-- Card 0: Concrete Wet Kitchen with Semi-Industrial Gas Stove + Exhaust Hood -->
         <div class="blueprint-card" style="border-color: rgba(245, 158, 11, 0.78); grid-column: 1 / -1;">
           <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(120,53,15,0.92), rgba(15,23,42,0.98));">
@@ -1334,26 +1400,6 @@
           </div>
         </div>
 
-        <!-- Card 4: L-Shaped Top-Down 3D Cutaway vs Roof On -->
-        <div class="blueprint-card" style="border-color: rgba(245, 158, 11, 0.5);">
-          <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(120,53,15,0.86), rgba(15,23,42,0.96));">
-            <div style="font-size:0.86rem; font-weight:800; color:#fde68a;">
-              🧊 GÓC THỰC TẾ 4: TỔNG THỂ MẶT BẰNG 3D CHỮ L (SO SÁNH BÓC MÁI vs. LỢP MÁI KÍNH)
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn-cad" onclick="openLightbox('assets/san_sau_3d_chu_l_boc_mai.jpg', 'Mô hình 3D tổng thể Sân sau chữ L + Đường luồng 0,9m (Bản bóc mái xem rõ toàn bộ thiết bị)')">🔍 Bản Bóc Mái</button>
-              <button type="button" class="btn-cad" onclick="openLightbox('assets/san_sau_3d_chu_l_co_mai.jpg', 'Mô hình 3D tổng thể Sân sau chữ L + Đường luồng 0,9m (Bản lợp mái kính lấy sáng & lam chớp thông gió)')">🔍 Bản Có Mái</button>
-            </div>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px; background:#070b10;">
-            <img src="assets/san_sau_3d_chu_l_boc_mai.jpg" alt="Mô hình 3D chữ L sân sau bóc mái" loading="lazy" style="width:100%; height:350px; object-fit:cover; border-radius:10px; cursor:zoom-in;" onclick="openLightbox('assets/san_sau_3d_chu_l_boc_mai.jpg', 'Mô hình 3D tổng thể Sân sau chữ L + Đường luồng 0,9m (Bản bóc mái xem rõ toàn bộ thiết bị)')" />
-            <img src="assets/san_sau_3d_chu_l_co_mai.jpg" alt="Mô hình 3D chữ L sân sau có mái kính" loading="lazy" style="width:100%; height:350px; object-fit:cover; border-radius:10px; cursor:zoom-in;" onclick="openLightbox('assets/san_sau_3d_chu_l_co_mai.jpg', 'Mô hình 3D tổng thể Sân sau chữ L + Đường luồng 0,9m (Bản lợp mái kính lấy sáng & lam chớp thông gió)')" />
-          </div>
-          <div style="padding:12px 16px; font-size:0.84rem; color:#e2e8f0; border-top:1px solid var(--border);">
-            • <strong>Tổ chức dây chuyền công năng thẳng tắp dọc Tường Đông:</strong> Từ Bắc xuống Nam gồm Cụm Lọc &amp; Bơm → Quầy Bếp Ướt → Tháp Giặt Sấy → Bồn cây xanh nhiệt đới đối diện cửa sổ Phòng ngủ Ông Bà.
-          </div>
-        </div>
-
         <!-- Card 5: Connection from Main Kitchen to Backyard Wet Kitchen -->
         <div class="blueprint-card" style="border-color: rgba(16, 185, 129, 0.45);">
           <div class="blueprint-toolbar">
@@ -1370,21 +1416,62 @@
           </div>
         </div>
 
-        <!-- Card 6: Annotated 3D Isometric Architectural Diagram -->
-        <div class="blueprint-card" style="border-color: rgba(56, 189, 248, 0.45);">
-          <div class="blueprint-toolbar">
-            <div style="font-size:0.86rem; font-weight:800; color:#7dd3fc;">
-              📐 GÓC THỰC TẾ 6: SƠ ĐỒ TRỤC ĐO 3D CHỮ L GHI CHÚ KÍCH THƯỚC TỪNG PHÂN KHU
+        <details style="grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px;">
+          <summary style="cursor:pointer; font-size:0.83rem; font-weight:700; color:var(--text-muted);">📂 Xem lưu trữ các ảnh phương án thử nghiệm cũ (trước khi chốt đưa Bể lọc + 02 Cột lọc về sát Tường Nam)</summary>
+          <div class="gallery-grid" style="margin-top:12px;">
+            <!-- Card 0B-3: Góc 3 — South-East Technical Corner Trục A: Stacked 2-Pump + 2 Composites & Rotated 2-Tier Filter -->
+            <div class="blueprint-card" style="border-color: rgba(56, 189, 248, 0.85);">
+              <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(12,74,110,0.94), rgba(15,23,42,0.98));">
+                <div style="font-size:0.84rem; font-weight:800; color:#7dd3fc;">
+                  📸 GÓC 3 (LƯU TRỮ): CHỒNG TẦNG HỘC 2 BƠM ĐỠ 2 COMPOSITE + BỂ LỌC XOAY NGANG
+                </div>
+                <button type="button" class="btn-cad" onclick="openLightbox('assets/phoi_canh_goc3_chong_tang_bom_composite_be_loc.jpg', 'Góc nhìn thực tế 3 (Cận cảnh góc chết Đông-Nam Trục A 6,64–8,10m): Vách kính mờ 70×210cm che gọn thiết bị khỏi vườn cây; giữa là Hộc 02 bơm (+58cm, cửa chớp Inox 304 mở ra bảo dưỡng cực tiện) đổ mặt đá Granite chịu lực đỡ 02 Cột Composite FRP 1054 ở trên (đỉnh van +2,08m thấp hơn tường 42cm) + BigBlue 20 inch & Tủ Timer Aqara tắt bơm sau 20h30; góc phải là Bể lọc 2 tầng giật cấp xoay ngang (1,05×0,68×1,80m) có 2 nắp Inox bản lề cực gọn gàng!')">🔍 Phóng To</button>
+              </div>
+              <div style="padding:10px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/phoi_canh_goc3_chong_tang_bom_composite_be_loc.jpg', 'Góc nhìn thực tế 3 (Cận cảnh góc chết Đông-Nam Trục A 6,64–8,10m): Vách kính mờ 70×210cm che gọn thiết bị khỏi vườn cây; giữa là Hộc 02 bơm (+58cm, cửa chớp Inox 304 mở ra bảo dưỡng cực tiện) đổ mặt đá Granite chịu lực đỡ 02 Cột Composite FRP 1054 ở trên (đỉnh van +2,08m thấp hơn tường 42cm) + BigBlue 20 inch & Tủ Timer Aqara tắt bơm sau 20h30; góc phải là Bể lọc 2 tầng giật cấp xoay ngang (1,05×0,68×1,80m) có 2 nắp Inox bản lề cực gọn gàng!')">
+                <img src="assets/phoi_canh_goc3_chong_tang_bom_composite_be_loc.jpg" alt="Góc ảnh thực tế 3 cận cảnh góc kỹ thuật Trục A gồm vách kính mờ, hộc 2 máy bơm đỡ 2 cột Composite xanh 1054 ở trên, cốc lọc BigBlue 20 inch và bể lọc xây 2 tầng giật cấp xoay ngang" loading="lazy" style="width:100%; height:360px; object-fit:cover; border-radius:10px; display:block;" />
+              </div>
+              <div style="padding:10px 14px; font-size:0.82rem; color:#e2e8f0; border-top:1px solid var(--border);">
+                • <strong>6,64–8,10 m (Cụm Lọc Chồng Tầng Trục A cũ):</strong> Gói gọn cả Bể lọc 2 tầng + Hộc 2 Bơm + 2 Cột Composite + BigBlue trong <code>1,45 m</code> (bản mới đã chuyển 2 cột + Bơm 2 vào khe Tây <code>90×82 cm</code>, Vườn tăng lên <code>2,64 m</code>).
+              </div>
             </div>
-            <button type="button" class="btn-cad" onclick="openLightbox('assets/san_sau_so_do_3d_chu_l.png', 'Sơ đồ phối cảnh trục đo 3D phân khu Sân sau chữ L (2,2x8,1m) & Đường luồng (0,9x4,95m)')">🔍 Phóng To Sơ Đồ</button>
+
+            <!-- Card 4: L-Shaped Top-Down 3D Cutaway vs Roof On -->
+            <div class="blueprint-card" style="border-color: rgba(245, 158, 11, 0.5);">
+              <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(120,53,15,0.86), rgba(15,23,42,0.96));">
+                <div style="font-size:0.86rem; font-weight:800; color:#fde68a;">
+                  🧊 GÓC THỰC TẾ 4 (LƯU TRỮ): MẶT BẰNG 3D CHỮ L CŨ (BÓC MÁI vs. LỢP MÁI KÍNH)
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn-cad" onclick="openLightbox('assets/san_sau_3d_chu_l_boc_mai.jpg', 'Mô hình 3D tổng thể Sân sau chữ L + Đường luồng 0,9m (Bản bóc mái xem rõ toàn bộ thiết bị)')">🔍 Bản Bóc Mái</button>
+                  <button type="button" class="btn-cad" onclick="openLightbox('assets/san_sau_3d_chu_l_co_mai.jpg', 'Mô hình 3D tổng thể Sân sau chữ L + Đường luồng 0,9m (Bản lợp mái kính lấy sáng & lam chớp thông gió)')">🔍 Bản Có Mái</button>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px; background:#070b10;">
+                <img src="assets/san_sau_3d_chu_l_boc_mai.jpg" alt="Mô hình 3D chữ L sân sau bóc mái" loading="lazy" style="width:100%; height:350px; object-fit:cover; border-radius:10px; cursor:zoom-in;" onclick="openLightbox('assets/san_sau_3d_chu_l_boc_mai.jpg', 'Mô hình 3D tổng thể Sân sau chữ L + Đường luồng 0,9m (Bản bóc mái xem rõ toàn bộ thiết bị)')" />
+                <img src="assets/san_sau_3d_chu_l_co_mai.jpg" alt="Mô hình 3D chữ L sân sau có mái kính" loading="lazy" style="width:100%; height:350px; object-fit:cover; border-radius:10px; cursor:zoom-in;" onclick="openLightbox('assets/san_sau_3d_chu_l_co_mai.jpg', 'Mô hình 3D tổng thể Sân sau chữ L + Đường luồng 0,9m (Bản lợp mái kính lấy sáng & lam chớp thông gió)')" />
+              </div>
+              <div style="padding:12px 16px; font-size:0.84rem; color:#e2e8f0; border-top:1px solid var(--border);">
+                • Bản lưu trữ bố trí cũ trước khi chuyển cụm lọc + 02 cột Composite về sát Tường Nam.
+              </div>
+            </div>
+
+            <!-- Card 6: Annotated 3D Isometric Architectural Diagram -->
+            <div class="blueprint-card" style="border-color: rgba(56, 189, 248, 0.45);">
+              <div class="blueprint-toolbar">
+                <div style="font-size:0.86rem; font-weight:800; color:#7dd3fc;">
+                  📐 GÓC THỰC TẾ 6 (LƯU TRỮ): SƠ ĐỒ TRỤC ĐO 3D CHỮ L PHƯƠNG ÁN CŨ
+                </div>
+                <button type="button" class="btn-cad" onclick="openLightbox('assets/san_sau_so_do_3d_chu_l.png', 'Sơ đồ phối cảnh trục đo 3D phân khu Sân sau chữ L (2,2x8,1m) & Đường luồng (0,9x4,95m)')">🔍 Phóng To Sơ Đồ</button>
+              </div>
+              <div style="padding:12px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/san_sau_so_do_3d_chu_l.png', 'Sơ đồ phối cảnh trục đo 3D phân khu Sân sau chữ L (2,2x8,1m) & Đường luồng (0,9x4,95m)')">
+                <img src="assets/san_sau_so_do_3d_chu_l.png" alt="Sơ đồ 3D chữ L sân sau có ghi chú kích thước" loading="lazy" style="width:100%; height:340px; object-fit:contain; background:#f8fafc; border-radius:10px; display:block;" />
+              </div>
+              <div style="padding:12px 16px; font-size:0.84rem; color:#e2e8f0; border-top:1px solid var(--border);">
+                • Sơ đồ lưu trữ bố trí cũ trước khi chốt phương án Bể lọc + 02 Cột lọc sát Tường Nam.
+              </div>
+            </div>
           </div>
-          <div style="padding:12px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/san_sau_so_do_3d_chu_l.png', 'Sơ đồ phối cảnh trục đo 3D phân khu Sân sau chữ L (2,2x8,1m) & Đường luồng (0,9x4,95m)')">
-            <img src="assets/san_sau_so_do_3d_chu_l.png" alt="Sơ đồ 3D chữ L sân sau có ghi chú kích thước" loading="lazy" style="width:100%; height:340px; object-fit:contain; background:#f8fafc; border-radius:10px; display:block;" />
-          </div>
-          <div style="padding:12px 16px; font-size:0.84rem; color:#e2e8f0; border-top:1px solid var(--border);">
-            • Sơ đồ tổng hợp kích thước chuẩn giao đội thợ nề định vị tim cốt trước khi cán nền dốc <code>1,5%</code> về 2 phễu thu sàn <code>FD-DN80</code>.
-          </div>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -1402,15 +1489,41 @@
 
       <!-- 4A: High-Precision Finalized Technical Diagrams -->
       <div class="gallery-grid" style="margin-bottom: 20px;">
+        <!-- NEW: 6-PANEL BRICK & CONCRETE MASONRY SHOP DRAWING -->
+        <div class="blueprint-card" style="border-color: rgba(245, 158, 11, 0.92); grid-column: 1 / -1;">
+          <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(120,53,15,0.95), rgba(15,23,42,0.98));">
+            <div style="font-size:0.87rem; font-weight:800; color:#fde047;">
+              🧱 BẢN VẼ CHI TIẾT XÂY DỰNG GẠCH ĐẶC M75 &amp; ĐỔ BÊ TÔNG M250 — 6 HẠNG MỤC SÂN SAU (HỒ SƠ GIAO THỢ NỀ + ĐỊNH MỨC VẬT TƯ)
+            </div>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/so_do_chi_tiet_xay_gach_san_sau_q_villa.png', 'Bản vẽ Shop-Drawing Chi tiết Xây dựng Gạch Đặc M75 & Đổ Bê tông M250 cho cả 6 hạng mục sân sau Q Villa: (1) Bể lọc 2 tầng 960×820×1.800mm bậc quay Bắc + vòi xả lắng DN20, (2) Hộc đơn Bơm 1 & Khe Tây 90×82 (Hộc Bơm 2 cách tường P.Ngủ 80mm + Bệ 2 Cột +60mm), (3) Hố ga HG-1 phủ bì 720×720 thẳng D200, (4) Bàn bếp 05 trụ gạch đặc + đan BTCT hạ cốt +740, (5) Ô Sân Rửa âm -30mm nẹp Inox L & Bệ máy giặt Livo 0°, (6) Bồn cây 2,64m + Bảng định mức gạch/xi măng/thép/Sika 107!')">🔍 Phóng To Bản Vẽ Xây Gạch</button>
+          </div>
+          <div style="padding:12px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/so_do_chi_tiet_xay_gach_san_sau_q_villa.png', 'Bản vẽ Shop-Drawing Chi tiết Xây dựng Gạch Đặc M75 & Đổ Bê tông M250 cho cả 6 hạng mục sân sau Q Villa: (1) Bể lọc 2 tầng 960×820×1.800mm bậc quay Bắc + vòi xả lắng DN20, (2) Hộc đơn Bơm 1 & Khe Tây 90×82 (Hộc Bơm 2 cách tường P.Ngủ 80mm + Bệ 2 Cột +60mm), (3) Hố ga HG-1 phủ bì 720×720 thẳng D200, (4) Bàn bếp 05 trụ gạch đặc + đan BTCT hạ cốt +740, (5) Ô Sân Rửa âm -30mm nẹp Inox L & Bệ máy giặt Livo 0°, (6) Bồn cây 2,64m + Bảng định mức gạch/xi măng/thép/Sika 107!')">
+            <img src="assets/so_do_chi_tiet_xay_gach_san_sau_q_villa.png" alt="Bản vẽ chi tiết xây dựng gạch thẻ đặc M75 và đổ bê tông cốt thép M250 cho 6 hạng mục sân sau Q Villa kèm định mức vật tư giao thợ nề" width="1860" height="1240" loading="lazy" style="width:100%; max-height:580px; height:auto; object-fit:contain; background:#fff; border-radius:10px; display:block;" />
+          </div>
+        </div>
+
+        <!-- NEW: SINGLE-PIPE 2 RẮC-CO CUTAWAY DIAGRAM -->
+        <div class="blueprint-card" style="border-color: rgba(6, 182, 212, 0.88); grid-column: 1 / -1;">
+          <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(8,51,68,0.95), rgba(15,23,42,0.98));">
+            <div style="font-size:0.87rem; font-weight:800; color:#67e8f9;">
+              🔧 MẶT CẮT CỔ BỂ NGẦM: ĐÚNG 01 ĐƯỜNG ỐNG CẤP &amp; KHÚC NỐI TẮT 2 RẮC-CO (~50 CM) ➔ CK1-D25 (0 CHẠY THÊM ỐNG!)
+            </div>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/so_do_cat_doc_bom_chim_trong_be_ngam_2_giai_doan.png', 'Mặt cắt nhìn xuyên nền nhà & lòng Bể Ngầm 3,5m³: GĐ1 nối bắc cầu tạm ~50cm giữa Rắc-co #1 và Rắc-co #2 ngay dưới nắp 60×60 để nước sau 2 cột đi thẳng lên CK1-D25 (bể ngầm khô sạch 100%); GĐ2 tháo tay trong 2 phút lắp Phao cơ vào R1 và thả Bơm chìm Inox (kèm RCBO 10mA) nối vào R2!')">🔍 Phóng To Mặt Cắt Cổ Bể</button>
+          </div>
+          <div style="padding:12px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/so_do_cat_doc_bom_chim_trong_be_ngam_2_giai_doan.png', 'Mặt cắt nhìn xuyên nền nhà & lòng Bể Ngầm 3,5m³: GĐ1 nối bắc cầu tạm ~50cm giữa Rắc-co #1 và Rắc-co #2 ngay dưới nắp 60×60 để nước sau 2 cột đi thẳng lên CK1-D25 (bể ngầm khô sạch 100%); GĐ2 tháo tay trong 2 phút lắp Phao cơ vào R1 và thả Bơm chìm Inox (kèm RCBO 10mA) nối vào R2!')">
+            <img src="assets/so_do_cat_doc_bom_chim_trong_be_ngam_2_giai_doan.png" alt="Mặt cắt dọc bể nước ngầm 2 giai đoạn dùng đúng 1 đường ống cấp và khúc nối tắt 2 rắc-co lên trục mái CK1-D25" width="1760" height="980" loading="lazy" style="width:100%; max-height:530px; height:auto; object-fit:contain; background:#fff; border-radius:10px; display:block;" />
+          </div>
+        </div>
+
         <div class="blueprint-card" style="border-color: rgba(16, 185, 129, 0.90); grid-column: 1 / -1;">
           <div class="blueprint-toolbar" style="background: linear-gradient(90deg, rgba(6,78,59,0.95), rgba(15,23,42,0.98));">
             <div style="font-size:0.87rem; font-weight:800; color:#6ee7b7;">
-              📏 BẢN VẼ TỔNG THỂ KÍCH THƯỚC SÂN SAU MỚI (8,10M × 1,86M) — BỂ LỌC XOAY NGANG + HG-1 + BẾP GIẬT CẤP 75CM + SÂN RỬA CỖ 5,20M² + GIẶT SẤY GÓC TRỤC A
+              📏 BẢN VẼ 2D TỔNG THỂ — KHE TÂY 90×82 CM (2 CỘT + BƠM 2) • BỂ LỌC 96×82 • VƯỜN 2,64M • 01 ỐNG CẤP 2 RẮC-CO
             </div>
-            <button type="button" class="btn-cad" onclick="openLightbox('assets/so_do_mat_bang_kich_thuoc_san_sau_hoan_chinh.png', 'Bản vẽ kích thước tổng thể Sân sau Q Villa (Dài 8.100mm × Rộng thông thủy 1.860mm): Cụm Lọc & Bơm + Hố Ga HG-1 (0,00–1,95m) → Bàn Bếp Bê Tông giật cấp 75cm Bếp bán công nghiệp (2,00–4,40m) → Sân Rửa Cỗ đa năng 2,80×1,86m = 5,20m² đối diện cửa S1B (4,45–7,25m) → Tháp Giặt Sấy góc chết Trục A có vách kính chắn nước (7,30–8,10m)')">🔍 Phóng To Bản Vẽ Kích Thước Tổng Thể</button>
+            <button type="button" class="btn-cad" onclick="openLightbox('assets/so_do_mat_bang_kich_thuoc_san_sau_hoan_chinh.png', 'Bản vẽ 2D mặt bằng và mặt đứng cập nhật chốt siêu gọn Q Villa (8.100 × 1.860mm): Vườn cây mở rộng 2,64m (4,60–7,24m), Bể lọc 96×82 bậc quay Bắc + vòi xả lắng DN20, Khe Tây 90×82 (2 Cột thấp +1,56m + Hộc đơn Bơm 2 cách tường P.Ngủ 80mm)!')">🔍 Phóng To Bản Vẽ 2D</button>
           </div>
-          <div style="padding:12px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/so_do_mat_bang_kich_thuoc_san_sau_hoan_chinh.png', 'Bản vẽ kích thước tổng thể Sân sau Q Villa (Dài 8.100mm × Rộng thông thủy 1.860mm): Cụm Lọc & Bơm + Hố Ga HG-1 (0,00–1,95m) → Bàn Bếp Bê Tông giật cấp 75cm Bếp bán công nghiệp (2,00–4,40m) → Sân Rửa Cỗ đa năng 2,80×1,86m = 5,20m² đối diện cửa S1B (4,45–7,25m) → Tháp Giặt Sấy góc chết Trục A có vách kính chắn nước (7,30–8,10m)')">
-            <img src="assets/so_do_mat_bang_kich_thuoc_san_sau_hoan_chinh.png" alt="Bản vẽ mặt bằng và mặt đứng kích thước chi tiết từng hạng mục sân sau Q Villa với sân rửa cỗ 5,20m2 và bếp bán công nghiệp" width="1800" height="1160" loading="lazy" style="width:100%; max-height:560px; height:auto; object-fit:contain; background:#fff; border-radius:10px; display:block;" />
+          <div style="padding:12px; background:#070b10; cursor:zoom-in;" onclick="openLightbox('assets/so_do_mat_bang_kich_thuoc_san_sau_hoan_chinh.png', 'Bản vẽ 2D mặt bằng và mặt đứng cập nhật chốt siêu gọn Q Villa (8.100 × 1.860mm): Vườn cây mở rộng 2,64m (4,60–7,24m), Bể lọc 96×82 bậc quay Bắc + vòi xả lắng DN20, Khe Tây 90×82 (2 Cột thấp +1,56m + Hộc đơn Bơm 2 cách tường P.Ngủ 80mm)!')">
+            <img src="assets/so_do_mat_bang_kich_thuoc_san_sau_hoan_chinh.png" alt="Bản vẽ 2D tổng thể sân sau Q Villa phương án chốt siêu gọn khe Tây 90x82cm" width="1800" height="1180" loading="lazy" style="width:100%; max-height:560px; height:auto; object-fit:contain; background:#fff; border-radius:10px; display:block;" />
           </div>
         </div>
 
@@ -1502,30 +1615,30 @@
       <!-- 4B: 3 Detailed MEP Engineering Explanation Cards -->
       <div class="mep-cards-grid">
         <article class="mep-card" style="border-top: 3px solid #38bdf8;">
-          <h3>💧 1. Bơm Thẳng Nước Giếng Lọc Lên Mái • Bể Ngầm Chờ Nước Sạch + Bồn Nhỏ &amp; Van Chỉnh Cấp</h3>
+          <h3>💧 1. Khe Tây 90×82 cm, Bể Lọc Xoay Bậc Bắc &amp; Đúng 01 Ống Rắc-co #1 ↔ #2</h3>
           <ul class="mep-list">
-            <li><strong>Bể lọc xây 2 tầng giật cấp (<code>68×105×180cm</code> dưới tường <code>2,40m</code>):</strong> Tiết kiệm <code>30cm</code> chiều dài sân sau! <strong>Tầng 2 (Tầng trên — cao <code>92cm</code>, dài <code>77cm</code>)</strong> lọc 4 lớp sỏi/than/cát + vòng <strong>Ống cổ ngỗng <code>+1,58m</code> (có Tê thông hơi <code>D21</code> giữ cát ngập nước 24/7)</strong> đổ xuống <strong>Tầng 1 (Tầng dưới — cao <code>88cm</code>, dài <code>105cm</code>, chứa <code>~330–350L</code> nước trong)</strong>, có <strong>Bậc đứng thao tác <code>+0,88m</code> gắn Nắp thăm Inox #2</strong>.</li>
-            <li><strong>Tuyến 1 — Bơm thẳng lên Bồn Mái Chính (<code>CK1-D25</code>, không qua Bể ngầm):</strong> <code>Bơm 2 (Ly tâm Inox 550W)</code> hút nước trong Tầng 1 ép xuyên qua <strong><code>Cột 1 Than hoạt tính</code> → <code>Cột 2 Hạt nhựa Cation</code> → <code>Cốc BigBlue 20" (1–5µm)</code></strong> rồi <strong>PHÓNG THẲNG LÊN BỒN INOX CHÍNH TRÊN MÁI (<code>1.500–2.000L</code>)</strong>. Chỉ cần <strong>02 máy bơm</strong>, tự động 100%, không tốn điện bơm 2 lần!</li>
-            <li><strong>Tuyến 2 — Bể ngầm <code>3,5m³</code> chờ Nước sạch + Bồn Nhỏ (<code>500–700L</code>) &amp; Cụm Van Chỉnh Cấp:</strong> Bể ngầm giữ mới tinh 100% chờ <strong>Nước sạch thành phố (<code>PPR D32 + Van K_Sạch</code>)</strong>. Khi có Nước sạch, bơm từ Bể ngầm lên <strong>Bồn Nước Sạch Nhỏ (<code>500–700L</code>)</strong> trên mái; điều chỉnh <strong><code>VAN V_GIẾNG</code>, <code>VAN V_SẠCH</code> &amp; <code>VAN CHỈNH CẤP</code> (có 02 Van 1 chiều chống tràn ngược)</strong> để tách cấp ăn uống/tắm rửa (tiết kiệm 70% tiền nước máy) hoặc hòa chỉnh cấp lưu lượng!</li>
+            <li><strong><code>Bơm 1</code> góc Đông-Bắc (<code>0,00–0,45 m</code>):</strong> Hộc đơn <code>450×450×480 mm</code> hút thẳng Giếng khoan <code>GK (4,2 m)</code> đẩy <strong>01 ống xanh <code>PPR D32</code> kẹp trên cao <code>+2,45 m</code> dưới ray Lam chớp Z</strong> vào giàn mưa Tầng 2 Bể lọc — <strong>KHÔNG đào ống cấp nước qua vùng phá bể cũ!</strong></li>
+            <li><strong>Khe Tây <code>900×820 mm</code> &amp; Bể lọc <code>960×820 mm</code> (<code>7,26–8,10 m</code>):</strong> <code>2 Cột Composite 1054</code> hạ bệ thấp <code>+60 mm</code> (đỉnh van <code>+1,56 m</code>) + <code>BigBlue 20"</code> + <strong><code>Hộc đơn Bơm 2</code> hở <code>80 mm</code> khỏi tường <code>Trục 4</code></strong>. Bể lọc xoay bậc <code>280 mm</code> + Nắp #2 quay Bắc, lắp <strong>Vòi xả lắng <code>DN20 (+280 mm)</code></strong> &amp; xả đáy <code>D42 (+90 mm)</code>.</li>
+            <li><strong>ĐÚNG <code>01</code> ống vào cổ Bể ngầm (<code>Rắc-co #1 ↔ Rắc-co #2</code>):</strong> Không chạy thêm bất kỳ đường ống nào khác! <strong>GĐ1:</strong> bắc cầu tạm <code>~50 cm</code> nối <code>R1 → R2</code> phóng thẳng <code>CK1-D25</code> lên Mái (bể ngầm khô trống <code>100%</code>). <strong>GĐ2:</strong> vặn tháo tay 2 phút → <code>R1</code> lắp Phao cơ, <code>R2</code> nối <strong>Bơm chìm Inox <code>RCBO 10mA</code></strong> (hoặc bơm cạn gầm thang nếu muốn <code>0%</code> điện dưới nước)!</li>
           </ul>
         </article>
 
         <article class="mep-card" style="border-top: 3px solid #f97316;">
-          <h3>🟠 2. Tuyến Cống Chính uPVC D200 &amp; Đúng 04 Hố Ga (Đất Dài 28m • N-02)</h3>
+          <h3>🟠 2. Chỉ 01 Trục Thoát Ngầm Duy Nhất uPVC D110 (Y45°) ➔ HG-1 ➔ Thẳng Tắp D200</h3>
           <ul class="mep-list">
-            <li><strong>Chốt đúng <code>04 Hố Ga</code> thẳng hàng 100% ngoài nhà (<code>HG-1 → HG-4</code>, nhịp đều <code>6,5m – 9,0m – 10,5m</code>):</strong> Đặt <strong><code>HG-1 (500×500, -0,30m)</code></strong> tại góc Đông-Bắc Sân sau (gom phễu Nam <code>FD-DN80</code>/<code>TM4</code> + phễu Bắc + 4 ống xả Bể lọc &amp; Composite + Bếp phụ qua Bẫy mỡ) → chạy <strong>THẲNG TẮP 1 đường chỉ ngoài <code>Trục D &amp; Trục C</code></strong> qua <strong><code>HG-2 (450×450, -0,37m)</code></strong> ở góc chữ L Bếp chính (thu Bếp chính + Máy rửa bát qua Bẫy mỡ + <code>TM6/TM7</code>) → <strong><code>HG-3 (500×500, -0,47m)</code></strong> ở đầu Sân trước ngoài <code>Trục 1</code> (thu đầu ra Ngăn 3 Bể Phốt qua <strong>Tê chúc ngập nước <code>10cm</code></strong> + nhánh <code>TM3/WC1</code>) → <strong><code>HG-4 (550×550, -0,58m)</code></strong> Hố ga Tổng sát cổng Tây-Bắc → <strong>Cống đường (<code>-0,62m</code>)</strong>.</li>
-            <li><strong>Tách riêng hoàn toàn ống phân (<code>TP1-D110</code>) &amp; Chống chuột/mùi:</strong> Ống phân bồn cầu <code>D110</code> chảy kín trực tiếp vào <strong>Ngăn 1 Bể Phốt</strong>; đầu ra của <code>HG-1..HG-4</code> &amp; đầu xả Bể Phốt gắn <strong>Tê chúc ngập nước <code>10cm</code></strong>, lắp <strong>Lưới Inox chắn chuột</strong> từ <code>HG-4</code> ra cống đường.</li>
-            <li><strong>Nắp Hố Ga Inox 304 âm sàn lát gạch:</strong> Riêng <code>HG-3</code> &amp; <code>HG-4</code> ở Sân trước chọn loại nắp Inox gia cường chịu tải ô tô con nếu có đỗ xe sân trước; gioăng cao su ngăn mùi 100%.</li>
+            <li><strong>Đặt <code>HG-1 (500×500, -0,30 m)</code> góc miệng đường luồng Bắc (<code>0,17–0,67 m</code>):</strong> Phóng <strong>1 ĐƯỜNG THẲNG TẮP <code>100%</code> <code>uPVC D200 Class 2</code></strong> ra <code>HG-2 (-0,37m)</code> → <code>HG-3 (-0,47m)</code> → <code>HG-4 (-0,58m)</code> → Cống đường (<code>-0,62m</code>), <code>0</code> góc cua!</li>
+            <li><strong>01 Trục thoát ngầm <code>uPVC D110</code> sát chân Tường Đông (GĐ1 đặt trước):</strong> Chạy thẳng từ Bể lọc (<code>-0,08 m</code>) dốc <code>1,5–2%</code> về <code>HG-1 (-0,30 m)</code>. Trong GĐ1 đặt sẵn các <strong>Tê Y <code>45°</code> bịt nắp tạm</strong> tại <code>2 Composite</code>, <code>Vườn D42</code>, <code>Rãnh Inox Ô Rửa</code>, <code>Chậu Bếp</code> và <code>Máy Giặt</code> — sang GĐ2 chỉ việc tháo nắp cắm ống!</li>
+            <li><strong>Bếp đảo chiều <code>4</code> ô nối liền Ô Sân Rửa âm <code>-3 cm</code>:</strong> <code>Từ 40 → Bán CN +75 55 → Chặt 50 → Chậu đứng 55</code> (<code>1,35–3,35 m</code>) ngay cạnh Ô Sân Rửa âm <code>1,20×1,15 m</code> (<code>3,38–4,58 m</code>) gom toàn bộ rác &amp; mỡ về Rãnh Inox trước khi vào trục <code>D110</code>.</li>
           </ul>
         </article>
 
         <article class="mep-card" style="border-top: 3px solid #facc15;">
-          <h3>⚡ 3. Hệ Điện Phao An Toàn 24V DC (Tự Động 100%) &amp; Aqara (CĐ-03, CĐ-11)</h3>
+          <h3>⚡ 3. Giặt Đêm Xa P.Ngủ 7,2 m • Hẹn Giờ Aqara Tắt Bơm Sau 20h30 (0 dB Ban Đêm!)</h3>
           <ul class="mep-list">
-            <li><strong>Dời ổ cắm Bơm SH khỏi vách Phòng ngủ Ông Bà:</strong> Kéo toàn bộ tuyến ổ cắm <code>SH</code>, dây phao téc mái <code>Cu/PVC/PVC (2×1.5)mm²</code> và đầu chờ <code>Lộ GK/TĐ1</code> về <strong>Hộc Máy Bơm cách âm tại Góc Đông-Bắc</strong> (cách cửa sổ <code>S3</code> Phòng ngủ Ông Bà <code>6,13m</code>), nâng ổ cắm chống nước <code>IP55</code> lên <code>+0.90m..+1.10m</code>.</li>
-            <li><strong>Rơ-le Phao An Toàn <code>24V DC</code> kèm CB tép riêng từng bơm:</strong> Tuyệt đối không đưa <code>220V</code> lên phao! <em>Tuyến Giếng khoan (02 mạch 24V tự động 24/7):</em> Phao <code>P1</code> Tầng 1 gọi <code>Bơm 1</code>; Phao Bồn Mái Chính (#1) + phao chống cạn Tầng 1 gọi <code>Bơm 2 (550W)</code> ép qua 2 Composite thẳng lên Mái. <em>Tuyến Nước sạch (chờ sẵn):</em> Dây phao chờ từ Bể ngầm &amp; Bồn Nước Sạch Nhỏ (#2) về Tủ 24V để điều khiển <code>Bơm Nước Sạch</code>.</li>
-            <li><strong>Tách lộ riêng RCBO cho Bếp ướt &amp; Tháp Giặt Sấy:</strong> Cấp dây <code>Cu/PVC 2×4.0 + E2.5mm²</code> qua <code>RCBO 20A–32A (30mA)</code> chống giật tại <code>TĐ1</code> cho ổ cắm đôi <code>IP55</code> Tháp Giặt + Sấy bơm nhiệt (<code>+1.20m</code>) và Bếp từ ướt (<code>+1.15m</code>).</li>
-            <li><strong>Chiếu sáng <code>Lộ 13</code> + <code>Lộ 3A</code> &amp; Công tắc Aqara (<code>CĐ-11</code>):</strong> <code>03</code> đèn chống ẩm <code>IP65</code> thuộc <strong><code>Lộ 13</code></strong> + đèn tường <strong><code>Lộ 3A</code></strong> đường luồng <code>0,9m</code> + LED thanh dưới kệ Bếp ướt (<code>+1.60m</code>), điều khiển qua công tắc <strong>Aqara</strong> cạnh cửa <code>D5</code>.</li>
+            <li><strong>Triệt tiêu 100% tiếng ồn ban đêm cho Phòng ngủ Ông Bà:</strong> <strong>Tháp Giặt + Sấy</strong> đẩy lên <strong>góc Đông-Bắc (<code>0,00–0,85 m</code>)</strong> cách Phòng ngủ Ông Bà tới <strong><code>~7,2 m</code></strong> → giặt vắt muộn <code>22h–23h</code> êm ru! Đồng thời lắp <strong>Bộ hẹn giờ Timer 24h / Công tắc thông minh Aqara</strong> nối tiếp mạch điều khiển <code>24V DC</code> của <code>Hộc 2 Bơm góc Trục A</code>: <strong>tự động CẮT NGUỒN BƠM từ <code>20h30</code> đến <code>06h00</code> sáng hôm sau</strong> (đạt <strong><code>0 dB</code> ban đêm</strong> — vẫn giữ nút gạt tay <code>Override</code> khẩn cấp khi nhà có cỗ đông người!).</li>
+            <li><strong>Rơ-le Phao An Toàn <code>24V DC</code> kèm CB tép riêng từng bơm:</strong> Tuyệt đối không đưa <code>220V</code> lên phao; Tầng 1 Bể lọc lắp phao chống cạn bảo vệ <code>Bơm 2</code>.</li>
+            <li><strong>Tách lộ riêng <code>RCBO 32A (30mA)</code> cho Giặt Sấy Bắc &amp; Bếp Phụ Đảo Chiều:</strong> Toàn bộ ổ cắm ngoài sân dùng loại <strong>có nắp chống nước <code>IP55</code></strong>; cấp riêng <code>01</code> ổ cắm <code>IP55 (+1,15m)</code> tại Sân Rửa Cỗ.</li>
+            <li><strong>Chiếu sáng <code>Lộ 13</code> + <code>Lộ 3A</code> &amp; Công tắc Aqara (<code>CĐ-11</code>):</strong> <code>03</code> đèn chống ẩm <code>IP65</code> + LED thanh dưới kệ Bếp phụ, điều khiển công tắc Aqara cạnh cửa <code>D5</code>.</li>
           </ul>
         </article>
       </div>
@@ -1700,16 +1813,16 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row">1. Nền Sân Sau, Sân Rửa Cỗ (5,20 m²) &amp; Bệ Đá Kê Thiết Bị<br><span class="pill pill-emerald">Bỏ bồn xây &amp; sỏi • Lát phẳng R11</span></th>
-                <td>• Phủ bì: <code>2,20 × 8,10 m</code> (thông thủy <code>1,86 m</code>)<br>• <strong>Sân Rửa Cỗ (<code>4,45–7,25 m</code>):</strong> <strong><code>2.800 × 1.860 mm = 5,20 m²</code></strong><br>• Lối đi trước bếp: <code>1.260 mm</code><br>• Đỉnh bệ đá: <code>+0.085..+0.105</code> (nổi <code>8–10cm</code>)</td>
-                <td>• Đổ bản BTCT M250 dày <code>100–120mm</code> đan thép <code>Φ10a150</code>; lát 100% gạch Granite nhám <code>R11</code> phẳng, <strong>bỏ bồn xây &amp; rải sỏi ở góc Nam</strong> để thành <strong>Sân Rửa Cỗ đa năng <code>5,20 m²</code></strong> (ngày thường kê 2–3 chậu cây Composite có bánh xe; hôm có cỗ đẩy gọn chậu để 3–4 người ngồi rửa cỗ).<br>• Gắn thêm <strong>01 Vòi nước thấp (<code>+450mm</code>) + Vòi xịt dây rút</strong> &amp; <strong>01 Ổ cắm đôi <code>IP55 (+1.150mm)</code></strong> tại Sân rửa cỗ.</td>
-                <td>• Cán nền dốc <code>1,5%</code> về <strong>Phễu thu sàn góc Nam <code>FD-DN80</code></strong> (lắp giỏ lọc rác 2 tầng nhấc rời, dẫn ống <code>D110/160</code> về <code>HG-1</code>).<br>• Dọc tường Đông dưới cụm bơm, bếp &amp; máy giặt đổ <strong>bệ bê tông đặc ốp đá Granite cao <code>8–10cm</code></strong> để xịt rửa sân thoải mái không ướt chân máy!</td>
+                <th scope="row">1. Ô Sân Rửa Âm Cos -3cm (3,38–4,58m) &amp; Vườn Cây Xanh + Lam WPC 2,64m (4,60–7,24m)<br><span class="pill pill-emerald">[GĐ2] +56cm nhờ khe Tây 90×82 • Đấu Tê Y45° D110</span></th>
+                <td>• Phủ bì: <code>2,20 × 8,10 m</code> (thông thủy <code>1,86 m</code>)<br>• <strong>Ô Sân Rửa âm cos <code>-3 cm</code> (<code>3,38–4,58 m</code>):</strong> <strong><code>1.200 × 1.150 mm</code></strong> sát tường Đông (đối diện mảng tường đặc cột <code>B-4</code>, chừa lối đi khô <strong><code>710 mm</code></strong> bên tường nhà!)<br>• <strong>Vườn Cây Xanh (<code>4,60–7,24 m</code>):</strong> Bồn mảnh <strong><code>2.640 × 450 × 380 mm</code></strong> + Lam WPC cao <code>+2,42 m</code><br>• <strong>Lối đi <code>R11</code> trước vườn:</strong> <strong><code>1.410 mm</code></strong> (dốc 1 chiều từ Nam ➔ Bắc!)</td>
+                <td>• <strong>Ô Sân Rửa âm hạ cos <code>-3 cm</code> KHÔNG GỜ NỔI:</strong> Mép trên ngang phẳng <code>100%</code> mặt gạch lối đi (ốp nẹp Inox 304 chữ L <code>30×15 mm</code>), đáy ô đánh <strong>1 mặt phẳng dốc <code>2%</code></strong> về <strong>Rãnh thu Inox <code>50×10×8 cm</code> sát chân Tường Đông</strong> ➔ cắm vào <strong>Tê Y <code>45°</code> chờ sẵn trên trục <code>uPVC D110</code></strong>!<br>• Gắn <strong>02 vòi thấp <code>+400 mm</code></strong> đặt chậu đại/nồi luộc gà.<br>• <strong>Vườn Cây Xanh <code>2,64 m</code> (<code>4,60–7,24 m</code>):</strong> Trọn tầm nhìn cửa sổ <code>S1B</code>! Bồn xây gạch thẻ đặc <code>110 mm</code>, <code>3</code> lớp <code>Sika 107</code> + vải địa + sỏi đỡ <code>80 mm</code>, thoát đáy <code>D42</code> cắm vào Tê Y <code>45°</code> trục <code>D110</code>!</td>
+                <td>• Vì đặt ngay đối diện tường đặc cột <code>B-4</code>, khi ngồi rửa xoong nồi không vướng cửa lùa <code>D5</code> và không chắn view cửa sổ <code>S1B</code>.<br>• Toàn bộ sàn GĐ2 chỉ cần đấu nối vào các Tê Y <code>45°</code> đã chôn sẵn ở GĐ1 — <code>0</code> phải đục nền làm lại!</td>
               </tr>
               <tr>
-                <th scope="row">2. Bể Lọc Xây 2 Tầng Giật Cấp (Xoay Ngang Ép Tường Bắc)<br><span class="pill pill-sky">0,00–0,68m • Ống hút 0,6m</span></th>
-                <td>• Đặt xoay ngang dọc tường Bắc: <strong><code>1.050 × 680 × 1.800 mm</code></strong> (chỉ chiếm <code>680 mm</code> chiều dọc sân!)<br>• <strong>Tầng 2 (Lọc):</strong> <code>770 × 680 × 920 mm</code><br>• <strong>Bậc đứng + Nắp thăm #2:</strong> Rộng <code>280 mm</code> quay hướng Tây (<code>+0.88m</code>)</td>
-                <td>• Xây gạch đặc M75 dày <code>110mm</code>, đổ <strong>tấm đan BTCT M250 dày <code>80mm</code> ngăn tầng ở cốt <code>+0.88m</code></strong>; trát chống thấm Sikatop Seal 107 3 lớp.<br>• Xoay ngang bể ép sát tường Bắc giúp <strong>tiết kiệm thêm <code>37 cm</code> chiều dài sân sau</strong> (cả cụm Lọc + 2 Composite + Hộc 2 bơm gói gọn từ <code>0,00 – 1,95 m</code>), đồng thời giữ ống hút từ Tầng 1 sang <code>Bơm 2</code> chỉ dài <strong><code>0,60 m</code></strong> (0% e khí).</td>
-                <td>• Mở Nắp Inox #2 trên bậc <code>+0.88m</code> (quay về phía <code>HG-1</code>) để chỉnh phao điện &amp; xịt rửa Tầng 1 cực tiện; bước lên bậc đứng xúc cát Tầng 2 không cần bắc thang. Ngay bên cạnh (đầu đường luồng Bắc) là <strong>Hố ga <code>HG-1 (500×500)</code></strong> thoát xả cặn trực tiếp <code>0,5 m</code>!</td>
+                <th scope="row">2. Bể Lọc Xây 2 Tầng Giật Cấp (Xoay Bậc Bắc + Vòi Xả Lắng DN20)<br><span class="pill pill-sky">[GĐ1] 960×820×1.800 • Gạch Thẻ Đặc M75</span></th>
+                <td>• Nửa Đông góc Nam (<code>7,28–8,10 m</code>): <strong><code>960 × 820 × 1.800 mm</code></strong><br>• <strong>Tầng 1 (Chứa <code>~410L</code>):</strong> <code>+0.08 → +0.88 m</code><br>• <strong>Bậc đứng + Nắp thăm #2:</strong> Rộng <code>280 mm</code> quay hướng <strong>BẮC</strong> (<code>+0.88 m</code>)<br>• <strong>Tầng 2 (Lọc):</strong> <code>960 × 540 × 920 mm</code></td>
+                <td>• Đáy BTCT <code>M250</code> dày <code>100 mm</code> (thép <code>Φ10a150</code>); tường <strong>gạch thẻ đặc đất nung <code>M75</code> dày <code>110 mm</code></strong>, vữa <code>M100</code> mạch no (lót xốp <code>10 mm</code> mặt giáp tường Đông/Nam); tấm đan ngăn tầng BTCT <code>80 mm</code> (<code>Φ10a120</code>) ở <code>+880 mm</code> + giằng miệng bể <code>80×110 mm</code> ở <code>+1.800 mm</code>.<br>• Bo góc trong <code>45°</code> + <strong><code>3</code> lớp <code>Sikatop Seal 107</code></strong>.<br>• Mặt Bắc lắp <strong>Vòi gạt Inox <code>DN20 (+280 mm)</code></strong> lấy nước lắng tự chảy + <strong>Van xả đáy <code>D42 (+90 mm)</code></strong> vào trục <code>D110</code>.</td>
+                <td>• Bắt buộc thử ngâm nước kín <code>48 giờ</code> trước khi đổ sỏi/cát/than; cấm đục lỗ thủng sàn ngăn tầng (đi <strong>ống cổ ngỗng <code>+1.580 mm</code></strong> có Tê thông hơi <code>D21</code> giữ cát ngập nước `24/7`).</td>
               </tr>
               <tr>
                 <th scope="row">3. Vật Liệu Tầng 2 &amp; Ống Cổ Ngỗng (+1,58m)<br><span class="pill pill-sky">Giữ cát Tầng 2 ngập nước 24/7</span></th>
@@ -1724,16 +1837,16 @@
                 <td>• <strong>Tại sao đổi van ngay dưới đáy 2 bồn trên mái để đi chung 01 ống lại tối ưu nhất?</strong><br>1) <strong>Cấp được cho cả 3 tầng (Tầng 3, Tầng 2, Tầng 1) trên 1 trục ống duy nhất:</strong> Không phải đục hộp kỹ thuật đi 2 đường ống nước song song.<br>2) <strong>Với PA 1 (Chỉnh Cơ):</strong> Vì dưới nhà đã có <strong>Bể ngầm <code>3,5m³</code> trữ Nước sạch (đủ dùng <code>4–6 ngày</code>)</strong>, nên mất nước sạch 1–2 ngày vẫn chưa phải lên mái; chỉ khi mất nước kéo dài làm cạn cả <code>3,5m³</code> bể ngầm mới lên mái gạt van 1 lần!<br>3) <strong>Với PA 2 (Chỉnh Điện):</strong> Vừa <strong>chỉ đi 01 ống nước duy nhất</strong>, vừa <strong>không bao giờ phải leo lên mái</strong> — khi Bồn Nước Sạch #2 cạn, Phao <code>24V</code> báo về Tủ Tầng 1 tự động xoay van điện trên mái sang Bồn Giếng #1 trong <code>6 giây</code> (hoặc bấm nút dưới Tầng 1 / App Aqara)!</td>
               </tr>
               <tr>
-                <th scope="row">5. Cụm 02 Cột Composite + BigBlue 20" (Đẩy Thẳng Lên Mái)<br><span class="pill pill-purple">Bơm 1 mạch lên Bồn Mái Chính</span></th>
-                <td>• 02 cột FRP 1054: <code>Ø250 × 1.350 mm</code><br>• 01 Cốc béo <code>BigBlue 20"</code> treo tường cạnh Cột 2</td>
-                <td>• Tận dụng 2 vỏ cột FRP cũ, thay gioăng cổ van &amp; nạp vật liệu:<br>— <strong>Cột 1:</strong> <strong>Than hoạt tính gáo dừa</strong> (khử mùi &amp; hữu cơ).<br>— <strong>Cột 2:</strong> Hạt nhựa <strong>Cation làm mềm</strong> (khử sạch đá vôi).<br>— <strong>Cốc BigBlue 20":</strong> Lõi bông ép <code>PP 1–5 micron</code>.<br>• Đầu ra <code>BigBlue 20"</code> <strong>đấu thẳng vào trục đứng <code>CK1-D25</code> phóng một mạch lên Bồn Inox Chính trên Mái (<code>1.500–2.000L</code>)!</strong></td>
-                <td>• <strong>Loại bỏ hoàn toàn bước bơm trung gian xuống Bể ngầm:</strong> Nước trong Tầng 1 đã hết bùn sắt nên <code>Bơm 2 (550W, H=35m)</code> dư áp đẩy xuyên qua 2 cột Composite + BigBlue 20" lên thẳng Tầng Tum (<code>+11,5m</code>), tiết kiệm điện và giữ Bể ngầm mới nguyên 100%!</td>
+                <th scope="row">5. Khe Tây 90×82 cm: 02 Cột Composite Đứng Thấp (+1,56m) + Hộc Đơn Bơm 2<br><span class="pill pill-purple">[GĐ1] 7,28–8,10 m • Cách Tường P.Ngủ 80 mm</span></th>
+                <td>• Khe Tây giữa tường <code>Trục 4</code> &amp; Bể lọc: <strong><code>900 × 820 mm</code></strong> (khuất `100%` sau tường đặc P.Ngủ!)<br>• <strong>Bệ 2 Cột:</strong> <code>620 × 340 × 60 mm</code> (đỉnh van <strong><code>+1.560 mm</code></strong> ngang ngực!)<br>• <strong>Hộc đơn <code>Bơm 2</code>:</strong> <code>460 × 450 × 480 mm</code> (<strong>hở <code>80 mm</code></strong> khỏi tường <code>Trục 4</code>!)</td>
+                <td>• Bệ thấp <code>+60 mm</code> xây gạch thẻ đặc đổ bê tông <code>M200</code> + đá Granite; neo đai ôm Inox <code>304</code> của 2 cột vào <strong>tường Nam <code>Trục A</code></strong> (không neo vào tường P.Ngủ!).<br>• <strong>Hộc đơn <code>Bơm 2</code></strong> (giống hộc đơn <code>Bơm 1</code> góc Bắc): bệ <code>+100 mm</code> lót đệm cao su đặc <code>20 mm</code>, tường gạch đặc <code>110 mm</code>, nóc đan BTCT <code>60 mm</code> vươn gờ <code>30 mm</code>, cửa chớp Inox dán mút tiêu âm.</td>
+                <td>• <strong>Cấm khoan bắt giá đỡ vào tường <code>Trục 4</code></strong>! Giữ khe khí <code>80 mm</code> + cao su <code>20 mm</code> + hẹn giờ Aqara tắt sau <code>20h30</code>; phía Bắc khe lắp vách kính mờ <code>900×1.950 mm</code> mở/tháo bảo trì.</td>
               </tr>
               <tr>
-                <th scope="row">6. Hộc Máy Bơm Cách Âm (02 Bơm Giếng + Chờ Bơm Nước Sạch)<br><span class="pill pill-purple">Xa P.Ngủ Ông Bà 6,13m</span></th>
-                <td>• <strong>Chế độ 1 (Hiện tại — 02 Bơm):</strong> <code>600 × 660 × 680 mm</code><br>• <strong>Chế độ 2 (Có thêm Bơm Nước Sạch):</strong> <code>600 × 880 × 680 mm</code><br>• Bệ kê nổi <code>+100mm</code> (cos <code>+0.105</code>)</td>
-                <td>• <strong>Tuyến Giếng khoan (02 Bơm chạy ngay):</strong> <code>Bơm 1</code> (hút Giếng lên Tầng 2) + <code>Bơm 2</code> (Ly tâm đầu Inox <code>550W, H=35m</code> hút Tầng 1 ép qua 2 Composite thẳng lên Bồn Mái Chính).<br>• <strong>Tuyến Nước sạch (chờ sẵn):</strong> Đặt sẵn đầu ống hút <code>D32</code> từ Bể ngầm ra Hộc bơm (có <code>Van V_Chuyển</code> vào <code>Bơm 2</code> hoặc chỗ trống lắp <strong><code>Bơm Nước Sạch 250–370W</code></strong> bơm lên Bồn Nhỏ trên mái).</td>
-                <td>• Chân tất cả máy bơm kê đệm cao su đặc dày <code>15mm</code> trên bệ đá <code>+10cm</code> (đáy mô-tơ cao hơn sàn <code>11,5cm</code>); cửa hộc bơm làm <strong>cánh chớp Inox 304</strong> tháo lắp nhanh, lót mút tiêu âm mặt trong.</td>
+                <th scope="row">6. 02 Hộc Đơn Máy Bơm Tách Đôi (GĐ1) + 01 Ống Bắc Cầu 2 Rắc-co + Hẹn Giờ Aqara 20h30<br><span class="pill pill-purple">Bơm 1 Bắc • Bơm 2 Khe Tây (Hở 80mm)</span></th>
+                <td>• <strong>Góc Bắc (<code>0,00–0,45 m</code>):</strong> Hộc đơn <code>Bơm 1</code> <code>450×450×480 mm</code> (bệ <code>+100 mm</code>)<br>• <strong>Khe Tây (<code>7,28–7,72 m</code>):</strong> Hộc đơn <code>Bơm 2</code> <code>460×450×480 mm</code> (bệ <code>+100 mm</code>, <strong>hở <code>80 mm</code></strong> tường <code>Trục 4</code>)</td>
+                <td>• <strong><code>Bơm 1</code> (Bắc — hút <code>GK 4,2 m</code>):</strong> Đẩy <strong>01 ống xanh <code>PPR D32</code> kẹp trên cao <code>+2,45 m</code> dưới ray Lam chớp Z</strong> sang giàn mưa Tầng 2 góc Nam (<code>0%</code> e khí, <code>0</code> đào nền khu phá bể cũ!).<br>• <strong><code>Bơm 2</code> (Khe Tây — hút Tầng 1 <code>20 cm</code>):</strong> Đẩy qua <code>2 Cột Composite</code> + <code>BigBlue 20"</code> → đi <strong>đúng <code>01</code> ống <code>PPR D25/D32</code> vào cổ Bể ngầm</strong> (<code>Rắc-co #1 ↔ Rắc-co #2 ~50 cm</code> nối thẳng <code>CK1-D25</code> trong GĐ1; GĐ2 tháo tay lắp Phao cơ + <strong>Bơm chìm Inox <code>RCBO 10mA</code></strong>).<br>• <strong>Timer Aqara:</strong> Cắt nguồn bơm <code>20h30 – 06h00</code> (<code>0 dB</code> ban đêm cho P.Ngủ Ông Bà!).</td>
+                <td>• Xây gạch thẻ đặc <code>M75</code> dày <code>110 mm</code>, lót đệm cao su đặc <code>20 mm</code> dưới chân bơm, nóc đan BTCT <code>60 mm</code> vươn gờ <code>30 mm</code>, cửa chớp Inox 304 dán mút tiêu âm. Cấm khoan neo vào tường <code>Trục 4</code>!<br>• Nếu lo điện dưới nước ở GĐ2, vẫn có thể đặt bơm cạn trục ngang ngay hộc gầm thang thay cho bơm chìm.</td>
               </tr>
               <tr>
                 <th scope="row">7. Tủ Rơ-le Phao An Toàn 24V DC<br><span class="pill pill-amber">0% điện 220V trên phao nước</span></th>
@@ -1742,16 +1855,16 @@
                 <td>• Tầng 1 (Ngăn chứa) bắt buộc lắp <strong>Phao chống cạn đáy</strong> để bảo vệ <code>Bơm 2</code> không bao giờ chạy khan; có công tắc <code>AUTO / OFF / MAN</code> để gạt sang <code>MAN</code> khi cần bật <code>Bơm 2</code> sục rửa ngược (<code>Backwash</code>) 2 cột Composite.</td>
               </tr>
               <tr>
-                <th scope="row">8. Tuyến Ống Cấp Nước PPR (Bản Vẽ N-01)<br><span class="pill pill-sky">Tách bạch Tuyến Giếng &amp; Tuyến Nước Sạch</span></th>
-                <td>• Ống hút Giếng &amp; chờ hút Bể ngầm: <code>PPR D32</code><br>• Trục lên Bồn Chính (#1) &amp; ống chờ lên Bồn Nhỏ (#2): <code>PPR D25</code></td>
-                <td>• Ống <code>PPR PN10/PN16</code> hàn nhiệt Tiền Phong/Vesbo.<br>• Đặt sẵn <strong>Ống hút chờ <code>PPR D32</code> (gắn Rọ đồng cách đáy <code>15cm</code>)</strong> từ Bể ngầm ra Hộc bơm sân sau và <strong>Ống đẩy chờ <code>PPR D25</code></strong> trong hộp kỹ thuật lên vị trí đặt Bồn Nước Sạch Nhỏ trên mái trước khi cán nền &amp; ốp gạch!</td>
-                <td>• Tuyến ống hút chờ <code>D32</code> từ Bể ngầm ra Hộc bơm phải đặt <strong>dốc lên nhẹ liên tục về phía đầu bơm</strong> (dùng chếch <code>45°</code> thay co <code>90°</code>) để sau này lắp Bơm Nước Sạch không bị đọng túi khí (e khí)!</td>
+                <th scope="row">8. Tuyến Ống Cấp Nước PPR (Bản Vẽ N-01)<br><span class="pill pill-sky">Đúng 01 Ống Vào Cổ Bể (2 Rắc-co)</span></th>
+                <td>• Ống hút Giếng &amp; ống cấp vào cổ Bể: <code>PPR D32</code><br>• Trục lên Mái <code>CK1</code> &amp; cấp tiện ích sân: <code>PPR D25</code></td>
+                <td>• Ống <code>PPR PN10/PN16</code> hàn nhiệt Tiền Phong/Vesbo.<br>• <strong>Chỉ chạy ĐÚNG <code>01</code> ống cấp nước sạch duy nhất</strong> từ <code>BigBlue 20"</code> đi thẳng tới <strong>cổ Bể ngầm</strong> (gắn sẵn cặp <strong><code>Rắc-co #1 ↔ Rắc-co #2</code></strong> cách nhau <code>~50 cm</code> nối sang <code>CK1-D25</code> lên Mái!).</td>
+                <td>• Dùng chung đường ống cho cả GĐ1 (nước giếng lọc qua <code>2 Composite</code>) và GĐ2 (chỉ việc tháo khúc nối <code>~50 cm</code> bằng tay, lắp Phao cơ vào <code>R1</code> và Bơm chìm Inox vào <code>R2</code> — không phải chạy thêm ống nào khác!).</td>
               </tr>
               <tr>
-                <th scope="row">9. Tuyến Cống Chính uPVC D200 &amp; Đúng 04 Hố Ga (Đất Dài 28m • N-02)<br><span class="pill pill-rose">HG-1 ➔ HG-4 Chạy thẳng ngoài Trục C</span></th>
-                <td>• Trục chính ngoài nhà: <strong><code>uPVC D200 Class 2</code></strong> (<code>i = 1,05%–1,1%</code>, tổng dài <code>~27,5m</code>)<br>• Cốt đáy ống: <code>-0,30m (HG-1)</code> ➔ <code>-0,37m (HG-2)</code> ➔ <code>-0,47m (HG-3)</code> ➔ <code>-0,58m (HG-4)</code> ➔ <code>-0,62m (Cống)</code></td>
-                <td>• <strong>Đúng 04 Hố Ga thẳng hàng 1 đường chỉ ngoài nhà (gạch đặc 110 + Sika 107 + Nắp Inox 304 âm sàn lát gạch có gioăng cao su):</strong><br>— <code>HG-1 (500×500)</code> tại Góc Đông-Bắc Sân sau (<code>0m</code>): gom phễu Nam/Bắc <code>FD-DN80</code>, <code>TM4/TM5</code>, 4 ống xả Bể lọc &amp; Composite, Bếp phụ &amp; Giặt.<br>— <code>HG-2 (450×450)</code> cách <code>6,5m</code> tại góc chữ L Bếp chính: thu Bếp chính, MRB &amp; <code>TM6/TM7</code>.<br>— <code>HG-3 (500×500)</code> cách <code>9,0m</code> tại đầu Sân trước ngoài <code>Trục 1</code>: thu đầu ra Ngăn 3 Bể Phốt (qua Tê ngập nước) + nhánh <code>TM3/WC1</code>.<br>— <code>HG-4 (550×550)</code> cách <code>10,5m</code> sát cổng Tây-Bắc: gom nước mưa sân trước, lắp Tê chặn mùi &amp; Lưới chắn chuột ➔ phóng <code>1,5m</code> ra Cống đường.</td>
-                <td>• <strong>Lưu ý bắt buộc trước khi đào:</strong> Đo cao độ thực tế đáy <strong>Cống chung ngoài đường (góc Tây-Bắc phía Bể Phốt)</strong> để căn chuẩn cốt đáy <code>HG-4 (-0,58m)</code>.<br>• Nhịp chia <code>6,5m – 9,0m – 10,5m</code> dưới ngưỡng <code>12m</code> của dây thông lò xo giúp thông soi xuyên suốt 28m cực dễ; tách riêng <code>TP1-D110</code> vào Ngăn 1 Bể Phốt; dùng ống nhựa <code>uPVC D200 Class 2 (dày ≥ 5,9mm)</code>, lắp Bẫy Mỡ Inox <code>25L</code> ở Bếp chính/phụ, và chọn nắp Inox chịu tải xe cho <code>HG-3, HG-4</code> nếu đỗ ô tô sân trước!</td>
+                <th scope="row">9. 01 Trục Thoát Ngầm Duy Nhất uPVC D110 (Y45°) &amp; Tuyến Chính uPVC D200 (N-02)<br><span class="pill pill-rose">[GĐ1] Trục D110 ➔ HG-1 ➔ Thẳng Tắp D200</span></th>
+                <td>• Nhánh gom dọc tường Đông: <strong><code>uPVC D110</code></strong> (<code>Nam -0,08m ➔ Bắc -0,30m</code>, <code>i=1,5–2%</code>)<br>• Trục chính ngoài nhà: <strong><code>uPVC D200 Class 2</code></strong> (<code>i = 1,05%–1,1%</code>, <code>~27,5m</code>)<br>• Cốt đáy: <code>-0,30m (HG-1)</code> ➔ <code>-0,37m (HG-2)</code> ➔ <code>-0,47m (HG-3)</code> ➔ <code>-0,58m (HG-4)</code> ➔ <code>-0,62m (Cống)</code></td>
+                <td>• <strong>Đúng 01 trục thoát ngầm <code>uPVC D110</code> chạy thẳng sát chân tường Đông (làm ngay ở GĐ1!):</strong> Bể lọc (<code>-0,08m</code>) → đặt sẵn các <strong>Tê Y <code>45°</code> bịt nắp chờ</strong> tại <code>2 Cột</code>, <code>Vườn D42</code>, <code>Rãnh Inox Ô Rửa</code>, <code>Chậu Bếp</code> &amp; <code>Máy Giặt</code> → đổ thẳng vào <code>HG-1 (500×500, 0,17–0,67 m)</code>.<br>• Từ <code>HG-1</code> (ngoài lòng ô rửa) phóng <strong>1 ĐƯỜNG THẲNG TẮP <code>100%</code> <code>uPVC D200</code></strong> qua <code>HG-2..HG-4</code> ra Cống đường (<code>0</code> góc cua!).</td>
+                <td>• <strong>Sạch sẽ &amp; tiết kiệm nhất:</strong> GĐ1 chỉ đào đúng 1 rãnh thẳng sát tường Đông chôn ống <code>D110</code> + bịt nắp các Tê Y <code>45°</code>; GĐ2 hoàn thiện sàn &amp; lắp thiết bị chỉ tháo nắp cắm ống vào, dây thông lò xo soi thẳng một mạch <code>28 m</code>!</td>
               </tr>
               <tr>
                 <th scope="row">10. Cấp Điện Động Lực &amp; Ổ Cắm IP55 (CĐ-03)<br><span class="pill pill-amber">CB tép riêng từng máy bơm</span></th>
@@ -1766,16 +1879,16 @@
                 <td>• Đế âm công tắc cạnh cửa lùa <code>D5</code> kéo sẵn <strong>dây trung tính (<code>N</code>)</strong> lắp công tắc thông minh <strong>Aqara</strong>; có thể hẹn giờ hoặc gắn cảm biến hiện diện bật sáng khi bước ra sân sau ban đêm.</td>
               </tr>
               <tr>
-                <th scope="row">12. Bàn Bếp Bê Tông Giật Cấp (Bán CN + Băm Chặt + Từ) &amp; Tháp Giặt Sấy Góc Trục A<br><span class="pill pill-amber">Hạ cốt +75cm Bếp Bán CN • Sấy góc Nam</span></th>
-                <td>• <strong>Bàn bếp bê tông (<code>2,00–4,40m</code>):</strong> <code>2.400 × 600 × 830 mm</code> (riêng ô <code>3A</code> hạ cốt <strong><code>750 mm</code></strong>; bệ nổi <code>80mm</code> thụt mũi chân <code>50mm</code>)<br>• <strong>Tháp Giặt + Sấy (Góc Trục A <code>7,30–8,10m</code>):</strong> <code>800 × 650 × 1.850 mm</code> (bệ nổi <code>90mm</code>)</td>
-                <td>• Xây <strong>04 trụ gạch đặc M75 dày <code>110mm</code></strong>, đổ <strong>bản BTCT M250 dày <code>80mm</code></strong> chia 4 ô:<br>— <strong>Khoang 1 (<code>700mm</code>, cao <code>830</code>):</strong> Chậu 1 hố đại <code>60×45cm</code> + xi-phông P-trap ➔ Bẫy mỡ <code>25L</code>.<br>— <strong>Khoang 2 (<code>700mm</code>, cao <code>830</code>):</strong> Khu băm chặt đặc liền khối + đợt lửng <code>+420mm</code>.<br>— <strong>Ô <code>3A</code> (<code>550mm</code> — HẠ CỐT <code>750mm</code>):</strong> Bỏ đá Granite, chụp <strong>khay Inox 304 có thành gờ</strong> lắp <strong>Bếp Gas Bán Công Nghiệp áp thấp (<code>6–8 kW</code>)</strong> + Tấm Inox chắn dầu lưng + <strong>Chụp hút mùi Inox xả qua Lam chớp Z</strong>.<br>— <strong>Ô <code>3B</code> (<code>450mm</code>, cao <code>830</code>):</strong> <strong>Bếp Từ đơn <code>2,2kW</code></strong> dưới ổ cắm <code>IP55 (+1,15m)</code>; gầm để Bình Gas <code>12kg</code> + cửa chớp nhôm.<br>• <strong>Tháp Giặt + Sấy đẩy về góc chết Đông-Nam <code>Trục A</code>:</strong> Có <strong>vách kính mờ cường lực <code>10mm (700×1900mm)</code></strong> ngăn nước bắn từ Sân Rửa Cỗ!</td>
-                <td>• <strong>Lợi ích giật cấp <code>75cm</code> + khay Inox:</strong> Đứng xào chảo trên bếp bán công nghiệp vừa tầm tay (miệng chảo <code>~90cm</code>), êm không ồn phòng Ông Bà và không bao giờ sốc nhiệt nứt đá! Lòng các ngăn dưới ốp gạch men bóng <code>30×60</code>, lát đáy dốc <code>1,5–2%</code> ra ngoài ➔ xịt nước rửa gầm <code>0%</code> mùi hôi.<br>• <em>Ghi chú tính toán:</em> Nếu muốn Sân rửa cỗ rộng <code>5,5m²</code>, có thể rút chiều dài bàn bếp xuống <code>2,25m</code> (<code>650 + 650 + 550 + 400mm</code>). Bệ Máy giặt góc Nam cân Livo phẳng <code>0°</code>.</td>
+                <th scope="row">12. Tháp Giặt Sấy (0,48–1,28m • Xa PN 6,7m) &amp; Bàn Bếp Đảo Chiều 4 Ô 2,00m (1,35–3,35m)<br><span class="pill pill-amber">[GĐ2] Khô gần D5 • Ướt liền Sân Rửa</span></th>
+                <td>• <strong>Tháp Giặt + Sấy Tầng 1 (<code>0,48–1,28 m</code>):</strong> <code>650 × 800 × 1.850 mm</code> (bệ nổi <code>90 mm</code> cân Livo <code>0°</code>, kết thúc trước cửa <code>D5 17 cm</code>!)<br>• <strong>Bàn Bếp Đảo Chiều 4 Ô (<code>1,35–3,35 m</code>):</strong> <strong><code>2.000 × 600 × 830 mm</code></strong> (ô <strong>Bếp Bán CN</strong> hạ cốt <strong><code>750 mm</code></strong>; bệ nổi <code>80 mm</code>)</td>
+                <td>• <strong>Tháp Giặt + Sấy Tầng 1 (<code>0,48–1,28 m</code>):</strong> Ông Bà giặt Tầng 1 tiện lợi, cách Phòng ngủ <code>~6,7 m</code> → giặt đêm êm ru; thoát nước cắm Tê Y <code>45°</code> trục <code>D110</code>.<br>• <strong>Bàn Bếp Phụ Bê Tông Đảo Chiều (Khô Bắc → Ướt Nam):</strong><br>— <strong>Ô 1 (<code>1,35–1,75 m</code> • <code>400 mm</code>, <code>+830</code>):</strong> <strong>Bếp Từ đơn <code>2,2 kW</code> cố định</strong> (ổ cắm <code>IP55</code>).<br>— <strong>Ô 2 (<code>1,75–2,30 m</code> • <code>550 mm</code>, HẠ CỐT <code>+750</code>):</strong> Khay Inox 304 lắp <strong>Bếp Gas Bán CN (<code>6–8 kW</code>)</strong> + <strong>Chụp hút mùi xả xuyên Lam chớp Z</strong> + Bình Gas <code>12 kg</code> dưới gầm.<br>— <strong>Ô 3 (<code>2,30–2,80 m</code> • <code>500 mm</code>, <code>+830</code>):</strong> Khu <strong>Băm chặt đặc liền khối</strong> + đợt lửng <code>+420 mm</code>.<br>— <strong>Ô 4 (<code>2,80–3,35 m</code> • <code>550 mm</code>, <code>+830</code>):</strong> <strong>Chậu rửa đứng <code>48×42 cm</code></strong> sát Ô Sân Rửa âm <code>-3 cm</code> + Bẫy mỡ <code>25L</code> cắm Tê Y <code>45°</code> trục <code>D110</code>!</td>
+                <td>• Dây chuyền <strong>Khô (Từ/Gas sát cửa D5) ➔ Băm chặt ➔ Chậu đứng ➔ Ô Sân Rửa âm <code>-3 cm</code></strong> gom toàn bộ khu ướt &amp; dầu mỡ về 1 phía gọn gàng, không bắn nước ngược lên bếp từ hay tháp giặt sấy!</td>
               </tr>
               <tr>
-                <th scope="row">13. Mái Kính Lấy Sáng &amp; Lam Chớp Nhôm Chữ Z<br><span class="pill pill-purple">Thoát hơi 100% • 0% mưa tạt</span></th>
+                <th scope="row">13. Mái Kính Trắng Trong 10mm (Lấy Sáng Cho Vườn Cây) &amp; Lam Chớp Nhôm Chữ Z<br><span class="pill pill-purple">Đủ sáng cho cây • 0% mưa tạt</span></th>
                 <td>• Đỉnh tường xây: <code>+2.500 mm</code><br>• Dải lam chớp chữ Z: <code>cao 650 mm</code><br>• Cao độ mái: <code>+3.150 mm</code></td>
-                <td>• Khung hộp nhôm/thép mạ kẽm sơn tĩnh điện xám đen; lợp kính cường lực <code>10mm</code> (hoặc tấm Poly đặc ruột chống UV giảm nhiệt) dốc <code>5%</code> ra ngoài.<br>• <strong>Lam chớp nhôm định hình chữ Z dày 1.2–1.5mm</strong> có gờ móc nước + Lưới Inox 304 chắn côn trùng mặt trong.</td>
-                <td>• <strong>Quy tắc bắt buộc chống hắt mưa:</strong> Mép mái kính/Poly phải <strong>đua vươn ra khỏi mặt ngoài tường rào <code>250–300 mm</code></strong> (trong phạm vi đất nhà hoặc gắn máng thu nước <code>Inox</code> âm mép) kèm nẹp chỉ giọt nước.</td>
+                <td>• Khung hộp nhôm/thép mạ kẽm sơn tĩnh điện xám đen; riêng <strong>khoang Vườn Cây Xanh (<code>4,55–6,60 m</code>) lợp Kính cường lực trắng trong <code>10mm</code> (không dán phim tối màu)</strong> để cây Trúc Mây/Cau Tiểu Trâm/Lan Ý nhận đủ <code>60–75%</code> ánh sáng tự nhiên quanh năm!<br>• <strong>Lam chớp nhôm định hình chữ Z dày 1.2–1.5mm</strong> có gờ móc nước + Lưới Inox 304 chắn côn trùng mặt trong.</td>
+                <td>• <strong>Quy tắc bắt buộc chống hắt mưa:</strong> Mép mái kính phải <strong>đua vươn ra khỏi mặt ngoài tường rào <code>250–300 mm</code></strong> (trong phạm vi đất nhà hoặc gắn máng thu nước <code>Inox</code> âm mép) kèm nẹp chỉ giọt nước; gió đối lưu qua dải lam Z <code>65 cm</code> giúp cây không bị hầm hơi!</td>
               </tr>
             </tbody>
           </table>
@@ -1852,22 +1965,26 @@
 
       const PRESETS_2D = {
         pa_a: [
-          { id: "filter", name: "1. Bể lọc 2 tầng xoay ngang ép tường Bắc (0–0,68m)", short: "BỂ LỌC XOAY", x: 610, y: 0, w: 105, h: 68, bg: "#2563eb", border: "#93c5fd", custom: false },
-          { id: "composite", name: "2. 02 Cột Composite + BigBlue 20\" (0,70–1,28m)", short: "2 COMP+BB", x: 680, y: 70, w: 35, h: 58, bg: "#0891b2", border: "#67e8f9", custom: false },
-          { id: "pump", name: "3. Hộc 02 Bơm (1,30–1,95m • Ống hút 0,6m)", short: "02 BƠM (0,6M)", x: 655, y: 130, w: 60, h: 65, bg: "#059669", border: "#6ee7b7", custom: false },
-          { id: "wetkitchen", name: "4. Bếp phụ bê tông (Rửa + Chặt + Bán CN 75cm + Từ)", short: "BẾP BÊ TÔNG", x: 655, y: 200, w: 60, h: 240, bg: "#b45309", border: "#fcd34d", custom: false },
-          { id: "planter", name: "5. Sân Rửa Cỗ 5,20m² (2,80×1,86m) + Chậu cây di động", short: "SÂN RỬA CỖ 5,2m²", x: 529, y: 445, w: 186, h: 280, bg: "#15803d", border: "#86efac", custom: false },
-          { id: "laundry", name: "6. Tháp Giặt + Sấy góc chết Trục A (7,30–8,10m)", short: "GIẶT + SẤY", x: 647, y: 730, w: 68, h: 80, bg: "#7c3aed", border: "#c4b5fd", custom: false },
-          { id: "fd", name: "7. Hố Ga HG-1 (500×500) + Phễu FD Bắc thoáng", short: "HG-1", x: 542, y: 14, w: 48, h: 48, bg: "#ea580c", border: "#fed7aa", custom: false }
+          { id: "pump1", name: "1. [GĐ1] Hộc đơn Bơm 1 góc Đông-Bắc (0–0,45m • Đẩy +2,45m!)", short: "BƠM 1 (BẮC)", x: 670, y: 0, w: 45, h: 45, bg: "#2563eb", border: "#93c5fd", custom: false },
+          { id: "fd", name: "2. [GĐ1] Hố Ga HG-1 (lọt lòng 50×50, phủ bì 72×72 • Thẳng D200!)", short: "HG-1 (GÓC)", x: 545, y: 16, w: 50, h: 50, bg: "#ea580c", border: "#fed7aa", custom: false },
+          { id: "laundry", name: "3. [GĐ2] Bệ Giặt+Sấy Livo 0° (0,48–1,28m • Xa PN 6,7m!)", short: "GIẶT+SẤY (T1)", x: 650, y: 48, w: 65, h: 80, bg: "#7c3aed", border: "#c4b5fd", custom: false },
+          { id: "wetkitchen", name: "4. [GĐ2] Bếp 05 Trụ Gạch Đặc 2,0m (1,35–3,35m: Từ 40 → Gas 55 → Chặt 50 → Chậu 55)", short: "BẾP 5 TRỤ", x: 655, y: 135, w: 60, h: 200, bg: "#b45309", border: "#fcd34d", custom: false },
+          { id: "planter", name: "5. [GĐ2] Ô Sân Rửa Âm -3cm (3,38–4,58m • 1,20×1,15m, nẹp Inox L)", short: "RỬA ÂM -3CM", x: 600, y: 338, w: 115, h: 120, bg: "#0284c7", border: "#7dd3fc", custom: false },
+          { id: "garden", name: "6. [GĐ2] Bồn Cây Mở Rộng 2,64m + WPC (4,60–7,24m • Trọn S1B!)", short: "VƯỜN 2,64M", x: 670, y: 460, w: 45, h: 264, bg: "#15803d", border: "#86efac", custom: false },
+          { id: "pump", name: "7. [GĐ1] Khe Tây: Hộc Bơm 2 (cách tường P.Ngủ 8cm!)", short: "BƠM 2 (8cm)", x: 540, y: 728, w: 46, h: 44, bg: "#059669", border: "#6ee7b7", custom: false },
+          { id: "composite", name: "8. [GĐ1] Sát Tường Nam (Tây): 02 Cột Lọc Composite đứng thấp (+1,56m)", short: "2 CỘT +1,56", x: 525, y: 774, w: 65, h: 36, bg: "#0891b2", border: "#67e8f9", custom: false },
+          { id: "filter", name: "9. [GĐ1] Sát Tường Nam (Đông): Bể lọc 2 tầng 96×82 (Bậc Bắc + Vòi lắng)", short: "BỂ LỌC 96×82", x: 619, y: 728, w: 96, h: 82, bg: "#2563eb", border: "#93c5fd", custom: false }
         ],
         pa_b: [
-          { id: "filter", name: "1. Bể lọc 2 tầng xoay ngang ép tường Bắc (0–0,68m)", short: "BỂ LỌC XOAY", x: 610, y: 0, w: 105, h: 68, bg: "#2563eb", border: "#93c5fd", custom: false },
-          { id: "composite", name: "2. 02 Cột Composite + BigBlue 20\" (0,70–1,28m)", short: "2 COMP+BB", x: 680, y: 70, w: 35, h: 58, bg: "#0891b2", border: "#67e8f9", custom: false },
-          { id: "pump", name: "3. Hộc Bơm Giếng + Bơm Nước Sạch (1,30–2,15m)", short: "BƠM+N.SẠCH", x: 655, y: 130, w: 60, h: 85, bg: "#0e7490", border: "#67e8f9", custom: false },
-          { id: "wetkitchen", name: "4. Bếp phụ bê tông (Rửa + Chặt + Bán CN 75cm + Từ)", short: "BẾP BÊ TÔNG", x: 655, y: 220, w: 60, h: 225, bg: "#b45309", border: "#fcd34d", custom: false },
-          { id: "planter", name: "5. Sân Rửa Cỗ 5,1m² (2,75×1,86m) + Chậu cây di động", short: "SÂN RỬA CỖ", x: 529, y: 450, w: 186, h: 275, bg: "#15803d", border: "#86efac", custom: false },
-          { id: "laundry", name: "6. Tháp Giặt + Sấy góc chết Trục A (7,30–8,10m)", short: "GIẶT + SẤY", x: 647, y: 730, w: 68, h: 80, bg: "#7c3aed", border: "#c4b5fd", custom: false },
-          { id: "fd", name: "7. Hố Ga HG-1 (500×500) + Phễu FD Bắc thoáng", short: "HG-1", x: 542, y: 14, w: 48, h: 48, bg: "#ea580c", border: "#fed7aa", custom: false }
+          { id: "pump1", name: "1. [GĐ1] Hộc đơn Bơm 1 góc Đông-Bắc (0–0,45m • Đẩy +2,45m!)", short: "BƠM 1 (BẮC)", x: 670, y: 0, w: 45, h: 45, bg: "#2563eb", border: "#93c5fd", custom: false },
+          { id: "fd", name: "2. [GĐ1] Hố Ga HG-1 (lọt lòng 50×50, phủ bì 72×72 • Thẳng D200!)", short: "HG-1 (GÓC)", x: 545, y: 16, w: 50, h: 50, bg: "#ea580c", border: "#fed7aa", custom: false },
+          { id: "laundry", name: "3. [GĐ2] Bệ Giặt+Sấy Livo 0° (0,48–1,28m • Xa PN 6,7m!)", short: "GIẶT+SẤY (T1)", x: 650, y: 48, w: 65, h: 80, bg: "#7c3aed", border: "#c4b5fd", custom: false },
+          { id: "wetkitchen", name: "4. [GĐ2] Bếp 05 Trụ Gạch Đặc 2,0m (1,35–3,35m: Từ 40 → Gas 55 → Chặt 50 → Chậu 55)", short: "BẾP 5 TRỤ", x: 655, y: 135, w: 60, h: 200, bg: "#b45309", border: "#fcd34d", custom: false },
+          { id: "planter", name: "5. [GĐ2] Ô Sân Rửa Âm -3cm (3,38–4,58m • 1,20×1,15m, nẹp Inox L)", short: "RỬA ÂM -3CM", x: 600, y: 338, w: 115, h: 120, bg: "#0284c7", border: "#7dd3fc", custom: false },
+          { id: "garden", name: "6. [GĐ2] Bồn Cây Mở Rộng 2,64m + WPC (4,60–7,24m • Trọn S1B!)", short: "VƯỜN 2,64M", x: 670, y: 460, w: 45, h: 264, bg: "#15803d", border: "#86efac", custom: false },
+          { id: "pump", name: "7. [GĐ2] Hộc Bơm 2 (giữ dự phòng khi mất nước sạch!)", short: "BƠM 2 (DP)", x: 540, y: 728, w: 46, h: 44, bg: "#0e7490", border: "#67e8f9", custom: false },
+          { id: "composite", name: "8. [GĐ1] Sát Tường Nam (Tây): 02 Cột Lọc Composite đứng thấp (+1,56m)", short: "2 CỘT +1,56", x: 525, y: 774, w: 65, h: 36, bg: "#0891b2", border: "#67e8f9", custom: false },
+          { id: "filter", name: "9. [GĐ1] Sát Tường Nam (Đông): Bể lọc 2 tầng 96×82 (Bậc Bắc + Vòi lắng)", short: "BỂ LỌC 96×82", x: 619, y: 728, w: 96, h: 82, bg: "#2563eb", border: "#93c5fd", custom: false }
         ]
       };
 
@@ -1946,17 +2063,19 @@
         const fdx = ORIGIN_X + (fd.x + fd.w / 2) * SCALE;
         const fdy = ORIGIN_Y + (fd.y + fd.h / 2) * SCALE;
 
+        const pump1 = blocks.find((b) => b.id === "pump1");
+        const p1x = pump1 ? ORIGIN_X + (pump1.x + pump1.w / 2) * SCALE : ORIGIN_X + 692 * SCALE;
+        const p1y = pump1 ? ORIGIN_Y + (pump1.y + pump1.h / 2) * SCALE : 44;
+        const eastWallX = ORIGIN_X + 706 * SCALE;
         plumbingSvg.innerHTML = `
-          <polyline points="${fx},${fy} ${fdx},${fdy} ${ORIGIN_X + 10},${ORIGIN_Y + 14}"
-                    fill="none" stroke="#f97316" stroke-width="2.4" stroke-dasharray="5,4" />
-          <polyline points="34,44 ${px},${py - 6} ${fx},${fy - 10}"
-                    fill="none" stroke="#3b82f6" stroke-width="2.2" />
-          <polyline points="${fx},${fy + 16} ${px},${py} ${cx},${cy} 268,68"
-                    fill="none" stroke="#10b981" stroke-width="2.5" />
-          <polyline points="16,232 225,232"
-                    fill="none" stroke="#06b6d4" stroke-width="2.4" stroke-dasharray="6,3" />
-          <polyline points="232,224 ${px},${py + 7} 268,78"
-                    fill="none" stroke="#06b6d4" stroke-width="2.2" stroke-dasharray="4,3" />
+          <polyline points="${eastWallX},${fy} ${eastWallX},${fdy} ${fdx},${fdy} ${ORIGIN_X + 10},${fdy}"
+                    fill="none" stroke="#f97316" stroke-width="2.8" stroke-dasharray="5,3" />
+          <polyline points="34,44 ${p1x},${p1y} ${eastWallX},${p1y} ${eastWallX},${fy} ${fx},${fy}"
+                    fill="none" stroke="#3b82f6" stroke-width="2.4" />
+          <polyline points="${fx},${fy - 10} ${px},${py} ${cx},${cy}"
+                    fill="none" stroke="#a855f7" stroke-width="2.2" />
+          <polyline points="${cx},${cy} 252,${cy} 252,232"
+                    fill="none" stroke="#10b981" stroke-width="2.6" />
         `;
       }
 
@@ -1983,44 +2102,45 @@
         const elWalk = document.getElementById("check-2d-walkway");
         if (minClear >= 115) {
           elWalk.className = "check-alert check-ok";
-          elWalk.textContent = `✅ Lối đi sân sau thông thoáng: Rộng tối thiểu ${(minClear / 100).toFixed(2)}m (${minClear}cm) + Sân rửa cỗ rộng 1,86m.`;
+          elWalk.textContent = `✅ Lối đi sân sau thông thoáng: Rộng tối thiểu ${(minClear / 100).toFixed(2)}m (${minClear}cm) + Lối trước Vườn Cây S1B rộng 1,41m liên thông Sân Rửa.`;
         } else {
           elWalk.className = "check-alert check-warn";
           elWalk.textContent = `⚠️ Lối đi hẹp nhất còn ${minClear}cm (Khuyến nghị giữ >= 115cm để bê mâm/giỏ đồ thoải mái).`;
         }
 
-        // 2. Pump acoustic distance to Grandma's Bedroom Window S3
-        const pump = blocks.find((item) => item.id === "pump");
+        // 2. Late-Night Laundry acoustic distance to Grandparents' Bedroom Window S1B + Aqara Pump Cutoff 20h30
+        const laundry = blocks.find((item) => item.id === "laundry");
         const elNoise = document.getElementById("check-2d-noise");
-        if (pump) {
-          const distCm = Math.round(Math.hypot((pump.x + pump.w / 2) - 495, (pump.y + pump.h / 2) - 600));
-          if (distCm >= 260) {
+        if (laundry) {
+          const distCm = Math.round(Math.hypot((laundry.x + laundry.w / 2) - 495, (laundry.y + laundry.h / 2) - 600));
+          if (distCm >= 450) {
             elNoise.className = "check-alert check-ok";
-            elNoise.textContent = `✅ Cách âm Phòng ngủ Ông Bà tốt: Hộc máy bơm cách cửa sổ S3 ${(distCm / 100).toFixed(2)}m.`;
+            elNoise.textContent = `✅ Giặt đêm êm tuyệt đối! Tháp Giặt Sấy cách cửa sổ S1B ${(distCm / 100).toFixed(2)}m; Cụm Bơm góc Nam cài Aqara tắt sau 20h30 (0 dB đêm).`;
           } else {
             elNoise.className = "check-alert check-err";
-            elNoise.textContent = `⚠️ Cảnh báo ồn: Máy bơm đang cách cửa sổ S3 Phòng ngủ Ông Bà chỉ ${(distCm / 100).toFixed(2)}m!`;
+            elNoise.textContent = `⚠️ Cảnh báo giặt muộn ồn: Tháp Giặt Sấy đang cách cửa sổ S1B Phòng ngủ Ông Bà chỉ ${(distCm / 100).toFixed(2)}m!`;
           }
         }
 
-        // 3. Floor Drain FD-DN80 overlap check
+        // 3. Manhole HG-1 overlap check (must stay clear of Filter Tank, Pump Box, Garden Planter & Kitchen!)
         const filter = blocks.find((item) => item.id === "filter");
         const fd = blocks.find((item) => item.id === "fd");
         const elDrain = document.getElementById("check-2d-drain");
-        if (filter && fd) {
-          const overlap = fd.x < filter.x + filter.w && fd.x + fd.w > filter.x && fd.y < filter.y + filter.h && fd.y + fd.h > filter.y;
+        if (fd) {
+          const blockers = blocks.filter((item) => item.id === "filter" || item.id === "pump" || item.id === "wetkitchen" || item.id === "garden");
+          const overlap = blockers.some((item) => fd.x < item.x + item.w && fd.x + fd.w > item.x && fd.y < item.y + item.h && fd.y + fd.h > item.y);
           if (!overlap) {
             elDrain.className = "check-alert check-ok";
-            elDrain.textContent = "✅ Thoát nước N-02 chuẩn: Phễu thu sàn FD-DN80 nằm lộ thiên ngoài đáy bể lọc.";
+            elDrain.textContent = "✅ Thoát nước N-02 chuẩn: Hố ga HG-1 (lọt lòng 50×50, phủ bì 72×72) đặt gọn góc Bắc, thu trục D110 tường Đông & phóng thẳng D200 ra đường.";
           } else {
             elDrain.className = "check-alert check-err";
-            elDrain.textContent = "⚠️ Bể lọc đang đè lên Phễu FD-DN80! Hãy kéo phễu FD ra ngoài mép bể 25–30cm.";
+            elDrain.textContent = "⚠️ Hố ga HG-1 đang bị Bể lọc/Hộc bơm/Bồn cây/Bếp đè lên! Hãy kéo HG-1 ra mặt sân thoáng.";
           }
         }
 
         // 4. Sliding Door D5 clearance check
         const elDoor = document.getElementById("check-2d-door");
-        const blocker = blocks.find((item) => item.id !== "fd" && item.x < 565 && item.x + item.w > 495 && item.y < 320 && item.y + item.h > 190);
+        const blocker = blocks.find((item) => item.id !== "fd" && item.id !== "planter" && item.x < 565 && item.x + item.w > 495 && item.y < 320 && item.y + item.h > 190);
         if (!blocker) {
           elDoor.className = "check-alert check-ok";
           elDoor.textContent = "✅ Cửa kính lùa D5 (từ Bếp chính bước ra Sân sau) hoàn toàn thông thoáng.";
@@ -2477,8 +2597,8 @@
         addBox(rootGroup, 4.95, 7.05, -0.07, 0.0, -0.90, 7.20, floorMatYard, false);
         // House Interior Floor Context (+0.045m relative to Backyard plinth toe-line, per KT-2.07 +0.050 vs +0.005)
         addBox(rootGroup, 0.0, 4.95, -0.04, 0.045, 0.0, 7.20, floorMatHouse, false);
-        // Black Granite Threshold Sill at Sliding Door D5 (steps down 3.5–4.5cm from Kitchen to Backyard)
-        addBox(rootGroup, 4.95, 5.13, 0.0, 0.046, 0.80, 2.55, mats.graniteBlack, true);
+        // Black Granite Threshold Sill at Sliding Door D5 (Z = 0.55..2.30m | 1,45–3,20m)
+        addBox(rootGroup, 4.95, 5.13, 0.0, 0.046, 0.55, 2.30, mats.graniteBlack, true);
 
         // North Boundary Wall (Y = 0..2.50m, Z = -1.08..-0.90m)
         addBox(rootGroup, -0.15, 7.23, 0.0, 2.50, -1.08, -0.90, mats.wallTile, true);
@@ -2506,44 +2626,47 @@
           addBox(rootGroup, 4.88, 5.12, 0.0, 3.25, -0.05, 0.20, mats.darkMetal, true);
           addBox(rootGroup, 4.88, 5.12, 0.0, 3.25, 3.02, 3.27, mats.darkMetal, true);
 
-          // Axis 4 East House Wall: Kitchen Door D5 (Z = 0.80..2.55m, Y = 0.03..2.40m)
-          addBox(rootGroup, 4.95, 5.10, 0.03, 3.25, 0.20, 0.80, hWallMat, true);
-          addBox(rootGroup, 4.95, 5.10, 2.40, 3.25, 0.80, 3.02, hWallMat, false);
-          addBox(rootGroup, 4.95, 5.10, 0.03, 2.40, 2.55, 3.02, hWallMat, true);
+          // Axis 4 East House Wall: Kitchen Door D5 (Z = 0.55..2.30m, Y = 0.03..2.40m)
+          addBox(rootGroup, 4.95, 5.10, 0.03, 3.25, 0.20, 0.55, hWallMat, true);
+          addBox(rootGroup, 4.95, 5.10, 2.40, 3.25, 0.55, 3.02, hWallMat, false);
+          addBox(rootGroup, 4.95, 5.10, 0.03, 2.40, 2.30, 3.02, hWallMat, true);
           // Sliding Glass Door D5 Frame + Animated Sliding Leaf
-          addBox(rootGroup, 4.97, 5.08, 0.03, 2.40, 0.80, 0.84, mats.darkMetal, false);
-          addBox(rootGroup, 4.97, 5.08, 0.03, 2.40, 2.51, 2.55, mats.darkMetal, false);
+          addBox(rootGroup, 4.97, 5.08, 0.03, 2.40, 0.55, 0.59, mats.darkMetal, false);
+          addBox(rootGroup, 4.97, 5.08, 0.03, 2.40, 2.26, 2.30, mats.darkMetal, false);
           const d5Span = 1.67;
           const d5Slide = animPct * (d5Span * 0.46);
-          addBox(rootGroup, 5.03, 5.06, 0.05, 2.38, 0.84, 0.84 + d5Span * 0.52, mats.polyRoof, true);
-          addBox(rootGroup, 4.99, 5.02, 0.05, 2.38, 0.84 + d5Span * 0.48 - d5Slide, 2.51 - d5Slide, mats.polyRoof, true);
+          addBox(rootGroup, 5.03, 5.06, 0.05, 2.38, 0.59, 0.59 + d5Span * 0.52, mats.polyRoof, true);
+          addBox(rootGroup, 4.99, 5.02, 0.05, 2.38, 0.59 + d5Span * 0.48 - d5Slide, 2.26 - d5Slide, mats.polyRoof, true);
 
           // Partition between Kitchen & Grandma's Bedroom (Z = 3.11..3.25m)
           addBox(rootGroup, 1.20, 4.95, 0.03, 1.55, 3.11, 3.24, mats.houseWallXray, false);
 
-          // Axis 4 Wall of Grandma's Bedroom with Window S3 (Z = 4.25..5.65m, Y = 0.90..2.20m)
-          addBox(rootGroup, 4.95, 5.10, 0.03, 3.25, 3.27, 4.25, hWallMat, true);
-          addBox(rootGroup, 4.95, 5.10, 0.03, 0.90, 4.25, 5.65, hWallMat, false);
-          addBox(rootGroup, 4.95, 5.10, 2.20, 3.25, 4.25, 5.65, hWallMat, false);
-          addBox(rootGroup, 4.95, 5.10, 0.03, 3.25, 5.65, 7.20, hWallMat, true);
-          // Window S3 Frame (highlighted warm brass/amber)
-          addBox(rootGroup, 4.98, 5.07, 0.90, 2.20, 4.25, 5.65, mats.polyRoof, true);
-          addFloorSign(rootGroup, 2.65, 4.80, 0.045, 4.45, 5.35, "PHÒNG NGỦ ÔNG BÀ", "Cửa sổ S3 nhìn ra Bồn cây xanh", "#451a03", "#f59e0b");
+          // Axis 4 Wall of Grandma's Bedroom with Window S1B/S3 (Z = 3.65..5.85m, Y = 0.90..2.20m)
+          addBox(rootGroup, 4.95, 5.10, 0.03, 3.25, 3.27, 3.65, hWallMat, true);
+          addBox(rootGroup, 4.95, 5.10, 0.03, 0.90, 3.65, 5.85, hWallMat, false);
+          addBox(rootGroup, 4.95, 5.10, 2.20, 3.25, 3.65, 5.85, hWallMat, false);
+          addBox(rootGroup, 4.95, 5.10, 0.03, 3.25, 5.85, 7.20, hWallMat, true);
+          // Window S1B Frame (highlighted warm brass/amber)
+          addBox(rootGroup, 4.98, 5.07, 0.90, 2.20, 3.65, 5.85, mats.polyRoof, true);
+          addFloorSign(rootGroup, 2.65, 4.80, 0.045, 4.30, 5.20, "PHÒNG NGỦ ÔNG BÀ", "Cửa sổ S1B nhìn ra Vườn 2,64m", "#451a03", "#f59e0b");
           addFloorSign(rootGroup, 1.85, 4.65, 0.045, 1.15, 2.05, "KHỐI BẾP CHÍNH + ĐẢO KT-2.02", "Bước qua Cửa lùa D5 ra Bếp ướt", "#0f172a", "#38bdf8");
         }
 
-        // Underground Water Tank (BỂ NƯỚC NGẦM 3,5m³ DÀNH RIÊNG CHỜ NƯỚC SẠCH 100% under Staircase at X = 0.55..2.15m, Y = -1.25..-0.08m, Z = 3.25..4.85m)
+        // Underground Water Tank (3.5m³): EMPTY/DRY in GĐ1 (pumps2), FILLED + IN-TANK SUBMERSIBLE PUMP in GĐ2 (pumps3)!
         const gUnderTank = new THREE.Group();
         addBox(gUnderTank, 0.55, 2.15, -1.25, -0.08, 3.25, 4.85, mats.glassCutaway, true);
-        addBox(gUnderTank, 0.60, 2.10, -1.20, -0.32, 3.30, 4.80, mats.waterClean, false);
-        addFloorSign(gUnderTank, 0.48, 2.22, 0.05, 3.55, 4.45, "💧 BỂ NGẦM 3,5m³ (CHỜ NƯỚC SẠCH)", "0% Nước giếng • Bơm lên Bồn nhỏ + Van chỉnh cấp", "#083344", "#06b6d4");
-        // Dedicated Municipal Tap Water Inlet (PPR D32 + Van K_Sạch): Stainless Lever Float Ball + 24V Dry-Run Float Switch
-        const elecFloat = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.11, 14), mats.pipeDrain);
-        elecFloat.position.set(1.55, -0.92, 3.85);
-        gUnderTank.add(elecFloat);
+        if (is3Pumps) {
+          addBox(gUnderTank, 0.60, 2.10, -1.20, -0.32, 3.30, 4.80, mats.waterClean, false);
+          const subPump = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.34, 20), mats.inox);
+          subPump.position.set(1.45, -0.96, 4.20);
+          gUnderTank.add(subPump);
+          addFloorSign(gUnderTank, 0.48, 2.22, 0.05, 3.55, 4.45, "💧 BỂ NGẦM 3,5m³ (GĐ2)", "Bơm chìm Inox bên trong bể • RCBO 10mA", "#083344", "#06b6d4");
+        } else {
+          addFloorSign(gUnderTank, 0.48, 2.22, 0.05, 3.55, 4.45, "BỂ NGẦM 3,5m³ (KHÔ TRỐNG)", "GĐ1: Bắc cầu 2 Rắc-co ~50cm ➔ CK1-D25", "#1e293b", "#facc15");
+        }
         const floatBall2 = new THREE.Mesh(new THREE.SphereGeometry(0.080, 16, 16), mats.inox);
-        floatBall2.position.set(0.82, -0.30, 4.42);
-        gUnderTank.add(floatBall2);
+        floatBall2.position.set(1.88, -0.30, 4.48);
+        if (is3Pumps) gUnderTank.add(floatBall2);
         rootGroup.add(gUnderTank);
 
         // Borehole Wellhead GK in North 0.90m Side Passageway (X = 0.75m, Z = -0.45m)
@@ -2556,217 +2679,102 @@
         addFloorSign(rootGroup, 0.20, 1.45, 0.015, -0.86, -0.06, "GIẾNG KHOAN (GK)", "Đường luồng 0,9m", "#1e3a8a", "#60a5fa");
 
         // =====================================================================
-        // 3. ROTATED 2-TIER MASONRY FILTER TANK (ÉP TƯỜNG BẮC 1,05 × 0,68m) + HỐ GA HG-1 + 02 COMPOSITE + BIGBLUE 20" + PUMP BOX
+        // 3. SPLIT-PUMP 2-PHASE BACKYARD LAYOUT (Z = -0.90 .. +7.20m):
+        //    [GĐ1] 0,00–0,45m (Z=-0.90..-0.45): Hộc đơn Bơm 1 (East) + HG-1 (West, straight D200!)
+        //    [GĐ2] 0,48–1,28m (Z=-0.42..+0.38): Tháp Giặt + Sấy Tầng 1 (6,7m from Bedroom S1B!)
+        //    [GĐ2] 1,35–3,35m (Z=+0.45..+2.45): Bếp đảo chiều 4 ô (Từ 40 → Gas +75 55 → Chặt 50 → Chậu 55)
+        //    [GĐ2] 3,38–4,58m (Z=+2.48..+3.68): Ô Sân Rửa âm -3cm (1,20×1,15m, lối khô 71cm)
+        //    [GĐ2] 4,60–7,24m (Z=+3.70..+6.34): Vườn cây xanh 2,64m + Lam WPC (+56cm trọn cửa sổ S1B!)
+        //    [GĐ1] 7,26–8,10m (Z=+6.36..+7.20): Vách kính mờ + Khe Tây 90×82 (2 Cột +1,56m + Bơm 2 hở 8cm) + Bể lọc 96×82 bậc Bắc
         // =====================================================================
-        const fx0 = 6.00;
-        const fxTier2Start = 6.28; // Lower Step-down access ledge (28cm, X = 6.00..6.28m) + Upper Tier 2 (77cm, X = 6.28..7.05m)
-        const fx1 = 7.05;
-        const fz0 = -0.90;
-        const fz1 = -0.22; // Only 0.68m North->South against North Wall!
 
-        // Concrete structural pad (+0.05m)
-        addBox(rootGroup, fx0 - 0.03, fx1, 0.0, 0.05, fz0, fz1 + 0.03, mats.graniteGrey, true);
+        // --- 3A-0. [GĐ1] NORTH-EAST SINGLE ACOUSTIC ENCLOSURE FOR BƠM 1 (0,00–0,45m | Z=-0.90..-0.45m) + HG-1 ---
+        addBox(rootGroup, 6.60, 7.05, 0.0, 0.10, -0.90, -0.45, mats.graniteBlack, true);
+        addBox(rootGroup, 6.60, 7.05, 0.10, 0.44, -0.90, -0.86, mats.graniteGrey, true);
+        addBox(rootGroup, 6.60, 7.05, 0.10, 0.44, -0.49, -0.45, mats.graniteGrey, true);
+        addBox(rootGroup, 6.58, 7.05, 0.44, 0.48, -0.90, -0.44, mats.graniteBlack, true);
+        const pump1North = new THREE.Mesh(new THREE.CylinderGeometry(0.080, 0.080, 0.24, 18), mats.pipeRaw);
+        pump1North.rotation.z = Math.PI / 2;
+        pump1North.position.set(6.80, 0.22, -0.68);
+        rootGroup.add(pump1North);
+        const p1Door = new THREE.Group();
+        p1Door.position.set(6.60, 0.105, -0.86);
+        p1Door.rotation.y = -animPct * 1.40;
+        addBox(p1Door, -0.015, 0.015, 0.0, 0.33, 0.0, 0.37, mats.inox, true);
+        rootGroup.add(p1Door);
 
-        // --- TIER 1 (BOTTOM CHAMBER: CLEAN WATER STORAGE ~330L, Y = 0.05..0.88m, X = 6.00..7.05m) ---
-        addBox(rootGroup, fx0, fx1, 0.05, 0.88, fz0, fz0 + 0.08, mats.graniteGrey, true); // Tier 1 North wall
-        addBox(rootGroup, fx0, fx1, 0.05, 0.88, fz1 - 0.08, fz1, mats.graniteGrey, true); // Tier 1 South wall (Z = -0.22m)
-        addBox(rootGroup, fx1 - 0.08, fx1, 0.05, 0.88, fz0 + 0.08, fz1 - 0.08, mats.graniteGrey, true); // Tier 1 East wall
-        // Tier 1 South face cutaway glass window (Y = 0.14..0.78m)
-        addBox(rootGroup, fx0, fx0 + 0.07, 0.05, 0.88, fz0 + 0.08, fz1 - 0.08, mats.glassCutaway, true);
-        addBox(rootGroup, fx0 + 0.06, fx1 - 0.08, 0.08, 0.76, fz0 + 0.08, fz1 - 0.08, mats.waterClean, false);
+        // Flush Manhole HG-1 (50x50cm) cleanly placed at North Corridor Mouth (X=5.32..5.82, Z=-0.73..-0.23) — 100% STRAIGHT onto D200!
+        const hg1X = 5.57;
+        const hg1Z = -0.48;
+        addBox(rootGroup, hg1X - 0.25, hg1X + 0.25, 0.006, 0.016, hg1Z - 0.25, hg1Z + 0.25, mats.inox, true);
+        addBox(rootGroup, hg1X - 0.22, hg1X + 0.22, 0.014, 0.018, hg1Z - 0.22, hg1Z + 0.22, mats.graniteGrey, false);
 
-        // Brass Courtyard Wash Tap D21 on West face of Tier 1
-        addPipePolyline(rootGroup, [[fx0 + 0.04, 0.38, -0.55], [fx0 - 0.08, 0.38, -0.55], [fx0 - 0.08, 0.32, -0.55]], 0.013, mats.brass);
-        // 24V Float Switch P1 + Brass Suction Foot Valve under the 28cm Stepped Hatch #2 (X = 6.14m)
-        const ch2FloatP1 = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.09, 14), mats.pipeDrain);
-        ch2FloatP1.position.set(6.14, 0.68, -0.52);
-        rootGroup.add(ch2FloatP1);
-        const ch2FootValve = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.08, 14), mats.brass);
-        ch2FootValve.position.set(6.55, 0.19, -0.35);
-        rootGroup.add(ch2FootValve);
+        // --- 3A-1. [GĐ2] THÁP GIẶT + SẤY TẦNG 1 (0,48–1,28m | Z = -0.42..+0.38m) ---
+        const ldZ0 = -0.42;
+        const ldZ1 = 0.38;
+        const ldMid = (ldZ0 + ldZ1) / 2;
+        addBox(rootGroup, 6.40, 7.05, 0.0, 0.09, ldZ0, ldZ1, mats.graniteBlack, true);
+        addBox(rootGroup, 6.41, 7.04, 0.09, 0.94, ldZ0 + 0.03, ldZ1 - 0.03, mats.applianceWhite, true);
+        addBox(rootGroup, 6.41, 7.04, 0.96, 1.81, ldZ0 + 0.03, ldZ1 - 0.03, mats.applianceWhite, true);
+        const drumGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.035, 24);
+        drumGeo.rotateZ(Math.PI / 2);
+        const drumW = new THREE.Mesh(drumGeo, mats.graniteBlack);
+        drumW.position.set(6.40, 0.51, ldMid);
+        rootGroup.add(drumW);
+        const drumD = new THREE.Mesh(drumGeo, mats.graniteBlack);
+        drumD.position.set(6.40, 1.38, ldMid);
+        rootGroup.add(drumD);
+        addBox(rootGroup, 6.40, 7.05, 0.01, 1.85, ldZ1 + 0.01, ldZ1 + 0.03, mats.polyRoof, true);
 
-        // --- INTERMEDIATE 8CM REINFORCED CONCRETE SLAB AT +0.88m (X = 6.28..7.05m) & STEPPED LEDGE (X = 6.00..6.28m) ---
-        addBox(rootGroup, fxTier2Start, fx1, 0.86, 0.94, fz0, fz1, mats.darkMetal, true);
-        addBox(rootGroup, fx0, fxTier2Start, 0.85, 0.89, fz0, fz1, mats.graniteBlack, true);
-
-        // --- TIER 2 (UPPER CHAMBER: 4-LAYER GRAVITY FILTER, Y = 0.94..1.80m, X = 6.28..7.05m) ---
-        addBox(rootGroup, fxTier2Start, fx1, 0.94, 1.80, fz0, fz0 + 0.08, mats.graniteGrey, true);
-        addBox(rootGroup, fx1 - 0.08, fx1, 0.94, 1.80, fz0 + 0.08, fz1 - 0.08, mats.graniteGrey, true);
-        addBox(rootGroup, fxTier2Start, fxTier2Start + 0.07, 0.94, 1.80, fz0 + 0.08, fz1 - 0.08, mats.graniteGrey, true);
-        addBox(rootGroup, fxTier2Start + 0.07, fx1 - 0.08, 0.94, 1.00, fz1 - 0.07, fz1, mats.graniteGrey, true);
-        addBox(rootGroup, fxTier2Start + 0.07, fx1 - 0.08, 1.70, 1.80, fz1 - 0.07, fz1, mats.graniteGrey, true);
-        addBox(rootGroup, fxTier2Start + 0.07, fx1 - 0.08, 1.00, 1.70, fz1 - 0.05, fz1 - 0.02, mats.glassCutaway, true);
-
-        // Tier 2 Media Layers
-        addBox(rootGroup, fxTier2Start + 0.06, fx1 - 0.08, 0.94, 1.05, fz0 + 0.08, fz1 - 0.07, mats.layerGravel, false);
-        addBox(rootGroup, fxTier2Start + 0.06, fx1 - 0.08, 1.05, 1.25, fz0 + 0.08, fz1 - 0.07, mats.layerCarbon, false);
-        addBox(rootGroup, fxTier2Start + 0.06, fx1 - 0.08, 1.25, 1.53, fz0 + 0.08, fz1 - 0.07, mats.layerSand, false);
-        addBox(rootGroup, fxTier2Start + 0.06, fx1 - 0.08, 1.53, 1.66, fz0 + 0.08, fz1 - 0.07, mats.waterClean, false);
-
-        // Perforated Blue PPR Rain-Spray Aerator Bar at Y = 2.02m
-        addPipePolyline(rootGroup, [[fxTier2Start + 0.12, 2.02, fz0 + 0.12], [fx1 - 0.14, 2.02, fz1 - 0.12]], 0.020, mats.pipeRaw);
-        addPipePolyline(rootGroup, [[fxTier2Start + 0.12, 2.02, fz1 - 0.12], [fx1 - 0.14, 2.02, fz0 + 0.12]], 0.020, mats.pipeRaw);
-
-        // 02 Independent Hinged Inox 304 Lids (Lid 1 top of Tier 2 + Lid 2 on 28cm Stepped Ledge facing West!)
-        const lid1 = new THREE.Group();
-        lid1.position.set(fx1 - 0.03, 1.805, (fz0 + fz1) / 2);
-        lid1.rotation.z = -animPct * 1.25;
-        addBox(lid1, -(fx1 - fxTier2Start - 0.02), 0.02, 0.0, 0.026, -(fz1 - fz0) / 2, (fz1 - fz0) / 2, mats.inox, true);
-        rootGroup.add(lid1);
-
-        const lid2 = new THREE.Group();
-        lid2.position.set(fxTier2Start - 0.02, 0.895, (fz0 + fz1) / 2);
-        lid2.rotation.z = -animPct * 1.15;
-        addBox(lid2, -(fxTier2Start - fx0 - 0.02), 0.02, 0.0, 0.024, -(fz1 - fz0 - 0.04) / 2, (fz1 - fz0 - 0.04) / 2, mats.inox, true);
-        rootGroup.add(lid2);
-
-        // MANHOLE HG-1 (500x500mm Stainless Flush Tile-In Cover) cleanly placed at NE North Junction (X=5.28..5.78, Z=-0.76..-0.26)
-        addBox(rootGroup, 5.28, 5.78, 0.008, 0.020, -0.76, -0.26, mats.inox, true);
-        addBox(rootGroup, 5.31, 5.75, 0.018, 0.022, -0.73, -0.29, mats.graniteGrey, false);
-
-        // 02 FRP Composite Columns + BigBlue 20" (shifted 37cm North: Z = -0.20 .. +0.38m)
-        const compZ1 = -0.06;
-        const compZ2 = 0.20;
-        const bbZ = 0.36;
-        addBox(rootGroup, 6.70, 7.05, 0.0, 0.10, compZ1 - 0.12, compZ2 + 0.16, mats.graniteBlack, true);
-        addCompositeColumn(rootGroup, 6.90, compZ1, 0.10);
-        addCompositeColumn(rootGroup, 6.90, compZ2, 0.10);
-
-        // Wall-Mounted BigBlue 20" Fine Filter Cartridge (1-5 micron PP)
-        const bbGroup = new THREE.Group();
-        bbGroup.position.set(6.91, 0.88, bbZ);
-        const bbBody = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.078, 0.44, 22), mats.bigBlueBody);
-        bbBody.position.y = 0.22;
-        bbGroup.add(bbBody);
-        const bbCap = new THREE.Mesh(new THREE.CylinderGeometry(0.090, 0.090, 0.08, 22), mats.graniteBlack);
-        bbCap.position.y = 0.46;
-        bbGroup.add(bbCap);
-        addBox(bbGroup, 0.02, 0.14, 0.48, 0.51, -0.06, 0.06, mats.inox, true);
-        rootGroup.add(bbGroup);
-
-        // Sound-Insulated Granite Pump Box (Z = 0.42..1.07m | 1.27m for 3 pumps) -> suction pipe from Tier 1 is ONLY ~0.60m!
-        const pz0 = 0.42;
-        const pz1 = is3Pumps ? 1.27 : 1.07;
-        const p1Z = is3Pumps ? (pz0 + 0.16) : (pz0 + 0.18);
-        const p2Z = is3Pumps ? (pz0 + 0.43) : (pz1 - 0.18);
-        const p3Z = is3Pumps ? (pz1 - 0.16) : p2Z;
-
-        // Raised +10cm Black Granite-clad concrete plinth (+0.105 cos, +5.5cm ABOVE cos nhà +0.050!)
-        addBox(rootGroup, 6.45, 7.05, 0.0, 0.10, pz0, pz1, mats.graniteBlack, true);
-        // Side & top granite enclosure (Y = 0.10..0.72m)
-        addBox(rootGroup, 6.45, 7.05, 0.10, 0.68, pz0, pz0 + 0.05, mats.graniteGrey, true);
-        addBox(rootGroup, 6.45, 7.05, 0.10, 0.68, pz1 - 0.05, pz1, mats.graniteGrey, true);
-        addBox(rootGroup, 6.43, 7.05, 0.68, 0.72, pz0 - 0.02, pz1 + 0.02, mats.graniteBlack, true);
-
-        // Pump 1 (Borehole -> Sand Filter, Blue)
-        addBox(rootGroup, 6.56, 6.96, 0.10, 0.118, p1Z - 0.09, p1Z + 0.09, mats.darkMetal, false);
-        const pump1Body = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.27, 18), mats.pipeRaw);
-        pump1Body.rotation.z = Math.PI / 2;
-        pump1Body.position.set(6.76, 0.222, p1Z);
-        rootGroup.add(pump1Body);
-
-        if (!is3Pumps) {
-          // Chế độ 1 (Hiện tại — 02 Bơm): Pump 2 (550W Inox, Emerald) sucks Tier 1 -> pushes through 2 Composite + BigBlue -> STRAIGHT UP TO MAIN ROOF TANK #1!
-          addBox(rootGroup, 6.56, 6.96, 0.10, 0.118, p2Z - 0.10, p2Z + 0.10, mats.darkMetal, false);
-          const pump2Body = new THREE.Mesh(new THREE.CylinderGeometry(0.086, 0.086, 0.28, 18), mats.pipeClean);
-          pump2Body.rotation.z = Math.PI / 2;
-          pump2Body.position.set(6.76, 0.225, p2Z);
-          rootGroup.add(pump2Body);
-
-          // Pre-laid capped suction stub + Van V_Chuyển from Underground Tank (for future clean water)
-          addBox(rootGroup, 6.48, 6.55, 0.13, 0.20, p2Z + 0.04, p2Z + 0.11, mats.brass, true);
-          addBox(rootGroup, 6.46, 6.57, 0.20, 0.225, p2Z + 0.05, p2Z + 0.10, mats.pipeTapWater, false);
-        } else {
-          // Chế độ 2 (Khi có Nước sạch): Pump 2 (550W Inox -> 2 Composite -> Main Roof Tank #1) + Pump 3 (Clean Water Pump -> Underground Tank -> Small Roof Tank #2 + Van Chỉnh Cấp)
-          addBox(rootGroup, 6.56, 6.96, 0.10, 0.118, p2Z - 0.09, p2Z + 0.09, mats.darkMetal, false);
-          const pump2Body = new THREE.Mesh(new THREE.CylinderGeometry(0.084, 0.084, 0.27, 18), mats.pipeClean);
-          pump2Body.rotation.z = Math.PI / 2;
-          pump2Body.position.set(6.76, 0.222, p2Z);
-          rootGroup.add(pump2Body);
-
-          // Dedicated Clean Water Pump (250-370W, Cyan) sucking Clean Underground Tank -> Small Roof Tank #2 (500-700L)
-          addBox(rootGroup, 6.56, 6.96, 0.10, 0.118, p3Z - 0.09, p3Z + 0.09, mats.darkMetal, false);
-          const pump3Body = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.26, 18), mats.pipeTapWater);
-          pump3Body.rotation.z = Math.PI / 2;
-          pump3Body.position.set(6.76, 0.220, p3Z);
-          rootGroup.add(pump3Body);
-        }
-
-        // Animated Hinged Louvered Inox Doors on Pump Box
-        const pDoorSpan = (pz1 - pz0 - 0.10) / 2;
-        const pDoorAng = animPct * 1.45;
-        const pDoorL = new THREE.Group();
-        pDoorL.position.set(6.46, 0.105, pz0 + 0.05);
-        pDoorL.rotation.y = -pDoorAng;
-        addBox(pDoorL, -0.015, 0.015, 0.0, 0.56, 0.0, pDoorSpan, mats.inox, true);
-        rootGroup.add(pDoorL);
-
-        const pDoorR = new THREE.Group();
-        pDoorR.position.set(6.46, 0.105, pz1 - 0.05);
-        pDoorR.rotation.y = pDoorAng;
-        addBox(pDoorR, -0.015, 0.015, 0.0, 0.56, -pDoorSpan, 0.0, mats.inox, true);
-        rootGroup.add(pDoorR);
-
-        // =====================================================================
-        // 4. STEPPED CONCRETE AUXILIARY KITCHEN (2.40m: SINK + CHOPPING + STEPPED-DOWN SEMI-INDUSTRIAL GAS 75cm + INDUCTION) + 5.2m² WASH YARD + SE CORNER WASHER/DRYER
-        // =====================================================================
-        const wkZ0 = is3Pumps ? 1.32 : 1.12;
-        const wkZ1 = wkZ0 + 2.40;
+        // --- 3B. [GĐ2] REVERSED 4-BAY 2.00M CONCRETE AUXILIARY KITCHEN (1,35–3,35m | Z = +0.45..+2.45m: Từ 40 -> Gas +75 55 -> Chặt 50 -> Chậu 55) ---
+        const wkZ0 = 0.45;
+        const wkZ1 = 2.45;
         const pierT = 0.11;
-        const bay1Z1 = wkZ0 + 0.70;              // Bay 1: Giant Single Sink (70cm, +83cm)
-        const bay2Z1 = bay1Z1 + 0.70;            // Bay 2: Solid Chopping Zone (70cm, +83cm)
-        const bay3aZ1 = bay2Z1 + 0.55;           // Bay 3A: Stepped-down +75cm Semi-Industrial Gas (55cm) + Stainless Hood! (Bay 3B = Induction 45cm, +83cm)
+        const bayIndZ1 = wkZ0 + 0.40;       // +0.85m: Bay 1 — Dedicated Single Induction 2.2kW (40cm, Dry-North right outside D5!)
+        const bayGasZ1 = bayIndZ1 + 0.55;   // +1.40m: Bay 2 — Stepped-Down +75cm Semi-Industrial Gas + Hood venting Z-louver!
+        const bayChopZ1 = bayGasZ1 + 0.50;  // +1.90m: Bay 3 — Solid Chopping Counter (50cm) -> Bay 4 = Standing Sink (55cm, +1.90..+2.45m)
 
         // +8cm Black Granite Plinth
         addBox(rootGroup, 6.50, 7.05, 0.0, 0.08, wkZ0, wkZ1, mats.graniteBlack, true);
 
-        // 04 Solid 110mm Brick Piers tiled in clean glossy ceramic + Tiled back wall
+        // 05 Solid 110mm Brick Piers tiled in glossy ceramic + Tiled back wall
         addBox(rootGroup, 6.46, 7.05, 0.08, 0.75, wkZ0, wkZ0 + pierT, mats.applianceWhite, true);
-        addBox(rootGroup, 6.46, 7.05, 0.08, 0.75, bay1Z1 - pierT / 2, bay1Z1 + pierT / 2, mats.applianceWhite, true);
-        addBox(rootGroup, 6.46, 7.05, 0.08, 0.67, bay2Z1 - pierT / 2, bay2Z1 + pierT / 2, mats.applianceWhite, true);
-        addBox(rootGroup, 6.46, 7.05, 0.08, 0.67, bay3aZ1 - pierT / 2, bay3aZ1 + pierT / 2, mats.applianceWhite, true);
+        addBox(rootGroup, 6.46, 7.05, 0.08, 0.67, bayIndZ1 - pierT / 2, bayIndZ1 + pierT / 2, mats.applianceWhite, true);
+        addBox(rootGroup, 6.46, 7.05, 0.08, 0.67, bayGasZ1 - pierT / 2, bayGasZ1 + pierT / 2, mats.applianceWhite, true);
+        addBox(rootGroup, 6.46, 7.05, 0.08, 0.75, bayChopZ1 - pierT / 2, bayChopZ1 + pierT / 2, mats.applianceWhite, true);
         addBox(rootGroup, 6.46, 7.05, 0.08, 0.75, wkZ1 - pierT, wkZ1, mats.applianceWhite, true);
         addBox(rootGroup, 7.01, 7.05, 0.08, 0.75, wkZ0 + pierT, wkZ1 - pierT, mats.applianceWhite, false);
 
-        // Bay 2 Mid-height Cast Concrete Shelf (+0.42m)
-        addBox(rootGroup, 6.50, 7.03, 0.40, 0.44, bay1Z1 + pierT / 2, bay2Z1 - pierT / 2, mats.graniteGrey, true);
-        const potBay2 = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.18, 20), mats.inox);
-        potBay2.position.set(6.75, 0.53, (bay1Z1 + bay2Z1) / 2);
-        rootGroup.add(potBay2);
+        // Bay 3 (Chopping) Mid-height Cast Concrete Shelf (+0.42m)
+        addBox(rootGroup, 6.50, 7.03, 0.40, 0.44, bayGasZ1 + pierT / 2, bayChopZ1 - pierT / 2, mats.graniteGrey, true);
+        const potBay3 = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.12, 0.17, 20), mats.inox);
+        potBay3.position.set(6.75, 0.525, (bayGasZ1 + bayChopZ1) / 2);
+        rootGroup.add(potBay3);
 
-        // Top Concrete Slab + Granite on Bay 1, Bay 2, and Bay 3B (+0.83m)
-        addBox(rootGroup, 6.45, 7.05, 0.75, 0.82, wkZ0, bay2Z1, mats.graniteGrey, true);
-        addBox(rootGroup, 6.43, 7.05, 0.82, 0.845, wkZ0, bay2Z1, mats.graniteBlack, true);
-        addBox(rootGroup, 6.45, 7.05, 0.75, 0.82, bay3aZ1, wkZ1, mats.graniteGrey, true);
-        addBox(rootGroup, 6.43, 7.05, 0.82, 0.845, bay3aZ1, wkZ1, mats.graniteBlack, true);
+        // Top Concrete Slab + Black Granite on Bay 1 (Induction), Bay 3 (Chopping) & Bay 4 (Sink) (+0.83m)
+        addBox(rootGroup, 6.45, 7.05, 0.75, 0.82, wkZ0, bayIndZ1, mats.graniteGrey, true);
+        addBox(rootGroup, 6.43, 7.05, 0.82, 0.845, wkZ0, bayIndZ1, mats.graniteBlack, true);
+        addBox(rootGroup, 6.45, 7.05, 0.75, 0.82, bayGasZ1, wkZ1, mats.graniteGrey, true);
+        addBox(rootGroup, 6.43, 7.05, 0.82, 0.845, bayGasZ1, wkZ1, mats.graniteBlack, true);
 
-        // STEPPED-DOWN BAY 3A (+0.75m, lined with Brushed 304 Inox Tray -> 0% stone thermal cracking!)
-        addBox(rootGroup, 6.45, 7.05, 0.67, 0.745, bay2Z1, bay3aZ1, mats.graniteGrey, true);
-        addBox(rootGroup, 6.44, 7.05, 0.745, 0.76, bay2Z1, bay3aZ1, mats.inox, true);
-        // Glossy tiled backsplash + Brushed 304 Stainless Heat Splashback behind Semi-Industrial Gas up to Range Hood
-        addBox(rootGroup, 7.03, 7.05, 0.845, 1.32, wkZ0, bay2Z1, mats.graniteGrey, false);
-        addBox(rootGroup, 7.03, 7.05, 0.845, 1.32, bay3aZ1, wkZ1, mats.graniteGrey, false);
-        addBox(rootGroup, 7.02, 7.05, 0.76, 1.75, bay2Z1, bay3aZ1, mats.inox, true);
+        // STEPPED-DOWN BAY 2 (+0.75m, Brushed 304 Inox Tray -> 0% stone cracking!)
+        addBox(rootGroup, 6.45, 7.05, 0.67, 0.745, bayIndZ1, bayGasZ1, mats.graniteGrey, true);
+        addBox(rootGroup, 6.44, 7.05, 0.745, 0.76, bayIndZ1, bayGasZ1, mats.inox, true);
 
-        // ZONE 1: Single Sink + Siphon
-        const sinkZ0 = wkZ0 + 0.11, sinkZ1 = bay1Z1 - 0.05, sinkMid = (sinkZ0 + sinkZ1) / 2;
-        addBox(rootGroup, 6.50, 6.97, 0.842, 0.86, sinkZ0, sinkZ1, mats.inox, true);
-        addBox(rootGroup, 6.54, 6.93, 0.86, 0.866, sinkZ0 + 0.04, sinkZ1 - 0.04, mats.darkMetal, false);
-        addPipePolyline(rootGroup, [[6.96, 0.85, sinkMid], [6.96, 1.20, sinkMid], [6.76, 1.20, sinkMid], [6.76, 1.11, sinkMid]], 0.014, mats.inox);
-        addBox(rootGroup, 6.68, 6.80, 0.54, 0.75, sinkMid - 0.05, sinkMid + 0.05, mats.inox, true);
-        addPipePolyline(rootGroup, [[6.74, 0.54, sinkMid], [6.74, 0.36, sinkMid], [6.99, 0.36, sinkMid], [6.99, 0.08, sinkMid]], 0.022, mats.pipeDrain);
+        // Backsplash + Brushed 304 Stainless Heat Splashback behind Semi-Industrial Gas up to Hood
+        addBox(rootGroup, 7.03, 7.05, 0.845, 1.32, wkZ0, bayIndZ1, mats.graniteGrey, false);
+        addBox(rootGroup, 7.03, 7.05, 0.845, 1.32, bayGasZ1, wkZ1, mats.graniteGrey, false);
+        addBox(rootGroup, 7.02, 7.05, 0.76, 1.75, bayIndZ1, bayGasZ1, mats.inox, true);
 
-        // ZONE 2: Chopping Zone (Thick Ironwood Block + Cleaver)
-        const chopZMid = (bay1Z1 + bay2Z1) / 2;
-        const chopBoard = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.048, 28), mats.walnutSlats);
-        chopBoard.position.set(6.73, 0.869, chopZMid);
-        chopBoard.castShadow = true;
-        rootGroup.add(chopBoard);
-        addBox(rootGroup, 6.62, 6.78, 0.893, 0.902, chopZMid + 0.02, chopZMid + 0.10, mats.inox, true);
-        addBox(rootGroup, 6.54, 6.62, 0.892, 0.906, chopZMid + 0.045, chopZMid + 0.075, mats.walnutSlats, false);
+        // BAY 1: Dedicated Built-in Single Induction Cooktop 2.2kW (40cm)
+        const indZ0 = wkZ0 + 0.06, indZ1 = bayIndZ1 - 0.06;
+        addBox(rootGroup, 6.51, 6.94, 0.845, 0.865, indZ0, indZ1, mats.graniteBlack, true);
+        const indRing = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.005, 24), mats.ledRed);
+        indRing.position.set(6.72, 0.867, (indZ0 + indZ1) / 2);
+        rootGroup.add(indRing);
 
-        // ZONE 3A (Stepped down +75cm): Semi-Industrial Cast-Iron Gas Stove (6-8kW Blue Flame) + Inox Canopy Hood venting out Z-Louver!
-        const gasZ0 = bay2Z1 + 0.06, gasZ1 = bay3aZ1 - 0.06, gasZMid = (gasZ0 + gasZ1) / 2;
+        // BAY 2 (Stepped down +75cm): Semi-Industrial Cast-Iron Gas Stove + Canopy Hood + 12kg LPG below!
+        const gasZ0 = bayIndZ1 + 0.05, gasZ1 = bayGasZ1 - 0.05, gasZMid = (gasZ0 + gasZ1) / 2;
         addBox(rootGroup, 6.50, 6.95, 0.76, 0.84, gasZ0, gasZ1, mats.inox, true);
         addBox(rootGroup, 6.52, 6.93, 0.84, 0.86, gasZ0 + 0.02, gasZ1 - 0.02, mats.darkMetal, true);
         const gasTrivet = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.135, 0.028, 20), mats.darkMetal);
@@ -2775,278 +2783,284 @@
         const gasFlame = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.078, 0.035, 20), mats.pipeTapWater);
         gasFlame.position.set(6.72, 0.892, gasZMid);
         rootGroup.add(gasFlame);
-        // Canopy Range Hood + Exhaust Duct above Semi-Industrial Gas -> venting out Z-Louver!
-        addBox(rootGroup, 6.48, 7.05, 1.75, 1.88, bay2Z1 - 0.02, bay3aZ1 + 0.02, mats.inox, true);
+        addBox(rootGroup, 6.48, 7.05, 1.75, 1.88, bayIndZ1 - 0.02, bayGasZ1 + 0.02, mats.inox, true);
         addPipePolyline(rootGroup, [[6.80, 1.88, gasZMid], [6.80, 2.76, gasZMid], [7.08, 2.76, gasZMid]], 0.095, mats.inox);
 
-        // ZONE 3B (+83cm right side): Single Induction Cooktop + Ventilated 12kg LPG Cylinder underneath Bay 3
-        const indZ0 = bay3aZ1 + 0.05, indZ1 = wkZ1 - 0.10;
-        addBox(rootGroup, 6.51, 6.94, 0.845, 0.865, indZ0, indZ1, mats.graniteBlack, true);
-        const indRing = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.005, 24), mats.ledRed);
-        indRing.position.set(6.72, 0.867, (indZ0 + indZ1) / 2);
-        rootGroup.add(indRing);
-
-        const lpgZ = gasZMid;
         const lpgBody = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.42, 24), mats.compositeBlue);
-        lpgBody.position.set(6.75, 0.29, lpgZ);
+        lpgBody.position.set(6.75, 0.29, gasZMid);
         rootGroup.add(lpgBody);
         const lpgDome = new THREE.Mesh(new THREE.SphereGeometry(0.145, 20, 12), mats.compositeBlue);
-        lpgDome.position.set(6.75, 0.48, lpgZ);
+        lpgDome.position.set(6.75, 0.48, gasZMid);
         rootGroup.add(lpgDome);
         const lpgValve = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.055, 14), mats.brass);
-        lpgValve.position.set(6.75, 0.62, lpgZ);
+        lpgValve.position.set(6.75, 0.62, gasZMid);
         rootGroup.add(lpgValve);
-        addPipePolyline(rootGroup, [[6.75, 0.63, lpgZ], [6.97, 0.63, lpgZ], [6.97, 0.79, lpgZ], [6.88, 0.79, gasZMid]], 0.011, mats.pipeDrain);
+        addPipePolyline(rootGroup, [[6.75, 0.63, gasZMid], [6.97, 0.63, gasZMid], [6.97, 0.79, gasZMid], [6.88, 0.79, gasZMid]], 0.011, mats.pipeDrain);
 
-        // Upper Inox Wall Shelf over Sink & Chopping zones (+1.60m)
-        addBox(rootGroup, 6.72, 7.05, 1.58, 1.61, wkZ0 + 0.12, bay2Z1 - 0.08, mats.inox, true);
+        // BAY 3: Solid Chopping Zone (50cm)
+        const chopZMid = (bayGasZ1 + bayChopZ1) / 2;
+        const chopBoard = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.048, 28), mats.walnutSlats);
+        chopBoard.position.set(6.73, 0.869, chopZMid);
+        chopBoard.castShadow = true;
+        rootGroup.add(chopBoard);
+        addBox(rootGroup, 6.62, 6.78, 0.893, 0.902, chopZMid + 0.02, chopZMid + 0.09, mats.inox, true);
+        addBox(rootGroup, 6.54, 6.62, 0.892, 0.906, chopZMid + 0.04, chopZMid + 0.07, mats.walnutSlats, false);
 
-        // OPEN FEAST WASHING YARD (5.20 m²: Z = wkZ1 + 0.05 .. 6.35m, FULL WIDTH 1.86m) + Low Wall Tap (+45cm) + 3 Movable Potted Plants
-        const washZ0 = wkZ1 + 0.05;
-        const washZ1 = 6.35;
-        addPipePolyline(rootGroup, [[7.05, 0.45, (washZ0 + washZ1) / 2], [6.92, 0.45, (washZ0 + washZ1) / 2], [6.92, 0.38, (washZ0 + washZ1) / 2]], 0.014, mats.brass);
-        [washZ0 + 0.45, (washZ0 + washZ1) / 2, washZ1 - 0.45].forEach((pz, i) => {
-          const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.15, 0.34, 18), mats.graniteGrey);
-          pot.position.set(6.82, 0.18, pz);
-          rootGroup.add(pot);
-          const bush = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 12), i % 2 === 0 ? mats.greenery : mats.greeneryLight);
-          bush.scale.set(0.9, 1.45, 0.9);
-          bush.position.set(6.82, 0.56, pz);
-          rootGroup.add(bush);
+        // BAY 4: Standing Single-Bowl Sink (48x42cm) directly next to Sunken Sân Rửa!
+        const sinkZ0 = bayChopZ1 + 0.05, sinkZ1 = wkZ1 - 0.06, sinkMid = (sinkZ0 + sinkZ1) / 2;
+        addBox(rootGroup, 6.50, 6.97, 0.842, 0.86, sinkZ0, sinkZ1, mats.inox, true);
+        addBox(rootGroup, 6.54, 6.93, 0.86, 0.866, sinkZ0 + 0.04, sinkZ1 - 0.04, mats.darkMetal, false);
+        addPipePolyline(rootGroup, [[6.96, 0.85, sinkMid], [6.96, 1.20, sinkMid], [6.76, 1.20, sinkMid], [6.76, 1.11, sinkMid]], 0.014, mats.inox);
+        addBox(rootGroup, 6.68, 6.80, 0.54, 0.75, sinkMid - 0.05, sinkMid + 0.05, mats.inox, true);
+        addPipePolyline(rootGroup, [[6.74, 0.54, sinkMid], [6.74, 0.36, sinkMid], [6.95, 0.36, sinkMid], [6.95, 0.02, sinkMid]], 0.022, mats.pipeDrain);
+
+        // Walkway Floor Dimension Sign in front of 2.00m 4-Bay Kitchen
+        addFloorSign(rootGroup, 5.18, 6.34, 0.012, wkZ0 + 0.15, wkZ1 - 0.15, "LỐI ĐI BẾP: 1.260 mm", "Bếp đảo chiều 4 ô (2,00m)", "#064e3b", "#10b981");
+
+        // --- 3C. [GĐ2] FLUSH -3CM RECESSED SUNKEN SÂN RỬA (3,38–4,58m | 1,20×1,15m | Z = +2.48..+3.68m — ZERO RAISED CURB!) ---
+        const washZ0 = 2.48;
+        const washZ1 = 3.68;
+        addBox(rootGroup, 5.90, 5.93, 0.0, 0.008, washZ0, washZ1, mats.inox, false);
+        addBox(rootGroup, 5.90, 7.05, 0.0, 0.008, washZ0, washZ0 + 0.03, mats.inox, false);
+        addBox(rootGroup, 5.90, 7.05, 0.0, 0.008, washZ1 - 0.03, washZ1, mats.inox, false);
+        addBox(rootGroup, 5.93, 7.05, -0.025, 0.004, washZ0 + 0.03, washZ1 - 0.03, mats.darkMetal, false);
+        addBox(rootGroup, 6.91, 7.02, -0.002, 0.008, washZ0 + 0.32, washZ1 - 0.32, mats.inox, true);
+        const washTapZ = (washZ0 + washZ1) / 2;
+        addPipePolyline(rootGroup, [[7.05, 0.40, washTapZ], [6.80, 0.40, washTapZ], [6.80, 0.33, washTapZ]], 0.014, mats.inox);
+        addPipePolyline(rootGroup, [[7.05, 0.48, washTapZ - 0.22], [6.95, 0.48, washTapZ - 0.22], [6.95, 0.35, washTapZ - 0.22]], 0.011, mats.inox);
+        const washBasin = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.19, 0.16, 22), mats.inox);
+        washBasin.position.set(6.62, 0.08, washTapZ - 0.02);
+        rootGroup.add(washBasin);
+        const stockPot = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.22, 20), mats.inox);
+        stockPot.position.set(6.62, 0.11, washTapZ + 0.34);
+        rootGroup.add(stockPot);
+        addFloorSign(rootGroup, 5.14, 5.84, 0.012, washZ0 + 0.05, washZ1 - 0.05, "LỐI KHÔ 71cm", "Ô rửa âm -3cm", "#0c4a6e", "#38bdf8");
+
+        // --- 3D-PRE. [GĐ2] EXPANDED 2.64M TROPICAL GARDEN PLANTER (45cm DEEP) + WPC SLAT WALL (4,60–7,24m | Z = +3.70..+6.34m) ---
+        const garZ0 = 3.70;
+        const garZ1 = 6.34;
+        addBox(rootGroup, 6.60, 7.05, 0.0, 0.37, garZ0, garZ1, mats.graniteGrey, true);
+        addBox(rootGroup, 6.58, 7.05, 0.36, 0.40, garZ0 - 0.01, garZ1 + 0.01, mats.graniteBlack, true);
+        addBox(rootGroup, 6.64, 7.01, 0.35, 0.385, garZ0 + 0.04, garZ1 - 0.04, mats.walnutSlats, false);
+
+        addBox(rootGroup, 7.025, 7.05, 0.42, 2.38, garZ0 + 0.04, garZ1 - 0.04, mats.darkMetal, false);
+        for (let sz = garZ0 + 0.08; sz <= garZ1 - 0.08; sz += 0.12) {
+          addBox(rootGroup, 7.00, 7.03, 0.42, 2.38, sz - 0.032, sz + 0.032, mats.walnutSlats, false);
+        }
+        [[4.05, 1.88], [4.75, 2.02], [5.42, 1.86], [6.05, 1.92], [4.40, 1.38], [5.08, 1.42]].forEach(([hz, hy], idx) => {
+          addBox(rootGroup, 6.89, 7.01, hy - 0.09, hy + 0.04, hz - 0.12, hz + 0.12, mats.darkMetal, true);
+          const hangLeaf = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), idx % 2 === 0 ? mats.greenery : mats.greeneryLight);
+          hangLeaf.scale.set(0.85, 1.35, 1.05);
+          hangLeaf.position.set(6.92, hy + 0.02, hz);
+          rootGroup.add(hangLeaf);
         });
-        addFloorSign(rootGroup, 5.25, 6.50, 0.014, washZ0 + 0.45, washZ1 - 0.45, "🌊 SÂN RỬA CỖ 5,20 m² (2,80×1,86m)", "Lát R11 phẳng • Dốc 1,5% về FD Nam", "#064e3b", "#10b981");
+        [[3.94, 1.78, 0.20], [4.38, 1.48, 0.22], [4.80, 2.00, 0.22], [5.22, 1.56, 0.22], [5.68, 1.92, 0.21], [6.10, 1.70, 0.20]].forEach(([cz, topY, rad], idx) => {
+          const stem1 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, topY - 0.55, 8), mats.greenery);
+          stem1.position.set(6.81, 0.38 + (topY - 0.55) / 2, cz - 0.04);
+          rootGroup.add(stem1);
+          const stem2 = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.020, topY - 0.42, 8), mats.greeneryLight);
+          stem2.position.set(6.84, 0.38 + (topY - 0.42) / 2, cz + 0.04);
+          rootGroup.add(stem2);
+          const lowBush = new THREE.Mesh(new THREE.SphereGeometry(rad * 0.92, 14, 12), idx % 2 === 0 ? mats.greenery : mats.greeneryLight);
+          lowBush.scale.set(0.85, 1.15, 0.95);
+          lowBush.position.set(6.81, 0.62, cz);
+          rootGroup.add(lowBush);
+          const topCanopy = new THREE.Mesh(new THREE.SphereGeometry(rad, 14, 12), idx % 2 === 0 ? mats.greeneryLight : mats.greenery);
+          topCanopy.scale.set(0.82, 1.35, 1.0);
+          topCanopy.position.set(6.82, topY - 0.26, cz);
+          rootGroup.add(topCanopy);
+        });
+        addFloorSign(rootGroup, 5.22, 6.45, 0.014, garZ0 + 0.20, garZ1 - 0.20, "🌿 VƯỜN MỞ RỘNG 2,64M (S1B)", "Thêm +56cm nhờ khe Tây 90×82!", "#064e3b", "#10b981");
 
-        // SE CORNER STACKED WASHER + DRYER AT TRỤC A (Z = 6.40..7.20m) + Frosted Glass Splash Partition at Z = 6.37m
-        addBox(rootGroup, 6.32, 7.05, 0.01, 1.90, 6.36, 6.38, mats.polyRoof, true);
-        const ldZ0 = 6.40;
-        const ldZ1 = 7.20;
-        const ldMid = (ldZ0 + ldZ1) / 2;
-        addBox(rootGroup, 6.35, 7.05, 0.0, 0.09, ldZ0, ldZ1, mats.graniteBlack, true);
-        addBox(rootGroup, 6.38, 7.04, 0.09, 0.94, ldZ0 + 0.04, ldZ1 - 0.04, mats.applianceWhite, true);
-        addBox(rootGroup, 6.38, 7.04, 0.96, 1.81, ldZ0 + 0.04, ldZ1 - 0.04, mats.applianceWhite, true);
-        const drumGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.035, 24);
-        drumGeo.rotateZ(Math.PI / 2);
-        const drumW = new THREE.Mesh(drumGeo, mats.graniteBlack);
-        drumW.position.set(6.37, 0.51, ldMid);
-        rootGroup.add(drumW);
-        const drumD = new THREE.Mesh(drumGeo, mats.graniteBlack);
-        drumD.position.set(6.37, 1.38, ldMid);
-        rootGroup.add(drumD);
+        // --- 3D. [GĐ1] WEST NICHE (90×82cm: 2 COMPOSITES LOW +1.56m + HỘC ĐƠN BƠM 2 CÁCH TƯỜNG 8CM) & EAST FILTER TANK (96×82cm) ---
+        const pz0 = 6.38;
+        const pz1 = 7.20;
+        const fxTier2Start = 6.09; // East Filter Tank X=6.09..7.05 (960×820mm)
+        const compZ1 = 7.02;
 
-        // Walkway Floor Dimension Sign in front of Kitchen
-        addFloorSign(rootGroup, 5.18, 6.34, 0.012, wkZ0 + 0.20, wkZ1 - 0.20, "LỐI ĐI BẾP: 1.260 mm", "Ngăn 100% mùi dầu mỡ", "#064e3b", "#10b981");
+        // Frosted Glass Screen at North face of West Niche (Z=6.36, X=5.12..6.07)
+        addBox(rootGroup, 5.12, 6.07, 0.01, 1.95, 6.35, 6.37, mats.polyRoof, true);
+
+        // Low +6cm Masonry Pad against South Wall for 2 Composite Columns (top valve +1.56m!)
+        addBox(rootGroup, 5.18, 5.92, 0.0, 0.06, 6.84, 7.20, mats.graniteBlack, true);
+        addCompositeColumn(rootGroup, 5.36, 7.02, 0.06);
+        addCompositeColumn(rootGroup, 5.68, 7.02, 0.06);
+
+        // BigBlue 20" hung on Filter Tank West wall
+        const bbGroup = new THREE.Group();
+        bbGroup.position.set(6.02, 0.72, 6.88);
+        const bbBody = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.072, 0.40, 20), mats.bigBlueBody);
+        bbBody.position.y = 0.20;
+        bbGroup.add(bbBody);
+        const bbCap = new THREE.Mesh(new THREE.CylinderGeometry(0.084, 0.084, 0.07, 20), mats.graniteBlack);
+        bbCap.position.y = 0.42;
+        bbGroup.add(bbCap);
+        rootGroup.add(bbGroup);
+
+        // Single Acoustic Box for Bơm 2 (8cm CLEAR of Trục 4 house wall at X=5.10!)
+        addBox(rootGroup, 5.52, 6.00, 0.0, 0.10, 6.40, 6.82, mats.graniteBlack, true);
+        addBox(rootGroup, 5.52, 6.00, 0.10, 0.44, 6.40, 6.44, mats.graniteGrey, true);
+        addBox(rootGroup, 5.52, 6.00, 0.10, 0.44, 6.78, 6.82, mats.graniteGrey, true);
+        addBox(rootGroup, 5.50, 6.02, 0.44, 0.48, 6.38, 6.84, mats.graniteBlack, true);
+        const pump2Body = new THREE.Mesh(new THREE.CylinderGeometry(0.084, 0.084, 0.27, 18), mats.pipeClean);
+        pump2Body.rotation.z = Math.PI / 2;
+        pump2Body.position.set(5.76, 0.222, 6.61);
+        rootGroup.add(pump2Body);
+        const p2Door = new THREE.Group();
+        p2Door.position.set(5.52, 0.105, 6.44);
+        p2Door.rotation.y = -animPct * 1.40;
+        addBox(p2Door, -0.015, 0.015, 0.0, 0.33, 0.0, 0.34, mats.inox, true);
+        rootGroup.add(p2Door);
+
+        // --- 3E. EAST 2-TIER STEPPED FILTER TANK (960×820×1.800mm — NORTH-FACING 28cm STEP + VÒI XẢ LẮNG DN20!) ---
+        const fx0 = 6.09, fx1 = 7.05, fz0 = 6.38, fzStepEnd = 6.66, fz1 = 7.20;
+        addBox(rootGroup, fx0, fx1, 0.0, 0.08, fz0, fz1, mats.graniteGrey, true);
+        // Lower Tier 1 (~410L)
+        addBox(rootGroup, fx0, fx1, 0.08, 0.88, fz0, fz1, mats.waterClean, true);
+        addBox(rootGroup, fx0, fx1, 0.08, 0.88, fz1 - 0.08, fz1, mats.graniteGrey, true);
+        addBox(rootGroup, fx1 - 0.08, fx1, 0.08, 0.88, fz0, fz1, mats.graniteGrey, true);
+        // Draw-off faucet ("Vòi xả bể lắng DN20 +28cm") on North wall!
+        addPipePolyline(rootGroup, [[6.56, 0.28, fz0], [6.56, 0.28, fz0 - 0.14], [6.56, 0.20, fz0 - 0.14]], 0.016, mats.inox);
+        // North stepped ledge slab (+0.88m) + Lid #2
+        addBox(rootGroup, fx0, fx1, 0.86, 0.94, fzStepEnd, fz1, mats.darkMetal, true);
+        addBox(rootGroup, fx0, fx1, 0.85, 0.89, fz0, fzStepEnd, mats.graniteBlack, true);
+        const lid2 = new THREE.Group();
+        lid2.position.set((fx0 + fx1) / 2, 0.895, fzStepEnd - 0.02);
+        lid2.rotation.x = animPct * 1.15;
+        addBox(lid2, -(fx1 - fx0 - 0.06) / 2, (fx1 - fx0 - 0.06) / 2, 0.0, 0.024, -(fzStepEnd - fz0 - 0.04), 0.0, mats.inox, true);
+        rootGroup.add(lid2);
+
+        // Upper Tier 2 (Z=6.66..7.20, Y=0.94..1.80) + Media + Lid #1
+        addBox(rootGroup, fx0, fx1, 0.94, 1.80, fz1 - 0.08, fz1, mats.graniteGrey, true);
+        addBox(rootGroup, fx1 - 0.08, fx1, 0.94, 1.80, fzStepEnd, fz1, mats.graniteGrey, true);
+        addBox(rootGroup, fx0, fx0 + 0.07, 0.94, 1.80, fzStepEnd, fz1, mats.graniteGrey, true);
+        addBox(rootGroup, fx0 + 0.07, fx1 - 0.08, 0.94, 1.06, fzStepEnd + 0.05, fz1 - 0.08, mats.layerGravel, false);
+        addBox(rootGroup, fx0 + 0.07, fx1 - 0.08, 1.06, 1.26, fzStepEnd + 0.05, fz1 - 0.08, mats.layerCarbon, false);
+        addBox(rootGroup, fx0 + 0.07, fx1 - 0.08, 1.26, 1.54, fzStepEnd + 0.05, fz1 - 0.08, mats.layerSand, false);
+        addBox(rootGroup, fx0 + 0.07, fx1 - 0.08, 1.54, 1.66, fzStepEnd + 0.05, fz1 - 0.08, mats.waterClean, false);
+        addPipePolyline(rootGroup, [[fx0 + 0.12, 2.02, fzStepEnd + 0.08], [fx1 - 0.12, 2.02, fz1 - 0.10]], 0.018, mats.pipeRaw);
+        const lid1 = new THREE.Group();
+        lid1.position.set((fx0 + fx1) / 2, 1.805, fz1 - 0.03);
+        lid1.rotation.x = animPct * 1.25;
+        addBox(lid1, -(fx1 - fx0 - 0.04) / 2, (fx1 - fx0 - 0.04) / 2, 0.0, 0.026, -(fz1 - fzStepEnd - 0.02), 0.0, mats.inox, true);
+        rootGroup.add(lid1);
 
         // =====================================================================
-        // 5. COLOR-CODED 3D MEP PIPES (100% CLEAN UNDERGROUND TANK & DIRECT ROOF RISER!)
+        // 5. PIPING NETWORKS (OVERHEAD +2.45m + SINGLE INLET WITH 2 RẮC-CO JUMPER -> CK1-D25!)
         // =====================================================================
         if (layers.pipeRaw) {
           const gRaw = new THREE.Group();
-          addPipePolyline(gRaw, [
-            [0.75, 0.24, -0.45],
-            [0.75, 0.18, -0.83],
-            [5.90, 0.18, -0.83],
-            [5.90, 0.21, p1Z],
-            [6.62, 0.21, p1Z]
-          ], 0.020, mats.pipeRaw);
-
-          addPipePolyline(gRaw, [
-            [6.88, 0.30, p1Z],
-            [6.99, 2.02, p1Z],
-            [6.99, 2.02, -0.55],
-            [6.65, 2.02, -0.55]
-          ], 0.020, mats.pipeRaw);
+          addPipePolyline(gRaw, [[0.75, 0.24, -0.45], [0.75, 0.16, -0.68], [6.78, 0.22, -0.68]], 0.020, mats.pipeRaw);
+          addPipePolyline(gRaw, [[6.88, 0.28, -0.68], [7.00, 0.28, -0.68], [7.00, 2.45, -0.68], [7.00, 2.45, 6.92], [6.56, 2.45, 6.92], [6.56, 2.02, 6.92]], 0.021, mats.pipeRaw);
           rootGroup.add(gRaw);
         }
 
         if (layers.pipeClean) {
           const gClean = new THREE.Group();
+          // Gooseneck + 20cm suction Tier 1 -> Bơm 2 -> 2 low Composites -> BigBlue
+          addPipePolyline(gClean, [[6.36, 0.98, 6.72], [6.36, 1.58, 6.72], [6.36, 1.58, 6.50], [6.36, 0.52, 6.50]], 0.019, mats.pipeFilterFill);
+          addPipePolyline(gClean, [[6.09, 0.22, 6.61], [5.86, 0.22, 6.61]], 0.019, mats.pipeFilterFill);
+          addPipePolyline(gClean, [[5.76, 0.30, 6.61], [5.68, 1.56, 7.02], [5.36, 1.56, 7.02], [6.02, 1.16, 6.88]], 0.018, mats.pipeFilterFill);
 
-          // Gooseneck Water-Lock Pipe from Tier 2 (+0.98m) over partition into Tier 1 (+0.52m) + D21 Air Vent Tee!
-          addPipePolyline(gClean, [
-            [6.42, 0.98, -0.52],
-            [6.32, 1.58, -0.52],
-            [6.16, 1.58, -0.52],
-            [6.16, 0.52, -0.52]
-          ], 0.020, mats.pipeFilterFill);
-          addPipePolyline(gClean, [[6.24, 1.58, -0.52], [6.24, 1.92, -0.52]], 0.013, mats.inox);
+          // 01 SINGLE PIPE into Underground Tank Neck (Rắc-co #1 at X=2.02, Y=-0.16, Z=4.48!)
+          addPipePolyline(gClean, [[6.02, 0.72, 6.88], [5.15, 0.12, 6.88], [4.75, -0.16, 5.20], [2.02, -0.16, 4.48]], 0.022, mats.pipeClean);
+          addBox(gClean, 1.97, 2.07, -0.22, -0.10, 4.43, 4.53, mats.pipeElec, true); // Rắc-co #1
+          addBox(gClean, 2.30, 2.40, -0.22, -0.10, 4.70, 4.80, mats.pipeElec, true); // Rắc-co #2
 
-          // 1) SHORT 0.60m Suction from Tier 1 Foot Valve -> Pump 2 -> 2 Composite -> BigBlue 20" -> Roof
-          addPipePolyline(gClean, [
-            [6.55, 0.24, -0.35],
-            [6.50, 0.22, -0.18],
-            [6.50, 0.22, p2Z],
-            [6.63, 0.22, p2Z]
-          ], 0.019, mats.pipeFilterFill);
-          addPipePolyline(gClean, [
-            [6.88, 0.30, p2Z],
-            [6.96, 1.34, p2Z],
-            [6.90, 1.34, compZ1],
-            [6.90, 1.34, compZ2],
-            [6.91, 1.34, bbZ]
-          ], 0.018, mats.pipeFilterFill);
-
-          // EMERALD DIRECT RISER: Out of BigBlue 20" -> shoots STRAIGHT UP CK1-D25 to Main Roof Tank #1!
-          addPipePolyline(gClean, [
-            [6.91, 0.90, bbZ],
-            [7.01, 0.90, bbZ],
-            [7.01, 1.54, bbZ],
-            [7.01, 1.54, 0.02],
-            [5.08, 1.54, 0.02],
-            [5.08, 3.48, 0.02]
-          ], 0.021, mats.pipeClean);
-
-          // 2) TUYẾN 2 (CYAN LINE: CLEAN UNDERGROUND TANK 3.5m³ RESERVED 100% FOR MUNICIPAL TAP WATER -> SMALL ROOF TANK #2 + VAN CHỈNH CẤP):
-          // Municipal Tap Water Inlet (PPR D32 + Check Valve + Van K_Sạch -> Underground Tank Float)
-          addPipePolyline(gClean, [
-            [0.02, -0.18, 4.42],
-            [0.82, -0.18, 4.42],
-            [0.82, -0.30, 4.42]
-          ], 0.022, mats.pipeTapWater);
-          addBox(gClean, 0.24, 0.34, -0.22, -0.13, 4.37, 4.47, mats.brass, true);
-          addBox(gClean, 0.44, 0.52, -0.22, -0.12, 4.38, 4.46, mats.pipeTapWater, true);
-          addFloorSign(gClean, 0.04, 1.25, 0.052, 4.55, 5.05, "ỐNG NƯỚC SẠCH D32 VÀO BỂ NGẦM", "Bể ngầm chờ Nước sạch 100%", "#083344", "#06b6d4");
-
-          // Suction Line from Clean Underground Tank (Brass Foot Valve at -1.05m) -> Backyard Pump Box -> Riser to Small Clean Water Roof Tank #2 (500-700L)
-          const footValve = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.09, 14), mats.brass);
-          footValve.position.set(1.25, -1.05, 3.85);
-          gClean.add(footValve);
-
-          const cleanPumpZ = is3Pumps ? p3Z : (p2Z + 0.08);
-          addPipePolyline(gClean, [
-            [1.25, -1.05, 3.85],
-            [1.25, -0.26, 3.85],
-            [4.80, -0.20, 1.88],
-            [6.42, -0.14, cleanPumpZ],
-            [6.42, 0.18, cleanPumpZ],
-            [6.58, 0.22, cleanPumpZ]
-          ], 0.020, mats.pipeTapWater);
-
-          // Riser from Clean Water Pump up to Small Clean Water Roof Tank #2 (500-700L)
-          addPipePolyline(gClean, [
-            [6.88, 0.30, cleanPumpZ],
-            [6.97, 1.46, cleanPumpZ],
-            [6.97, 1.46, 0.12],
-            [4.96, 1.46, 0.12],
-            [4.96, 3.48, 0.12]
-          ], 0.019, mats.pipeTapWater);
-
-          // 3) ROOFTOP SOURCE-SWITCHING MANIFOLD RIGHT UNDER THE 2 ROOF TANKS (+3.32m IN 3D ROOF HEADER) -> CONVERGING INTO 01 SINGLE SHARED DOWNCOMER SHAFT (PPR D32/D40):
-          // Short outlet from Small Clean Water Tank #2 (Cyan) & Short outlet from Main Borehole Tank #1 (Emerald) right under the roof tanks:
-          addPipePolyline(gClean, [[5.08, 3.48, 0.26], [5.08, 3.30, 0.26], [5.08, 3.30, 0.36]], 0.019, mats.pipeTapWater);
-          addPipePolyline(gClean, [[5.08, 3.48, 0.50], [5.08, 3.30, 0.50], [5.08, 3.30, 0.40]], 0.019, mats.pipeClean);
-          // 02 Brass Check Valves (CV1 & CV2) right under the two roof tanks (0% cross-mixing between tanks!)
-          addBox(gClean, 5.04, 5.12, 3.34, 3.42, 0.23, 0.29, mats.brass, true);
-          addBox(gClean, 5.04, 5.12, 3.34, 3.42, 0.47, 0.53, mats.brass, true);
+          // Single Roof Riser CK1-D25 straight up to Roof Tank!
+          addPipePolyline(gClean, [[2.35, -0.16, 4.75], [2.35, 3.48, 4.75]], 0.024, is3Pumps ? mats.pipeTapWater : mats.pipeClean);
+          addFloorSign(gClean, 1.85, 2.85, 0.055, 4.55, 5.15, "TRỤC CK1-D25", "Lên Bồn Mái", "#064e3b", "#10b981");
 
           if (!is3Pumps) {
-            // PA 1 (CHỈNH CƠ NGAY DƯỚI ĐÁY 2 BỒN TRÊN MÁI): 3D L-Port 3-Way Stainless Ball Valve + Lever Handle right at the top of the single shared downcomer!
-            addBox(gClean, 5.03, 5.14, 3.24, 3.35, 0.33, 0.43, mats.inox, true);
-            addBox(gClean, 5.13, 5.21, 3.28, 3.32, 0.36, 0.48, mats.pipeDrain, false); // Manual Lever Handle on Roof
+            // GĐ1: Removable ~50cm yellow/emerald jumper pipe connecting Rắc-co #1 <-> Rắc-co #2!
+            addPipePolyline(gClean, [[2.02, -0.16, 4.48], [2.35, -0.16, 4.75]], 0.026, mats.pipeElec);
           } else {
-            // PA 2 (VAN ĐIỆN ĐẶT TRÊN MÁI + TỦ ĐIỀU KHIỂN TẦNG 1 & AQARA):
-            // 02 Waterproof IP67 Motorized Full-Bore Ball Valves (MV1 Blue + MV2 Emerald) right under the 2 roof tanks:
-            addBox(gClean, 5.03, 5.15, 3.25, 3.34, 0.21, 0.31, mats.pipeRaw, true);   // MV1 Actuator on Roof (Clean Water)
-            addBox(gClean, 5.03, 5.15, 3.25, 3.34, 0.45, 0.55, mats.pipeClean, true); // MV2 Actuator on Roof (Borehole Water)
-            // Control Cable Conduit (4x1.0mm2) running alongside the single downcomer to Ground-Floor Smart Controller Box (+1.40m) + Aqara T2:
-            addPipePolyline(gClean, [[5.05, 3.28, 0.56], [5.05, 1.42, 0.56], [5.05, 1.42, 0.62]], 0.008, mats.graniteBlack);
-            addBox(gClean, 5.02, 5.12, 1.25, 1.56, 0.58, 0.78, mats.graniteBlack, true); // Ground-Floor Smart Switching Controller + Aqara T2
-            addBox(gClean, 5.115, 5.125, 1.46, 1.50, 0.62, 0.66, mats.ledGreen, false);
-            addBox(gClean, 5.115, 5.125, 1.46, 1.50, 0.69, 0.73, mats.pipeDrain, false);
+            // GĐ2: In-tank Submersible Pump discharge -> Check Valve -> Rắc-co #2 -> CK1-D25!
+            addPipePolyline(gClean, [[1.45, -0.78, 4.20], [2.35, -0.78, 4.75], [2.35, -0.16, 4.75]], 0.022, mats.pipeTapWater);
           }
 
-          // 01 SINGLE SHARED DOWNCOMER PIPE (PPR D32/D40) going down from the Roof Switching Valve to supply Floor 3 -> Floor 2 -> Floor 1!
-          addPipePolyline(gClean, [[5.08, 3.25, 0.38], [5.08, 0.95, 0.38], [4.65, 0.95, 0.38]], 0.022, mats.pipeTapWater);
-
-          // Backyard Utility Branch D25 teeing off the single downcomer to feed Auxiliary Concrete Kitchen Sink & Stacked Washer
-          addPipePolyline(gClean, [
-            [5.08, 1.62, 0.38],
-            [5.14, 0.55, 0.48],
-            [6.98, 0.55, 0.48],
-            [6.98, 0.55, sinkMid],
-            [6.98, 0.55, ldMid]
-          ], 0.015, mats.pipeClean);
+          // Backyard Utility Branch D25 feeding Washer, Kitchen Sink & Washpad tap
+          addPipePolyline(gClean, [[5.08, 1.62, 0.38], [5.14, 0.55, 0.48], [6.98, 0.55, 0.48], [6.98, 0.55, ldMid]], 0.015, mats.pipeClean);
+          addPipePolyline(gClean, [[6.98, 0.55, 0.48], [6.98, 0.55, sinkMid], [6.98, 0.45, washTapZ]], 0.015, mats.pipeClean);
           rootGroup.add(gClean);
         }
 
-        // 5C. Drainage System N-02 (HG-1 500x500 at NE corner -> D200 straight out North Corridor + Filter Bottom Drains + Kitchen Grease Trap)
+        // 5C. SINGLE STRAIGHT EAST-WALL uPVC D110 TRUNK (Y45° pre-installed stubs!) -> HG-1 -> STRAIGHT uPVC D200!
         if (layers.pipeDrain) {
           const gDrain = new THREE.Group();
-          const fdNorthX = 5.53;
-          const fdNorthZ = -0.51;
-          const fdSouthX = 5.45;
-          const fdSouthZ = 6.10;
-          addFloorDrainFD(gDrain, fdSouthX, fdSouthZ);
 
-          // Main D200 line from HG-1 out North Corridor toward HG-2 -> HG-3 -> HG-4 -> Street Sewer
+          // Main continuous straight trunk along East wall base sloping South (-0.08) -> North (-0.28)
           addPipePolyline(gDrain, [
-            [fdSouthX, -0.22, fdSouthZ],
-            [fdNorthX, -0.30, fdNorthZ],
-            [4.95, -0.32, -0.51],
-            [0.0, -0.37, -0.51]
+            [6.92, -0.08, 6.86],
+            [6.92, -0.28, hg1Z],
+            [hg1X, -0.29, hg1Z]
+          ], 0.032, mats.pipeDrain);
+
+          // Short 45° Y-branch stubs (Filter, 2 Composite, Garden D42, Washpad Linear Drain, Kitchen Sink, Washer)
+          addPipePolyline(gDrain, [[fxTier2Start, 0.96, 6.86], [6.92, 0.12, 6.86], [6.92, -0.08, 6.86]], 0.022, mats.pipeDrain);
+          addPipePolyline(gDrain, [[5.36, 1.48, 7.02], [5.68, 1.48, 7.02], [5.68, 0.08, 7.15], [6.92, 0.08, 7.15], [6.92, -0.08, 6.86]], 0.020, mats.pipeDrain);
+          addPipePolyline(gDrain, [[6.80, 0.05, 5.10], [6.92, -0.13, 4.95]], 0.016, mats.pipeDrain);
+          addPipePolyline(gDrain, [[6.96, -0.02, washTapZ], [6.92, -0.18, washTapZ - 0.12]], 0.024, mats.pipeDrain);
+          addPipePolyline(gDrain, [[6.75, 0.08, sinkMid], [6.92, -0.22, sinkMid - 0.12]], 0.022, mats.pipeDrain);
+          addPipePolyline(gDrain, [[6.75, 0.42, ldMid], [6.92, -0.26, ldMid - 0.12]], 0.022, mats.pipeDrain);
+
+          // 100% STRAIGHT Main uPVC D200 from HG-1 out North Corridor (0 bends!)
+          addPipePolyline(gDrain, [
+            [hg1X, -0.30, hg1Z],
+            [0.0, -0.38, hg1Z]
           ], 0.045, mats.pipeDrain);
-
-          // 02 Bottom Drains + Backwash -> directly 0.5m into HG-1
-          addPipePolyline(gDrain, [
-            [6.90, 1.28, compZ1],
-            [7.01, 0.12, compZ1],
-            [fdNorthX, -0.24, fdNorthZ]
-          ], 0.028, mats.pipeDrain);
-          addPipePolyline(gDrain, [[fxTier2Start, 0.96, -0.55], [fx0 - 0.04, 0.96, -0.55], [fx0 - 0.04, 0.10, -0.55], [fdNorthX, -0.24, fdNorthZ]], 0.024, mats.pipeDrain);
-
-          // Wet Kitchen Sink (via Grease Trap) & SE Corner Washer Greywater -> HG-1
-          addPipePolyline(gDrain, [
-            [6.75, 0.42, ldMid],
-            [6.75, -0.15, ldMid],
-            [6.75, -0.17, sinkMid],
-            [fdNorthX, -0.26, fdNorthZ]
-          ], 0.024, mats.pipeDrain);
           rootGroup.add(gDrain);
         }
 
-        // 5D. Electrical Power CD-03, 24V DC Float Relay Cabinet & Lighting Circuit Lo 13 / Lo 3A (CD-11)
+        // 5D. Electrical Power CD-03, 24V DC Float Relay + Aqara 20h30 Timer Cutoff & Lighting Lo 13 / Lo 3A (CD-11)
         if (layers.pipeElec) {
           const gElec = new THREE.Group();
           const cbZ = (pz0 + pz1) / 2;
           const wkSockZ = (wkZ0 + wkZ1) / 2;
-          addBox(gElec, 6.96, 7.05, 1.38, 1.72, cbZ - 0.15, cbZ + 0.15, mats.applianceWhite, true);
-          addBox(gElec, 6.955, 6.962, 1.60, 1.64, cbZ - 0.08, cbZ - 0.04, mats.ledGreen, false);
-          addBox(gElec, 6.955, 6.962, 1.60, 1.64, cbZ - 0.02, cbZ + 0.02, mats.ledGlow, false);
+          // 24V Relay + Aqara Auto-Off 20h30 Control Box above South Stacked Pump Zone (+2.18m)
+          addBox(gElec, 6.96, 7.05, 1.50, 1.84, pz0 - 0.38, pz0 - 0.08, mats.applianceWhite, true);
+          addBox(gElec, 6.955, 6.962, 1.72, 1.76, pz0 - 0.30, pz0 - 0.26, mats.ledGreen, false);
+          addBox(gElec, 6.955, 6.962, 1.72, 1.76, pz0 - 0.23, pz0 - 0.19, mats.ledGlow, false);
           if (is3Pumps) {
-            addBox(gElec, 6.955, 6.962, 1.60, 1.64, cbZ + 0.04, cbZ + 0.08, mats.ledGreen, false);
+            addBox(gElec, 6.955, 6.962, 1.72, 1.76, pz0 - 0.16, pz0 - 0.12, mats.ledGreen, false);
           }
 
-          // Waterproof IP55 Power Sockets: Pump Box (+0.95m), Wet Kitchen (+1.15m), Stacked Washer/Dryer (+1.20m)
-          addBox(gElec, 6.99, 7.05, 0.92, 1.02, cbZ - 0.08, cbZ + 0.08, mats.pipeElec, true);
-          addBox(gElec, 6.99, 7.05, 1.12, 1.22, wkSockZ - 0.08, wkSockZ + 0.08, mats.pipeElec, true);
+          // Waterproof IP55 Power Sockets: North Washer (+1.20m), Reversed Kitchen (+1.15m), Sân Rửa Cỗ (+1.15m), South Pump Box (+0.95m)
           addBox(gElec, 6.99, 7.05, 1.18, 1.28, ldMid - 0.08, ldMid + 0.08, mats.pipeElec, true);
+          addBox(gElec, 6.99, 7.05, 1.12, 1.22, wkSockZ - 0.08, wkSockZ + 0.08, mats.pipeElec, true);
+          addBox(gElec, 6.99, 7.05, 1.12, 1.22, washTapZ - 0.08, washTapZ + 0.08, mats.pipeElec, true);
+          addBox(gElec, 6.99, 7.05, 0.92, 1.02, cbZ - 0.08, cbZ + 0.08, mats.pipeElec, true);
 
           // Aqara Smart Switch next to Sliding Door D5 (X = 5.10, Y = 1.25, Z = 0.66)
           addBox(gElec, 5.09, 5.12, 1.20, 1.29, 0.62, 0.71, mats.applianceWhite, true);
 
-          // Conduit lines from TD1 / Borehole Well Lộ GK & Roof Float Sensor Wire (2x1.5mm2)
+          // Conduit lines from TD1 / Borehole Well Lộ GK & Roof Float Sensor Wire (2x1.5mm2) -> South Aqara/24V Box
           addPipePolyline(gElec, [
             [0.75, 0.32, -0.45],
             [0.75, 2.25, -0.88],
             [7.02, 2.25, -0.88],
-            [7.02, 1.72, cbZ]
+            [7.02, 2.25, pz0 - 0.23],
+            [7.02, 1.84, pz0 - 0.23]
           ], 0.011, mats.pipeElec);
           addPipePolyline(gElec, [
             [5.08, 3.40, 0.14],
             [5.08, 2.25, 0.14],
+            [7.02, 2.25, 0.14],
             [7.02, 2.25, cbZ],
             [7.02, 1.02, cbZ]
           ], 0.011, mats.pipeElec);
           addPipePolyline(gElec, [
-            [7.02, 1.50, cbZ],
+            [7.02, 1.23, ldMid],
             [7.02, 1.17, wkSockZ],
-            [7.02, 1.23, ldMid]
+            [7.02, 1.17, washTapZ],
+            [7.02, 1.50, pz0 - 0.23]
           ], 0.011, mats.pipeElec);
 
           // CD-11 Lighting: 03 IP65 Wall Sconces (Lộ 13 in Backyard) + 01 Wall Sconce (Lộ 3A in 0.9m Side Passageway)
           const sconceCoords = [
             [5.11, 2.25, 0.45],
-            [5.11, 2.25, 2.85],
-            [5.11, 2.25, 5.85],
+            [5.11, 2.25, 3.45],
+            [5.11, 2.25, 6.15],
             [2.45, 2.25, -0.02]
           ];
           sconceCoords.forEach(([lx, ly, lz]) => {
@@ -3094,8 +3108,8 @@
         // Update Top HUD Metrics
         const hudWalk = document.getElementById("hud-walkway");
         const hudPump = document.getElementById("hud-pump-dist");
-        if (hudWalk) hudWalk.textContent = "1.260 mm (Bếp) | 1.860 mm (Sân Rửa 5,2m²)";
-        if (hudPump) hudPump.textContent = is3Pumps ? "6,35 m (Êm tuyệt đối)" : "6,50 m (Êm tuyệt đối)";
+        if (hudWalk) hudWalk.textContent = "1.260 mm (Bếp) | 1.410 mm (Vườn 2,64m)";
+        if (hudPump) hudPump.textContent = "6,70 m (Bơm 2 cách tường 8cm, tắt 20h30)";
 
         renderOnce();
       }
@@ -3254,11 +3268,11 @@
         btn3.setAttribute("aria-pressed", !is2 ? "true" : "false");
 
         document.getElementById("hud3d-title").textContent = is2
-          ? "🔧 PA 1 (Chỉnh Cơ Ngay Dưới Đáy 2 Bồn Trên Mái — Đi Chung 01 Ống D32/D40): Van Bi 3 Ngả Chữ L Inox + 02 Van 1 Chiều Đồng (0% Trộn Nước)"
-          : "⚡ PA 2 (Van Bi Điện IP67 Đặt Trên Mái — Đi Chung 01 Ống D32/D40): Tự Động Đổi Nguồn Trong 6 Giây + Bấm Nút Tầng 1 & App Aqara";
+          ? "🚧 GĐ1 (Chốt Siêu Gọn): Khe Tây 90×82 (2 Cột +1,56m + Bơm 2) • Bể Lọc 96×82 • 01 Ống Bắc Cầu 2 Rắc-co"
+          : "✅ GĐ2 (Hoàn Thiện): Tháo Khúc Nối ~50cm • R1 Phao Cơ + R2 Bơm Chìm Inox (RCBO 10mA) → CK1-D25";
         document.getElementById("hud3d-desc").textContent = is2
-          ? "Đi chung đúng 01 trục ống đứng (PPR D32/D40) cấp cho cả Tầng 3 → Tầng 2 → Tầng 1: Đặt Van 3 ngả chữ L Inox (hoặc 2 van gạt) + 02 Van 1 chiều đồng (CV1, CV2) ngay dưới đáy 2 bồn trên mái. Khi mất nước sạch dài ngày làm cạn cả bể ngầm 3,5m³, mới lên mái gạt van!"
-          : "Đi chung đúng 01 trục ống nước (PPR D32/D40) nhưng KHÔNG CẦN LEO LÊN MÁI: Đặt Cụm Van Bi Điện IP67 24V DC Full-Bore + 2 Van 1 chiều ngay dưới đáy 2 bồn mái, luồn 1 sợi dây tín hiệu 4×1.0mm² về Tủ Tầng 1 tự động đổi nguồn trong 6s hoặc bấm trên App Aqara!";
+          ? "Bơm 1 góc Bắc đẩy ống xanh PPR D32 trên cao (+2,45m) vào Bể lọc 96×82 (bậc Bắc + vòi xả lắng DN20); Bơm 2 qua 2 Composite đi đúng 01 ống vào cổ bể → bắc cầu R1↔R2 (~50cm) vọt thẳng CK1-D25!"
+          : "Vặn tháo tay khúc nối ~50cm (2 phút, 0 cắt ống!): R1 lắp Phao cơ đổ vào Bể ngầm 3,5m³; R2 nối Bơm chìm Inox (hoặc bơm cạn gầm thang nếu muốn 0% điện dưới nước) đẩy lên CK1-D25!";
         rebuildBackyardScene();
       };
 
@@ -3296,7 +3310,7 @@
           b.setAttribute("aria-pressed", active ? "true" : "false");
         });
 
-        const optTag = pumpMode === "pumps3" ? "Chế Độ 2: Có Nước Sạch + Bồn Nhỏ & Van Chỉnh Cấp" : "Chế Độ 1: 02 Bơm Lọc Giếng Đẩy Thẳng Lên Mái";
+        const optTag = pumpMode === "pumps3" ? "GĐ2: Phao Cơ R1 + Bơm Chìm Inox R2" : "GĐ1: 01 Ống R1↔R2 (~50cm) ➔ CK1-D25";
 
         if (preset === "overview") {
           layers.roof = false;
@@ -3304,25 +3318,23 @@
           document.getElementById("chk-3d-roof").checked = false;
           document.getElementById("chk-3d-xray").checked = false;
           rebuildBackyardScene();
-          animateOrbitTo(-0.78, 0.96, 8.40, 5.65, 0.95, 2.55,
-            `🌟 Toàn Cảnh Sân Sau Chữ L (2,2×8,1m) — Lọc Giếng Bơm Thẳng Lên Mái, Bể Ngầm Chờ Nước Sạch & Bếp Bê Tông (${optTag})`,
-            "Chuỗi công năng dọc Tường Đông: Bể lọc xây 2 tầng (Tầng trên Lọc – Tầng dưới Chứa ~330L) → 02 Cột Composite + BigBlue 20\" đẩy thẳng lên Bồn Mái Chính → Hộc Bơm → Bàn Bếp Phụ Bê Tông → Tháp Giặt Sấy → Vườn cây.");
+          animateOrbitTo(-0.78, 0.96, 8.60, 5.65, 0.95, 3.05,
+            `🌟 Toàn Cảnh Khe Tây 90×82, Bể Lọc Xoay Bậc Bắc & Vườn 2,64m (${optTag})`,
+            "[GĐ1 LÀM TRƯỚC]: Hộc đơn Bơm 1 góc Bắc (+2,45m) + HG-1 (phủ bì 72×72, thẳng D200) + Trục D110 + Khe Tây 90×82 (2 Cột +1,56m + Bơm 2 cách tường 8cm) + Bể lọc 96×82 bậc Bắc! [GĐ2]: Giặt (0,48–1,28) → Bếp 5 trụ (1,35–3,35) → Ô Rửa âm -3cm (3,38–4,58) → Vườn 2,64m (4,60–7,24)!");
         } else if (preset === "filtration") {
           layers.roof = false;
           document.getElementById("chk-3d-roof").checked = false;
           rebuildBackyardScene();
-          animateOrbitTo(-1.14, 1.08, 3.75, 6.60, 0.95, 0.55,
-            `💧 Cận Cảnh Bể Lọc 2 Tầng Giật Cấp (Cao 1,80m) + 02 Composite + BigBlue 20" Đẩy Thẳng Lên Mái (${optTag})`,
-            pumpMode === "pumps3"
-              ? "Tầng 2 lọc 4 lớp + cổ ngỗng (+1,58m) xuống Tầng 1 (~330L) → Bơm 2 đẩy qua 2 Composite thẳng lên Bồn Mái Chính (#1); Bơm Nước Sạch hút Bể ngầm 3,5m³ đẩy lên Bồn Nhỏ (#2, 500–700L) kèm Van Chỉnh Cấp!"
-              : "Tầng 2 lọc 4 lớp + cổ ngỗng (+1,58m) xuống Tầng 1 (~330L, có bậc +0,88m & Nắp thăm #2) → Bơm 2 (550W) hút Tầng 1 ép qua 2 Composite + BigBlue 20\" phóng thẳng lên Bồn Mái Chính (0% vào Bể ngầm)!");
+          animateOrbitTo(-0.88, 1.02, 3.45, 6.08, 0.92, 6.68,
+            `💧 Cận Cảnh Cụm GĐ1 (0,84m Cuối Sân): Khe Tây 90×82 & Bể Lọc 96×82 (${optTag})`,
+            "2 Cột Composite hạ bệ +60mm (đỉnh van +1,56m) + Hộc đơn Bơm 2 cách tường Trục 4 đúng 80mm; Bể lọc xoay bậc 280mm & Nắp #2 quay Bắc có Vòi xả lắng DN20 (+280mm) + xả đáy D42 (+90mm)!");
         } else if (preset === "wetkitchen") {
           layers.roof = false;
           document.getElementById("chk-3d-roof").checked = false;
           rebuildBackyardScene();
-          animateOrbitTo(-1.28, 1.16, 3.65, 6.55, 0.92, 3.25,
-            "🍳 Bàn Bếp Phụ Đổ Bê Tông Đơn Giản (Băm Chặt + 01 Bếp Từ + 01 Bếp Gas) & Tháp Giặt Sấy",
-            "Đổ tấm đan BTCT dày 8cm trên 4 trụ gạch đặc 110mm ốp gạch men bóng: Khoang 1 Chậu rửa 1 hố đại → Khoang 2 Băm chặt đặc liền khối (thớt gỗ nghiến + đợt để nồi lửng) → Khoang 3 Kép (01 Bếp Từ đơn + 01 Bếp Gas lửa mạnh + Bình Gas 12kg dưới gầm).");
+          animateOrbitTo(-1.20, 1.12, 4.65, 6.50, 0.98, 2.75,
+            "🍳🌿 Bếp 5 Trụ Gạch Đặc (2,00m) ➔ Ô Sân Rửa Âm -3cm (1,20m) ➔ Vườn 2,64m",
+            "Khô sát cửa D5 → Ướt liền Sân Rửa: Bếp Từ 40 (+83) → Bán CN hạ đan +74 (55) → Băm chặt đặc 50 → Chậu 55 → Ô Rửa âm -3cm (nẹp Inox L, lối khô 71cm) → Vườn 2,64m trọn cửa sổ S1B!");
         } else if (preset === "plinthlevel") {
           layers.roof = false;
           layers.xrayFloor = false;
@@ -3330,16 +3342,16 @@
           document.getElementById("chk-3d-roof").checked = false;
           document.getElementById("chk-3d-xray").checked = false;
           rebuildBackyardScene();
-          animateOrbitTo(-0.35, 1.33, 2.95, 5.95, 0.34, 2.55,
-            "📐 Cận Cảnh Cốt Nền: Ngạch Cửa D5 (+0.050 → +0.015) & Bệ Đá Granite Nổi +8..10cm (Cao Hơn Cos Nhà +3,5..+5,5cm)",
-            "Nhìn rõ nền Bếp chính cao hơn sân sau 3,5cm tại ngạch đá cửa D5, lối đi phẳng dốc nhẹ về phễu FD-DN80, còn Bệ Bếp ướt (+8cm, thụt mũi chân 5cm), Bệ Máy giặt (+9cm phẳng 0°) & Bệ Hộc Bơm (+10cm) đều cao hơn hẳn cos nhà!");
+          animateOrbitTo(-0.35, 1.33, 3.15, 5.95, 0.34, 2.35,
+            "📐 Cận Cảnh Cốt Nền: Ngạch Cửa D5 (+0.050 → +0.015), Ô Rửa Âm -3cm & Bệ Gạch Đặc +8..10cm",
+            "Bệ đơn Bơm 1 (+10cm), Bệ Giặt Sấy (+9cm Livo 0°), Bệ Bếp 5 trụ (+8cm), Bệ 2 Cột (+6cm) & Hộc đơn Bơm 2 (+10cm); Ô Sân Rửa âm -3cm không gờ nổi có Rãnh Inox 50×10cm sát tường!");
         } else if (preset === "louver") {
           layers.roof = true;
           document.getElementById("chk-3d-roof").checked = true;
           rebuildBackyardScene();
           animateOrbitTo(-0.92, 1.22, 4.35, 6.80, 2.55, 1.65,
-            "🌧️ Mái Kính Lấy Sáng (+3.15m), Diềm Đua Ngoài Rào 28cm & Dải Lam Chớp Nhôm Chữ Z",
-            "Các lá chớp chữ Z nghiêng 45° xếp chồng chạy suốt đỉnh tường Bắc & Đông giúp hút sạch hơi nóng bếp ướt, trong khi mưa bão tạt ngang bị hắt ngược ra ngoài 100%.");
+            "🌧️ Mái Kính Lấy Sáng (+3.15m), Lam Chớp Z & Ống Đẩy Xanh PPR D32 Kẹp +2,45m",
+            "Ống xanh PPR D32 từ Bơm 1 góc Bắc kẹp gọn ngay dưới dải Lam chớp nhôm chữ Z (+2,45m) chạy suốt tường Đông về giàn mưa Tầng 2 góc Nam — 0% đào sàn qua khu phá bể cũ!");
         } else if (preset === "mepxray") {
           layers.xrayFloor = true;
           layers.pipeRaw = true;
@@ -3353,8 +3365,8 @@
           document.getElementById("chk-3d-elec").checked = true;
           rebuildBackyardScene();
           animateOrbitTo(-0.55, 0.92, 7.60, 4.15, 0.35, 2.25,
-            `⚡💧 X-Ray Xuyên Sàn: Bể Ngầm 3,5m³ Chờ Nước Sạch 100% & Nước Giếng Lọc Lên Thẳng Mái (${optTag})`,
-            "Ống XANH LÁ từ BigBlue 20\" phóng thẳng lên Bồn Mái Chính (#1, CK1-D25, không xuống Bể ngầm!); Ống XANH NGỌC cấp Nước sạch vào Bể ngầm 3,5m³ và hút từ Bể ngầm đẩy lên Bồn Nước Sạch Nhỏ (#2, 500–700L) kèm Van Chỉnh Cấp!");
+            `⚡💧 X-Ray Xuyên Sàn: Đúng 01 Ống R1↔R2 ➔ CK1-D25 & 01 Trục Thoát D110 (${optTag})`,
+            "KHÔNG chạy thêm ống: Xem rõ ống đẩy xanh +2,45m, 01 ống sạch duy nhất vào cổ bể (GĐ1: bắc cầu R1↔R2 ~50cm thẳng CK1-D25; GĐ2: Phao cơ R1 + Bơm chìm Inox R2) và trục D110 tường Đông → HG-1 → thẳng D200!");
         } else if (preset === "wellpassage") {
           animateOrbitTo(0.45, 1.05, 4.40, 2.25, 0.75, -0.45,
             "🕳️ Đường Luồng Phía Bắc (0,90m × 4,95m): Giếng Khoan Hiện Trạng (GK) & Cửa Sổ Bếp S1A",
