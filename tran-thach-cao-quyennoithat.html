@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phương Án Trần Thạch Cao QUYENNOITHAT (31/12/2026) — Phối Cảnh 3D Thực Tế &amp; Đối Chiếu Bản Vẽ Gốc</title>
+  <meta name="description" content="Trang riêng mô phỏng thực tế 8 góc ảnh chụp nội thất 3D sắc nét theo đúng hồ sơ trần thạch cao &amp; mặt cắt QUYENNOITHAT ngày 31/12/2026 (KTS. Nguyễn Minh Cường), kèm 3 tờ bản vẽ gốc T1–T3 và 4 lưu ý kiểm tra hiện trường trước khi đóng khung.">
+  <style>
+    :root {
+      --bg: #0b1017;
+      --surface: #131c26;
+      --surface-2: #1b2735;
+      --surface-3: #243447;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.14);
+      --border: rgba(255, 255, 255, 0.12);
+      --radius: 14px;
+      --shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--sky); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+      color: #fde68a;
+    }
+    .container { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Header */
+    header {
+      background: rgba(19, 28, 38, 0.94);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(14px);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 0;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand:hover { opacity: 0.92; text-decoration: none; }
+    .brand-badge {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #170d02;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .brand-title h1 { font-size: 1.04rem; font-weight: 800; color: #fff; line-height: 1.24; }
+    .brand-title p { font-size: 0.77rem; color: var(--text-muted); }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+    .nav-links a:hover {
+      color: #fff;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Hero */
+    .hero { padding: 24px 0 12px; }
+    .hero-card {
+      background: linear-gradient(145deg, rgba(27, 39, 53, 0.96), rgba(19, 28, 38, 0.99));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+    .hero-top > div:first-child { flex: 1 1 560px; min-width: 0; }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: clamp(1.3rem, 1.05rem + 1.35vw, 1.88rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.26;
+      margin-bottom: 8px;
+    }
+    .hero-desc { color: #cbd5e1; font-size: 0.93rem; max-width: 900px; }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 270px;
+    }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-action:hover { transform: translateY(-1px); opacity: 0.95; text-decoration: none; }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #170d02; }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #047857); color: #ecfdf5; }
+    .btn-outline { background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.45); color: #bae6fd; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: rgba(11, 16, 23, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .kpi-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.24rem; font-weight: 900; color: #fde68a; }
+    .kpi-sub { font-size: 0.8rem; color: #cbd5e1; }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 8px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      align-items: center;
+    }
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+    .filter-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 0.81rem;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: #fff; }
+    .filter-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: transparent;
+      color: #170d02;
+    }
+
+    /* Section Block */
+    .section-block { margin-top: 28px; }
+    .section-block[hidden] { display: none; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .sec-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+    .section-head h2 { font-size: clamp(1.18rem, 1rem + 0.8vw, 1.54rem); font-weight: 900; color: #fff; line-height: 1.28; }
+    .section-head p { color: #cbd5e1; font-size: 0.89rem; max-width: 980px; margin-top: 4px; }
+
+    /* Photo Grids */
+    .render-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .render-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 980px) {
+      .render-grid-2, .render-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    article.shot-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    article.shot-card.t1-accent { border-color: rgba(16, 185, 129, 0.48); }
+    article.shot-card.t2-accent { border-color: rgba(245, 158, 11, 0.48); }
+    article.shot-card.t3-accent { border-color: rgba(168, 85, 247, 0.5); }
+    article.shot-card.cad-accent { border-color: rgba(56, 189, 248, 0.48); }
+
+    .shot-media {
+      position: relative;
+      background: #070b11;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .shot-media.cad-bg { background: #ffffff; padding: 6px; }
+    .shot-media img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.28s ease;
+    }
+    .shot-media.cad-bg img {
+      aspect-ratio: 2200 / 1556;
+      object-fit: contain;
+    }
+    .shot-media img:hover { transform: scale(1.02); }
+    .shot-pill {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      background: rgba(11, 16, 23, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fde68a;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .shot-zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(11, 16, 23, 0.78);
+      color: #e2e8f0;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      pointer-events: none;
+    }
+    .shot-body {
+      padding: 15px 17px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .shot-body h3 { font-size: 1rem; font-weight: 800; color: #fff; line-height: 1.3; }
+    .shot-body p { font-size: 0.85rem; color: #cbd5e1; }
+    .spec-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+    .chip.gold { background: var(--accent-soft); border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }
+    .chip.green { background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+    .chip.purple { background: var(--purple-soft); border-color: rgba(168, 85, 247, 0.45); color: #e9d5ff; }
+    .shot-note {
+      font-size: 0.79rem;
+      color: #94a3b8;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      padding-top: 7px;
+      margin-top: 2px;
+    }
+
+    /* Table */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    table.data-table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.85rem;
+    }
+    table.data-table caption {
+      text-align: left;
+      padding: 13px 18px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: #fde68a;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    table.data-table th, table.data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+      color: #e2e8f0;
+    }
+    table.data-table thead th {
+      background: #1e293b;
+      color: #bae6fd;
+      font-weight: 800;
+      font-size: 0.81rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    table.data-table tbody tr:hover td,
+    table.data-table tbody tr:hover th {
+      background: rgba(56, 189, 248, 0.05);
+    }
+    table.data-table tbody th {
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    /* Site Alerts Grid */
+    .alert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+      gap: 15px;
+      margin-top: 18px;
+    }
+    .alert-card {
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.08), var(--surface));
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      border-radius: 13px;
+      padding: 16px 18px;
+    }
+    .alert-card.warn {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.09), var(--surface));
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .alert-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      background: var(--rose-soft);
+      color: #fecdd3;
+      border: 1px solid rgba(244, 63, 94, 0.45);
+    }
+    .alert-card.warn .alert-badge {
+      background: var(--accent-soft);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .alert-card h3 { font-size: 0.96rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .alert-card p { font-size: 0.84rem; color: #cbd5e1; line-height: 1.5; }
+
+    /* Modal Dialog */
+    dialog#zoomDialog {
+      margin: auto;
+      width: min(95vw, 1520px);
+      inline-size: min(95dvw, 1520px);
+      max-height: 92vh;
+      max-block-size: 92dvh;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      border-radius: 14px;
+      padding: 0;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    }
+    dialog#zoomDialog::backdrop {
+      background-color: rgba(3, 7, 18, 0.84);
+      backdrop-filter: blur(4px);
+    }
+    .dialog-inner { display: flex; flex-direction: column; max-height: 92vh; max-block-size: 92dvh; }
+    .dialog-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      background: #1e293b;
+      border-bottom: 1px solid var(--border);
+    }
+    .dialog-bar h2 { font-size: 0.95rem; font-weight: 800; color: #fde68a; }
+    .btn-close-dialog {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .dialog-media {
+      overflow: auto;
+      padding: 14px;
+      background: #0a0f18;
+      text-align: center;
+    }
+    .dialog-media.light-bg { background: #ffffff; }
+    .dialog-media img { max-width: 100%; height: auto; display: inline-block; border-radius: 6px; }
+
+    footer {
+      margin-top: 48px;
+      padding: 24px 0 36px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="tran-thach-cao.html" class="brand" title="Quay lại trang so sánh trần thạch cao Q-Villa">
+        <span class="brand-badge">← So Sánh 2 PA</span>
+        <div class="brand-title">
+          <h1>Phương Án QUYENNOITHAT (31/12/2026) — Phối Cảnh Thực Tế 3D T1 → T3</h1>
+          <p>Dựng ảnh chụp thực tế 1:1 từ hồ sơ <code>MBCN - MB THẠCH CAO MR CHỊNH 31-12.pdf</code> (KTS. Nguyễn Minh Cường)</p>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng nhanh phương án QUYENNOITHAT">
+        <a href="#sec-t1">1️⃣ Tầng 1</a>
+        <a href="#sec-t2">2️⃣ Tầng 2</a>
+        <a href="#sec-t3">3️⃣ Tầng 3</a>
+        <a href="#sec-cad-goc">📐 03 Tờ Bản Vẽ Gốc</a>
+        <a href="#sec-audit-qnt">⚠️ Bảng Thông Số &amp; Lưu Ý</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <span class="hero-tag">🆕 HỒ SƠ MỚI TỪ THỢ NỘI THẤT • QUYENNOITHAT 31/12/2026 • ĐỦ 08 GÓC 3D THỰC TẾ + 03 BẢN VẼ GỐC</span>
+            <h2 class="hero-title">Xem Thực Tế Khi Thi Công Theo Đúng Phương Án Trần QUYENNOITHAT 31/12</h2>
+            <p class="hero-desc">
+              Trang riêng này tái hiện sắc nét như ảnh chụp hoàn thiện <strong><code>08</code> không gian chính (T1 → T3)</strong> bám sát từng mặt cắt trong bản vẽ mới ngày <code>31/12/2026</code> của <strong>KTS. Nguyễn Minh Cường</strong>: Phòng Khách <strong>trần bay đồng cốt trắng trơn <code>0%</code> ron đen</strong>, Master &amp; Phòng Làm Việc <strong>vòm tròn giật cấp vát cong 3D <code>Ø1500 R150</code></strong>, WIC <strong>vòm Barrisol <code>Ø900 R150</code> không viền đen</strong>, <code>PN1/PN2</code> <strong>trần phẳng LED chữ L <code>150+200mm</code></strong> và Phòng Thờ <strong>hộp giật cấp vuông <code>1650×1890mm</code></strong> kèm đèn chùm 8 nhánh.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a href="tran-thach-cao.html" class="btn-action btn-emerald">← So Sánh Với PA 1 Trần Bay &amp; PA 2 Vát Cong</a>
+            <a href="#sec-cad-goc" class="btn-action btn-outline">📐 Đối Chiếu 03 Tờ Bản Vẽ Gốc 31/12 ↓</a>
+            <a href="#sec-audit-qnt" class="btn-action btn-amber">⚠️ Xem 04 Cảnh Báo Hiện Trường Trước Khi Đóng ↓</a>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Phối Cảnh Thực Tế</span>
+            <span class="kpi-value">08 Góc Nét Cao</span>
+            <span class="kpi-sub"><code>1344×756</code> • Bấm vào bất kỳ ảnh nào để phóng to</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Tầng 1 (Cốt QNT)</span>
+            <span class="kpi-value">+3.200 / +3.400m</span>
+            <span class="kpi-sub">Rãnh bay <code>200×200mm</code> LED đôi • <code>0%</code> ron đen</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Vòm Cong 3D Đặc Trưng</span>
+            <span class="kpi-value">Ø1500 &amp; Ø900</span>
+            <span class="kpi-sub">Master + Làm Việc <code>R150</code> • WIC Barrisol trơn</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">02 Phòng Ngủ Con</span>
+            <span class="kpi-value">Phẳng + LED Chữ L</span>
+            <span class="kpi-sub"><code>150mm</code> đầu giường + <code>200mm</code> hộc rèm Đông</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER TOOLBAR -->
+    <div class="filter-bar" role="toolbar" aria-label="Lọc theo tầng">
+      <span class="filter-label">Lọc nhanh:</span>
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tất cả (T1 → T3 + CAD)</button>
+      <button type="button" class="filter-btn" data-filter="t1" aria-pressed="false">1️⃣ Tầng 1 (2 góc)</button>
+      <button type="button" class="filter-btn" data-filter="t2" aria-pressed="false">2️⃣ Tầng 2 (4 góc)</button>
+      <button type="button" class="filter-btn" data-filter="t3" aria-pressed="false">3️⃣ Tầng 3 (2 góc)</button>
+      <button type="button" class="filter-btn" data-filter="cad" aria-pressed="false">📐 03 Tờ CAD Gốc</button>
+    </div>
+
+    <!-- SECTION 1: TẦNG 1 -->
+    <section id="sec-t1" class="section-block" data-floor="t1">
+      <div class="section-head">
+        <div>
+          <span class="sec-badge" style="background:rgba(16,185,129,0.2);color:#a7f3d0;border:1px solid rgba(16,185,129,0.55);">1️⃣ TẦNG 1 • KHÁCH – BÀN ĂN 8 GHẾ – BẾP &amp; TỦ RƯỢU NAM</span>
+          <h2>Tầng 1: Trần Bay Đồng Cốt Trắng Trơn (0% Ron Đen) &amp; Liên Thông Bếp Phẳng +3.200m</h2>
+          <p>Theo <code>MẶT BẰNG THẠCH CAO TẦNG 1</code> &amp; <code>MẶT CẮT 1-1</code> (trang 4): Đảo trần giữa bo cong 4 góc đồng cốt <code>+3.200m</code>, tách rãnh âm <code>200×200mm</code> (lên <code>+3.400m</code>) giấu LED đôi hắt trắng mịn 2 phía — <strong>hoàn toàn không đi nẹp ron đen</strong>; trần liên thông sang Bàn Ăn và Bếp giữ phẳng liền một cốt.</p>
+        </div>
+      </div>
+
+      <div class="render-grid-2">
+        <article class="shot-card t1-accent">
+          <div class="shot-media">
+            <img src="assets/tran_qnt_3112/qnt_01_t1_phong_khach_goc1.jpg" alt="Phòng Khách T1 theo QUYENNOITHAT 31/12 — trần bay đồng cốt +3.200m, rãnh âm 200x200mm LED đôi, đảo trắng trơn không ron đen, quạt 5 cánh đen, 4 khe gió điều hòa, mở thông sang Phòng Ăn" width="1344" height="756" loading="eager" data-zoom-src="assets/tran_qnt_3112/qnt_01_t1_phong_khach_goc1.jpg" data-zoom-title="Tầng 1 • Phòng Khách (QUYENNOITHAT 31/12) — Đồng Cốt +3.200m / Rãnh 200×200mm / 0% Ron Đen">
+            <span class="shot-pill">01 • T1 PHÒNG KHÁCH</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <h3>Phòng Khách — Trần Bay Đồng Cốt <code>2600×2200mm</code> (0% Ron Đen)</h3>
+            <p>Nhìn chính diện từ sau Sofa về vách TV Bắc, mở thông thoáng sang Bàn Ăn bên phải. Rãnh sáng âm <code>200×200mm</code> bo cong 4 góc chạy LED <code>3000K</code> hắt 2 bên giúp đảo trần phẳng ở giữa nhẹ bẫng, giữ trọn sự tối giản thanh lịch.</p>
+            <div class="spec-chips">
+              <span class="chip green">+3.200m / Rãnh +3.400m</span>
+              <span class="chip">0% Ron đen</span>
+              <span class="chip">Quạt 5 cánh không đèn</span>
+              <span class="chip">04 Khe gió đen (2 Tây + 2 Đông)</span>
+              <span class="chip">Hốc rèm Tây 250mm</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card t1-accent">
+          <div class="shot-media">
+            <img src="assets/tran_qnt_3112/qnt_02_t1_khach_an_bep_toan_canh.jpg" alt="Toàn cảnh liên thông Tầng 1 theo QUYENNOITHAT 31/12 — Khách sang Bàn Ăn 8 ghế, Bếp chữ I, Tủ rượu thiết bị Nam và Quầy Bar 2 ghế, trần phẳng +3.200m liền mạch" width="1344" height="756" loading="eager" data-zoom-src="assets/tran_qnt_3112/qnt_02_t1_khach_an_bep_toan_canh.jpg" data-zoom-title="Tầng 1 • Liên Thông Khách → Bàn Ăn 8 Ghế → Bếp, Quầy Bar &amp; Tủ Rượu Nam (QUYENNOITHAT 31/12)">
+            <span class="shot-pill">02 • T1 LIÊN THÔNG KHÁCH – ĂN – BẾP</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <h3>Liên Thông Bàn Ăn 8 Ghế &amp; Bếp + Quầy Bar + Tủ Rượu Nam</h3>
+            <p>Trần từ đảo Khách chuyển phẳng hoàn toàn <code>+3.200m</code> qua khu Bàn Ăn đá xám Armani (quạt 5 cánh + <code>04</code> đèn viền) sang Bếp chữ I Bắc &amp; hệ Tủ rượu/lò nướng kịch trần tường Nam (bỏ đảo giữa), <code>02</code> khe gió Bếp dài chạy song song Bắc–Nam.</p>
+            <div class="spec-chips">
+              <span class="chip green">Phẳng liền mạch +3.200m</span>
+              <span class="chip">Bàn ăn 8 ghế + Quạt thứ 2</span>
+              <span class="chip">02 Khe gió Bếp dọc</span>
+              <span class="chip">0% Đèn thả rườm rà</span>
+            </div>
+            <p class="shot-note">💡 <em>Ghi chú góc máy:</em> Phối cảnh xếp Quầy Bar 2 ghế ở đầu phải sát cửa sổ để lộ trọn mặt Tủ Rượu/Lò; trên bản vẽ QNT trang 1 Quầy Bar đặt ở đầu trái (giáp Bàn Ăn) — <strong>hình dáng trần phẳng &amp; 2 khe gió giữ nguyên 100%</strong>.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TẦNG 2 -->
+    <section id="sec-t2" class="section-block" data-floor="t2">
+      <div class="section-head">
+        <div>
+          <span class="sec-badge" style="background:rgba(245,158,11,0.2);color:#fde68a;border:1px solid rgba(245,158,11,0.58);">2️⃣ TẦNG 2 • VÒM TRÒN Ø1500 R150 • BARRISOL Ø900 TRƠN • 02 PN PHẲNG LED CHỮ L</span>
+          <h2>Tầng 2: Điểm Nhấn Vòm Tròn Giật Cấp Cong 3D Ở Master &amp; WIC • Phẳng Tối Giản Ở PN1, PN2</h2>
+          <p>Theo <code>MẶT BẰNG THẠCH CAO TẦNG 2</code> &amp; <code>MẶT CẮT 1-1 / 2-2</code> (trang 5): Cốt nền chung <code>+3.000m</code>; riêng Master tạo vòm tròn giật cấp vát cong <code>R150</code> lên <code>+3.280m</code> giấu LED 360°, WIC tạo vòm xuyên sáng Barrisol <code>Ø900</code> vát trơn không viền đen lên <code>+3.350m</code>; hai phòng con đi trần phẳng kết hợp rãnh LED chữ L.</p>
+        </div>
+      </div>
+
+      <div class="render-grid-2">
+        <article class="shot-card t2-accent">
+          <div class="shot-media">
+            <img src="assets/tran_qnt_3112/qnt_03_t2_master_ngu_vom_tron.jpg" alt="Master Ngủ T2 theo QUYENNOITHAT 31/12 — vòm tròn giật cấp vát cong 3D Ø1500 R150 lên +3.280m, LED 360 độ, đôi spotlight SPL tâm vòm, 2 khe gió đen 2 bên, rèm Tây LED và tủ áo Đông kịch trần" width="1344" height="756" loading="lazy" data-zoom-src="assets/tran_qnt_3112/qnt_03_t2_master_ngu_vom_tron.jpg" data-zoom-title="Tầng 2 • Master Ngủ (QUYENNOITHAT 31/12) — Vòm Tròn Ø1500 R150 (+3.000→+3.280m) + Đôi SPL">
+            <span class="shot-pill">03 • T2 MASTER NGỦ (VÒM Ø1500)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <h3>Master Ngủ — Vòm Tròn <code>Ø1500 R150</code> + Đôi Đèn Tâm <code>SPL</code></h3>
+            <p>Miệng vòm bo cong mượt <code>R150</code> cao <code>130mm</code> giấu LED <code>3000K</code> hắt 360° lên trụ tròn <code>+3.280m</code>; chính tâm gắn đôi đèn chiếu điểm nhỏ <code>SPL</code> rọi nhẹ xuống giường. Hai bên kẹp đối xứng <code>02</code> khe gió điều hòa đen &amp; tủ áo Đông kịch trần phẳng <code>+3.000m</code>.</p>
+            <div class="spec-chips">
+              <span class="chip gold">+3.000m → Vòm +3.280m</span>
+              <span class="chip gold">Gờ cong R150 (130mm)</span>
+              <span class="chip">Đôi SPL tâm vòm</span>
+              <span class="chip">02 Khe gió đen hai bên</span>
+              <span class="chip">Hốc rèm Tây 250mm</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card t2-accent">
+          <div class="shot-media">
+            <img src="assets/tran_qnt_3112/qnt_04_t2_master_wic_barrisol.jpg" alt="Master Thay Đồ WIC T2 theo QUYENNOITHAT 31/12 — vòm tròn xuyên sáng Barrisol Ø900 vát cong trơn R150 không viền đen lên +3.350m, 4 đèn downlight đối xứng, đảo trang sức, tủ túi xách và bàn phấn Tây" width="1344" height="756" loading="lazy" data-zoom-src="assets/tran_qnt_3112/qnt_04_t2_master_wic_barrisol.jpg" data-zoom-title="Tầng 2 • Master Thay Đồ WIC (QUYENNOITHAT 31/12) — Barrisol Ø900 Vát Cong Trơn R150">
+            <span class="shot-pill">04 • T2 MASTER THAY ĐỒ (WIC)</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <h3>Master WIC — Vòm Xuyên Sáng Barrisol <code>Ø900 R150</code> Trơn</h3>
+            <p>Khác mẫu có vòng ron đen cũ, bản <code>31/12</code> vát loe thạch cao trắng <strong>liền mạch không viền đen</strong> thẳng lên màng xuyên sáng <code>Ø900mm</code> (cốt đỉnh <code>+3.350m</code>), tỏa ánh sáng ban ngày dịu đều <code>3500K</code> xuống đúng đảo trang sức trung tâm và tủ túi xách kính.</p>
+            <div class="spec-chips">
+              <span class="chip gold">Barrisol Ø900 (+3.350m)</span>
+              <span class="chip gold">0% Vòng ron đen</span>
+              <span class="chip">04 Đèn viền đối xứng</span>
+              <span class="chip">Đảo kính + Tủ túi xách</span>
+            </div>
+            <p class="shot-note">⚠️ <em>Kiểm tra MEP:</em> Bản vẽ QNT <code>31/12</code> vẫn chưa vẽ <code>02</code> khe gió <code>G9/G10</code> và lỗ thăm <code>450×450</code> ở phòng WIC — xem mục Cảnh báo #3 bên dưới.</p>
+          </div>
+        </article>
+
+        <article class="shot-card t2-accent">
+          <div class="shot-media">
+            <img src="assets/tran_qnt_3112/qnt_05_t2_pn1_phang_led_l.jpg" alt="PN1 Con Gái 1 T2 theo QUYENNOITHAT 31/12 — trần phẳng +3.000m, khe LED chữ L 150mm đầu giường Bắc nối 200mm hộc rèm Đông, đôi mini spotlight, bàn học đôi Tây và tủ áo Nam kịch trần" width="1344" height="756" loading="lazy" data-zoom-src="assets/tran_qnt_3112/qnt_05_t2_pn1_phang_led_l.jpg" data-zoom-title="Tầng 2 • PN1 Con Gái 1 (QUYENNOITHAT 31/12) — Trần Phẳng +3.000m + LED Chữ L (150+200mm)">
+            <span class="shot-pill">05 • T2 PN1 CON GÁI 1</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <h3>PN1 Con Gái 1 — Trần Phẳng <code>+3.000m</code> + LED Chữ L</h3>
+            <p>Bỏ giật cấp để phòng cực thoáng và đóng tủ áo Nam kịch trần không hở khe. Khe LED <code>150mm</code> rửa vách đầu giường Bắc bẻ góc <code>90°</code> ăn liền hộc rèm Đông <code>200mm</code>, kết hợp đôi mini spotlight tâm giường và bàn học đôi 2 ghế dưới cửa sổ Tây.</p>
+            <div class="spec-chips">
+              <span class="chip gold">Trần phẳng 100% (+3.000m)</span>
+              <span class="chip">LED 150mm Bắc + 200mm Đông</span>
+              <span class="chip">Bàn học đôi Tây</span>
+              <span class="chip">Tủ áo Nam kịch trần</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card t2-accent">
+          <div class="shot-media">
+            <img src="assets/tran_qnt_3112/qnt_06_t2_pn2_phang_led_l.jpg" alt="PN2 Con Gái 2 T2 theo QUYENNOITHAT 31/12 — trần phẳng +3.000m, khe LED chữ L 150mm đầu giường Nam nối 200mm hộc rèm Đông, đôi mini spotlight, bàn học đơn và tủ áo Bắc kịch trần" width="1344" height="756" loading="lazy" data-zoom-src="assets/tran_qnt_3112/qnt_06_t2_pn2_phang_led_l.jpg" data-zoom-title="Tầng 2 • PN2 Con Gái 2 (QUYENNOITHAT 31/12) — Trần Phẳng +3.000m + LED Chữ L (150+200mm)">
+            <span class="shot-pill">06 • T2 PN2 CON GÁI 2</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <h3>PN2 Con Gái 2 — Trần Phẳng <code>+3.000m</code> + LED Chữ L Đồng Bộ</h3>
+            <p>Đồng bộ hoàn toàn ngôn ngữ ánh sáng với PN1: trần phẳng nhẹ nhàng, rãnh LED <code>150mm</code> vách đầu giường Nam nối liền hộc rèm Đông <code>200mm</code>, đôi mini spotlight đặt đúng tâm đệm êm mắt khi nằm, tủ áo &amp; bàn học gọn phía Bắc.</p>
+            <div class="spec-chips">
+              <span class="chip gold">Trần phẳng 100% (+3.000m)</span>
+              <span class="chip">LED 150mm Nam + 200mm Đông</span>
+              <span class="chip">Đôi Mini tâm giường</span>
+              <span class="chip">Tủ áo kịch trần Bắc</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TẦNG 3 -->
+    <section id="sec-t3" class="section-block" data-floor="t3">
+      <div class="section-head">
+        <div>
+          <span class="sec-badge" style="background:rgba(168,85,247,0.2);color:#e9d5ff;border:1px solid rgba(168,85,247,0.58);">3️⃣ TẦNG 3 • PHÒNG THỜ HỘP VUÔNG &amp; LÀM VIỆC ĐÔI VÒM TRÒN Ø1500 TRƠN</span>
+          <h2>Tầng 3: Phòng Thờ Trang Nghiêm (Hộp Vuông + Đèn Chùm) &amp; Phòng Làm Việc Vòm Tròn R150</h2>
+          <p>Theo <code>MẶT BẰNG THẠCH CAO TẦNG 3</code> &amp; <code>MẶT CẮT 1-1</code> (trang 6): Cốt nền chung <code>+3.000m</code> (đã bổ sung đầy đủ cao độ ở bản <code>31/12</code>). Phòng Thờ đi giật cấp chữ nhật góc vuông <code>1650×1890mm</code>; Phòng Làm Việc lặp lại vòm tròn <code>Ø1500 R150</code> nhưng để lòng trần trơn tuyệt đối.</p>
+        </div>
+      </div>
+
+      <div class="render-grid-2">
+        <article class="shot-card t3-accent">
+          <div class="shot-media">
+            <img src="assets/tran_qnt_3112/qnt_07_t3_phong_tho_giat_cap.jpg" alt="Phòng Thờ T3 theo QUYENNOITHAT 31/12 — trần giật cấp chữ nhật 1650x1890mm góc vuông LED 4 cạnh, đèn chùm đồng 8 nhánh chính tâm, 8 downlight viền, ban thờ gỗ óc chó, đôi lộc bình, rèm 200mm và cửa lùa kính đen" width="1344" height="756" loading="lazy" data-zoom-src="assets/tran_qnt_3112/qnt_07_t3_phong_tho_giat_cap.jpg" data-zoom-title="Tầng 3 • Phòng Thờ Gia Tiên (QUYENNOITHAT 31/12) — Hộp Vuông 1650×1890mm + Đèn Chùm 8 Nhánh">
+            <span class="shot-pill">07 • T3 PHÒNG THỜ GIA TIÊN</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <h3>Phòng Thờ — Hộp Vuông <code>1650×1890mm</code> + Đèn Chùm 8 Nhánh</h3>
+            <p>Khung giật cấp góc vuông <code>90°</code> hắt LED vàng ấm đều 4 cạnh tạo cảm giác tôn nghiêm, cân xứng; chính tâm treo đèn chùm vòng đồng chao đá <code>8</code> nhánh, viền ngoài bố trí đủ <code>08</code> downlight đối xứng rọi trọn ban thờ &amp; đôi Lộc Bình.</p>
+            <div class="spec-chips">
+              <span class="chip purple">Hộp vuông 1650×1890mm</span>
+              <span class="chip purple">Đèn chùm 8 nhánh tâm</span>
+              <span class="chip">08 Downlight đối xứng</span>
+              <span class="chip">Hộc rèm 200mm</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card t3-accent">
+          <div class="shot-media">
+            <img src="assets/tran_qnt_3112/qnt_08_t3_phong_lam_viec_vom_tron.jpg" alt="Phòng Làm Việc Đôi T3 theo QUYENNOITHAT 31/12 — vòm tròn giật cấp vát cong 3D Ø1500 R150 lòng trơn không đèn tâm (+3.000 lên +3.280m), 10 downlight viền, bàn đôi trước 2 cửa sổ, tủ sách kịch trần trái và cửa lùa kính sang Phòng Thờ phải" width="1344" height="756" loading="lazy" data-zoom-src="assets/tran_qnt_3112/qnt_08_t3_phong_lam_viec_vom_tron.jpg" data-zoom-title="Tầng 3 • Phòng Làm Việc Đôi (QUYENNOITHAT 31/12) — Vòm Tròn Ø1500 R150 Lòng Trơn (+3.000→+3.280m)">
+            <span class="shot-pill">08 • T3 PHÒNG LÀM VIỆC ĐÔI</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <h3>Phòng Làm Việc Đôi — Vòm Tròn <code>Ø1500 R150</code> Lòng Trơn</h3>
+            <p>Đồng bộ ngôn ngữ vòm cong với Master T2 nhưng <strong>lòng vòm <code>+3.280m</code> để trống trơn 100%</strong> (không đèn tâm, không quạt) để tránh lóa màn hình; ánh sáng làm việc giao cho <code>10</code> đèn downlight viền xung quanh (trong góc máy nhìn rõ <code>8/10</code> đèn).</p>
+            <div class="spec-chips">
+              <span class="chip purple">+3.000m → Vòm +3.280m</span>
+              <span class="chip purple">Lòng vòm trơn 0% đèn</span>
+              <span class="chip">10 Downlight 4000K quanh phẳng</span>
+              <span class="chip">Bàn đôi BLV–TAB–BLV</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 03 TỜ BẢN VẼ GỐC QUYENNOITHAT 31/12 -->
+    <section id="sec-cad-goc" class="section-block" data-floor="cad">
+      <div class="section-head">
+        <div>
+          <span class="sec-badge" style="background:rgba(56,189,248,0.2);color:#bae6fd;border:1px solid rgba(56,189,248,0.55);">📐 TÀI LIỆU GỐC • ĐỐI CHIẾU TRỰC TIẾP VỚI 08 PHỐI CẢNH 3D</span>
+          <h2>03 Tờ Bản Vẽ Mặt Bằng &amp; Mặt Cắt Thạch Cao Gốc (QUYENNOITHAT — 31/12/2026)</h2>
+          <p>Trích nguyên bản trang 4, 5, 6 từ file PDF thợ nội thất gửi (bấm vào từng tờ để phóng to <code>2200×1556px</code> đọc từng con số cốt cao độ &amp; bán kính <code>R150</code>).</p>
+        </div>
+      </div>
+
+      <div class="render-grid-3">
+        <article class="shot-card cad-accent">
+          <div class="shot-media cad-bg">
+            <img src="assets/tran_qnt_3112/qnt_sheet_t1_thach_cao.jpg" alt="Bản vẽ gốc QUYENNOITHAT 31/12 Trang 4 — Mặt bằng thạch cao Tầng 1 và Mặt cắt 1-1" width="2200" height="1556" loading="lazy" data-zoom-src="assets/tran_qnt_3112/qnt_sheet_t1_thach_cao.jpg" data-zoom-title="Bản Vẽ Gốc 31/12 • Trang 4 — Mặt Bằng Thạch Cao Tầng 1 &amp; Mặt Cắt 1-1" data-zoom-light="1">
+            <span class="shot-pill">TRANG 4 • MB THẠCH CAO T1</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <h3>Tầng 1 + Mặt Cắt 1-1</h3>
+            <p>Thể hiện rõ cốt <code>+3.200m</code>, rãnh bay <code>200×200mm</code> lên <code>+3.400m</code>, khoảng giữa đảo <code>2200mm</code>, 2 khe gió mỗi bên rộng <code>150mm</code> &amp; hộc rèm Tây <code>250mm</code>.</p>
+          </div>
+        </article>
+
+        <article class="shot-card cad-accent">
+          <div class="shot-media cad-bg">
+            <img src="assets/tran_qnt_3112/qnt_sheet_t2_thach_cao.jpg" alt="Bản vẽ gốc QUYENNOITHAT 31/12 Trang 5 — Mặt bằng thạch cao Tầng 2, Mặt cắt 1-1, Mặt cắt 2-2 và Mặt cắt qua hộc rèm" width="2200" height="1556" loading="lazy" data-zoom-src="assets/tran_qnt_3112/qnt_sheet_t2_thach_cao.jpg" data-zoom-title="Bản Vẽ Gốc 31/12 • Trang 5 — Mặt Bằng Thạch Cao Tầng 2, MC 1-1, MC 2-2 &amp; Hộc Rèm" data-zoom-light="1">
+            <span class="shot-pill">TRANG 5 • MB THẠCH CAO T2</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <h3>Tầng 2 + MC 1-1, MC 2-2 &amp; Hộc Rèm</h3>
+            <p>MC 1-1: Master vòm <code>Ø1500 R150</code> lên <code>+3.280m</code> + đôi <code>SPL</code>. MC 2-2: WIC Barrisol <code>Ø900 R150</code> lên <code>+3.350m</code>. Chi tiết hộc rèm <code>200mm</code> nối liền PN1/PN2.</p>
+          </div>
+        </article>
+
+        <article class="shot-card cad-accent">
+          <div class="shot-media cad-bg">
+            <img src="assets/tran_qnt_3112/qnt_sheet_t3_thach_cao.jpg" alt="Bản vẽ gốc QUYENNOITHAT 31/12 Trang 6 — Mặt bằng thạch cao Tầng 3 và Mặt cắt 1-1" width="2200" height="1556" loading="lazy" data-zoom-src="assets/tran_qnt_3112/qnt_sheet_t3_thach_cao.jpg" data-zoom-title="Bản Vẽ Gốc 31/12 • Trang 6 — Mặt Bằng Thạch Cao Tầng 3 &amp; Mặt Cắt 1-1" data-zoom-light="1">
+            <span class="shot-pill">TRANG 6 • MB THẠCH CAO T3</span>
+            <span class="shot-zoom-hint">🔍 Phóng to</span>
+          </div>
+          <div class="shot-body">
+            <h3>Tầng 3 + Mặt Cắt 1-1</h3>
+            <p>Phòng Thờ hộp vuông <code>1650×1890mm</code> + đèn chùm 8 nhánh. Phòng Làm Việc vòm <code>Ø1500 R150</code> lên <code>+3.280m</code> (lòng trơn, <code>10</code> downlight xung quanh).</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: BẢNG THÔNG SỐ & 4 CẢNH BÁO HIỆN TRƯỜNG -->
+    <section id="sec-audit-qnt" class="section-block" data-floor="cad">
+      <div class="section-head">
+        <div>
+          <span class="sec-badge" style="background:rgba(244,63,94,0.2);color:#fecdd3;border:1px solid rgba(244,63,94,0.58);">⚠️ RÀ SOÁT KỸ THUẬT TRƯỚC KHI ĐÓNG KHUNG XƯƠNG</span>
+          <h2>Bảng Tổng Hợp Thông Số 31/12 &amp; 04 Lưu Ý Hiện Trường Bắt Buộc Kiểm Tra</h2>
+          <p>Nếu vợ chồng anh chốt đi theo phương án thẩm mỹ <code>31/12</code> này của <strong>QUYENNOITHAT</strong>, hãy bắn laser kiểm tra kỹ 04 điểm dưới đây với thợ trần &amp; thợ điều hòa trước khi vào khung xương.</p>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="qnt-table-cap" class="table-wrapper">
+        <table class="data-table">
+          <caption id="qnt-table-cap">Tổng Hợp Cao Độ, Kiểu Trần &amp; Hệ Đèn Theo Bản Vẽ QUYENNOITHAT 31/12/2026</caption>
+          <thead>
+            <tr>
+              <th>Phòng / Khu Vực</th>
+              <th>Cốt Nền → Đỉnh</th>
+              <th>Kiểu Trần 31/12</th>
+              <th>Chiếu Sáng &amp; Khe Gió Trên Bản Vẽ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">T1 • Phòng Khách</th>
+              <td><code>+3.200 → +3.400m</code></td>
+              <td>Trần bay đồng cốt <code>2600×2200</code>, rãnh <code>200×200</code> (0% ron đen)</td>
+              <td>LED đôi trong rãnh + rèm Tây <code>250mm</code> + Quạt 5 cánh + 04 khe gió đen + 12 downlight</td>
+            </tr>
+            <tr>
+              <th scope="row">T1 • Bàn Ăn &amp; Bếp</th>
+              <td><code>+3.200m</code> (phẳng)</td>
+              <td>Trần phẳng liền mạch từ Khách sang Bếp</td>
+              <td>Quạt thứ 2 (Ăn) + 02 khe gió Bếp dọc + downlight (tủ rượu &amp; quầy bar Nam)</td>
+            </tr>
+            <tr>
+              <th scope="row">T2 • Master Ngủ</th>
+              <td><code>+3.000 → +3.280m</code></td>
+              <td>Vòm tròn giật cấp vát cong <code>Ø1500 R150</code></td>
+              <td>LED 360° hắt trụ tròn + đôi <code>SPL</code> tâm + 02 khe gió 2 bên + rèm Tây <code>250mm</code></td>
+            </tr>
+            <tr>
+              <th scope="row">T2 • Master WIC</th>
+              <td><code>+3.000 → +3.350m</code></td>
+              <td>Vòm Barrisol <code>Ø900 R150</code> vát trơn (0% ron đen)</td>
+              <td>Màng xuyên sáng <code>Ø900</code> + 04 downlight viền <em>(thiếu <code>G9/G10</code> &amp; nắp thăm!)</em></td>
+            </tr>
+            <tr>
+              <th scope="row">T2 • PN1 &amp; PN2</th>
+              <td><code>+3.000m</code> (phẳng)</td>
+              <td>Trần phẳng 100% + khe LED chữ L</td>
+              <td>Rãnh <code>150mm</code> đầu giường nối <code>200mm</code> rèm Đông + đôi mini tâm giường + downlight</td>
+            </tr>
+            <tr>
+              <th scope="row">T3 • Phòng Thờ</th>
+              <td><code>+3.000m</code> (hộp lên)</td>
+              <td>Hộp giật cấp vuông <code>1650×1890mm</code></td>
+              <td>LED 4 cạnh + đèn chùm 8 nhánh tâm + 08 downlight + hộc rèm <code>200mm</code></td>
+            </tr>
+            <tr>
+              <th scope="row">T3 • Làm Việc Đôi</th>
+              <td><code>+3.000 → +3.280m</code></td>
+              <td>Vòm tròn giật cấp vát cong <code>Ø1500 R150</code> trơn</td>
+              <td>LED 360° + <strong>lòng vòm 0% đèn</strong> + 10 downlight viền xung quanh</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alert-grid">
+        <div class="alert-card warn">
+          <span class="alert-badge">⚠️ LƯU Ý #1 • TẦNG 1</span>
+          <h3>Cốt Khách/Bếp Hạ Còn <code>+3.200m</code> (Thấp Hơn XHOME <code>20cm</code>)</h3>
+          <p>Hồ sơ XHOME cho phép trần T1 tới <strong><code>+3.400m</code></strong> (đỉnh rãnh <code>+3.550m</code>). QNT hạ xuống <code>+3.200m</code> để giấu máy lạnh giữa đảo. Trước khi đóng, nên hỏi thợ lạnh: <strong>nếu thân máy <code>A/C</code> đặt gọn ngoài vùng đảo/hành lang thì vẫn giữ được <code>+3.35–3.40m</code> thoáng hơn rất nhiều!</strong></p>
+        </div>
+
+        <div class="alert-card">
+          <span class="alert-badge">🚨 LƯU Ý #2 • ĐỘ CAO SÀN &amp; MÁY LẠNH</span>
+          <h3>Đỉnh Vòm <code>+3.280m</code> &amp; <code>+3.350m</code> Dễ Đụng Đáy Dầm / Thân <code>A/C</code></h3>
+          <p>Trên <code>MẶT CẮT 1-1</code> Master (trang 5), QNT đang vẽ <strong>cục lạnh <code>A/C</code> nằm ngay phía trên đỉnh vòm <code>+3.280m</code></strong> (cục lạnh Daikin dày <code>245–300mm</code> cộng khoảng hở treo &amp; bảo ôn cần tối thiểu <code>320–350mm</code>). Bắt buộc bắn laser đo thực tế từ sàn hoàn thiện lên đáy sàn BTCT T2 &amp; T3; nếu không đủ khoảng hở phải <strong>dịch máy lạnh lệch ngang</strong> hoặc giảm độ sâu vòm!</p>
+        </div>
+
+        <div class="alert-card">
+          <span class="alert-badge">🚨 LƯU Ý #3 • PHÒNG WIC T2</span>
+          <h3>Thiếu <code>02</code> Khe Gió <code>G9/G10</code> &amp; Nắp Thăm <code>450×450</code></h3>
+          <p>Bản vẽ <code>31/12</code> vẫn bỏ sót hoàn toàn cửa gió cấp/hồi <code>G9/G10 (150×800mm)</code> và lỗ thăm bảo trì <code>450×450mm</code> trong phòng thay đồ WIC. Nếu làm Barrisol <code>Ø900</code> theo QNT, bắt buộc <strong>cắt bù 2 khe gió <code>G9/G10</code> + nắp thăm bảo trì cạnh tủ túi xách</strong> để sửa được máy lạnh &amp; nguồn Barrisol về sau.</p>
+        </div>
+
+        <div class="alert-card warn">
+          <span class="alert-badge">⚠️ LƯU Ý #4 • CÁC PHÒNG CÒN THIẾU</span>
+          <h3>Hồ Sơ 31/12 Chưa Vẽ Ông Bà, 4 WC, PN3–PN4 &amp; Tum</h3>
+          <p>Bản PDF từ thợ nội thất chỉ thể hiện các phòng chính T1–T3. Riêng <strong>Phòng Ngủ Ông Bà (T1), 04 WC (<code>C2 +2.400m</code>), PN3 &amp; PN4 (T3) và Tầng Tum</strong> tiếp tục thi công đúng theo bộ <a href="HO_SO_CAD_THI_CONG_CHI_TIET_TUNG_PHONG_QVilla_2026.pdf" target="_blank">PDF CAD 14 tờ A3</a> hiện có để không sót đèn &amp; vật tư chịu ẩm.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL ZOOM DIALOG -->
+  <dialog id="zoomDialog" closedby="any" aria-labelledby="zoomDialogTitle">
+    <form method="dialog" class="dialog-inner">
+      <div class="dialog-bar">
+        <h2 id="zoomDialogTitle">Xem Chi Tiết Phối Cảnh &amp; Bản Vẽ</h2>
+        <button type="submit" class="btn-close-dialog">✕ Đóng (Esc)</button>
+      </div>
+      <div class="dialog-media" id="zoomDialogMedia">
+        <img id="zoomDialogImg" src="assets/tran_qnt_3112/qnt_01_t1_phong_khach_goc1.jpg" alt="Phóng to phối cảnh QUYENNOITHAT 31/12">
+      </div>
+    </form>
+  </dialog>
+
+  <footer>
+    <div class="container">
+      Trang Phối Cảnh Thực Tế 3D Riêng Cho Phương Án <strong>QUYENNOITHAT (31/12/2026)</strong> — Biệt Thự Q-Villa •
+      <a href="tran-thach-cao.html">← Quay lại So Sánh PA 1 Trần Bay &amp; PA 2 Vát Cong</a> •
+      <a href="index.html">Trang Chủ</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const dialog = document.getElementById('zoomDialog');
+      const dialogImg = document.getElementById('zoomDialogImg');
+      const dialogTitle = document.getElementById('zoomDialogTitle');
+      const dialogMedia = document.getElementById('zoomDialogMedia');
+
+      if (dialog && dialogImg && dialogTitle && dialogMedia) {
+        document.querySelectorAll('[data-zoom-src]').forEach((el) => {
+          el.addEventListener('click', () => {
+            dialogImg.src = el.getAttribute('data-zoom-src');
+            dialogImg.alt = el.getAttribute('data-zoom-title') || 'Chi tiết';
+            dialogTitle.textContent = el.getAttribute('data-zoom-title') || 'Xem chi tiết';
+            dialogMedia.classList.toggle('light-bg', el.getAttribute('data-zoom-light') === '1');
+            dialog.showModal();
+          });
+        });
+
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          dialog.addEventListener('click', (e) => {
+            if (e.target !== dialog) return;
+            const r = dialog.getBoundingClientRect();
+            const inside = r.top <= e.clientY && e.clientY <= r.bottom && r.left <= e.clientX && e.clientX <= r.right;
+            if (!inside) dialog.close();
+          });
+        }
+      }
+
+      const buttons = document.querySelectorAll('.filter-btn');
+      const sections = document.querySelectorAll('.section-block[data-floor]');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-filter');
+          buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          sections.forEach((sec) => {
+            sec.hidden = !(val === 'all' || sec.getAttribute('data-floor') === val);
+          });
+        });
+      });
+    })();
+  </script>
+  <script src="assets/qvilla-nav.js" defer></script>
+</body>
+</html>
