@@ -119,6 +119,7 @@
           items: [
             { href: "op-lat-chia-gach.html", icon: "📐", title: "Chia Gạch Chốt AMY 1m2 (VENDOME Ivory) & 4 WC" },
             { href: "tran-thach-cao.html", icon: "✨", title: "Trần Thạch Cao 4 Tầng (T1 → T2 → T3 → Tum)" },
+            { href: "tran-thach-cao-quyennoithat.html", icon: "🆕", title: "PA Trần QUYENNOITHAT 31/12 (08 Góc 3D • Vòm Ø1500 & Thờ Bo Cong)", badge: "MỚI 31/12" },
             { href: "ho-so-tran-den-final.html", icon: "📐", title: "Hồ Sơ Final Giao Thợ: 11 Tờ Thạch Cao + 6 Tờ Đèn (176 Bộ)", badge: "FINAL" },
             { href: "kich-ban-chieu-sang-dimmer-3d.html", icon: "🌅", title: "Kịch Bản 3D + Dimmer LED 24V + Thạch Cao & Sân Sau / Đường Luồng", badge: "MỚI · ZEN 3D" },
             { href: "son-gach-phoi-mau.html", icon: "🎨", title: "Bảng Phối Màu Sơn Nội/Ngoại Thất & Gạch Đá" },
