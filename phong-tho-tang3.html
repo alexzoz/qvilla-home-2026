@@ -901,6 +901,16 @@
       table.chot-boq-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; color: var(--text-muted); }
       table.chot-boq-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; color: var(--text-muted); }
       table.chot-boq-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; color: var(--text-muted); }
+
+      table.w7-stone-table {
+        --label-2: "Hãng & Mã chính xác";
+        --label-3: "Sắc độ & Đặc điểm thực tế";
+        --label-4: "Khi nào nên chốt tại xưởng";
+      }
+
+      table.w7-stone-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; color: var(--text-muted); }
+      table.w7-stone-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; color: var(--text-muted); }
+      table.w7-stone-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; color: var(--text-muted); }
     }
 
     /* Checklist Grid */
@@ -1020,6 +1030,79 @@
       width: auto;
     }
 
+    /* Workshop Swatch Grid (W7-Studio Stone & Wing Codes) */
+    .w7-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 980px) {
+      .w7-swatch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .w7-swatch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .w7-sw-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .w7-sw-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .w7-sw-card.top-pick {
+      border-color: rgba(52, 211, 153, 0.85);
+      box-shadow: 0 8px 24px -10px rgba(52, 211, 153, 0.35);
+    }
+
+    .w7-sw-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      background: #0d131d;
+    }
+
+    .w7-sw-body {
+      padding: 11px 13px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .w7-sw-code {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .w7-sw-desc {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
     footer {
       margin-top: 36px;
       padding-top: 22px;
@@ -1045,6 +1128,7 @@
       <nav class="nav-links" aria-label="Điều hướng hồ sơ Phòng Thờ">
         <a href="index.html" style="border-color:rgba(229,169,60,0.55);color:#fde68a;">🏠 Trang Chủ</a>
         <a href="#sec-chot-tam-thoi-w7" class="active" style="border-color:rgba(52,211,153,0.98);color:#a7f3d0;">⭐ Chốt Tạm Thời: PA1 1,77m + W7 Gỗ KES/Karma</a>
+        <a href="#sec-bang-mau-van-da-w7" style="border-color:rgba(250,204,21,0.95);color:#fef08a;">🎨 Bảng Mẫu Mã Đá &amp; Vải (Họp Xưởng)</a>
         <a href="#sec-vach-hau-1m77-khong-quat" style="border-color:rgba(250,204,21,0.98);color:#fef08a;">🏛️ 07 Mẫu Vách Hậu (W1–W7) &amp; Đèn Thờ</a>
         <a href="#sec-ban-1m77-3d-khop-dien" style="border-color:rgba(56,189,248,0.95);color:#bae6fd;">📏 3D Bàn 1,77m Cân Giữa vs Khớp Điện &amp; Ban Phật Trái</a>
         <a href="#sec-ban-tho-rieng-da6-du-goc" style="border-color:rgba(52,211,153,0.98);color:#a7f3d0;">🪵 Bàn Thờ Riêng Dạ D6 Đủ Góc (Gửi Thợ Mộc)</a>
@@ -1217,6 +1301,112 @@
             <strong>Cầm đi họp xưởng &amp; thi công ngay:</strong> Khóa đủ <code>4</code> tấm <code>1.220×2.440 mm</code> (mạch nối <code>KMC-029</code> khuất sau bàn ở <code>+1,22 m</code>), mặt cắt tổng dày <code>52 / 89 mm</code>, <strong>vùng đỏ cấm khoan</strong> tường đã trát và bảng BOQ đặt gộp xưởng toàn nhà.
           </p>
         </article>
+      </div>
+
+      <!-- WORKSHOP MATERIAL SWATCH BOARD & 3-OPTION STONE CODE COMPARISON -->
+      <div id="sec-bang-mau-van-da-w7" style="scroll-margin-top:86px;margin:20px 0 22px;">
+        <div style="margin:0 0 8px;padding:12px 16px;border-radius:12px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.72);font-weight:800;font-size:1.0rem;color:#bae6fd;">
+          🎨 BẢNG MẪU THỰC TẾ MÃ VÂN ĐÁ KEM MỜ &amp; CÁNH BIÊN (KARMA / KES) — MỞ TRỰC TIẾP KHI LÀM VIỆC VỚI XƯỞNG NỘI THẤT
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:12px;">
+          Ảnh <code>W7</code> đầu tiên là tông ý tưởng; dưới đây là <strong>đúng <code>4</code> mã vân đá kem/be + <code>2</code> mã cánh biên thật của KARMA &amp; KES</strong> để bấm phóng to soi vân và rút mẫu thật tại xưởng đặt cạnh gỗ <strong>Gụ Lào PU mờ <code>15%</code></strong> dưới đèn vàng ấm <code>2700K–3000K</code> trước khi cắt ván.
+        </p>
+
+        <div class="w7-swatch-grid">
+          <div class="w7-sw-card top-pick">
+            <img class="w7-sw-img" src="assets/phoi_da_vat_lieu/swatches/swatch_KMC029_warm_stone.png" alt="Mẫu thực tế KARMA KMC-029 — Đá cát Travertine kem ấm mịn mờ lì, khuyên dùng số 1 đồng bộ Q1 Phòng Khách và Q3 Master" loading="lazy" onclick="openModal(this.src, this.alt)" />
+            <div class="w7-sw-body">
+              <div class="w7-sw-code"><span>🥇 KARMA KMC-029</span><span class="badge green">Khuyên dùng #1</span></div>
+              <p class="w7-sw-desc">Đá cát Travertine kem ấm mịn, vân mây dịu không gắt. Đồng bộ <code>100%</code> vách TV <code>Q1</code>, đầu giường Master <code>Q3</code> &amp; bản thi công <code>W7-S1 / W7-S2</code>.</p>
+            </div>
+          </div>
+
+          <div class="w7-sw-card">
+            <img class="w7-sw-img" src="assets/karma_kes_s9/swatches/s9_30004_travertine.jpg" alt="Mẫu thực tế KES S9 30004BT — Travertine kem trắng sáng, bề mặt BT sần mờ hiệu ứng đá thật, chỉ cạnh PVC 30004" loading="lazy" onclick="openModal(this.src, this.alt)" />
+            <div class="w7-sw-body">
+              <div class="w7-sw-code"><span>🥈 KES S9 30004BT</span><span class="badge sky">Lựa chọn #2</span></div>
+              <p class="w7-sw-desc">Travertine kem trắng sáng, bề mặt <code>BT</code> sần mờ hiệu ứng đá thật (có bản <code>S6 30004BT</code>, chỉ cạnh <code>PVC 30004</code>). Gần độ sáng ảnh <code>W7</code> gốc.</p>
+            </div>
+          </div>
+
+          <div class="w7-sw-card">
+            <img class="w7-sw-img" src="assets/phoi_da_vat_lieu/swatches/swatch_KMC026_gold_marble.png" alt="Mẫu thực tế KARMA KMC-026 — Đá Marble sáng vân mây xám nhẹ pha tia vàng mảnh" loading="lazy" onclick="openModal(this.src, this.alt)" />
+            <div class="w7-sw-body">
+              <div class="w7-sw-code"><span>🥉 KARMA KMC-026</span><span class="badge gold">Lựa chọn #3</span></div>
+              <p class="w7-sw-desc">Đá Marble sáng vân mây xám nhẹ pha tia vàng mảnh — giống vân mây marble ở ảnh <code>W7</code> đầu tiên nhất (nền hơi lạnh hơn <code>KMC-029</code>).</p>
+            </div>
+          </div>
+
+          <div class="w7-sw-card">
+            <img class="w7-sw-img" src="assets/phoi_da_vat_lieu/swatches/swatch_s9_30431_light_loft.jpg" alt="Mẫu thực tế KES S9 30431BT Light Loft — Xi măng cát be đậm ấm hơn một nấc" loading="lazy" onclick="openModal(this.src, this.alt)" />
+            <div class="w7-sw-body">
+              <div class="w7-sw-code"><span>📌 KES S9 30431BT</span><span class="badge purple">Tùy chọn #4</span></div>
+              <p class="w7-sw-desc">Tên <strong>Light Loft</strong> — hiệu ứng xi măng cát be đậm ấm hơn một nấc so với <code>30004BT</code> (có sẵn trong danh mục toàn nhà <code>KES S9</code>).</p>
+            </div>
+          </div>
+
+          <div class="w7-sw-card top-pick">
+            <img class="w7-sw-img" src="assets/phoi_da_vat_lieu/swatches/swatch_karma_linen_greige.jpg" alt="Mẫu thực tế KARMA LINEN — Vải greige ấm cho 2 cánh biên và dải trên vách W7-S1, đồng bộ Q8 Q2 Q4" loading="lazy" onclick="openModal(this.src, this.alt)" />
+            <div class="w7-sw-body">
+              <div class="w7-sw-code"><span>🧵 KARMA LINEN</span><span class="badge green">Cánh W7-S1 ⭐</span></div>
+              <p class="w7-sw-desc">Vân vải dệt greige ấm dịu mắt cho <code>2</code> cánh biên &amp; dải trên <code>+2,40 m</code>. Đặt gộp cùng tủ giày <code>Q8</code>, tủ Bar <code>Q2</code> &amp; WIC F1 <code>Q4</code>.</p>
+            </div>
+          </div>
+
+          <div class="w7-sw-card">
+            <img class="w7-sw-img" src="assets/phoi_da_vat_lieu/swatches/swatch_s9_10236_etoupe.jpg" alt="Mẫu thực tế KES S9 10236T Étoupe — Đơn sắc siêu mờ ấm taupe-beige cho 2 cánh biên vách W7-S2, đồng bộ Q1 Q3" loading="lazy" onclick="openModal(this.src, this.alt)" />
+            <div class="w7-sw-body">
+              <div class="w7-sw-code"><span>🌫️ KES S9 10236T</span><span class="badge sky">Cánh W7-S2</span></div>
+              <p class="w7-sw-desc">Đơn sắc <strong>Étoupe</strong> siêu mờ lì, lau khói hương dễ nhất (<code>10/10</code>). Ghép cặp trực tiếp với <code>KMC-029</code> giống vách TV <code>Q1</code> &amp; Master <code>Q3</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrapper" style="margin-bottom:0;">
+          <table class="data-table w7-stone-table">
+            <caption>📋 Bảng So Sánh Nhanh Mã Vân Đá Kem Mờ &amp; Mẹo Chốt 2 Phút Tại Xưởng Nội Thất</caption>
+            <thead>
+              <tr>
+                <th>Thứ tự ưu tiên</th>
+                <th>Hãng &amp; Mã chính xác</th>
+                <th>Sắc độ &amp; Đặc điểm thực tế</th>
+                <th>Khi nào nên chốt tại xưởng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>🥇 Ưu tiên #1</th>
+                <td><strong>KARMA <code>KMC-029</code></strong><br><span class="badge green">Đồng bộ 60–30–10</span></td>
+                <td>Đá cát Travertine kem ấm mịn mờ lì, vân dịu không chói dưới LED <code>2700K</code>.</td>
+                <td>Muốn <strong>tĩnh, ấm, đồng bộ <code>100%</code> với Khách <code>Q1</code> &amp; Master <code>Q3</code></strong> và đặt gộp chung lô ván toàn nhà.</td>
+              </tr>
+              <tr>
+                <th>🥈 Lựa chọn #2</th>
+                <td><strong>KES <code>S9 30004BT</code></strong><br><span class="badge sky">Chỉ PVC 30004</span></td>
+                <td>Travertine kem trắng sáng hơn <code>KMC-029</code> khoảng nửa tông, bề mặt <code>BT</code> sần mờ hiệu ứng đá thật.</td>
+                <td>Muốn vách <strong>sáng nhẹ hơn theo đúng chất Travertine hãng KES</strong> (kiểm tra thêm dòng <code>S6 30004BT</code> nếu tối ưu giá).</td>
+              </tr>
+              <tr>
+                <th>🥉 Lựa chọn #3</th>
+                <td><strong>KARMA <code>KMC-026</code></strong><br><span class="badge gold">Marble vân mây</span></td>
+                <td>Cẩm thạch sáng vân mây xám nhẹ pha tia vàng mảnh, nền hơi thiên trắng xám lạnh.</td>
+                <td>Thích <strong>đường vân mây đá Marble nổi rõ nhất</strong> như cảm giác ảnh phác thảo <code>W7</code> đầu tiên.</td>
+              </tr>
+              <tr>
+                <th>📌 Tùy chọn #4</th>
+                <td><strong>KES <code>S9 30431BT</code></strong><br><span class="badge purple">Light Loft</span></td>
+                <td>Xi măng cát be đậm ấm, tạo nền hơi trầm hơn để làm nổi bật đôi Lộc Bình ngà cổ.</td>
+                <td>Chỉ chọn nếu đặt mẫu thấy <code>30004BT</code> quá sáng dưới ánh đèn trần phòng thờ.</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th>Mẹo chốt 2 phút</th>
+                <td colspan="3">Rút đủ <strong><code>3</code> mẫu thật</strong> (<code>KMC-029</code> · <code>S9 30004BT</code> · <code>KMC-026</code>) + mẫu cánh biên (<code>KARMA LINEN</code> / <code>S9 10236T</code>) đặt cạnh miếng <strong>Gỗ Gụ Lào PU mờ <code>15%</code></strong> dưới ánh đèn vàng ấm <strong><code>2700K–3000K</code></strong> trước khi ký cắt ván.</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
       </div>
 
       <div style="margin:6px 0 12px;padding:10px 14px;border-radius:10px;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.35);font-weight:700;font-size:0.9rem;color:#e2e8f0;">
