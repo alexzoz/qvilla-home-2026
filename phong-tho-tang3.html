@@ -287,18 +287,23 @@
       .brand-title h1 {
         font-size: 0.86rem;
       }
+
+      #sec-chot-tam-thoi-w7 {
+        padding: 14px 12px !important;
+        border-radius: 14px !important;
+      }
     }
 
-    /* Hero */
+    /* Hero (Compact 1-2 line + Expandable Details) */
     .hero {
-      padding: 26px 0 20px;
+      padding: 12px 0 10px;
     }
 
     .hero-card {
       background: linear-gradient(145deg, rgba(17, 24, 36, 0.96), rgba(30, 25, 22, 0.9));
       border: 1px solid var(--border-gold);
-      border-radius: 20px;
-      padding: 24px 26px;
+      border-radius: 14px;
+      padding: 13px 16px;
       box-shadow: var(--shadow-lg);
     }
 
@@ -306,23 +311,79 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--gold-light);
       background: rgba(229, 169, 60, 0.15);
       border: 1px solid rgba(229, 169, 60, 0.4);
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
 
     .hero-card h2 {
-      font-size: clamp(1.35rem, 2.3vw, 1.82rem);
+      font-size: clamp(1.02rem, 1.8vw, 1.24rem);
       font-weight: 800;
       color: #fff;
       line-height: 1.28;
+      margin-bottom: 3px;
+    }
+
+    .hero-mini {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    details.hero-details {
+      margin-top: 8px;
+    }
+
+    details.hero-details summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(229, 169, 60, 0.14);
+      border: 1px solid rgba(229, 169, 60, 0.42);
+      padding: 4px 11px;
+      border-radius: 999px;
+      user-select: none;
+    }
+
+    details.hero-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.hero-details summary:hover {
+      background: rgba(229, 169, 60, 0.24);
+      color: #fff;
+    }
+
+    details.hero-details summary .label-open {
+      display: none;
+    }
+
+    details.hero-details[open] summary .label-closed {
+      display: none;
+    }
+
+    details.hero-details[open] summary .label-open {
+      display: inline;
+    }
+
+    .hero-details-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
       margin-bottom: 8px;
     }
 
@@ -1313,53 +1374,61 @@
   </header>
 
   <main class="container">
-    <!-- HERO DASHBOARD -->
+    <!-- HERO DASHBOARD (COMPACT 1-2 LINE + EXPANDABLE) -->
     <section class="hero">
       <div class="hero-card">
-        <span class="eyebrow">🏆 BẢN CHỐT MỚI NHẤT (0% VÂN VẢI) • GỖ KARMA ORIGIN 2026–2027 × ĐÁ KMC-029 • ĐÈN TRÚC CHỈ TRÒN Ø680 • ĐIỆN IMG_3048</span>
-        <h2>Phòng Thờ Tầng 3 Q Villa — Ban Gia Tiên <code>1,77 m × 1,27 m</code> (<code>Dạ D6</code> • Gầm Thoáng) • Vách <code>W7-Origin</code> (<code>Nâu Hạt Dẻ / Sồi Khói Ấm × KMC-029</code>, <code>0%</code> Vân Vải) &amp; Đèn Trúc Chỉ Tròn <code>Ø680 mm</code></h2>
-        <p class="hero-desc">
-          Đã bỏ toàn bộ vân vải (<code>KARMA LINEN</code>) theo yêu cầu, thay bằng mặt gỗ thật bộ sưu tập <strong><code>KARMA ORIGIN 2026–2027</code> (<code>karma.vn</code>)</strong> ghép đá cát mờ <strong><code>KARMA KMC-029</code></strong> và <strong>đèn Trúc Chỉ tròn hoa sen <code>Ø680 mm</code></strong>: đồng bộ <code>100%</code> sàn <code>AMYGRES VENDOME 1200×1200 Ivory</code>, trần bay <code>PA 1</code> (<code>3</code> đèn rọi <code>Φ75</code> hắt tường hậu, <code>0%</code> quạt trần), tường đặc phải <code>~90 cm</code> + <code>3</code> hộp công tắc <code>T3-04</code>, nguồn <strong><code>Slim 24V 150W</code> giấu lỗ đèn <code>Φ75</code> giữa</strong> &amp; <code>2</code> ổ đèn thờ thụt âm <code>+1,0 m</code> (gầm thoáng <code>Dạ D6</code>, <code>Tủ Cơm</code> tùy chọn sau).
-        </p>
-
-        <div class="kpi-grid">
-          <div class="kpi-box celadon">
-            <div class="kpi-label">Vách Chốt Mới ⭐ (0% Vân Vải)</div>
-            <div class="kpi-val">KARMA ORIGIN × KMC-029</div>
-            <div class="kpi-sub"><code>W7-Origin A</code> (<code>Nâu Hạt Dẻ</code> + đá kịch trần) &amp; <code>W7-Origin B</code> (<code>Sồi Nâu Khói Ấm</code> + chữ U <code>+2,55 m</code>) • Trúc Chỉ tròn <code>Ø680 mm</code></div>
+        <h2>Phòng Thờ Tầng 3 Q Villa — Ban <code>1,77 m</code> • Vách <code>W7-Origin</code></h2>
+        <p class="hero-mini">Gỗ <code>KARMA ORIGIN 2026–2027</code> × Đá <code>KMC-029</code> (<code>0%</code> vân vải) • Đèn Trúc Chỉ tròn <code>Ø680</code> • Gầm thoáng</p>
+        <details class="hero-details">
+          <summary>
+            <span class="label-closed">▾ Xem chi tiết thông số &amp; 4 thẻ KPI</span>
+            <span class="label-open">▴ Thu gọn thông số</span>
+          </summary>
+          <div class="hero-details-body">
+            <span class="eyebrow">🏆 BẢN CHỐT MỚI NHẤT (0% VÂN VẢI) • GỖ KARMA ORIGIN 2026–2027 × ĐÁ KMC-029 • ĐÈN TRÚC CHỈ TRÒN Ø680 • ĐIỆN IMG_3048</span>
+            <p class="hero-desc">
+              Đã bỏ toàn bộ vân vải (<code>KARMA LINEN</code>) theo yêu cầu, thay bằng mặt gỗ thật bộ sưu tập <strong><code>KARMA ORIGIN 2026–2027</code> (<code>karma.vn</code>)</strong> ghép đá cát mờ <strong><code>KARMA KMC-029</code></strong> và <strong>đèn Trúc Chỉ tròn hoa sen <code>Ø680 mm</code></strong>: đồng bộ <code>100%</code> sàn <code>AMYGRES VENDOME 1200×1200 Ivory</code>, trần bay <code>PA 1</code> (<code>3</code> đèn rọi <code>Φ75</code> hắt tường hậu, <code>0%</code> quạt trần), tường đặc phải <code>~90 cm</code> + <code>3</code> hộp công tắc <code>T3-04</code>, nguồn <strong><code>Slim 24V 150W</code> giấu lỗ đèn <code>Φ75</code> giữa</strong> &amp; <code>2</code> ổ đèn thờ thụt âm <code>+1,0 m</code> (gầm thoáng <code>Dạ D6</code>, <code>Tủ Cơm</code> tùy chọn sau).
+            </p>
+            <div class="kpi-grid">
+              <div class="kpi-box celadon">
+                <div class="kpi-label">Vách Chốt Mới ⭐ (0% Vân Vải)</div>
+                <div class="kpi-val">KARMA ORIGIN × KMC-029</div>
+                <div class="kpi-sub"><code>W7-Origin A</code> (<code>Nâu Hạt Dẻ</code> + đá kịch trần) &amp; <code>W7-Origin B</code> (<code>Sồi Nâu Khói Ấm</code> + chữ U <code>+2,55 m</code>) • Trúc Chỉ tròn <code>Ø680 mm</code></div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Ban 1,77 m Dạ D6 • Tủ Cơm Tùy Chọn</div>
+                <div class="kpi-val">Gầm Thoáng 100% (Mặc Định)</div>
+                <div class="kpi-sub">Gỗ Gụ Lào tự nhiên PU mờ <code>15%</code> • <code>3</code> cấp bằng nhau • Chưa chốt làm Tủ Cơm (sau này vẫn lắp lọt <code>1.270×610×610</code>, cách ổ đèn thờ <code>~39 cm</code>)</div>
+              </div>
+              <div class="kpi-box sky">
+                <div class="kpi-label">Điện Thực Tế Mới (IMG_3048)</div>
+                <div class="kpi-val">Nguồn Φ75 • Ổ +1,0 m</div>
+                <div class="kpi-sub">Nguồn <code>Slim 24V 150W</code> lỗ đèn <code>Φ75</code> giữa (ăn <code>Nút 4 L15+W7</code>) • <code>2</code> ổ đèn thờ thụt âm <code>25–30 mm</code> + phích <code>90°</code> • <code>2</code> đầu dây đỏ thấp <code>+44 cm</code></div>
+              </div>
+              <div class="kpi-box rose">
+                <div class="kpi-label">Định Mức &amp; Dự Toán Vách</div>
+                <div class="kpi-val">4 Tấm Ván • 14,5–26 Tr</div>
+                <div class="kpi-sub"><code>2</code> tấm <code>KMC-029</code> + <code>2</code> tấm <code>KARMA ORIGIN</code> • <code>14,5–21 tr</code> (chưa Trúc Chỉ) / <code>17,5–26 tr</code> (đủ Trúc Chỉ <code>Ø680 mm</code>) • <code>0%</code> đục gạch</div>
+              </div>
+            </div>
           </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Ban 1,77 m Dạ D6 • Tủ Cơm Tùy Chọn</div>
-            <div class="kpi-val">Gầm Thoáng 100% (Mặc Định)</div>
-            <div class="kpi-sub">Gỗ Gụ Lào tự nhiên PU mờ <code>15%</code> • <code>3</code> cấp bằng nhau • Chưa chốt làm Tủ Cơm (sau này vẫn lắp lọt <code>1.270×610×610</code>, cách ổ đèn thờ <code>~39 cm</code>)</div>
-          </div>
-          <div class="kpi-box sky">
-            <div class="kpi-label">Điện Thực Tế Mới (IMG_3048)</div>
-            <div class="kpi-val">Nguồn Φ75 • Ổ +1,0 m</div>
-            <div class="kpi-sub">Nguồn <code>Slim 24V 150W</code> lỗ đèn <code>Φ75</code> giữa (ăn <code>Nút 4 L15+W7</code>) • <code>2</code> ổ đèn thờ thụt âm <code>25–30 mm</code> + phích <code>90°</code> • <code>2</code> đầu dây đỏ thấp <code>+44 cm</code></div>
-          </div>
-          <div class="kpi-box rose">
-            <div class="kpi-label">Định Mức &amp; Dự Toán Vách</div>
-            <div class="kpi-val">4 Tấm Ván • 14,5–26 Tr</div>
-            <div class="kpi-sub"><code>2</code> tấm <code>KMC-029</code> + <code>2</code> tấm <code>KARMA ORIGIN</code> • <code>14,5–21 tr</code> (chưa Trúc Chỉ) / <code>17,5–26 tr</code> (đủ Trúc Chỉ <code>Ø680 mm</code>) • <code>0%</code> đục gạch</div>
-          </div>
-        </div>
+        </details>
       </div>
     </section>
 
     <!-- PINNED TENTATIVE SELECTION AT VERY TOP -->
-    <section class="block" id="sec-chot-tam-thoi-w7" style="border-color: rgba(52, 211, 153, 0.98); background: linear-gradient(180deg, rgba(6, 78, 59, 0.34), rgba(15, 21, 32, 0.99)); border-radius: 20px; padding: 28px 24px; margin-bottom: 22px;">
-      <div class="section-hdr">
-        <span class="section-tag" style="background:rgba(16,185,129,0.28);border-color:rgba(52,211,153,0.98);color:#a7f3d0;">🏆 BẢN CHỐT THI CÔNG ĐẦU TRANG • ĐỒNG BỘ 60–30–10 TOÀN NHÀ (bd406bf0) • DÙNG ĐỂ GỬI XƯỞNG LÀM NGAY</span>
-        <h2 class="section-title">Phương Án Chốt Thi Công: <code>PA 1</code> Ban <code>1,77 m</code> + Tủ Cơm <code>1,27 m</code> (Gỗ Gụ Lào) + Vách <code>W7-Studio</code> (<code>KMC-029 × KARMA LINEN / Étoupe S9</code>)</h2>
-        <p class="section-sub">
-          Đã khóa đồng bộ <code>100%</code> theo bảng vật liệu chuẩn <strong><code>60–30–10</code></strong> trong hội thoại <code>bd406bf0</code>, <strong><code>tran-thach-cao.html</code> (<code>PA 1</code> trần bay ron đen <code>15 mm</code>)</strong> và <strong><code>op-lat-chia-gach.html</code> (gạch <code>AMYGRES VENDOME 1200×1200 Ivory</code>)</strong> — thợ đặt gộp chung lô ván <code>KARMA / KES</code> với toàn nhà, <code>0%</code> phát sinh lệch tông!
-        </p>
-      </div>
-
-      <!-- NEWEST UPGRADE (0% FABRIC): KARMA ORIGIN 2026-2027 × KMC-029 + ROUND TRUC CHI Ø680 -->
-      <div style="margin:0 0 12px;padding:13px 16px;border-radius:12px;background:rgba(16,185,129,0.22);border:1.5px solid rgba(52,211,153,0.95);font-weight:800;font-size:1.03rem;color:#a7f3d0;">
-        🏆 BẢN NÂNG CẤP MỚI NHẤT (<code>0%</code> VÂN VẢI • SIÊU NÉT THỰC TẾ) — GỖ <a href="https://karma.vn/san-pham/bo-suu-tap-karma-origin-new-2026-2027/" target="_blank" rel="noopener" style="color:#fef08a;text-decoration:underline;">KARMA ORIGIN 2026–2027</a> × ĐÁ <code>KMC-029</code> + ĐÈN TRÚC CHỈ TRÒN <code>Ø680 mm</code>
+    <section class="block" id="sec-chot-tam-thoi-w7" style="border-color: rgba(52, 211, 153, 0.98); background: linear-gradient(180deg, rgba(6, 78, 59, 0.34), rgba(15, 21, 32, 0.99)); border-radius: 20px; padding: 20px 22px; margin-bottom: 22px;">
+      <div class="section-hdr" style="margin-bottom:12px;">
+        <h2 class="section-title" style="font-size:clamp(1.06rem, 1.8vw, 1.28rem);margin-bottom:4px;">🏆 W7-Origin (<code>0%</code> Vân Vải) — <a href="https://karma.vn/san-pham/bo-suu-tap-karma-origin-new-2026-2027/" target="_blank" rel="noopener" style="color:#fef08a;text-decoration:underline;">KARMA ORIGIN 2026–2027</a> × <code>KMC-029</code> &amp; Trúc Chỉ Tròn <code>Ø680</code></h2>
+        <details class="hero-details" style="margin:4px 0 0;">
+          <summary>
+            <span class="label-closed">▸ Xem ghi chú đồng bộ 60–30–10 toàn nhà &amp; nguồn karma.vn</span>
+            <span class="label-open">▴ Thu gọn ghi chú đồng bộ</span>
+          </summary>
+          <div class="hero-details-body" style="margin-top:8px;padding-top:8px;font-size:0.84rem;color:var(--text-secondary);">
+            Đồng bộ nền vật liệu <strong><code>60–30–10</code></strong> trong hội thoại <code>bd406bf0</code>, <strong><code>tran-thach-cao.html</code> (<code>PA 1</code> trần bay ron đen <code>15 mm</code>)</strong> và <strong><code>op-lat-chia-gach.html</code> (gạch <code>AMYGRES VENDOME 1200×1200 Ivory</code>)</strong>; riêng mặt gỗ cánh biên đã chuyển sang bộ sưu tập <strong><a href="https://karma.vn/san-pham/bo-suu-tap-karma-origin-new-2026-2027/" target="_blank" rel="noopener" style="color:#fef08a;text-decoration:underline;">KARMA ORIGIN New 2026–2027</a></strong> (<code>0%</code> vân vải), ghép đá <strong><code>KARMA KMC-029</code></strong> &amp; bàn <strong>Gụ Lào <code>1,77 m</code> <code>Dạ D6</code></strong> (<code>Tủ Cơm 1,27 m</code> tùy chọn sau).
+          </div>
+        </details>
       </div>
       <div class="render-grid" style="margin-bottom:14px;">
         <article class="media-card" style="border-color:rgba(52,211,153,0.98);">
@@ -1409,13 +1478,19 @@
         </article>
       </div>
 
-      <div style="margin:0 0 22px;padding:12px 16px;border-radius:12px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.52);font-size:0.84rem;color:var(--text-secondary);line-height:1.58;">
-        <strong style="color:#bae6fd;">⚡ Khớp <code>100%</code> với hệ điện &amp; đèn thực tế (<code>IMG_3048</code>):</strong>
-        (1) <strong><code>3</code> đèn rọi trần <code>Φ75</code></strong> chiếu đúng <code>3</code> điểm nhấn: <code>2</code> bình Lộc Bình nổi bật trên nền gỗ <code>KARMA ORIGIN</code> + đỉnh <code>Đỉnh đồng</code> &amp; viền đèn Trúc Chỉ tròn;
-        (2) <strong>Nguồn <code>Slim 24V 150W</code></strong> đặt trên <strong>lỗ đèn <code>Φ75</code> giữa</strong> (ăn riêng <code>Nút 4 L15+W7</code>, <code>0%</code> cắt nắp thăm trần) — ở <strong><code>Origin A</code></strong> chỉ chạy ~<code>6,9 md</code> LED (<code>2</code> cạnh đứng + khe đỉnh, ~<code>69W</code>) nên càng mát &amp; bền hơn <code>Origin B</code> (<code>4</code> cạnh ~<code>8,8 md</code>);
-        (3) <strong>Đèn Trúc Chỉ tròn <code>Ø680 mm</code></strong> tâm <code>+2,08 m</code> (sát dây chờ <code>+2,05 m</code>) &amp; <strong><code>2</code> ổ đèn thờ <code>+1,0 m</code> thụt âm <code>25–30 mm</code></strong> kín sau yếm <code>Dạ D6</code> dù không làm Tủ Cơm;
-        (4) <strong><code>2</code> cánh gỗ <code>ORIGIN</code> sạch trơn <code>100%</code></strong> (<code>0%</code> ổ cắm, <code>0%</code> lam sọc bám bụi, lau khói hương dễ hơn hẳn vân vải!).
-      </div>
+      <details class="hero-details" style="margin:0 0 18px;">
+        <summary style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.5);color:#bae6fd;">
+          <span class="label-closed">▸ ⚡ Xem giải thích khớp hệ điện &amp; 3 đèn rọi Φ75 (IMG_3048)</span>
+          <span class="label-open">▴ Thu gọn giải thích điện &amp; đèn</span>
+        </summary>
+        <div style="margin-top:8px;padding:12px 16px;border-radius:12px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.52);font-size:0.84rem;color:var(--text-secondary);line-height:1.58;">
+          <strong style="color:#bae6fd;">⚡ Khớp <code>100%</code> với hệ điện &amp; đèn thực tế (<code>IMG_3048</code>):</strong>
+          (1) <strong><code>3</code> đèn rọi trần <code>Φ75</code></strong> chiếu đúng <code>3</code> điểm nhấn: <code>2</code> bình Lộc Bình nổi bật trên nền gỗ <code>KARMA ORIGIN</code> + đỉnh <code>Đỉnh đồng</code> &amp; viền đèn Trúc Chỉ tròn;
+          (2) <strong>Nguồn <code>Slim 24V 150W</code></strong> đặt trên <strong>lỗ đèn <code>Φ75</code> giữa</strong> (ăn riêng <code>Nút 4 L15+W7</code>, <code>0%</code> cắt nắp thăm trần) — ở <strong><code>Origin A</code></strong> chỉ chạy ~<code>6,9 md</code> LED (<code>2</code> cạnh đứng + khe đỉnh, ~<code>69W</code>) nên càng mát &amp; bền hơn <code>Origin B</code> (<code>4</code> cạnh ~<code>8,8 md</code>);
+          (3) <strong>Đèn Trúc Chỉ tròn <code>Ø680 mm</code></strong> tâm <code>+2,08 m</code> (sát dây chờ <code>+2,05 m</code>) &amp; <strong><code>2</code> ổ đèn thờ <code>+1,0 m</code> thụt âm <code>25–30 mm</code></strong> kín sau yếm <code>Dạ D6</code> dù không làm Tủ Cơm;
+          (4) <strong><code>2</code> cánh gỗ <code>ORIGIN</code> sạch trơn <code>100%</code></strong> (<code>0%</code> ổ cắm, <code>0%</code> lam sọc bám bụi, lau khói hương dễ hơn hẳn vân vải!).
+        </div>
+      </details>
 
       <!-- EARLIER REFERENCE (LINEN / ETOUPE) -->
       <div style="margin:0 0 12px;padding:10px 14px;border-radius:10px;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.35);font-weight:700;font-size:0.9rem;color:#e2e8f0;">
