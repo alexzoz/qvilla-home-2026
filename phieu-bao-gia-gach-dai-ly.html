@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mẫu Gạch AMY (Chốt VENDOME Ivory 0005.01 + WC PIETRA 2.0 Ivory) &amp; Khối Lượng</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --blue: #0369a1;
+      --teal: #0f766e;
+      --red: #b91c1c;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 18px 16px 52px;
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 650;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .12s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: #d97706; color: #fff; }
+    .btn-primary:hover { background: #b45309; }
+    .btn-blue { background: #0284c7; color: #fff; }
+    .btn-blue:hover { background: #0369a1; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #cbd5e1; }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    /* Control bar */
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .ctrl-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+    }
+    .kpi.highlight {
+      background: #fffbeb;
+      border-color: #f59e0b;
+    }
+    .kpi-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kpi-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 3px 0 2px;
+    }
+    .kpi.highlight .kpi-val { color: var(--accent); }
+    .kpi-sub { font-size: 0.8rem; color: var(--muted); }
+
+    /* One-image Zalo banner */
+    .zalo-sheet-box {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: minmax(250px, 330px) 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 780px) {
+      .zalo-sheet-box { grid-template-columns: 1fr; }
+    }
+    .zalo-sheet-thumb {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      cursor: zoom-in;
+      display: block;
+    }
+    .zalo-msg-pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      max-height: 290px;
+      overflow-y: auto;
+      margin: 8px 0 12px;
+      line-height: 1.5;
+    }
+
+    /* WC Ivory vs Grey Comparison Banner */
+    .wc-compare-box {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1.5px solid #94a3b8;
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .wc-compare-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .wc-compare-img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      cursor: zoom-in;
+      display: block;
+    }
+
+    /* Sample Cards Grid */
+    .section-title {
+      margin: 24px 0 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+      gap: 16px;
+    }
+    .tile-card {
+      background: var(--card);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+    .tile-card.primary { border: 2px solid #d97706; }
+    .tile-card.full-span { grid-column: 1 / -1; }
+    .tile-head {
+      padding: 10px 16px;
+      color: #fff;
+      font-weight: 750;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .bg-amber { background: #b45309; }
+    .bg-blue { background: #0369a1; }
+    .bg-teal { background: #0f766e; }
+    .bg-slate { background: #475569; }
+
+    .tile-qty-bar {
+      padding: 10px 16px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .tile-card.primary .tile-qty-bar { background: #fef9c3; }
+    .tile-qty-big {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .tile-card.primary .tile-qty-big { color: #b45309; }
+    .tile-qty-sub { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+    .tile-img-wrap {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 8px;
+    }
+    .tile-img-wrap img {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      cursor: zoom-in;
+      display: block;
+      border-radius: 6px;
+      margin: 0 auto;
+    }
+    .img-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px 2px;
+      flex-wrap: wrap;
+    }
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      font-size: 0.76rem;
+      font-weight: 650;
+      padding: 5px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: #e2e8f0; }
+
+    .tile-body {
+      padding: 11px 16px 14px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .spec-row {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 8px;
+    }
+    .spec-k { font-weight: 700; color: var(--ink); }
+    .spec-v { color: #334155; }
+    .danger { color: var(--red); font-weight: 700; }
+    code {
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.84em;
+      font-weight: 650;
+      color: #0f172a;
+    }
+
+    /* Summary Table */
+    .table-box {
+      margin-top: 20px;
+      background: var(--card);
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    th, td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    thead th {
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tfoot td {
+      background: #fef3c7;
+      font-weight: 800;
+      color: #78350f;
+    }
+
+    .terms-box {
+      margin-top: 16px;
+      background: var(--accent-soft);
+      border: 1.5px solid #d97706;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+    }
+    .terms-box h3 {
+      margin: 0 0 6px;
+      color: #92400e;
+      font-size: 0.95rem;
+    }
+    .terms-box ol {
+      margin: 0;
+      padding-left: 20px;
+      color: #451a03;
+      font-size: 0.88rem;
+    }
+    .terms-box li { margin-bottom: 4px; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      background: #fff;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .wrap { max-width: 100%; padding: 0; }
+      .action-bar, .controls, .zalo-sheet-box, .img-actions { display: none !important; }
+      .tile-card, .table-box, .terms-box, .wc-compare-box { break-inside: avoid; box-shadow: none; }
+      .tile-head, thead th, .terms-box, tfoot td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Minimal Action Bar -->
+    <div class="action-bar">
+      <div class="top-actions">
+        <button type="button" class="btn btn-primary" id="btn-copy-top" onclick="copyZaloText()">📋 Copy Tin Nhắn Zalo</button>
+        <a class="btn btn-blue" href="assets/bang_mau_va_so_luong_gach_gui_dai_ly_qvilla.jpg?v=4" download="Mau_Gach_AMY_VENDOME_0005_01_Ivory.jpg">⬇️ Tải 1 Ảnh Bảng Mẫu Gửi Zalo</a>
+        <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ In / Lưu PDF</button>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-outline" href="son-gach-phoi-mau.html">🎨 Xem Phối Màu Phòng</a>
+        <a class="btn btn-outline" href="op-lat-chia-gach.html">← Bản Vẽ Chia Gạch</a>
+      </div>
+    </div>
+
+    <!-- Compact Config Controls -->
+    <section class="controls" aria-label="Tùy chỉnh cấu hình báo giá AMY">
+      <div class="ctrl-group">
+        <label>1. Sàn khô 120×120 (ĐÃ CHỐT VENDOME IVORY)</label>
+        <div class="pill-row" id="grp-floorOpt">
+          <button type="button" class="pill active" data-val="vendome230" onclick="setCfg('floorOpt','vendome230')">👑 VENDOME Ivory 0005.01 — 230 m²</button>
+          <button type="button" class="pill" data-val="vendome236" onclick="setCfg('floorOpt','vendome236')">VENDOME Ivory 0005.01 — 236 m² (dư vỡ)</button>
+          <button type="button" class="pill" data-val="neo230" onclick="setCfg('floorOpt','neo230')">Đối chiếu: PIETRA 2.0 NEO Ivory</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <label>2. 04 Phòng WC (ĐÃ CHỐT PIETRA 2.0 IVORY)</label>
+        <div class="pill-row" id="grp-wcColor">
+          <button type="button" class="pill active" data-val="ivory" onclick="setCfg('wcColor','ivory')">☀️ Chốt Full Ivory (3271 / 3654)</button>
+          <button type="button" class="pill" data-val="silver" onclick="setCfg('wcColor','silver')">Tham khảo Silver (3270 / 3653)</button>
+          <button type="button" class="pill" data-val="grey" onclick="setCfg('wcColor','grey')">Tham khảo Grey (3269 / 3652)</button>
+          <button type="button" class="pill" data-val="mix" onclick="setCfg('wcColor','mix')">Mix: 3 WC Ivory + Master Grey</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <label>3. Ngoài trời 60×60 (8651 BC/Tum + 1647 Sân T1)</label>
+        <div class="pill-row" id="grp-frontYard">
+          <button type="button" class="pill active" data-val="ask" onclick="setCfg('frontYard','ask')">⚖️ Tách riêng Sân Trước (~50 m²) hỏi tư vấn</button>
+          <button type="button" class="pill" data-val="exclude" onclick="setCfg('frontYard','exclude')">🚫 Bỏ hẳn Sân Trước (chỉ 114 m²)</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <label>4. Sảnh &amp; Kho Tầng Tum (14 m²)</label>
+        <div class="pill-row" id="grp-tum">
+          <button type="button" class="pill active" data-val="same" onclick="setCfg('tum','same')">Chung sàn VENDOME 1m2</button>
+          <button type="button" class="pill" data-val="out60" onclick="setCfg('tum','out60')">Đổi 60×60 LIMESTONE 8651</button>
+          <button type="button" class="pill" data-val="wc60" onclick="setCfg('tum','wc60')">Đổi 60×60 Kem PIETRA 3654</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live KPI Summary (Rounded Integer m² + Separate Linear Meter Skirting) -->
+    <section class="kpi-grid" aria-live="polite">
+      <div class="kpi highlight">
+        <div class="kpi-lbl">Tổng gạch sàn/tường (chưa len)</div>
+        <div class="kpi-val" id="kpi-total-area">~470 m²</div>
+        <div class="kpi-sub" id="kpi-total-sub">Chưa Sân Trước (~520 m² nếu lấy cả Sân Trước)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">1. Sàn khô 120×120 (Chốt VENDOME)</div>
+        <div class="kpi-val" id="kpi-floor">230 m²</div>
+        <div class="kpi-sub" id="kpi-floor-sub">21.AM.106.0005.01 Ivory • 9 mm • Len riêng ~175 md</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">2. 04 WC (Chốt PIETRA 2.0 Ivory)</div>
+        <div class="kpi-val" id="kpi-wc">126 m²</div>
+        <div class="kpi-sub" id="kpi-wc-sub">101 m² tường (3271) + 25 m² sàn (3654) • 0 md len</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">3. Ngoài trời 60×60 (8651 &amp; 1647)</div>
+        <div class="kpi-val" id="kpi-out">114 m²</div>
+        <div class="kpi-sub" id="kpi-out-sub">84 m² BC/Tum (8651) + ~30 m² Sân Sau (1647) + hỏi riêng 50 m² Sân Trước</div>
+      </div>
+    </section>
+
+    <!-- Quick Zalo Packet -->
+    <section class="zalo-sheet-box">
+      <div>
+        <img class="zalo-sheet-thumb" src="assets/bang_mau_va_so_luong_gach_gui_dai_ly_qvilla.jpg?v=4" alt="Bảng mẫu gạch AMY chốt VENDOME Ivory 0005.01 và WC PIETRA 2.0 Ivory" onclick="openLb(this.src)" />
+        <div style="margin-top:8px; display:flex; gap:8px;">
+          <a class="btn btn-blue" style="flex:1; justify-content:center;" href="assets/bang_mau_va_so_luong_gach_gui_dai_ly_qvilla.jpg?v=4" download="Mau_Gach_AMY_VENDOME_0005_01_Ivory.jpg">⬇️ Tải Ảnh Bảng Mẫu</a>
+        </div>
+      </div>
+      <div>
+        <h2 style="margin:0 0 4px; font-size:1.02rem;">📲 Tin Nhắn Zalo Chốt Đơn Đại Lý AMY (VENDOME Ivory 0005.01 + WC PIETRA 2.0 Ivory)</h2>
+        <div class="zalo-msg-pre" id="zalo-preview"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="btn-copy-mid" onclick="copyZaloText()">📋 Copy Tin Nhắn Zalo</button>
+          <button type="button" class="btn btn-outline" onclick="openLb('assets/bang_mau_va_so_luong_gach_gui_dai_ly_qvilla.jpg?v=4')">🔍 Phóng To Bảng Mẫu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WC Ivory vs Grey Comparison Visual -->
+    <section class="wc-compare-box">
+      <div class="wc-compare-head">
+        <div>
+          <h2 style="margin:0; font-size:1.05rem;">🚿 So Sánh Trực Quan 04 Phòng WC: <code>PIETRA 2.0 Ivory</code> vs <code>Grey</code> (Cùng Giá!)</h2>
+          <p style="margin:2px 0 0; font-size:0.84rem; color:var(--muted);">Bấm vào ảnh để phóng to so sánh cùng góc chụp phòng WC-02 Master Q Villa + chọn nhanh ở thanh cấu hình phía trên.</p>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="openLb('assets/so_sanh_wc_pietra20_ivory_vs_grey.jpg?v=2')">🔍 Phóng To So Sánh WC</button>
+      </div>
+      <img class="wc-compare-img" src="assets/so_sanh_wc_pietra20_ivory_vs_grey.jpg?v=2" alt="So sánh WC Master PIETRA 2.0 Ivory và Grey" onclick="openLb(this.src)" />
+    </section>
+
+    <!-- Visual Sample Cards -->
+    <h2 class="section-title">
+      <span>🖼️ Chi Tiết Từng Mẫu Catalogue AMY &amp; Khối Lượng</span>
+      <span style="font-size:0.82rem; font-weight:500; color:var(--muted);">Bấm vào ảnh để phóng to hoặc mở trang Catalogue gốc</span>
+    </h2>
+
+    <section class="cards-grid" id="cards-container"></section>
+
+    <!-- Compact Table -->
+    <h2 class="section-title">📊 Bảng Tổng Hợp Khối Lượng</h2>
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th>Hạng Mục</th>
+            <th>Kích Thước</th>
+            <th>Khối Lượng</th>
+            <th>Mã Catalogue AMY &amp; Yêu Cầu</th>
+          </tr>
+        </thead>
+        <tbody id="summary-tbody"></tbody>
+        <tfoot id="summary-tfoot"></tfoot>
+      </table>
+    </div>
+
+    <section class="terms-box">
+      <h3>✅ YÊU CẦU BÁO GIÁ CHỐT ĐƠN ĐẠI LÝ AMY</h3>
+      <ol>
+        <li><strong>Báo giá NÉT</strong> (đã gồm VAT + vận chuyển chân công trình); báo <strong>tách riêng tiền gạch xẻ len + công cắt/mài gia công</strong> cho từng loại.</li>
+        <li><strong>Hàng Loại 1 (A1)</strong> nguyên đai nhà máy AMY, gạch sàn và gạch xẻ len <strong>đồng 1 mã lô</strong>; <code>1200×1200</code> <strong>VENDOME <code>21.AM.106.0005.01</code></strong> bắt buộc <strong>dày 9 mm &amp; Micro Diamond</strong> (không 6 mm / Rocker); WC đúng <strong>Men Matt mịn</strong>; xác nhận chính sách trả hộp nguyên dư hoặc gọi bù cùng lô.</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLb()">
+    <img id="lb-img" src="" alt="Phóng to ảnh Catalogue AMY" />
+  </div>
+
+  <script>
+    const state = { floorOpt: "vendome230", wcColor: "ivory", frontYard: "ask", tum: "same" };
+
+    function setCfg(k, v) {
+      state[k] = v;
+      document.querySelectorAll(`#grp-${k} .pill`).forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.val === v);
+      });
+      render();
+    }
+
+    function openLb(src) {
+      document.getElementById("lb-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLb() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+
+    function buildModel() {
+      const isVendome = state.floorOpt !== "neo230";
+      const is236 = state.floorOpt === "vendome236";
+      const tumInFloor = state.tum === "same";
+      const tumInOut = state.tum === "out60";
+      const tumInWc = state.tum === "wc60";
+      const askFront = state.frontYard === "ask";
+
+      const baseFloorBoxes = is236 ? 82 : 80; // 236.16 or 230.40 m2 (+7.8% .. +10.5%)
+      const floorBoxes = tumInFloor ? baseFloorBoxes : baseFloorBoxes - 5;
+      const floorArea = Math.round(floorBoxes * 2.88); // 230 or 236 (or 216 / 222 if Tum swapped)
+      const floorLenMd = tumInFloor ? 175 : 157;
+
+      const wcWallArea = Math.ceil(70 * 1.44); // 101
+      const wcFloorArea = tumInWc ? Math.ceil(27 * 1.44) : Math.ceil(17 * 1.44); // 39 or 25
+
+      const bcTumArea = tumInOut ? Math.ceil(68 * 1.44) : Math.ceil(58 * 1.44); // 98 or 84
+      const bcTumLenMd = tumInOut ? 94 : 76;
+      const backYardArea = 30; // Hành lang Sân Bắc + Sân Sau (27.3 m2 -> 21h = 30.24 m2)
+      const backYardLenMd = 39;
+      const frontYardArea = 50;
+      const frontYardLenMd = 25;
+
+      const outNoFront = bcTumArea + backYardArea; // 114 default
+      const totalNoFront = floorArea + wcWallArea + wcFloorArea + outNoFront; // 470 default
+      const totalWithFront = totalNoFront + frontYardArea; // 520 default
+
+      const wcMeta = {
+        ivory: {
+          label: "Chốt Full Ivory (3271 / 3654)",
+          wallCode: "21.A.612.3271 (Ivory)",
+          wallAvoid: "không lấy mã bóng 3213",
+          floorCode: "21.A.660.3654 (Ivory)",
+          floorAvoid: "không lấy mã bóng 3636",
+          wallImg: "assets/amy_catalog/card_pietra_20_60x120_3271_wide.jpg",
+          floorImg: "assets/amy_catalog/card_pietra_20_60x60_3654_wide.jpg",
+          wallDl: "AMY_PIETRA_20_60x120_3271_Ivory.jpg",
+          floorDl: "AMY_PIETRA_20_60x60_3654_Ivory.jpg"
+        },
+        silver: {
+          label: "Tham khảo Silver (3270 / 3653)",
+          wallCode: "21.A.612.3270 (Silver)",
+          wallAvoid: "không lấy mã bóng 3212",
+          floorCode: "21.A.660.3653 (Silver)",
+          floorAvoid: "không lấy mã bóng 3635",
+          wallImg: "assets/amy_catalog/pietra_3270_2.jpg",
+          floorImg: "assets/amy_catalog/pietra_3653.jpg",
+          wallDl: "AMY_PIETRA_20_60x120_3270_Silver.jpg",
+          floorDl: "AMY_PIETRA_20_60x60_3653_Silver.jpg"
+        },
+        grey: {
+          label: "Tham khảo Grey (3269 / 3652)",
+          wallCode: "21.A.612.3269 (Grey)",
+          wallAvoid: "không lấy mã bóng 3211",
+          floorCode: "21.A.660.3652 (Grey)",
+          floorAvoid: "không lấy mã bóng 3634",
+          wallImg: "assets/amy_catalog/card_pietra_20_60x120_3269_wide.jpg",
+          floorImg: "assets/amy_catalog/card_pietra_20_60x60_3652_wide.jpg",
+          wallDl: "AMY_PIETRA_20_60x120_3269_Grey.jpg",
+          floorDl: "AMY_PIETRA_20_60x60_3652_Grey.jpg"
+        },
+        mix: {
+          label: "Mix: 3 WC Ivory + Master Grey",
+          wallCode: "3 WC-01: 74 m² 21.A.612.3271 (Ivory) + Master: 28 m² 21.A.612.3269 (Grey)",
+          wallAvoid: "không lấy mã bóng 3213 / 3211",
+          floorCode: `3 WC-01${tumInWc ? " + Tum" : ""}: ${tumInWc ? "32" : "18"} m² 21.A.660.3654 (Ivory) + Master: 8 m² 21.A.660.3652 (Grey)`,
+          floorAvoid: "không lấy mã bóng 3636 / 3634",
+          wallImg: "assets/amy_catalog/card_pietra_20_60x120_3269_wide.jpg",
+          floorImg: "assets/amy_catalog/card_pietra_20_60x60_3652_wide.jpg",
+          wallDl: "AMY_PIETRA_20_60x120_Mix_Ivory_Grey.jpg",
+          floorDl: "AMY_PIETRA_20_60x60_Mix_Ivory_Grey.jpg"
+        }
+      }[state.wcColor];
+
+      return {
+        isVendome, is236, tumInFloor, tumInOut, tumInWc, askFront,
+        floorArea, floorLenMd, wcWallArea, wcFloorArea,
+        bcTumArea, bcTumLenMd, backYardArea, backYardLenMd,
+        frontYardArea, frontYardLenMd, outNoFront, totalNoFront, totalWithFront, wcMeta
+      };
+    }
+
+    function buildZaloText(m) {
+      const floorSpec = m.isVendome
+        ? "   • AMYGRES VENDOME — 21.AM.106.0005.01 (Màu Ivory, BST Nurture Vibe tr. 45–46), bề mặt Micro Diamond (không lấy Rocker), bắt buộc dày 9 mm (không lấy 6 mm)"
+        : "   • AMYGRES PIETRA 2.0 NEO — Màu Ivory, Men Matt mịn, bắt buộc dày 9 mm (không lấy 6 mm)";
+      const floorNameShort = m.isVendome
+        ? "120×120 VENDOME 21.AM.106.0005.01 Ivory 9 mm"
+        : "120×120 PIETRA 2.0 NEO Ivory 9 mm";
+
+      const lines = [
+        `XIN BÁO GIÁ & CHỐT ĐƠN GẠCH AMY (TÁCH RIÊNG SÀN/TƯỜNG & LEN CHÂN TƯỜNG${m.askFront ? " • TÁCH RIÊNG SÂN TRƯỚC" : " • ĐÃ TRỪ SÂN TRƯỚC"}):`,
+        "",
+        "A. GẠCH LÁT SÀN & ỐP TƯỜNG (m²):",
+        `1. Sàn khô ${m.tumInFloor ? "4 tầng + 2 ô BC03" : "T1–T3 + 2 ô BC03"} (120×120): ${m.floorArea} m²${m.is236 ? " (đã cộng dự phòng vỡ ~10,5%)" : " (hoặc 236 m² nếu được trả hộp nguyên dư)"}`,
+        floorSpec,
+        "",
+        `2. Tường 04 phòng WC (60×120): ${m.wcWallArea} m²`,
+        `   • PIETRA 2.0 — ${m.wcMeta.wallCode}, Men Matt mịn (${m.wcMeta.wallAvoid})`,
+        "",
+        `3. Sàn 04 phòng WC${m.tumInWc ? " + Sảnh Tum" : ""} (60×60): ${m.wcFloorArea} m²`,
+        `   • PIETRA 2.0 — ${m.wcMeta.floorCode}, Men Matt mịn (${m.wcMeta.floorAvoid})`,
+        "   • Riêng 6 m² sàn WC T1 hỏi thêm mã nhám R10–R11 đồng tông",
+        "",
+        `4. Ban công T2–T3 + Sân Thượng Tum${m.tumInOut ? " + Sảnh Tum" : ""} (60×60): ${m.bcTumArea} m²`,
+        "   • AMYGRES LIMESTONE 2.0 — 21.B.660.8651 (Ghi Xám Đá • Porcelain • Matt phun bảo vệ Mỹ)",
+        "",
+        "5. Sân Tầng 1 (60×60 — AMYGRES WATER FALL 21.A.660.1647, Ghi Xám Đá • Porcelain • Matt phun sần, đúng đầu 21.A không lấy 22.C):",
+        `   • 5A. Hành lang Sân Bắc + Sân Sau (khu bếp ướt, giặt sấy — không ô tô): ~${m.backYardArea} m²`
+      ];
+
+      if (m.askFront) {
+        lines.push(`   • 5B. Sân Trước Tầng 1 (CÓ Ô TÔ CON ĐỖ — báo giá riêng & tư vấn giúp xem mã 1647 có chịu tải đỗ xe ổn không, hoặc hãng có dòng dày hơn chuyên sân ô tô không): ~${m.frontYardArea} m²`);
+      }
+
+      lines.push(
+        "",
+        m.askFront
+          ? `=> Tổng gạch sàn/tường: ~${m.totalNoFront} m² (chưa Sân Trước)  |  ~${m.totalWithFront} m² (nếu lấy cả Sân Trước)`
+          : `=> Tổng gạch sàn/tường (chưa Sân Trước): ~${m.totalNoFront} m²`,
+        "",
+        "B. LEN CHÂN TƯỜNG GIA CÔNG XẺ TỪ GẠCH ĐỒNG MÃ LÔ (tính riêng theo mét dài — đã gồm ~10% cắt góc, chốt cao tròn 100 mm):",
+        `1. Len khu khô trong nhà (xẻ từ ${floorNameShort}): ~${m.floorLenMd} md`,
+        "   • Quy cách: Cao 100 mm (10 cm), cắt thẳng máy + liếc mịn nhẹ cạnh trên (dùng cho len âm nẹp DF-1212, không cần mài bo)",
+        `2. Len Ban công T2–T3 + Sân Thượng Tum${m.tumInOut ? " + Sảnh Tum" : ""} (xẻ từ 60×60 LIMESTONE 2.0 — 21.B.660.8651): ~${m.bcTumLenMd} md`,
+        "   • Quy cách: Cao 100 mm (10 cm), mài vát nhẹ cạnh trên làm len dương ngoài trời",
+        "3. Len Sân Tầng 1 (xẻ từ 60×60 WATER FALL — 21.A.660.1647, cao 100 mm, mài vát nhẹ cạnh trên):",
+        `   • 3A. Hành lang Sân Bắc + Sân Sau: ~${m.backYardLenMd} md`
+      );
+
+      if (m.askFront) {
+        lines.push(`   • 3B. Sân Trước (tách riêng theo mục 5B): ~${m.frontYardLenMd} md`);
+      }
+
+      lines.push(
+        "   • (04 phòng WC không cần len)",
+        "",
+        "Yêu cầu báo giá:",
+        "- Báo giá NÉT (đã gồm VAT + vận chuyển chân công trình); báo tách riêng tiền gạch xẻ len + công gia công cắt/mài từng loại.",
+        "- Hàng Loại 1 (A1) nguyên đai nhà máy AMY, gạch sàn và gạch xẻ len đồng 1 mã lô; xác nhận chính sách trả lại hộp nguyên đai dư hoặc gọi bù cùng mã lô."
+      );
+      return lines.join("\n");
+    }
+
+    function render() {
+      const m = buildModel();
+
+      document.getElementById("kpi-total-area").textContent = `~${m.totalNoFront} m²`;
+      document.getElementById("kpi-total-sub").textContent = m.askFront
+        ? `Chưa Sân Trước (~${m.totalWithFront} m² cả Sân Trước) • Len riêng ${m.floorLenMd + m.bcTumLenMd + m.backYardLenMd} md`
+        : `Đã trừ Sân Trước • Len riêng ${m.floorLenMd + m.bcTumLenMd + m.backYardLenMd} md`;
+      document.getElementById("kpi-floor").textContent = `${m.floorArea} m²`;
+      document.getElementById("kpi-floor-sub").textContent = m.isVendome
+        ? `VENDOME 21.AM.106.0005.01 Ivory • 9 mm • Len ~${m.floorLenMd} md`
+        : `PIETRA 2.0 NEO Ivory • 9 mm • Len ~${m.floorLenMd} md`;
+      document.getElementById("kpi-wc").textContent = `${m.wcWallArea + m.wcFloorArea} m²`;
+      document.getElementById("kpi-wc-sub").textContent = `${m.wcWallArea} m² tường + ${m.wcFloorArea} m² sàn (${m.wcMeta.label})`;
+      document.getElementById("kpi-out").textContent = `${m.outNoFront} m²`;
+      document.getElementById("kpi-out-sub").textContent = m.askFront
+        ? `${m.bcTumArea} m² (8651) + ~${m.backYardArea} m² Sân Sau (1647) + hỏi riêng ~${m.frontYardArea} m² Sân Trước`
+        : `${m.bcTumArea} m² BC/Tum (8651) + ~${m.backYardArea} m² Sân Bắc & Sau (1647)`;
+
+      const zaloText = buildZaloText(m);
+      document.getElementById("zalo-preview").textContent = zaloText;
+      window.__currentZaloText = zaloText;
+
+      const cardDefs = [
+        {
+          cls: "primary full-span",
+          headCls: "bg-amber",
+          title: m.isVendome
+            ? "1. SÀN KHÔ 1200×1200 — AMYGRES VENDOME IVORY (21.AM.106.0005.01 • ĐÃ CHỐT)"
+            : "1. SÀN KHÔ 1200×1200 — AMYGRES PIETRA 2.0 NEO IVORY (ĐỐI CHIẾU)",
+          badge: "120×120 • 9 mm",
+          qtyBig: `${m.floorArea} m²`,
+          qtySub: `${m.tumInFloor ? "Sàn 4 tầng + 2 ô BC03" : "Sàn T1–T3 + 2 ô BC03"}  •  Len riêng (100 mm): ~${m.floorLenMd} md`,
+          img: m.isVendome ? "assets/amy_catalog/card_vendome_0005_01_wide.jpg" : "assets/amy_catalog/card_pietra_20_neo_ivory_wide.jpg",
+          origImg: m.isVendome ? "assets/amy_catalog/cat_vendome_p45.jpg" : "assets/amy_catalog/cat_pietra_20_neo_p35.jpg",
+          dlName: m.isVendome ? "AMY_VENDOME_21AM106000501_Ivory.jpg" : "AMY_PIETRA_20_NEO_Ivory_120x120.jpg",
+          specs: [
+            ["Mã AMY:", m.isVendome ? "<strong><code>VENDOME — 21.AM.106.0005.01</code></strong> — Màu <strong><code>Ivory</code></strong> (BST <em>Nurture Vibe</em> tr. 45–46)" : "<strong><code>PIETRA 2.0 NEO</code></strong> — Màu <strong><code>Ivory</code></strong> (BST <em>Nurture Vibe</em> tr. 67–68)"],
+            ["Yêu cầu:", m.isVendome ? `<span class="danger">Porcelain Micro Diamond (không Rocker) • Bắt buộc dày 9 mm (không 6 mm)</span>` : `<span class="danger">Porcelain Men Matt mịn • Bắt buộc dày 9 mm (không 6 mm)</span>`],
+            ["Len riêng:", `<strong>~${m.floorLenMd} md</strong> cao tròn <code>100 mm</code> (cắt thẳng + liếc nhẹ cạnh trên, dùng nẹp âm <code>DF-1212</code>, đồng mã lô)`]
+          ]
+        },
+        {
+          cls: "",
+          headCls: "bg-blue",
+          title: `2A. TƯỜNG 04 WC (600×1200) — PIETRA 2.0 (${m.wcMeta.label})`,
+          badge: "60×120",
+          qtyBig: `${m.wcWallArea} m²`,
+          qtySub: "Ốp dọc 04 phòng vệ sinh",
+          img: m.wcMeta.wallImg,
+          origImg: "assets/amy_catalog/cat_pietra_20_60x120_p8.jpg",
+          dlName: m.wcMeta.wallDl,
+          specs: [
+            ["Mã AMY:", `<strong><code>${m.wcMeta.wallCode}</code></strong>`],
+            ["Yêu cầu:", `<span class="danger">Porcelain Men Matt mịn (${m.wcMeta.wallAvoid})</span>`]
+          ]
+        },
+        {
+          cls: "",
+          headCls: "bg-teal",
+          title: `2B. SÀN 04 WC${m.tumInWc ? " + SẢNH TUM" : ""} (600×600) — PIETRA 2.0`,
+          badge: "60×60",
+          qtyBig: `${m.wcFloorArea} m²`,
+          qtySub: "Trùng mạch tường 600×1200 (04 WC không cần len)",
+          img: m.wcMeta.floorImg,
+          origImg: "assets/amy_catalog/cat_pietra_20_60x60_p12.jpg",
+          dlName: m.wcMeta.floorDl,
+          specs: [
+            ["Mã AMY:", `<strong><code>${m.wcMeta.floorCode}</code></strong>`],
+            ["Yêu cầu:", `<span class="danger">Men Matt mịn (${m.wcMeta.floorAvoid})</span> • Riêng 6 m² WC T1 hỏi thêm nhám R10–R11`]
+          ]
+        },
+        {
+          cls: "",
+          headCls: "bg-slate",
+          title: "3A. BAN CÔNG T2–T3 & SÂN THƯỢNG TUM — LIMESTONE 2.0",
+          badge: "60×60 • 8651",
+          qtyBig: `${m.bcTumArea} m²`,
+          qtySub: `Len riêng (100 mm): ~${m.bcTumLenMd} md (mài vát nhẹ cạnh trên)`,
+          img: "assets/amy_catalog/card_out_8651_wide.jpg",
+          origImg: "assets/amy_catalog/out_8651_b.jpg",
+          dlName: "AMY_LIMESTONE_20_60x60_8651.jpg",
+          specs: [
+            ["Mã AMY:", "<strong><code>LIMESTONE 2.0 — 21.B.660.8651</code></strong> (Ghi Xám Đá • Porcelain • Matt phun bảo vệ Mỹ)"],
+            ["Len riêng:", `<strong>~${m.bcTumLenMd} md</strong> cao tròn <code>100 mm</code>, mài vát nhẹ cạnh trên, xẻ đồng mã lô`]
+          ]
+        },
+        {
+          cls: "",
+          headCls: "bg-teal",
+          title: "3B. SÂN TẦNG 1 — WATER FALL 21.A.660.1647 (MATT PHUN SẦN)",
+          badge: "60×60 • Sần R11",
+          qtyBig: m.askFront ? `~${m.backYardArea} m² (+${m.frontYardArea} m² hỏi riêng)` : `~${m.backYardArea} m²`,
+          qtySub: m.askFront
+            ? `Sân Bắc & Sau: ~${m.backYardArea} m² (+${m.backYardLenMd} md len) • Sân Trước (ô tô): ~${m.frontYardArea} m² (+${m.frontYardLenMd} md len)`
+            : `Hành lang Sân Bắc + Sân Sau: ~${m.backYardArea} m² • Len riêng (100 mm): ~${m.backYardLenMd} md`,
+          img: "assets/amy_catalog/card_out_1647_wide.jpg",
+          origImg: "assets/amy_catalog/out_1647_scene.jpg",
+          dlName: "AMY_WATER_FALL_21A6601647.jpg",
+          specs: [
+            ["Mã AMY:", "<strong><code>WATER FALL — 21.A.660.1647</code></strong> (Ghi Xám Đá • Porcelain • Matt phun sần • không lấy đầu <code>22.C</code>)"],
+            ["Phân tách:", m.askFront ? `Sân Bắc &amp; Sau <strong>~${m.backYardArea} m²</strong> (+${m.backYardLenMd} md len) • Sân Trước có ô tô <strong>~${m.frontYardArea} m²</strong> (+${m.frontYardLenMd} md len) tách riêng hỏi tư vấn chịu tải.` : `Chỉ lấy Hành lang Sân Bắc &amp; Sân Sau <strong>~${m.backYardArea} m²</strong> (+${m.backYardLenMd} md len); tạm bỏ Sân Trước.`]
+          ]
+        }
+      ];
+
+      document.getElementById("cards-container").innerHTML = cardDefs.map(c => `
+        <article class="tile-card ${c.cls}">
+          <div class="tile-head ${c.headCls}">
+            <span>${c.title}</span>
+            <span style="background:rgba(15,23,42,.45);padding:2px 8px;border-radius:6px;font-size:0.76rem;white-space:nowrap;">${c.badge}</span>
+          </div>
+          <div class="tile-qty-bar">
+            <span class="tile-qty-big">${c.qtyBig}</span>
+            <span class="tile-qty-sub">${c.qtySub}</span>
+          </div>
+          <div class="tile-img-wrap">
+            <img src="${c.img}" alt="${c.title}" onclick="openLb('${c.img}')" />
+            <div class="img-actions">
+              <button type="button" class="mini-btn" onclick="openLb('${c.origImg}')">📄 Xem Catalogue gốc</button>
+              <a class="mini-btn" href="${c.img}" download="${c.dlName}">⬇️ Tải ảnh mẫu</a>
+            </div>
+          </div>
+          <div class="tile-body">
+            ${c.specs.map(([k, v]) => `<div class="spec-row"><div class="spec-k">${k}</div><div class="spec-v">${v}</div></div>`).join("")}
+          </div>
+        </article>
+      `).join("");
+
+      const rows = [
+        [
+          `<strong>1. Sàn khô ${m.tumInFloor ? "4 tầng" : "T1–T3"} + 2 ô BC03</strong>`,
+          "<code>1200×1200</code>",
+          `<strong>${m.floorArea} m²</strong><br><small>Len riêng: ~${m.floorLenMd} md (100 mm)</small>`,
+          m.isVendome
+            ? "<strong>VENDOME</strong> — <code>21.AM.106.0005.01</code> (Ivory • <strong>Micro Diamond • Dày 9 mm</strong>)"
+            : "<strong>PIETRA 2.0 NEO</strong> — Màu <code>Ivory</code> (Men Matt mịn • <strong>Dày 9 mm</strong>)"
+        ],
+        [
+          "<strong>2A. Tường 04 phòng WC</strong>",
+          "<code>600×1200</code>",
+          `<strong>${m.wcWallArea} m²</strong>`,
+          `<strong>PIETRA 2.0</strong> — <code>${m.wcMeta.wallCode}</code> (Matt mịn)`
+        ],
+        [
+          `<strong>2B. Sàn 04 WC${m.tumInWc ? " + Sảnh Tum" : ""}</strong>`,
+          "<code>600×600</code>",
+          `<strong>${m.wcFloorArea} m²</strong><br><small>Không cần len</small>`,
+          `<strong>PIETRA 2.0</strong> — <code>${m.wcMeta.floorCode}</code> (Matt mịn; riêng 6 m² WC T1 hỏi thêm nhám R10–R11)`
+        ],
+        [
+          `<strong>3A. Ban công T2–T3 + Sân Thượng Tum${m.tumInOut ? " + Sảnh Tum" : ""}</strong>`,
+          "<code>600×600</code>",
+          `<strong>${m.bcTumArea} m²</strong><br><small>Len riêng: ~${m.bcTumLenMd} md (100 mm)</small>`,
+          "<strong>LIMESTONE 2.0</strong> — <code>21.B.660.8651</code> (Ghi Xám Đá • Porcelain • Matt phun BV Mỹ)"
+        ],
+        [
+          "<strong>3B. Hành lang Sân Bắc + Sân Sau (không ô tô)</strong>",
+          "<code>600×600</code>",
+          `<strong>~${m.backYardArea} m²</strong><br><small>Len riêng: ~${m.backYardLenMd} md (100 mm)</small>`,
+          "<strong>WATER FALL</strong> — <code>21.A.660.1647</code> (Ghi Xám Đá • Porcelain • Matt phun sần)"
+        ]
+      ];
+
+      if (m.askFront) {
+        rows.push([
+          "<strong>3C. Sân Trước T1 (CÓ Ô TÔ — tách riêng hỏi tư vấn)</strong>",
+          "<code>600×600</code>",
+          `<strong>~${m.frontYardArea} m²</strong><br><small>Len riêng: ~${m.frontYardLenMd} md (100 mm)</small>`,
+          "<strong>WATER FALL</strong> — <code>21.A.660.1647</code> (hỏi đại lý tư vấn tải ô tô hoặc tách mua đá 30 mm / gạch 20 mm)"
+        ]);
+      }
+
+      document.getElementById("summary-tbody").innerHTML = rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+      const totLenNoFront = m.floorLenMd + m.bcTumLenMd + m.backYardLenMd;
+      document.getElementById("summary-tfoot").innerHTML = `
+        <tr>
+          <td colspan="2">TỔNG SÀN/TƯỜNG (CHƯA LEN)</td>
+          <td>~${m.totalNoFront} m²${m.askFront ? ` (~${m.totalWithFront} m² cả Sân Trước)` : ""}</td>
+          <td>Len riêng (cao 100 mm): <strong>~${totLenNoFront} md</strong>${m.askFront ? ` (+${m.frontYardLenMd} md Sân Trước)` : ""} • 100% AMY Loại 1 (A1) đồng mã lô</td>
+        </tr>
+      `;
+    }
+
+    function copyZaloText() {
+      const txt = window.__currentZaloText || "";
+      const done = () => {
+        ["btn-copy-top", "btn-copy-mid"].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const prev = el.textContent;
+          el.textContent = "✅ Đã Copy!";
+          setTimeout(() => { el.textContent = prev; }, 2000);
+        });
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(() => window.prompt("Copy tin nhắn Zalo:", txt));
+      } else {
+        window.prompt("Copy tin nhắn Zalo:", txt);
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
