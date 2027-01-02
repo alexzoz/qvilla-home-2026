@@ -75,29 +75,38 @@
       padding: 0 20px;
     }
 
-    /* Sticky Header */
+    /* Sticky Header (Compact Mobile & Desktop) */
     header {
       position: sticky;
       top: 0;
       z-index: 90;
-      background: rgba(8, 11, 17, 0.93);
+      background: rgba(8, 11, 17, 0.94);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 0;
+      padding: 8px 0;
     }
 
     .header-inner {
       display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .header-top {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 10px;
+      min-width: 0;
     }
 
     a.brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
       color: inherit;
       transition: transform 0.18s ease, opacity 0.18s ease;
     }
@@ -111,44 +120,57 @@
       background: linear-gradient(135deg, #e5a93c, #b45309);
       color: #090b10;
       font-weight: 800;
-      font-size: 0.77rem;
-      padding: 7px 13px;
+      font-size: 0.7rem;
+      padding: 4px 9px;
       border-radius: 999px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(229, 169, 60, 0.32);
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(229, 169, 60, 0.28);
+    }
+
+    .brand-title {
+      min-width: 0;
+      overflow: hidden;
     }
 
     .brand-title h1 {
-      font-size: 1.08rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: #fff;
-      line-height: 1.25;
-    }
-
-    .brand-title p {
-      font-size: 0.79rem;
-      color: var(--text-muted);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .nav-links {
       display: flex;
       gap: 6px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 1px;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
     }
 
     .nav-links a {
       color: var(--text-secondary);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      padding: 6px 11px;
+      padding: 4px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(27, 38, 56, 0.6);
+      background: rgba(27, 38, 56, 0.65);
       transition: all 0.18s ease;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .nav-links a:hover,
@@ -156,6 +178,115 @@
       color: #fff;
       border-color: var(--gold);
       background: rgba(229, 169, 60, 0.2);
+    }
+
+    details.nav-drawer {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    details.nav-drawer summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(229, 169, 60, 0.16);
+      color: var(--gold-light);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    details.nav-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.nav-drawer[open] summary {
+      background: rgba(229, 169, 60, 0.3);
+      color: #fff;
+    }
+
+    .nav-drawer-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: min(320px, calc(100vw - 24px));
+      max-height: 70vh;
+      overflow-y: auto;
+      background: rgba(11, 16, 27, 0.98);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 120;
+    }
+
+    .nav-drawer-group {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 6px 6px 2px;
+      font-weight: 800;
+    }
+
+    .nav-drawer-panel a {
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      background: rgba(27, 38, 56, 0.55);
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .nav-drawer-panel a:hover {
+      border-color: var(--gold);
+      color: #fff;
+      background: rgba(229, 169, 60, 0.18);
+    }
+
+    section.block {
+      scroll-margin-top: 96px;
+    }
+
+    @media (min-width: 1180px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .header-top {
+        flex: 0 1 auto;
+        max-width: 44%;
+      }
+
+      .nav-links {
+        flex: 1 1 auto;
+        justify-content: flex-end;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 12px;
+      }
+
+      header {
+        padding: 7px 0;
+      }
+
+      .brand-title h1 {
+        font-size: 0.86rem;
+      }
     }
 
     /* Hero */
@@ -1125,46 +1256,58 @@
 </head>
 <body>
 
-  <!-- STICKY HEADER -->
+  <!-- STICKY HEADER (COMPACT) -->
   <header>
     <div class="container header-inner">
-      <a href="index.html" class="brand" title="Về Trang Chủ — Tổng Hợp Hạng Mục &amp; Dự Toán Chi Phí Q Villa">
-        <span class="brand-badge">🏠 Q VILLA • TẦNG 3</span>
-        <div class="brand-title">
-          <h1>Hồ Sơ Chốt Tạm Thời Phòng Thờ Tầng 3 — PA 1 Ban 1,77m Cân Giữa • Vách W7 Gỗ Công Nghiệp KES/Karma</h1>
-          <p>Ban Gia Tiên 1.770×1.270 mm (3 Cấp Bằng Nhau • Dạ D6 Đặc 40mm • Gỗ Gụ Lào PU Mờ 15%) • Vách W7 Melamine Vân Đá Kem Mờ (KES / Karma) • Đèn Thờ Á Đông (0% Quạt Trần) • Chờ Ban Phật Tường Trái 90°</p>
-        </div>
-      </a>
-      <nav class="nav-links" aria-label="Điều hướng hồ sơ Phòng Thờ">
+      <div class="header-top">
+        <a href="index.html" class="brand" title="Về Trang Chủ — Tổng Hợp Hạng Mục &amp; Dự Toán Chi Phí Q Villa">
+          <span class="brand-badge">🏠 Q VILLA • T3</span>
+          <div class="brand-title">
+            <h1>Phòng Thờ Tầng 3 — W7-Origin (KARMA ORIGIN × KMC-029)</h1>
+          </div>
+        </a>
+        <details class="nav-drawer" id="nav-drawer">
+          <summary aria-label="Mở mục lục đầy đủ">☰ Mục lục</summary>
+          <div class="nav-drawer-panel" role="menu">
+            <div class="nav-drawer-group">📜 Lịch Sử Phương Án &amp; Gửi Thợ Mộc</div>
+            <a href="#sec-vach-hau-1m77-khong-quat">🏛️ 07 Mẫu Vách Hậu (W1–W7) &amp; Đèn Thờ</a>
+            <a href="#sec-ban-1m77-3d-khop-dien">📏 3D Bàn 1,77m Cân Giữa vs Khớp Điện &amp; Ban Phật Trái</a>
+            <a href="#sec-ban-tho-rieng-da6-du-goc">🪵 Bàn Thờ Riêng Dạ D6 Đủ Góc (Gửi Thợ Mộc)</a>
+            <a href="#sec-da5-da6-luon-song">🌊 So Sánh Dạ D5 &amp; D6 Trong Phòng</a>
+            <a href="#sec-can-giua-4-da-osa">🧱 Cân Giữa 1,97m Tường Gạch &amp; Dạ D1–D4</a>
+            <a href="#sec-an-gian-osa-go-gu">🌸 Án Gian Ô Sa 5 Ô &amp; Dạ Sen</a>
+            <a href="#sec-6-vach-sang-it-bui">🏛️ 06 Vách Sang Ít Bụi (0% Lam Sọc)</a>
+            <a href="#sec-carpenter-lai2">🪚 00. Gửi Thợ Mộc (Nâu Trầm)</a>
+            <a href="#sec-carpenter-go-gu-mat-ong">🍯 00★. Gửi Thợ Mộc (Gụ Lào Mộc Mật Ong + Vách)</a>
+            <a href="#sec-go-gu-no-cover-outlets">🔌 00A. Vách Không Che Ổ Cắm &amp; Không Vách</a>
+            <a href="#sec-wow4-final-hybrid">🏆 00B. Bản Full Vách Gỗ Gụ Lào</a>
+            <a href="#sec-wow4-easy-clean">✨ 0A. 3 Biến Thể Ít Hoa Văn</a>
+            <a href="#sec-wow-natural-woods">👑 0B. Đối Chiếu 4 Loại Gỗ Quý</a>
+            <a href="#sec-pa16-battrang-backdrops">🏺 1. Mẫu Triện Vuông + Đôi Lộc Bình &amp; 4 Vách Hậu</a>
+            <a href="#sec-pa16-solo-tamcap">👑 2. PA 16 Gốc (Trơn)</a>
+            <a href="#sec-pa16-carved-styles">🪵 3. Đối Chiếu 5 Kiểu Mộc</a>
+            <a href="#sec-sliding-door-check">🚪 4. Cửa Lùa Trục B &amp; Trần</a>
+            <a href="#sec-interactive-2d">📐 5. Bản Vẽ 2D 1:1 &amp; Tọa Độ</a>
+            <a href="#sec-cad-crosscheck">📄 6. Hồ Sơ Gốc</a>
+            <a href="#sec-specs-tables">📋 7. Lỗ Ban, BOQ &amp; M&amp;E</a>
+            <a href="#sec-checklist">✅ 8. Nghiệm Thu</a>
+            <div class="nav-drawer-group">🏠 Các Phòng Khác Q-Villa</div>
+            <a href="index.html">🏠 Trang Chủ Q Villa</a>
+            <a href="noi-that-toan-nha.html">🪑 Nội Thất Toàn Nhà</a>
+            <a href="phong-lam-viec-tang3.html">💻 P. Làm Việc T3</a>
+            <a href="chieu-sang-osram-3d.html">💡 Đèn 3D</a>
+            <a href="aqara-smarthome.html">⚡ Công Tắc Aqara</a>
+          </div>
+        </details>
+      </div>
+      <nav class="nav-links" aria-label="Điều hướng nhanh hồ sơ Phòng Thờ">
         <a href="index.html" style="border-color:rgba(229,169,60,0.55);color:#fde68a;">🏠 Trang Chủ</a>
-        <a href="#sec-chot-tam-thoi-w7" class="active" style="border-color:rgba(52,211,153,0.98);color:#a7f3d0;">⭐ Chốt Tạm Thời: PA1 1,77m + W7 Gỗ KES/Karma</a>
-        <a href="#sec-bang-mau-van-da-w7" style="border-color:rgba(250,204,21,0.95);color:#fef08a;">🎨 Bảng Mẫu Mã Đá &amp; Vải (Họp Xưởng)</a>
-        <a href="#sec-mat-cat-vach-va-dien-thuc-te" style="border-color:rgba(244,63,94,0.92);color:#fecdd3;">⚡ Mặt Cắt Vách &amp; Ổ Cắm / Công Tắc Thực Tế</a>
-        <a href="#sec-vach-hau-1m77-khong-quat" style="border-color:rgba(250,204,21,0.98);color:#fef08a;">🏛️ 07 Mẫu Vách Hậu (W1–W7) &amp; Đèn Thờ</a>
-        <a href="#sec-ban-1m77-3d-khop-dien" style="border-color:rgba(56,189,248,0.95);color:#bae6fd;">📏 3D Bàn 1,77m Cân Giữa vs Khớp Điện &amp; Ban Phật Trái</a>
-        <a href="#sec-ban-tho-rieng-da6-du-goc" style="border-color:rgba(52,211,153,0.98);color:#a7f3d0;">🪵 Bàn Thờ Riêng Dạ D6 Đủ Góc (Gửi Thợ Mộc)</a>
-        <a href="#sec-da5-da6-luon-song" style="border-color:rgba(250,204,21,0.95);color:#fef08a;">🌊 So Sánh Dạ D5 &amp; D6 Trong Phòng</a>
-        <a href="#sec-can-giua-4-da-osa" style="border-color:rgba(52,211,153,0.95);color:#a7f3d0;">🧱 Cân Giữa 1,97m Tường Gạch &amp; Dạ D1–D4</a>
-        <a href="#sec-an-gian-osa-go-gu" style="border-color:rgba(250,204,21,0.95);color:#fef9c3;">🌸 Án Gian Ô Sa 5 Ô &amp; Dạ Sen</a>
-        <a href="#sec-6-vach-sang-it-bui" style="border-color:rgba(52,211,153,0.95);color:#a7f3d0;">🏛️ 06 Vách Sang Ít Bụi (0% Lam Sọc)</a>
-        <a href="#sec-carpenter-lai2" style="border-color:rgba(250,204,21,0.95);color:#fef9c3;">🪚 00. Gửi Thợ Mộc (Nâu Trầm)</a>
-        <a href="#sec-carpenter-go-gu-mat-ong" style="border-color:rgba(245,158,11,0.98);color:#fde68a;">🍯 00★. Gửi Thợ Mộc (Gụ Lào Mộc Mật Ong + Vách)</a>
-        <a href="#sec-go-gu-no-cover-outlets" style="border-color:rgba(52,211,153,0.92);color:#a7f3d0;">🔌 00A. Vách Không Che Ổ Cắm &amp; Không Vách</a>
-        <a href="#sec-wow4-final-hybrid" style="border-color:rgba(250,204,21,0.92);color:#fef08a;">🏆 00B. Bản Full Vách Gỗ Gụ Lào</a>
-        <a href="#sec-wow4-easy-clean" style="border-color:rgba(244,63,94,0.85);color:#fecdd3;">✨ 0A. 3 Biến Thể Ít Hoa Văn</a>
-        <a href="#sec-wow-natural-woods" style="border-color:rgba(250,204,21,0.75);color:#fef08a;">👑 0B. Đối Chiếu 4 Loại Gỗ Quý</a>
-        <a href="#sec-pa16-battrang-backdrops" style="border-color:rgba(245,158,11,0.92);color:#fef08a;">🏺 1. Mẫu Triện Vuông + Đôi Lộc Bình &amp; 4 Vách Hậu</a>
-        <a href="#sec-pa16-solo-tamcap" style="border-color:rgba(16,185,129,0.85);color:#a7f3d0;">👑 2. PA 16 Gốc (Trơn)</a>
-        <a href="#sec-pa16-carved-styles" style="border-color:rgba(250,204,21,0.65);color:#fde68a;">🪵 3. Đối Chiếu 5 Kiểu Mộc</a>
-        <a href="#sec-sliding-door-check" style="border-color:rgba(56,189,248,0.85);color:#bae6fd;">🚪 4. Cửa Lùa Trục B &amp; Trần</a>
-        <a href="#sec-interactive-2d">📐 5. Bản Vẽ 2D 1:1 &amp; Tọa Độ</a>
-        <a href="#sec-cad-crosscheck">📄 6. Hồ Sơ Gốc</a>
-        <a href="#sec-specs-tables">📋 7. Lỗ Ban, BOQ &amp; M&amp;E</a>
-        <a href="#sec-checklist">✅ 8. Nghiệm Thu</a>
-        <a href="noi-that-toan-nha.html" style="border-color:rgba(52,211,153,0.6);color:#6ee7b7;">🪑 Nội Thất Toàn Nhà</a>
-        <a href="phong-lam-viec-tang3.html" style="border-color:rgba(56,189,248,0.6);color:#bae6fd;">💻 P. Làm Việc T3</a>
-        <a href="chieu-sang-osram-3d.html">💡 Đèn 3D</a>
-        <a href="aqara-smarthome.html">⚡ Công Tắc Aqara</a>
+        <a href="#sec-chot-tam-thoi-w7" class="active" style="border-color:rgba(52,211,153,0.98);color:#a7f3d0;">⭐ W7-Origin</a>
+        <a href="#sec-bang-mau-van-da-w7" style="border-color:rgba(250,204,21,0.95);color:#fef08a;">🎨 Bảng Mẫu</a>
+        <a href="#sec-mat-cat-vach-va-dien-thuc-te" style="border-color:rgba(244,63,94,0.92);color:#fecdd3;">⚡ Mặt Cắt &amp; Điện</a>
+        <a href="#sec-ban-tho-rieng-da6-du-goc">🪵 Bàn Dạ D6</a>
+        <a href="#sec-specs-tables">📋 BOQ &amp; Lỗ Ban</a>
+        <a href="#sec-checklist">✅ Nghiệm Thu</a>
       </nav>
     </div>
   </header>
@@ -5637,6 +5780,18 @@
         );
         if (isDialogContent) return;
         dialog.close();
+      });
+    }
+
+    const navDrawer = document.getElementById("nav-drawer");
+    if (navDrawer) {
+      navDrawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => { navDrawer.open = false; });
+      });
+      document.addEventListener("click", (event) => {
+        if (navDrawer.open && !navDrawer.contains(event.target)) {
+          navDrawer.open = false;
+        }
       });
     }
 
